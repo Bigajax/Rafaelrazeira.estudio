@@ -224,10 +224,28 @@ export function CentralAtendimento({ painel, templates }: Props) {
   const atual = linhas.find((i) => i.lead.id === selecionado) ?? linhas[0] ?? null;
   const agrupada = !termo && !verFora;
 
+  /* A RECARGA EDUCADA (30/11/2026). Era `router.refresh()` a cada 60 s e a
+     cada volta à aba, no meio da digitação ou com o modal aberto: cada uma
+     baixava a fila inteira de novo e redesenhava a tela, e era o "engasga"
+     que o Rafael sentia. Agora o relógio da tela anda todo minuto (é barato,
+     não vai ao servidor), e a fila só volta do servidor se passaram 2 min
+     desde a última vez e ninguém está escrevendo nem com um modal aberto.
+     Toda ação do CRM já recarrega sozinha; isto só traz o que chegou de fora
+     (o lead novo do formulário, o Pix do webhook). */
   useEffect(() => {
+    let ultimaRecarga = Date.now();
+    const ocupado = () => {
+      const foco = document.activeElement;
+      return Boolean(
+        (foco && (foco.tagName === "INPUT" || foco.tagName === "TEXTAREA" || foco.tagName === "SELECT" || (foco as HTMLElement).isContentEditable)) ||
+          document.querySelector("dialog[open], [role='dialog'], [aria-modal='true']"),
+      );
+    };
     const atualizar = () => {
       setAgora(Date.now());
-      if (document.visibilityState === "visible") router.refresh();
+      if (document.visibilityState !== "visible" || ocupado() || Date.now() - ultimaRecarga < 120000) return;
+      ultimaRecarga = Date.now();
+      router.refresh();
     };
     setAgora(Date.now());
     const timer = window.setInterval(atualizar, 60000);
@@ -249,7 +267,7 @@ export function CentralAtendimento({ painel, templates }: Props) {
         setArquivados(r.antes);
         setRevisando(null);
         setSelecionado(proximo);
-        router.refresh();
+        /* sem router.refresh(): a ação já faz revalidatePath, e o refresh a mais montava a tela duas vezes (30/11/2026) */
       } else setErroArquivo(r.erro);
     });
   }
@@ -260,7 +278,7 @@ export function CentralAtendimento({ painel, templates }: Props) {
       const r = await desfazerArquivo(arquivados);
       if (r.ok) {
         setArquivados(null);
-        router.refresh();
+        /* sem router.refresh(): a ação já faz revalidatePath, e o refresh a mais montava a tela duas vezes (30/11/2026) */
       } else setErroArquivo(r.erro);
     });
   }
@@ -644,7 +662,7 @@ function Atendimento({
       const r = await registrarToque(lead.id, { canal, direcao, resumo, ...(estagio ? { estagio } : {}) });
       if (r.ok) {
         depois?.();
-        router.refresh();
+        /* sem router.refresh(): a ação já faz revalidatePath, e o refresh a mais montava a tela duas vezes (30/11/2026) */
       }
       /* a etapa escolhida pode pedir um dado que a ficha não tem (a Proposta
          pede o ticket): nada foi gravado, e a frase diz o que falta e onde */
@@ -657,8 +675,8 @@ function Atendimento({
     setErroMarca(null);
     comecarMarca(async () => {
       const r = await definirPasso(lead.id, passoDaMarca, hoje);
-      if (r.ok) router.refresh();
-      else setErroMarca("erro" in r ? r.erro : "Não foi possível marcar.");
+      /* sem router.refresh() no ok: a ação já recarrega (revalidatePath), 30/11/2026 */
+      if (!r.ok) setErroMarca("erro" in r ? r.erro : "Não foi possível marcar.");
     });
   }
   const marca = marcaDe(lead);
@@ -829,7 +847,7 @@ function Atendimento({
                     const r = await definirPasso(lead.id, passo, data);
                     if (r.ok) {
                       setEditando(false);
-                      router.refresh();
+                      /* sem router.refresh(): a ação já faz revalidatePath, e o refresh a mais montava a tela duas vezes (30/11/2026) */
                     } else setErroPasso("erro" in r ? r.erro : "Preencha o próximo passo e uma data válida.");
                   });
                 }}

@@ -65,6 +65,49 @@ import {
 
 export const recebimentosDoCaixa = cache(async () => lerTodos<Recebimento>(await clienteServidor(), "crm_recebimentos"));
 
+/* ============================================================
+   O CARD ENXUTO (30/11/2026)
+
+   O Rafael: "sinto que está muito pesado mexer". O `select("*")` dos cards
+   trazia o `dossie` inteiro (a pesquisa: resumo, presença, dor, gancho,
+   fontes), que era 52% de tudo o que o Hoje e o Quadro baixavam, e nenhuma
+   das duas telas mostra isso: a pesquisa completa só aparece na ficha, que lê
+   pelo `leadCompleto`. Aqui vão só os quatro campos que elas usam (o
+   veredito do selo "quente", o status do lote de pesquisa, e a abertura e a
+   mensagem que o "Mandar mensagem" oferece).
+
+   **Coluna nova em `crm_leads` precisa entrar nesta lista**, senão ela chega
+   vazia no Hoje e no Quadro sem erro nenhum. A ficha não depende dela.
+   ============================================================ */
+const CAMPOS_DO_CARD = [
+  "id", "owner_id", "nome", "empresa", "instagram", "whatsapp", "email", "nicho", "cidade",
+  "tipo_projeto", "ticket_estimado", "origem", "indicado_por", "estagio", "posicao",
+  "proximo_passo", "proxima_acao_em", "ultimo_toque_em", "entrou_no_estagio_em",
+  "motivo_perda", "valor_fechado", "fechado_em", "notas", "created_at", "updated_at",
+  "campanha", "anuncio", "toques", "toques_entrada", "saidas_seguidas",
+  "dossie_status:dossie->>status", "dossie_veredito:dossie->>veredito",
+  "dossie_abertura:dossie->>abertura", "dossie_mensagem:dossie->>mensagem",
+].join(",");
+type CardDoBanco = Omit<LeadPainel, "dossie"> & {
+  dossie_status: string | null;
+  dossie_veredito: string | null;
+  dossie_abertura: string | null;
+  dossie_mensagem: string | null;
+};
+function comPesquisaCurta({ dossie_status, dossie_veredito, dossie_abertura, dossie_mensagem, ...l }: CardDoBanco): LeadPainel {
+  const dossie = dossie_status
+    ? ({
+        status: dossie_status,
+        ...(dossie_veredito ? { veredito: dossie_veredito } : {}),
+        ...(dossie_abertura ? { abertura: dossie_abertura } : {}),
+        ...(dossie_mensagem ? { mensagem: dossie_mensagem } : {}),
+      } as NonNullable<LeadPainel["dossie"]>)
+    : null;
+  return { ...l, dossie } as LeadPainel;
+}
+const lerCards = async (supabase: Awaited<ReturnType<typeof clienteServidor>>, filtros?: Record<string, string | string[]>) =>
+  (await lerTodos<CardDoBanco>(supabase, "crm_leads_painel", CAMPOS_DO_CARD, undefined, filtros)).map(comPesquisaCurta);
+
 const ATIVOS = ESTAGIOS_ATIVOS as readonly string[];
 const NO_PIPELINE = ESTAGIOS_NO_PIPELINE as readonly string[];
 
@@ -80,10 +123,27 @@ export async function painelHoje() {
   const hoje = hojeSP();
   const segunda = inicioDaSemana(hoje);
 
-  const [{ data: leads }, { data: meta }, { count: toquesSemana }] =
+  /* AS LEITURAS EM PARALELO (30/11/2026). Até aqui eram em fila: os leads,
+     depois as cobranças, depois as amostras, depois as interações, depois os
+     fechados. O banco mora em us-west-2 e cada ida custava ~70 ms só de
+     viagem; nenhuma destas depende da outra, então saem todas juntas. */
+  const DIAS_DA_SERIE = 14;
+  const diasDaSerie = Array.from({ length: DIAS_DA_SERIE }, (_, i) => somarDias(hoje, i - (DIAS_DA_SERIE - 1)));
+  const desde = `${somarDias(hoje, -30)}T00:00:00-03:00`;
+
+  const [
+    { data: leads },
+    { data: meta },
+    { count: toquesSemana },
+    cobrancasPorLead,
+    { data: amostras },
+    toques,
+    { count: fechados30 },
+    { data: ganhosDaSerie },
+  ] =
     await Promise.all([
       // Paginação mantém novos contatos visíveis mesmo em bases com mais de mil leads.
-      lerTodos<LeadPainel>(supabase, "crm_leads_painel", "*", undefined, { estagio: [...ATIVOS] }).then((data) => ({
+      lerCards(supabase, { estagio: [...ATIVOS] }).then((data) => ({
         data: data.sort((a, b) => (a.proxima_acao_em ?? "9999").localeCompare(b.proxima_acao_em ?? "9999") || b.created_at.localeCompare(a.created_at) || a.id.localeCompare(b.id)),
       })),
       conferir(
@@ -106,6 +166,36 @@ export async function painelHoje() {
           .gte("created_at", `${segunda}T00:00:00-03:00`)
           .lt("created_at", `${somarDias(segunda, 7)}T00:00:00-03:00`),
       ),
+      /* a cobrança da vez (20/08), explicada logo abaixo */
+      cobrancasAbertas(supabase, hoje),
+      /* A amostra no ar de cada lead (09/10): o monte "Amostra no ar" do Hoje
+         precisa saber quem tem vitrine pronta na Vercel. Mora na oficina, não
+         no card, então vem numa consulta à parte, como a cobrança. */
+      conferir(
+        supabase
+          .from("prod_lojas")
+          .select("lead_id, previa_url")
+          .not("previa_url", "is", null)
+          .not("lead_id", "is", null)
+          .returns<{ lead_id: string; previa_url: string }[]>(),
+      ),
+      /* Quem já viu o preço (01/11): o último toque de saída com um resumo de
+         preço. Vem das saídas inteiras e não de um filtro no banco porque os
+         títulos têm "$", "%" e ":", que o filtro `or` do PostgREST pede
+         escapados; são poucas centenas de linhas. */
+      lerTodos<{ lead_id: string; direcao: string; resumo: string | null; created_at: string }>(
+        supabase, "crm_interacoes", "lead_id, direcao, resumo, created_at",
+      ),
+      /* O NÚMERO DE RESULTADO (01/11), lido mais abaixo */
+      conferir(
+        supabase.from("crm_leads").select("id", { count: "exact", head: true }).eq("estagio", "ganho").gte("fechado_em", desde.slice(0, 10)),
+      ),
+      supabase
+        .from("crm_leads")
+        .select("fechado_em")
+        .eq("estagio", "ganho")
+        .gte("fechado_em", diasDaSerie[0])
+        .returns<{ fechado_em: string | null }[]>(),
     ]);
 
   /* ============================================================
@@ -120,7 +210,6 @@ export async function painelHoje() {
      consulta lá em cima nunca o traria. O único cliente que já entregou e
      ainda não recebeu era justamente o invisível da fila.
      ============================================================ */
-  const cobrancasPorLead = await cobrancasAbertas(supabase, hoje);
   const jaNaLista = new Set((leads ?? []).map((l) => l.id));
   const devedoresDeFora = [...cobrancasPorLead.keys()].filter(
     (id) => !jaNaLista.has(id),
@@ -130,34 +219,16 @@ export async function painelHoje() {
     ? await conferir(
         supabase
           .from("crm_leads_painel")
-          .select("*")
+          .select(CAMPOS_DO_CARD)
           .in("id", devedoresDeFora)
-          .returns<LeadPainel[]>(),
-      )
+          .returns<CardDoBanco[]>(),
+      ).then(({ data }) => ({ data: (data ?? []).map(comPesquisaCurta) }))
     : { data: [] as LeadPainel[] };
 
-  /* A amostra no ar de cada lead (09/10): o monte "Amostra no ar" do Hoje
-     precisa saber quem tem vitrine pronta na Vercel. Mora na oficina, não
-     no card, então vem numa consulta à parte, como a cobrança. */
-  const { data: amostras } = await conferir(
-    supabase
-      .from("prod_lojas")
-      .select("lead_id, previa_url")
-      .not("previa_url", "is", null)
-      .not("lead_id", "is", null)
-      .returns<{ lead_id: string; previa_url: string }[]>(),
-  );
   const amostraPorLead = new Map(
     (amostras ?? []).map((a) => [a.lead_id, a.previa_url]),
   );
 
-  /* Quem já viu o preço (01/11): o último toque de saída com um resumo de
-     preço. Vem das saídas inteiras e não de um filtro no banco porque os
-     títulos têm "$", "%" e ":", que o filtro `or` do PostgREST pede escapados;
-     são poucas centenas de linhas. */
-  const toques = await lerTodos<{ lead_id: string; direcao: string; resumo: string | null; created_at: string }>(
-    supabase, "crm_interacoes", "lead_id, direcao, resumo, created_at",
-  );
   const precoPorLead = new Map<string, string>();
   const blackPorLead = new Map<string, string>();
   /* A última ENTRADA de cada lead: se ela é o "pediu para colocar no ar",
@@ -192,29 +263,17 @@ export async function painelHoje() {
   /* O NÚMERO DE RESULTADO (01/11): nos últimos 30 dias, quantos viram o
      preço e quantos fecharam. É a pergunta que diz se o que mudou no preço
      está funcionando; os contadores das filas não respondem isso. */
-  const desde = `${somarDias(hoje, -30)}T00:00:00-03:00`;
-  const { count: fechados30 } = await conferir(
-    supabase.from("crm_leads").select("id", { count: "exact", head: true }).eq("estagio", "ganho").gte("fechado_em", desde.slice(0, 10)),
-  );
   /* AS SÉRIES DO PLACAR (24/11/2026): os dois números de resultado ganham o
      desenho dos últimos 14 dias atrás deles. Só estes dois têm história por
      dia; "na fila" e "aguardando" são foto do momento e não ganham gráfico
      (um gráfico inventado ali seria enfeite mentindo).
      O preço conta pelo ÚLTIMO preço de cada loja, como o número de cima. */
-  const DIAS_DA_SERIE = 14;
-  const diasDaSerie = Array.from({ length: DIAS_DA_SERIE }, (_, i) => somarDias(hoje, i - (DIAS_DA_SERIE - 1)));
   const emSP = (iso: string) => new Date(new Date(iso).getTime() - 3 * 3600000).toISOString().slice(0, 10);
   const contarPorDia = (datas: string[]) => {
     const porDia = new Map<string, number>();
     for (const d of datas) porDia.set(d, (porDia.get(d) ?? 0) + 1);
     return diasDaSerie.map((d) => porDia.get(d) ?? 0);
   };
-  const { data: ganhosDaSerie } = await supabase
-    .from("crm_leads")
-    .select("fechado_em")
-    .eq("estagio", "ganho")
-    .gte("fechado_em", diasDaSerie[0])
-    .returns<{ fechado_em: string | null }[]>();
   const resultado = {
     precos: [...precoPorLead.values()].filter((d) => d >= desde).length,
     fechados: fechados30 ?? 0,
@@ -525,15 +584,11 @@ type EsperaNoTrilho = Pick<
 export async function quadro() {
   const supabase = await clienteServidor();
 
-  const { data } = await conferir(
-    supabase
-      .from("crm_leads_painel")
-      .select("*")
-      .order("posicao", { ascending: true })
-      .returns<LeadPainel[]>(),
-  );
+  /* O card enxuto, e paginado (30/11/2026): o `select("*")` de uma vez só
+     parava nas 1.000 linhas do PostgREST, e o estúdio já tem 795. */
+  const data = (await lerCards(supabase)).sort((a, b) => a.posicao - b.posicao);
 
-  const leads = ordenarColuna(data ?? []);
+  const leads = ordenarColuna(data);
 
   /* Os nichos do filtro saem do próprio dado, e não de uma lista fixa: o
      estúdio prospecta o ramo que aparecer, e uma lista escrita à mão
