@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { CentralAtendimento } from "@/components/crm/CentralAtendimento";
 import { listarTemplates, painelHoje } from "@/lib/crm/dados";
-import { Inicio } from "@/components/sistema/Inicio";
+import { redirect } from "next/navigation";
 
 export const metadata: Metadata = { title: "Hoje" };
 
@@ -16,7 +16,8 @@ export const metadata: Metadata = { title: "Hoje" };
    vazia no gesto mais repetido do dia. */
 export default async function PaginaHoje({ searchParams }: { searchParams: Promise<{ modo?: string }> }) {
   const { modo } = await searchParams;
-  if (modo === "visao") return <Inicio />;
+  /* a visão mudou de endereço em 30/11/2026: /crm/visao */
+  if (modo === "visao") redirect("/crm/visao");
   const [painel, templates] = await Promise.all([painelHoje(), listarTemplates()]);
   return <CentralAtendimento painel={painel} templates={templates} />;
 }

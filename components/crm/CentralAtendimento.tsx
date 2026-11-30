@@ -376,7 +376,7 @@ export function CentralAtendimento({ painel, templates }: Props) {
             </button>
           </label>
           {/* O "Funil" saiu daqui em 24/11: já é uma rota do menu, a dois dedos. */}
-          <Link className={c.botao} href="/crm?modo=visao">Visão do estúdio</Link>
+          <Link className={c.botao} href="/crm/visao">Visão geral</Link>
           <button className={`${c.botao} ${c.primario}`} type="button" onClick={() => setNovo(true)}>+ Novo contato</button>
         </div>
       </header>

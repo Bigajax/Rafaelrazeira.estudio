@@ -1,0 +1,222 @@
+/* ============================================================
+   A AGENDA (30/11/2026)
+
+   Fundo sólido, sem backdrop-filter: a lição do mesmo dia (o vidro sobre
+   chão liso custava a rolagem e não se via). As cores vêm das variáveis do
+   CRM, então o tema escuro funciona sem regra própria; só a cor de cada
+   área é escrita aqui, uma por área, a mesma no item e na legenda.
+   ============================================================ */
+.agenda {
+  --a-ceo: #b0306a;
+  --a-vendas: #0b7a4b;
+  --a-marketing: #6d4bc4;
+  --a-entregas: #1f6fb5;
+  --a-financeiro: #c98a1b;
+  background: var(--paper-alto, #fafaf5);
+  border: 1px solid var(--line, #dedbd1);
+  border-radius: 14px;
+  padding: 20px;
+  min-width: 0;
+}
+.cabeca {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 20px;
+  align-items: flex-end;
+  justify-content: space-between;
+  margin-bottom: 16px;
+}
+.cabeca h2 {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 650;
+}
+.cabeca p {
+  margin: 2px 0 0;
+  color: var(--ink-soft, #555d5b);
+  font-size: 13px;
+}
+.acoes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.aviso,
+.vazio,
+.mais {
+  color: var(--ink-soft, #555d5b);
+  font-size: 13px;
+}
+.aviso {
+  margin: 0 0 14px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: var(--painel-acento-suave, rgba(47, 189, 125, .12));
+}
+
+/* o que ficou para trás */
+.atrasados {
+  margin: 0 0 18px;
+  padding: 14px;
+  border-radius: 12px;
+  border: 1px solid rgba(176, 48, 106, .28);
+  background: rgba(176, 48, 106, .05);
+}
+.atrasados > p:first-child {
+  margin: 0 0 10px;
+  font-size: 14px;
+}
+.atrasados ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 240px), 1fr));
+  gap: 8px;
+}
+.atrasados li {
+  display: grid;
+  gap: 4px;
+  min-width: 0;
+}
+.quando {
+  font: 600 11px var(--mono, ui-monospace, monospace);
+  color: var(--ink-soft, #555d5b);
+  text-transform: uppercase;
+}
+.mais {
+  margin: 10px 0 0;
+}
+
+/* a semana: sete colunas no computador */
+.semana {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 8px;
+}
+.dia {
+  min-width: 0;
+  min-height: 140px;
+  padding: 10px 8px;
+  border-radius: 12px;
+  border: 1px solid var(--line, #dedbd1);
+  background: var(--paper, #f7f7f6);
+}
+.dia[data-passado] {
+  opacity: .62;
+}
+.dia[data-hoje] {
+  opacity: 1;
+  border-color: var(--painel-borda-ativa, rgba(11, 122, 75, .5));
+  box-shadow: inset 0 3px 0 var(--a-vendas);
+}
+.diaCab {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 6px;
+  margin-bottom: 8px;
+}
+.diaCab b {
+  font-size: 13px;
+  text-transform: capitalize;
+}
+.diaCab span {
+  font: 500 11px var(--mono, ui-monospace, monospace);
+  color: var(--ink-soft, #555d5b);
+}
+.dia[data-hoje] .diaCab span {
+  color: var(--a-vendas);
+  font-weight: 700;
+}
+.itens {
+  display: grid;
+  gap: 6px;
+}
+
+/* o item: a cor da área no fio da esquerda */
+.item {
+  --cor: var(--a-vendas);
+  display: grid;
+  gap: 2px;
+  width: 100%;
+  min-width: 0;
+  text-align: left;
+  font: inherit;
+  color: inherit;
+  text-decoration: none;
+  padding: 7px 8px 7px 10px;
+  border: 1px solid var(--line, #dedbd1);
+  border-left: 3px solid var(--cor);
+  border-radius: 8px;
+  background: var(--paper-alto, #fff);
+  cursor: pointer;
+}
+div.item {
+  cursor: default;
+}
+.item:hover {
+  border-color: var(--cor);
+}
+.item:focus-visible {
+  outline: 2px solid var(--cor);
+  outline-offset: 2px;
+}
+.item[data-area="ceo"] { --cor: var(--a-ceo); }
+.item[data-area="marketing"] { --cor: var(--a-marketing); }
+.item[data-area="entregas"] { --cor: var(--a-entregas); }
+.item[data-area="financeiro"] { --cor: var(--a-financeiro); }
+.item small {
+  display: flex;
+  gap: 6px;
+  font-size: 11px;
+  color: var(--cor);
+  font-weight: 600;
+}
+.item small b {
+  font-family: var(--mono, ui-monospace, monospace);
+}
+.titulo {
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.3;
+  overflow-wrap: anywhere;
+}
+.detalhe {
+  font-size: 12px;
+  color: var(--ink-soft, #555d5b);
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+/* o modal: dia e hora lado a lado */
+.linha {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 12px;
+}
+.apagar {
+  margin-right: auto;
+  color: #b0306a;
+}
+
+/* no notebook estreito, quatro e três colunas */
+@media (max-width: 1180px) {
+  .semana { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+/* no celular, a lista por dia: só os dias com alguma coisa, e o hoje */
+@media (max-width: 720px) {
+  .agenda { padding: 14px; }
+  .semana { grid-template-columns: minmax(0, 1fr); }
+  .dia { min-height: 0; }
+  .dia[data-vazio]:not([data-hoje]) { display: none; }
+  .dia[data-passado] { opacity: .75; }
+  .linha { grid-template-columns: minmax(0, 1fr); }
+}

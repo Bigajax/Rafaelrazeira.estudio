@@ -14,6 +14,11 @@ import { Barras } from "./Barras";
 import { leitura } from "@/lib/marketing/resultados";
 import type { Peca } from "@/lib/marketing/tipos";
 import { Cabecalho, Indicador, Aviso } from "./Painel";
+import { contagens as lerContagens } from "@/lib/crm/dados";
+import { agendaDaSemana, segundaDaSemana } from "@/lib/crm/agenda";
+import { AREAS, type AreaId } from "@/lib/crm/areas";
+import { Agenda } from "@/components/crm/Agenda";
+import { IconePainel } from "@/components/crm/IconePainel";
 import s from "./sistema.module.css";
 
 export async function Inicio() {
@@ -22,7 +27,7 @@ export async function Inicio() {
   const ano = Number(hoje.slice(0, 4));
   const b = await clienteServidor();
   let falhaMarketing = false;
-  const [fin, contas, entregas, leads, metas, posts, lojas] = await Promise.all(
+  const [fin, contas, entregas, leads, metas, posts, lojas, numeros, agenda] = await Promise.all(
     [
       financeiro(ano),
       caixa(ano),
@@ -40,7 +45,9 @@ export async function Inicio() {
         "id,nome,empresa,estagio,proxima_acao_em,proximo_passo",
       ),
       lerTodos<Meta>(b, "plano_metas"),
-      lerTodos<Peca>(b, "mkt_pecas").catch(() => {
+      /* só as colunas que esta tela usa (30/11/2026): o "*" trazia os slides
+         e as legendas de todos os posts */
+      lerTodos<Peca>(b, "mkt_pecas", "id,gancho,status,posta_em,metricas").catch(() => {
         falhaMarketing = true;
         return [] as Peca[];
       }),
@@ -51,6 +58,8 @@ export async function Inicio() {
         para_sempre: boolean;
         liberado_ate: string | null;
       }>(b, "perf_lojas", "id,nome,ativa,para_sempre,liberado_ate"),
+      lerContagens(),
+      agendaDaSemana(segundaDaSemana(undefined, hoje)),
     ],
   );
   if (fin.semTabela)
@@ -174,6 +183,52 @@ export async function Inicio() {
       a.data.localeCompare(b.data) ||
       a.chave.localeCompare(b.chave),
   );
+  /* os números de cada área, todos de fontes que esta tela já lê */
+  const segunda = agenda.segunda;
+  const domingo = somarDias(segunda, 6);
+  const abertas = entregas.projetos.filter((p) => !p.entregue_em && p.status_contrato !== "cancelado");
+  const area = (id: AreaId) => AREAS.find((x) => x.id === id)!;
+  const cartoes: { id: AreaId; area: (typeof AREAS)[number]; numeros: { nome: string; valor: string; nota: string; href: string }[] }[] = [
+    {
+      id: "vendas",
+      area: area("vendas"),
+      numeros: [
+        { nome: "Esperam você", valor: String(numeros.fila), nota: "Escreveram por último ou acabaram de chegar", href: "/crm" },
+        /* os retornos DA SEMANA, não os vencidos: em 30/11 eram 455 vencidos,
+           número que não pede nada (a fila do Hoje cuida deles) */
+        {
+          nome: "Retornos da semana",
+          valor: String(agenda.dias.reduce((n, d) => n + d.itens.filter((i) => i.tipo === "retorno").length, 0)),
+          nota: "Marcados de hoje até domingo",
+          href: "/crm/agenda",
+        },
+      ],
+    },
+    {
+      id: "marketing",
+      area: area("marketing"),
+      numeros: [
+        { nome: "Posts na semana", valor: String(posts.filter((p) => p.posta_em && p.posta_em >= segunda && p.posta_em <= domingo).length), nota: "Com data de segunda a domingo", href: "/crm/marketing" },
+        { nome: "Posts sem números", valor: String(leitura(posts.filter((p) => p.status === "postada"), hoje).faltam.length), nota: "Passaram 7 dias e falta o Insights", href: "/crm/marketing/resultados" },
+      ],
+    },
+    {
+      id: "entregas",
+      area: area("entregas"),
+      numeros: [
+        { nome: "Entregas abertas", valor: String(abertas.length), nota: abertas.some((p) => p.prazo && p.prazo < hoje) ? `${abertas.filter((p) => p.prazo && p.prazo < hoje).length} com prazo vencido` : "Nenhuma com prazo vencido", href: "/crm/projetos" },
+        { nome: "Suporte esperando", valor: String(numeros.suporte), nota: "Lojas esperando resposta", href: "/crm/suporte" },
+      ],
+    },
+    {
+      id: "financeiro",
+      area: area("financeiro"),
+      numeros: [
+        { nome: "Entradas do mês", valor: dinheiroExato(r.bruto - r.devolvido), nota: "Depois das devoluções, antes das taxas", href: "/crm/financeiro?mes=" + mes + "&aba=extrato" },
+        { nome: "Saldo vencido", valor: dinheiroExato(contas.vencidoContratual), nota: `${numeros.cobrar} ${numeros.cobrar === 1 ? "cliente" : "clientes"} para cobrar hoje`, href: "/crm/caixa" },
+      ],
+    },
+  ];
   const estagios = new Map<string, number>();
   for (const p of entregas.projetos.filter(
     (p) => !p.entregue_em && p.status_contrato !== "cancelado",
@@ -184,9 +239,9 @@ export async function Inicio() {
   return (
     <div className={s.tela}>
       <Cabecalho
-        titulo="Visão do estúdio"
+        titulo="Visão geral"
         descricao={
-          "O mês, as entregas e as pendências · " +
+          "As quatro áreas, a sua semana e o que pede você · " +
           new Date(hoje + "T12:00:00Z").toLocaleDateString("pt-BR", {
             day: "numeric",
             month: "long",
@@ -195,50 +250,42 @@ export async function Inicio() {
         }
       >
         <Link className={s.botao + " " + s.primario} href="/crm">
-          Voltar para a fila de hoje
+          Abrir o Hoje
         </Link>
-        <Link className={s.botao} href="/crm/clientes">
-          Clientes
+        <Link className={s.botao} href="/crm/agenda">
+          Agenda
         </Link>
       </Cabecalho>
-      <div className={s.kpis}>
-        <Indicador
-          nome="Entradas após devoluções"
-          valor={dinheiroExato(r.bruto - r.devolvido)}
-          nota="Neste mês · antes das taxas"
-          href={"/crm/financeiro?mes=" + mes + "&aba=extrato"}
-        />
-        <Indicador
-          nome="Saldo vencido"
-          valor={dinheiroExato(contas.vencidoContratual)}
-          nota="Posição de hoje · vencimento do contrato"
-          href="/crm/caixa"
-        />
-        <Indicador
-          nome="Entregas pendentes"
-          valor={String(
-            entregas.projetos.filter(
-              (p) => !p.entregue_em && p.status_contrato !== "cancelado",
-            ).length,
-          )}
-          nota="Projetos em andamento"
-          href="/crm/projetos"
-        />
-        <Indicador
-          nome="Meta de recebimentos"
-          valor={
-            progresso === null
-              ? "Definir meta"
-              : Math.round(progresso * 100) + "%"
-          }
-          nota={
-            meta
-              ? formatar(meta.alvo, "R$") +
-                (meta.periodo === "mes" ? " por mês" : " no ano")
-              : "Organize o alvo no Plano"
-          }
-          href={"/crm/plano?ano=" + ano + "#metas"}
-        />
+      {/* UM CARTÃO POR ÁREA (30/11/2026): eram quatro números soltos. Cada
+          área mostra dois números que o CRM já calcula e leva para dentro
+          dela; a meta do ano fica na linha de baixo. */}
+      <div className={s.areas}>
+        {cartoes.map((c) => (
+          <section key={c.id} className={s.area} data-area={c.id}>
+            <Link href={c.area.inicio} className={s.areaCab}>
+              <IconePainel nome={c.area.icone} />
+              <span>
+                <b>{c.area.nome}</b>
+                <small>{c.area.nota}</small>
+              </span>
+            </Link>
+            <div className={s.areaNumeros}>
+              {c.numeros.map((n) => (
+                <Indicador key={n.nome} {...n} />
+              ))}
+            </div>
+          </section>
+        ))}
+      </div>
+      <p className={s.metaDoAno}>
+        <Link href={"/crm/plano?ano=" + ano + "#metas"}>
+          {meta
+            ? `Meta de recebimentos: ${progresso === null ? "sem leitura" : Math.round(progresso * 100) + "%"} de ${formatar(meta.alvo, "R$")}${meta.periodo === "mes" ? " por mês" : " no ano"}`
+            : "Sem meta de recebimentos: organize o alvo no Plano"}
+        </Link>
+      </p>
+      <div className={s.semana}>
+        <Agenda agenda={agenda} compacta />
       </div>
       <div className={s.grade}>
         {falhaMarketing ? (

@@ -17,6 +17,8 @@ export type IconePainelNome =
   | "ai"
   | "metricas"
   | "plano"
+  | "visao"
+  | "agenda"
   | "sair"
   | "buscar"
   | "menu";
@@ -153,6 +155,22 @@ const desenhos: Record<IconePainelNome, ReactNode> = {
     <>
       <path d="M5.5 20.5V4" />
       <path data-f data-mov="ondula" d="M5.5 4.8h11.4a.4.4 0 0 1 .3.65L15 8.4l2.2 2.95a.4.4 0 0 1-.3.65H5.5Z" />
+    </>
+  ),
+  /* a visão geral e a agenda (30/11/2026), no mesmo traço */
+  visao: (
+    <>
+      <rect data-f data-mov="cresce" x="4" y="4" width="7" height="7" rx="1.6" />
+      <rect data-f data-mov="cresce" data-d="1" x="13" y="4" width="7" height="7" rx="1.6" />
+      <rect data-f data-mov="cresce" data-d="1" x="4" y="13" width="7" height="7" rx="1.6" />
+      <rect data-f data-mov="cresce" data-d="2" x="13" y="13" width="7" height="7" rx="1.6" />
+    </>
+  ),
+  agenda: (
+    <>
+      <rect data-f x="4" y="5.5" width="16" height="14.5" rx="2" />
+      <path d="M4 10h16M8.5 3.5v4M15.5 3.5v4" />
+      <path data-mov="desenha" pathLength={1} d="m9.2 14.8 1.9 1.9 3.8-3.8" />
     </>
   ),
   sair: (

@@ -486,7 +486,9 @@ export async function painelHoje() {
    curtas e o volume de um estúdio solo é de centenas de linhas: o custo é
    menor que o de manter a contagem em cache e descobrir que ela mentiu.
    ============================================================ */
-export async function contagens() {
+/* com o cache do React (30/11/2026): o menu (no layout) e a Visão geral
+   pedem as contagens na mesma abertura de tela, e cada uma ia ao banco */
+export const contagens = cache(async function contagens() {
   const supabase = await clienteServidor();
   const hoje = hojeSP();
 
@@ -559,7 +561,7 @@ export async function contagens() {
         .map((p) => p.lead_id),
     ).size,
   };
-}
+});
 
 /* A forma que o PostgREST devolve quando a parcela pede os recebimentos
    junto. `crm_recebimentos` vem como array embutido pelo relacionamento. */

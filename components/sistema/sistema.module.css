@@ -633,3 +633,86 @@
 .links > .botao {
   flex: none;
 }
+
+/* ============================================================
+   OS CARTÕES DAS ÁREAS NA VISÃO GERAL (30/11/2026)
+   Um por área, com a cor dela no fio de cima (as mesmas cores da agenda,
+   components/crm/agenda.module.css). Dentro, os dois números da área.
+   ============================================================ */
+.areas {
+  --a-vendas: #0b7a4b;
+  --a-marketing: #6d4bc4;
+  --a-entregas: #1f6fb5;
+  --a-financeiro: #c98a1b;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+  margin: 0 0 10px;
+}
+.area {
+  --cor: var(--a-vendas);
+  min-width: 0;
+  display: grid;
+  gap: 10px;
+  align-content: start;
+  padding: 14px;
+  border-radius: 12px;
+  border: 1px solid var(--line, #dedbd1);
+  border-top: 3px solid var(--cor);
+  background: var(--paper-alto, #fafaf5);
+}
+.area[data-area="marketing"] { --cor: var(--a-marketing); }
+.area[data-area="entregas"] { --cor: var(--a-entregas); }
+.area[data-area="financeiro"] { --cor: var(--a-financeiro); }
+.areaCab {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  text-decoration: none;
+  color: inherit;
+}
+.areaCab svg {
+  color: var(--cor);
+  flex: none;
+}
+.areaCab b {
+  display: block;
+  font-size: 16px;
+}
+.areaCab small {
+  display: block;
+  font-size: 12px;
+  color: var(--ink-soft, #555d5b);
+}
+.areaCab:hover b {
+  color: var(--cor);
+}
+.areaNumeros {
+  display: grid;
+  gap: 8px;
+}
+.areaNumeros .kpi {
+  padding: 10px 12px;
+  border-radius: 8px;
+  background: var(--paper, #f7f7f6);
+}
+.areaNumeros .kpi b {
+  font-size: 22px;
+  margin: 4px 0;
+}
+.metaDoAno {
+  margin: 0 0 18px;
+  font-size: 13px;
+}
+.metaDoAno a {
+  color: var(--ink-soft, #555d5b);
+}
+.semana {
+  margin: 0 0 24px;
+}
+@media (max-width: 1100px) {
+  .areas { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 560px) {
+  .areas { grid-template-columns: minmax(0, 1fr); }
+}

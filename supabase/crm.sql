@@ -1949,3 +1949,34 @@ insert into public.crm_templates (owner_id, titulo, canal, categoria, conteudo, 
 select t.owner_id, E'Depois do preço: volta 3, uma loja no ar', 'whatsapp', 'previa', E'Oi, {nome}! Essa é a da Japa Modas, de Ribeirão Preto, que eu entreguei e já está no ar:\n\nhttps://www.japamodasurf.com.br\n\nA de vocês fica do mesmo jeito. Se não for a hora, me fala sem cerimônia que eu tiro do ar. Se for, os pedidos caem neste número?', 27
   from (select distinct owner_id from public.crm_templates) t
  where not exists (select 1 from public.crm_templates x where x.owner_id = t.owner_id and x.titulo = E'Depois do preço: volta 3, uma loja no ar');
+
+-- ============================================================
+-- 30/11/2026: OS COMPROMISSOS DA AGENDA (rodar no SQL Editor do Supabase do
+-- estúdio; depois de rodado, este bloco é só o registro).
+--
+-- A agenda do CEO (/crm/agenda) junta sozinha o que já tem data no CRM: os
+-- retornos, as parcelas, os prazos de entrega, as despesas e os posts. Esta
+-- tabela guarda só o que o Rafael anota à mão: reunião, gravação, palestra.
+-- O padrão de todas as outras: uma linha por dono, e o RLS só deixa o dono
+-- ver e mexer. Sem esta tabela, a agenda funciona e avisa que falta rodar.
+-- ============================================================
+create table if not exists public.crm_compromissos (
+  id uuid primary key default gen_random_uuid(),
+  owner_id uuid not null default auth.uid() references auth.users(id) on delete cascade,
+  titulo text not null check (length(btrim(titulo)) between 1 and 120),
+  dia date not null,
+  hora time,
+  notas text check (notas is null or length(notas) <= 600),
+  created_at timestamptz not null default now()
+);
+create index if not exists crm_compromissos_dia_idx on public.crm_compromissos (owner_id, dia);
+alter table public.crm_compromissos enable row level security;
+drop policy if exists crm_compromissos_dono on public.crm_compromissos;
+create policy crm_compromissos_dono on public.crm_compromissos
+  for all to authenticated
+  using (owner_id = (select auth.uid()))
+  with check (owner_id = (select auth.uid()));
+grant select, insert, update, delete on public.crm_compromissos to authenticated;
+
+-- A conferência: tem que sair UMA linha, com rowsecurity = true.
+select tablename, rowsecurity from pg_tables where schemaname = 'public' and tablename = 'crm_compromissos';
