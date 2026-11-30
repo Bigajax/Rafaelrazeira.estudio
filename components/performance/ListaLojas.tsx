@@ -66,11 +66,46 @@ export function ListaLojas({ lojas, leads, semTabela }: { lojas: LojaPerformance
   );
 }
 
+/* O PRÓXIMO PASSO DA LOJA (30/11/2026). O cartão tinha oito botões do mesmo
+   peso (+7 dias, +1 mês, Para sempre, Gerar a chave, Relatórios, Placa,
+   Desligar, Apagar) e o Rafael, na Outlet: "tem muita coisa, não sei o que dá
+   para fazer, não tem coisas em destaque". Agora a situação decide UMA ação
+   em destaque, com a frase do porquê; o resto mora em "Mais ações". */
+type Passo = { frase: string; botao: string | null; acao: "chave" | "teste" | "relatorio" | "religar" | null };
+
+function proximoPasso(loja: LojaPerformance): Passo {
+  if (!loja.ativa) return { frase: "A contagem está desligada: a vitrine não conta nada.", botao: "Religar", acao: "religar" };
+  if (!loja.chave_prefixo)
+    return {
+      frase: "Falta ligar a contagem na vitrine. Sem a chave, a dona vê a Desempenho só com exemplo e o Suporte só pelo WhatsApp.",
+      botao: "Ligar a contagem",
+      acao: "chave",
+    };
+  if (!loja.resumo?.ultimo_evento_em)
+    return {
+      frase: "A chave existe, mas nenhum evento chegou. Confira se as três PERF_* estão na Vercel da loja e se houve deploy depois.",
+      botao: null,
+      acao: null,
+    };
+  if (loja.situacao === "travada") {
+    const gancho = (loja.resumo?.buscas_30d ?? 0) + (loja.resumo?.esgotados_30d ?? 0);
+    return {
+      frase: gancho
+        ? `Contando. ${gancho} pessoas procuraram o que a loja não tem ou tocaram num número que acabou: é o número para oferecer o Performance.`
+        : "Contando, com só o básico liberado. Quando houver um número para mostrar, vale liberar 7 dias de teste.",
+      botao: "Dar 7 dias de teste",
+      acao: "teste",
+    };
+  }
+  return { frase: "Liberada. O trabalho do mês é o relatório.", botao: "Relatórios do mês", acao: "relatorio" };
+}
+
 function Loja({ loja }: { loja: LojaPerformance }) {
-  const [chave, setChave] = useState<string | null>(null);
+  const [chave, setChave] = useState<{ chave: string; url: string; anon: string } | null>(null);
   const [erro, setErro] = useState<string | null>(null);
   const [ocupado, comecar] = useTransition();
   const sit = SITUACAO[loja.situacao];
+  const passo = proximoPasso(loja);
 
   const rodar = (acao: () => Promise<{ ok: boolean; erro?: string }>) => {
     setErro(null);
@@ -79,6 +114,35 @@ function Loja({ loja }: { loja: LojaPerformance }) {
       if (!r.ok) setErro(r.erro ?? "Não deu certo.");
     });
   };
+
+  const gerarChave = () => {
+    if (loja.chave_prefixo && !confirm(`Gerar uma chave nova para ${loja.nome}? A atual (${loja.chave_prefixo}…) para de valer na hora, e a Vercel precisa da nova.`)) return;
+    setErro(null);
+    comecar(async () => {
+      const r = await novaChavePerformance(loja.id);
+      if (r.ok) setChave({ chave: r.chave, url: r.url, anon: r.anon });
+      else setErro(r.erro);
+    });
+  };
+
+  const botaoDoPasso =
+    passo.acao === "chave" ? (
+      <button type="button" className={s.btnAcao} disabled={ocupado} onClick={gerarChave}>
+        {ocupado ? "Gerando…" : passo.botao}
+      </button>
+    ) : passo.acao === "teste" ? (
+      <button type="button" className={s.btnAcao} disabled={ocupado} onClick={() => rodar(() => liberarPerformance(loja.id, { dias: 7 }))}>
+        {passo.botao}
+      </button>
+    ) : passo.acao === "religar" ? (
+      <button type="button" className={s.btnAcao} disabled={ocupado} onClick={() => rodar(() => ligarLojaPerformance(loja.id, true))}>
+        {passo.botao}
+      </button>
+    ) : passo.acao === "relatorio" ? (
+      <Link className={s.btnAcao} href={`/crm/performance/${loja.id}`}>
+        {passo.botao}
+      </Link>
+    ) : null;
 
   return (
     <li className={`${p.linha} ${loja.ativa ? "" : p.linhaInativa}`}>
@@ -142,89 +206,106 @@ function Loja({ loja }: { loja: LojaPerformance }) {
         ) : null}
       </div>
 
-      <div className={p.acoes}>
-        <button type="button" className={s.btnMini} disabled={ocupado} onClick={() => rodar(() => liberarPerformance(loja.id, { dias: 7 }))}>
-          +7 dias de teste
-        </button>
-        <button type="button" className={s.btnMini} disabled={ocupado} onClick={() => rodar(() => liberarPerformance(loja.id, { dias: 30 }))}>
-          +1 mês
-        </button>
-        {!loja.para_sempre ? (
-          <button
-            type="button"
-            className={s.btnMini}
-            disabled={ocupado}
-            onClick={() => {
-              if (!confirm(`Liberar ${loja.nome} para sempre? É o caso de quem comprou a aba de uma vez.`)) return;
-              rodar(() => liberarPerformance(loja.id, { paraSempre: true }));
-            }}
-          >
-            Para sempre
-          </button>
-        ) : null}
-        {loja.situacao === "liberada" || loja.situacao === "para_sempre" ? (
-          <button type="button" className={s.btnMini} disabled={ocupado} onClick={() => rodar(() => liberarPerformance(loja.id, { travar: true }))}>
-            Travar
-          </button>
-        ) : null}
-        <button
-          type="button"
-          className={s.btnMini}
-          disabled={ocupado}
-          onClick={() => {
-            if (loja.chave_prefixo && !confirm(`Gerar uma chave nova para ${loja.nome}? A atual (${loja.chave_prefixo}…) para de valer na hora, e a Vercel precisa da nova.`)) return;
-            setErro(null);
-            comecar(async () => {
-              const r = await novaChavePerformance(loja.id);
-              if (r.ok) setChave(r.chave);
-              else setErro(r.erro);
-            });
-          }}
-        >
-          {loja.chave_prefixo ? "Gerar chave nova" : "Gerar a chave"}
-        </button>
-        <Link className={s.btnMini} href={`/crm/performance/${loja.id}`}>
-          Relatórios do mês
-        </Link>
-        <Link className={s.btnMini} href={`/crm/performance/placas?loja=${loja.id}`}>
-          Criar placa
-        </Link>
-        <button type="button" className={s.btnMini} disabled={ocupado} onClick={() => rodar(() => ligarLojaPerformance(loja.id, !loja.ativa))}>
-          {loja.ativa ? "Desligar" : "Religar"}
-        </button>
-        {!loja.resumo?.eventos_total ? (
-          <button
-            type="button"
-            className={s.btnMini}
-            disabled={ocupado}
-            onClick={() => {
-              if (!confirm(`Apagar a loja ${loja.nome}? Ela ainda não tem contagem nenhuma.`)) return;
-              rodar(() => apagarLojaPerformance(loja.id));
-            }}
-          >
-            Apagar
-          </button>
-        ) : null}
+      <div className={`${p.passo} ${passo.acao === "chave" || passo.acao === null ? p.passoAlerta : ""}`}>
+        <p>{passo.frase}</p>
+        {botaoDoPasso}
       </div>
 
       {chave ? (
         <div className={p.chaveNova} role="status">
           <p>
-            <b>Copie agora.</b> Esta chave não aparece de novo: o banco guarda só a assinatura dela. Na Vercel da loja, crie{" "}
-            <code>PERF_CHAVE</code> com este valor (e <code>PERF_URL</code> e <code>PERF_ANON</code>, os do Supabase do estúdio), e
-            redeploye.
+            <b>Agora, na Vercel da loja</b> (Settings, Environment Variables, em Production), crie as três abaixo e faça um redeploy. A
+            chave <b>não aparece de novo</b>: o banco guarda só a assinatura dela.
           </p>
-          <code className={p.chaveTexto}>{chave}</code>
+          {(
+            [
+              ["PERF_URL", chave.url],
+              ["PERF_ANON", chave.anon],
+              ["PERF_CHAVE", chave.chave],
+            ] as const
+          ).map(([nome, valor]) => (
+            <div key={nome} className={p.variavel}>
+              <code>{nome}</code>
+              <code className={p.chaveTexto}>{valor}</code>
+              <button type="button" className={s.btnMini} onClick={() => navigator.clipboard?.writeText(valor)}>
+                Copiar
+              </button>
+            </div>
+          ))}
+          <p className={p.novaNota}>
+            Ou, no computador do estúdio, de uma vez: <code>node scripts/ligar-performance.mjs &lt;pasta&gt; {loja.slug} --trocar</code> grava
+            as três na Vercel sozinho.
+          </p>
           <div className={p.acoes}>
-            <button type="button" className={s.btnMini} onClick={() => navigator.clipboard?.writeText(chave)}>
-              Copiar
-            </button>
             <button type="button" className={s.btnMini} onClick={() => setChave(null)}>
-              Já copiei
+              Já gravei na Vercel
             </button>
           </div>
         </div>
       ) : null}
+
+      <details className={p.mais}>
+        <summary>Mais ações</summary>
+        <div className={p.acoes}>
+          {passo.acao !== "teste" ? (
+            <button type="button" className={s.btnMini} disabled={ocupado} onClick={() => rodar(() => liberarPerformance(loja.id, { dias: 7 }))}>
+              +7 dias de teste
+            </button>
+          ) : null}
+          <button type="button" className={s.btnMini} disabled={ocupado} onClick={() => rodar(() => liberarPerformance(loja.id, { dias: 30 }))}>
+            +1 mês
+          </button>
+          {!loja.para_sempre ? (
+            <button
+              type="button"
+              className={s.btnMini}
+              disabled={ocupado}
+              onClick={() => {
+                if (!confirm(`Liberar ${loja.nome} para sempre? É o caso de quem comprou a aba de uma vez.`)) return;
+                rodar(() => liberarPerformance(loja.id, { paraSempre: true }));
+              }}
+            >
+              Para sempre
+            </button>
+          ) : null}
+          {loja.situacao === "liberada" || loja.situacao === "para_sempre" ? (
+            <button type="button" className={s.btnMini} disabled={ocupado} onClick={() => rodar(() => liberarPerformance(loja.id, { travar: true }))}>
+              Travar
+            </button>
+          ) : null}
+          {passo.acao !== "relatorio" ? (
+            <Link className={s.btnMini} href={`/crm/performance/${loja.id}`}>
+              Relatórios do mês
+            </Link>
+          ) : null}
+          <Link className={s.btnMini} href={`/crm/performance/placas?loja=${loja.id}`}>
+            Criar placa
+          </Link>
+          {passo.acao !== "chave" ? (
+            <button type="button" className={s.btnMini} disabled={ocupado} onClick={gerarChave}>
+              Gerar chave nova
+            </button>
+          ) : null}
+          {passo.acao !== "religar" ? (
+            <button type="button" className={s.btnMini} disabled={ocupado} onClick={() => rodar(() => ligarLojaPerformance(loja.id, false))}>
+              Desligar
+            </button>
+          ) : null}
+          {!loja.resumo?.eventos_total ? (
+            <button
+              type="button"
+              className={s.btnMini}
+              disabled={ocupado}
+              onClick={() => {
+                if (!confirm(`Apagar a loja ${loja.nome}? Ela ainda não tem contagem nenhuma.`)) return;
+                rodar(() => apagarLojaPerformance(loja.id));
+              }}
+            >
+              Apagar
+            </button>
+          ) : null}
+        </div>
+      </details>
 
       {erro ? (
         <p role="alert" className={p.erro}>

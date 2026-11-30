@@ -61,14 +61,26 @@ export async function criarLojaPerformance(dados: {
   return { ok: true, id: data.id as string };
 }
 
-/** Gera (ou troca) a chave da loja e devolve o texto UMA vez. */
-export async function novaChavePerformance(lojaId: string): Promise<{ ok: true; chave: string } | { ok: false; erro: string }> {
+/**
+ * Gera (ou troca) a chave da loja e devolve o texto UMA vez, junto das
+ * outras duas variáveis que a Vercel da loja precisa (30/11/2026: o Rafael
+ * travou na Outlet procurando de onde vinham PERF_URL e PERF_ANON). As duas
+ * são as públicas do Supabase do estúdio, as mesmas para toda loja.
+ */
+export async function novaChavePerformance(
+  lojaId: string,
+): Promise<{ ok: true; chave: string; url: string; anon: string } | { ok: false; erro: string }> {
   await exigirSessao();
   const supabase = await clienteServidor();
   const { data, error } = await supabase.rpc("perf_criar_chave", { loja: lojaId });
   if (error || typeof data !== "string") return { ok: false, erro: traduzir(error) };
   atualizar();
-  return { ok: true, chave: data };
+  return {
+    ok: true,
+    chave: data,
+    url: (process.env.NEXT_PUBLIC_SUPABASE_URL ?? "").replace(/\/$/, ""),
+    anon: process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY ?? "",
+  };
 }
 
 /**

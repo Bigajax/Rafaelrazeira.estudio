@@ -39,6 +39,15 @@
 .chaveTexto { font: 13px var(--mono); word-break: break-all; padding: 8px 10px; background: var(--paper); border: 1px solid var(--line); user-select: all }
 .erro { color: var(--rosa); font-weight: 600; margin: 0; font-size: 14px }
 
+/* ---------- o próximo passo e o resto (30/11/2026) ---------- */
+.passo { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; padding: 12px 14px; border-radius: 8px; background: var(--paper); border-left: 3px solid var(--green) }
+.passo p { margin: 0; flex: 1 1 320px; font-size: 14px; line-height: 1.45 }
+.passoAlerta { border-left-color: var(--rosa) }
+.variavel { display: grid; grid-template-columns: 96px minmax(0, 1fr) auto; gap: 8px; align-items: center }
+.variavel > code:first-child { font: 600 12px var(--mono) }
+.mais summary { cursor: pointer; font: 600 13px var(--body); color: var(--ink-fraco); width: fit-content; list-style-position: inside }
+.mais[open] summary { margin-bottom: 10px }
+
 /* ---------- criar loja ---------- */
 .nova { margin-top: 28px; padding: 20px; border-radius: 8px; background: var(--paper-alto); border: 1px solid var(--line); display: grid; gap: 12px }
 .nova h2 { margin: 0; font-size: 16px }
