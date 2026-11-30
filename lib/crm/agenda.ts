@@ -47,7 +47,12 @@ export const agendaDaSemana = cache(async (segunda: string): Promise<AgendaDaSem
   /* o atrasado só aparece na semana de hoje: olhar a semana que vem não é
      hora de ver o que venceu */
   const comAtrasado = segunda <= hoje && hoje <= domingo;
-  const desde = comAtrasado ? "0000-01-01" : segunda;
+  /* Sem data de início na semana de hoje, para trazer o atrasado. Era
+     "0000-01-01", e o ano zero não existe no Postgres: a consulta caía e
+     levava a Visão geral junto (30/11/2026, o primeiro print do Rafael).
+     O piso das consultas agora é 1900-01-01, uma data que o Postgres aceita.
+     Nunca usar ano 0000 como "sem limite". */
+  const desde = comAtrasado ? null : segunda;
 
   const [retornos, parcelas, recebimentos, entregas, ocorrencias, posts, compromissos] = await Promise.all([
     conferir(
@@ -55,7 +60,7 @@ export const agendaDaSemana = cache(async (segunda: string): Promise<AgendaDaSem
         .from("crm_leads")
         .select("id, nome, empresa, proxima_acao_em, proximo_passo")
         .in("estagio", [...ESTAGIOS_ATIVOS])
-        .gte("proxima_acao_em", desde)
+        .gte("proxima_acao_em", desde ?? "1900-01-01")
         .lte("proxima_acao_em", domingo)
         .order("proxima_acao_em")
         .returns<{ id: string; nome: string; empresa: string | null; proxima_acao_em: string; proximo_passo: string | null }[]>(),
@@ -83,7 +88,7 @@ export const agendaDaSemana = cache(async (segunda: string): Promise<AgendaDaSem
         .from("crm_entregas")
         .select("lead_id, contrato_id, prazo, crm_leads(nome, empresa), crm_contratos(status)")
         .is("entregue_em", null)
-        .gte("prazo", desde)
+        .gte("prazo", desde ?? "1900-01-01")
         .lte("prazo", domingo)
         .returns<{
           lead_id: string;
@@ -163,7 +168,7 @@ export const agendaDaSemana = cache(async (segunda: string): Promise<AgendaDaSem
     ...(parcelas.data ?? []).flatMap((p) => {
       const quando = p.cobrar_em || p.vence_em;
       const recebido = pagamentos.get(p.id) ?? 0;
-      if (quando < desde || quando > domingo) return [];
+      if ((desde && quando < desde) || quando > domingo) return [];
       /* a régua do Caixa, olhando para o dia da parcela */
       if (!cobravel({ ...p, valor: Number(p.valor), recebido, contrato_status: p.crm_contratos?.status ?? null }, quando)) return [];
       return [{
