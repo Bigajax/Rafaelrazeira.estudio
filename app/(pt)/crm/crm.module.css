@@ -9518,3 +9518,22 @@
 .app .pontoClaro {
   color: var(--green);
 }
+
+/* ---------- a área aberta num bloco (30/11/2026) ----------
+   O Rafael: "ficou repetitivo isso". O trilho mostrava as cinco áreas e,
+   embaixo, de novo a tela inicial da área aberta (o ícone de Vendas é o do
+   Hoje), com o ponto rosa duas vezes. Agora a área aberta é um bloco de
+   fundo leve, com as outras telas dela logo abaixo do ícone. */
+.app .trilhoLista .trilhoGrupo {
+  margin: 2px 0;
+  padding: 2px 0;
+  border-radius: 14px;
+  background: color-mix(in srgb, currentColor 7%, transparent);
+}
+.app .trilhoSubLista {
+  list-style: none;
+  margin: 2px 0 0;
+  padding: 0;
+  display: grid;
+  gap: 2px;
+}

@@ -87,59 +87,73 @@ export function Trilho({ sair, contagens }: { sair: () => void; contagens: Conta
             </span>
           </Link>
           <ul className={s.trilhoLista}>
-            <li className={s.trilhoMomento} aria-hidden>
-              Áreas
-            </li>
+            {/* 30/11: o Rafael, "ficou repetitivo isso". O ícone da área é o da
+                tela inicial dela (Vendas = Hoje), e a lista de baixo repetia
+                essa tela, com o ponto rosa duas vezes. Agora é uma lista só:
+                as cinco áreas, e as outras telas da área aberta logo abaixo
+                dela, num bloco. O link da área É a tela inicial. */}
             {AREAS.map((a) => {
-              const ativa = a.id === aberta.id;
-              return (
-                <li key={a.id}>
-                  <Link
-                    href={a.inicio}
-                    className={`${s.trilhoLink} ${ativa ? s.trilhoAtivo : ""}`}
-                    aria-current={ativa ? "true" : undefined}
-                    title={`${a.nome}: ${a.nota}`}
-                  >
-                    <IconePainel nome={a.icone} className={s.trilhoIcone} />
-                    {areaCobra(a) ? <i className={s.trilhoPonto} aria-hidden /> : null}
-                    <div className={s.trilhoTexto}>
-                      <b>{a.nome}</b>
-                    </div>
-                  </Link>
-                </li>
-              );
-            })}
-            <li className={s.trilhoMomento} aria-hidden>
-              {aberta.nome}
-            </li>
-            {aberta.rotas.map(({ href, rotulo, nota, conta, icone }) => {
-              /* "/crm" só acende em si mesmo; as outras acendem também nas
-                 telas que nascem delas, como /crm/lead/[id], filha do Funil. */
-              const ativo = estaAtiva(href);
-              const { n, cobra } = pendencia(conta, contagens);
-              /* A nota ("o quadro", "as mensagens") fica no title, para o mouse
-                 (30/10: com ela à vista o menu não cabia no notebook). */
-              return (
-                <li key={href}>
-                  <Link
-                    href={href}
-                    className={`${s.trilhoLink} ${ativo ? s.trilhoAtivo : ""}`}
-                    aria-current={ativo ? "page" : undefined}
-                    aria-label={`${rotulo}${n !== null ? `, ${n}` : ""}`}
-                    title={`${rotulo}: ${nota}`}
-                  >
-                    <IconePainel nome={icone} className={s.trilhoIcone} />
-                    {cobra ? <i className={s.trilhoPonto} aria-hidden /> : null}
-                    <div className={s.trilhoTexto}>
-                      <b>
-                        {rotulo}
+              const aberta_ = a.id === aberta.id;
+              const [inicial, ...outras] = a.rotas;
+              const ativo = estaAtiva(inicial.href);
+              const { n, cobra } = pendencia(inicial.conta, contagens);
+              const ponto = aberta_ ? cobra : areaCobra(a);
+              const linkDaArea = (
+                <Link
+                  href={a.inicio}
+                  className={`${s.trilhoLink} ${ativo ? s.trilhoAtivo : ""}`}
+                  aria-current={ativo ? "page" : undefined}
+                  aria-label={`${a.nome}${n !== null && aberta_ ? `, ${n}` : ""}`}
+                  title={`${a.nome}: ${inicial.rotulo}, ${inicial.nota}`}
+                >
+                  <IconePainel nome={a.icone} className={s.trilhoIcone} />
+                  {ponto ? <i className={s.trilhoPonto} aria-hidden /> : null}
+                  <div className={s.trilhoTexto}>
+                    <b>
+                      {a.nome}
 
-                        {n !== null ? (
-                          <i className={`${s.trilhoCont} ${cobra ? s.trilhoCobra : ""}`}>{n}</i>
-                        ) : null}
-                      </b>
-                    </div>
-                  </Link>
+                      {aberta_ && n !== null ? (
+                        <i className={`${s.trilhoCont} ${cobra ? s.trilhoCobra : ""}`}>{n}</i>
+                      ) : null}
+                    </b>
+                  </div>
+                </Link>
+              );
+              if (!aberta_) return <li key={a.id}>{linkDaArea}</li>;
+              return (
+                <li key={a.id} className={s.trilhoGrupo}>
+                  {linkDaArea}
+                  <ul className={s.trilhoSubLista}>
+                    {outras.map(({ href, rotulo, nota, conta, icone }) => {
+                      const ativoSub = estaAtiva(href);
+                      const p_ = pendencia(conta, contagens);
+                      /* A nota ("o quadro", "as mensagens") fica no title, para o
+                         mouse (30/10: com ela à vista o menu não cabia). */
+                      return (
+                        <li key={href}>
+                          <Link
+                            href={href}
+                            className={`${s.trilhoLink} ${ativoSub ? s.trilhoAtivo : ""}`}
+                            aria-current={ativoSub ? "page" : undefined}
+                            aria-label={`${rotulo}${p_.n !== null ? `, ${p_.n}` : ""}`}
+                            title={`${rotulo}: ${nota}`}
+                          >
+                            <IconePainel nome={icone} className={s.trilhoIcone} />
+                            {p_.cobra ? <i className={s.trilhoPonto} aria-hidden /> : null}
+                            <div className={s.trilhoTexto}>
+                              <b>
+                                {rotulo}
+
+                                {p_.n !== null ? (
+                                  <i className={`${s.trilhoCont} ${p_.cobra ? s.trilhoCobra : ""}`}>{p_.n}</i>
+                                ) : null}
+                              </b>
+                            </div>
+                          </Link>
+                        </li>
+                      );
+                    })}
+                  </ul>
                 </li>
               );
             })}
