@@ -88,6 +88,11 @@ const CAMPOS_DO_CARD = [
   "dossie_status:dossie->>status", "dossie_veredito:dossie->>veredito",
   "dossie_abertura:dossie->>abertura", "dossie_mensagem:dossie->>mensagem",
 ].join(",");
+/* As Métricas (30/11/2026) leem a tabela, não a view: as mesmas colunas
+   sem as da view, sem a pesquisa e sem as notas, que elas não usam. */
+const CAMPOS_DO_LEAD_SEM_TEXTO = CAMPOS_DO_CARD.split(",")
+  .filter((c) => !c.startsWith("dossie_") && !["notas", "toques", "toques_entrada", "saidas_seguidas"].includes(c))
+  .join(",");
 type CardDoBanco = Omit<LeadPainel, "dossie"> & {
   dossie_status: string | null;
   dossie_veredito: string | null;
@@ -616,25 +621,28 @@ export async function quadro() {
 /* ============================================================
    DETALHE DO LEAD
    ============================================================ */
-export async function leadCompleto(id: string) {
+/* A FICHA NUMA RODADA SÓ (30/11/2026). Eram três em fila: o lead, depois
+   as interações, os indicados e os templates, depois os contratos. Tudo isso
+   só precisa do `id`, que já vem da URL, então sai junto; só "quem indicou"
+   espera o lead. E o `cache` do React: a página da ficha chama esta função
+   duas vezes (o título da aba e a tela), e cada uma refazia tudo. */
+export const leadCompleto = cache(async (id: string) => {
   const supabase = await clienteServidor();
 
-  const { data: lead } = await conferir(
-    supabase
-      .from("crm_leads_painel")
-      .select("*")
-      .eq("id", id)
-      .maybeSingle<LeadPainel>(),
-  );
-
-  if (!lead) return null;
-
   const [
+    { data: lead },
     { data: interacoes },
     { data: indicados },
-    { data: quemIndicou },
     { data: templates },
+    contratos,
   ] = await Promise.all([
+    conferir(
+      supabase
+        .from("crm_leads_painel")
+        .select("*")
+        .eq("id", id)
+        .maybeSingle<LeadPainel>(),
+    ),
     conferir(
       supabase
         .from("crm_interacoes")
@@ -651,15 +659,6 @@ export async function leadCompleto(id: string) {
         .order("created_at", { ascending: false })
         .returns<Pick<Lead, "id" | "nome" | "empresa" | "estagio">[]>(),
     ),
-    lead.indicado_por
-      ? conferir(
-          supabase
-            .from("crm_leads")
-            .select("id, nome, empresa, estagio")
-            .eq("id", lead.indicado_por)
-            .maybeSingle<Pick<Lead, "id" | "nome" | "empresa" | "estagio">>(),
-        )
-      : Promise.resolve({ data: null }),
     conferir(
       supabase
         .from("crm_templates")
@@ -667,7 +666,20 @@ export async function leadCompleto(id: string) {
         .order("ordem", { ascending: true })
         .returns<Template[]>(),
     ),
+    contratosDoLead(id),
   ]);
+
+  if (!lead) return null;
+
+  const { data: quemIndicou } = lead.indicado_por
+    ? await conferir(
+        supabase
+          .from("crm_leads")
+          .select("id, nome, empresa, estagio")
+          .eq("id", lead.indicado_por)
+          .maybeSingle<Pick<Lead, "id" | "nome" | "empresa" | "estagio">>(),
+      )
+    : { data: null };
 
   return {
     lead,
@@ -675,10 +687,10 @@ export async function leadCompleto(id: string) {
     indicados: indicados ?? [],
     quemIndicou: quemIndicou ?? null,
     templates: templates ?? [],
-    contratos: await contratosDoLead(id),
+    contratos,
     hoje: hojeSP(),
   };
-}
+});
 
 /* ============================================================
    O DINHEIRO DE UM LEAD — o bloco que a ficha desenha
@@ -794,7 +806,7 @@ export async function metricas(dias: 7 | 30 | 90) {
           fim: somarDias(hoje, 1) + "T00:00:00-03:00",
         },
       ),
-      lerTodos<Lead>(supabase, "crm_leads"),
+      lerTodos<Lead>(supabase, "crm_leads", CAMPOS_DO_LEAD_SEM_TEXTO),
       conferir(
         supabase
           .from("crm_metas")

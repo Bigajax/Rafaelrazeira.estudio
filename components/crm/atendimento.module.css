@@ -300,7 +300,14 @@
   --vidro-fio: rgba(20, 60, 42, .1);
   --vidro-sombra: 0 22px 44px -26px rgba(5, 96, 59, .42), 0 2px 6px -2px rgba(5, 96, 59, .12);
   --vidro-brilho: inset 0 1px 0 rgba(255, 255, 255, .85);
-  --desfoque: saturate(1.7) blur(26px);
+  /* SEM DESFOQUE (30/11/2026). O Rafael perguntou se o vidro pesava. Desde o
+     chão liso de 25/11 o que fica atrás do placar, da fila e do detalhe é
+     uma cor só, e desfocar uma cor lisa dá a mesma cor: o navegador pagava
+     o blur de 26px a cada quadro da rolagem por um efeito invisível. O vidro
+     continua no que flutua por cima de conteúdo de verdade (a barra de
+     estado, a paleta, a busca). Se o chão voltar a ter imagem ou gradiente,
+     o desfoque volta a fazer sentido: saturate(1.7) blur(26px). */
+  --desfoque: none;
   --borda: var(--vidro-fio);
 }
 :global(main):has(.central) {
