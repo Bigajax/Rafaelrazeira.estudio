@@ -1951,8 +1951,12 @@ select t.owner_id, E'Depois do preço: volta 3, uma loja no ar', 'whatsapp', 'pr
  where not exists (select 1 from public.crm_templates x where x.owner_id = t.owner_id and x.titulo = E'Depois do preço: volta 3, uma loja no ar');
 
 -- ============================================================
--- 30/11/2026: OS COMPROMISSOS DA AGENDA (rodar no SQL Editor do Supabase do
--- estúdio; depois de rodado, este bloco é só o registro).
+-- 30/11/2026: OS COMPROMISSOS DA AGENDA (JÁ RODADO em 30/11; este bloco é o
+-- registro). ATENÇÃO: foi rodado junto com o ARQUIVO INTEIRO, e as sementes e
+-- migrações antigas repetiram: a ordem de 25 templates voltou a números
+-- antigos, entraram duplicados e os 2 outros usuários ganharam 40 templates
+-- cada. Consertado pelo scripts/consertar-templates-2026-11-30.mjs. NUNCA
+-- rodar este arquivo inteiro: só o bloco novo.
 --
 -- A agenda do CEO (/crm/agenda) junta sozinha o que já tem data no CRM: os
 -- retornos, as parcelas, os prazos de entrega, as despesas e os posts. Esta
