@@ -1,5 +1,5 @@
 import { ehAtivo, ehNoPipeline, type Interacao, type LeadPainel } from "./tipos";
-import { diaEmSP, diasDesde, momentoDoContato, procurouOEstudio } from "./regras";
+import { diaEmSP, diasDesde, ehLojaOnline, momentoDoContato, procurouOEstudio } from "./regras";
 
 export const ABAS_ATENDIMENTO = [
   { id: "novos", nome: "Novos contatos", descricao: "Quem ainda precisa do primeiro atendimento. Continua aqui até você registrar que falou." },
@@ -201,6 +201,47 @@ export const DIAS_PARA_ENCERRAR = 10;
    existia, é a volta de quem recebeu proposta. */
 export const TITULO_VOLTA_DO_PRECO = "Depois do preço:";
 export const TITULO_VOLTA_DA_BLACK = "Depois da Black:";
+
+/* A TRILHA DE TRÊS VOLTAS (30/11/2026). O Rafael: "a gente não está
+   conseguindo manter um ritmo de conversa por os argumentos serem muito
+   diretos e sem reforço". A volta única de 10/11 ("Deixo mais uns dias ou
+   posso tirar?") não levava argumento nenhum. Agora são três, cada uma com UM
+   argumento novo (é a "novidade" da regra de 18/09), nos dias 2, 5 e 9 depois
+   do preço, e nunca duas com menos de 3 dias entre elas. Sem resposta depois
+   da terceira, no dia 10, encerrar. Os títulos começam todos por "Depois do
+   preço:" para o `ehVoltaDoPreco` não reiniciar o relógio.
+   Quem viu o preço ANTES de 30/11 segue a regra antiga (uma volta e encerrar):
+   sem isso a fila acordava de uma vez os parados há semanas. */
+export const VOLTAS_DO_PRECO = [
+  { dia: 2, titulo: "Depois do preço: volta 1, a hospedagem", argumento: "a hospedagem por minha conta" },
+  { dia: 5, titulo: "Depois do preço: volta 2, o painel", argumento: "o painel (mande o vídeo junto)" },
+  { dia: 9, titulo: "Depois do preço: volta 3, uma loja no ar", argumento: "uma loja entregue, e a saída" },
+] as const;
+export const INICIO_DA_TRILHA = "2026-11-30";
+const DIAS_ENTRE_VOLTAS = 3;
+/* Quantas voltas este lead tem direito: 3 na trilha, 1 pela regra antiga, 1
+   na Loja online (a trilha dela ainda não foi escrita). */
+export const voltasPermitidas = (l: LeadPainel) =>
+  (l.preco_em ?? "") >= INICIO_DA_TRILHA && !ehLojaOnline(l) ? VOLTAS_DO_PRECO.length : 1;
+/* Quantas voltas já saíram. Pela regra antiga (e sem a contagem, lead
+   montado fora do Hoje), qualquer toque depois do preço conta como uma, como
+   era o `jaVoltei`; na trilha, só as voltas de verdade. */
+const algumToqueDepoisDoPreco = (l: LeadPainel) =>
+  Boolean(l.preco_em && l.ultimo_toque_em && Date.parse(l.ultimo_toque_em) - Date.parse(l.preco_em) > 60000);
+export const voltasDadas = (l: LeadPainel) =>
+  voltasPermitidas(l) > 1 && l.voltas_do_preco !== undefined ? l.voltas_do_preco : Number(algumToqueDepoisDoPreco(l));
+/* A volta que está na vez, ou null. A primeira sai no dia da trilha (ou no
+   DIAS_PARA_VOLTAR da regra antiga); as outras, também com 3 dias desde a
+   última mensagem. */
+export const voltaNaVez = (l: LeadPainel, hoje: string) => {
+  const dadas = voltasDadas(l);
+  if (dadas >= voltasPermitidas(l)) return null;
+  const naTrilha = voltasPermitidas(l) > 1;
+  const dia = naTrilha ? VOLTAS_DO_PRECO[dadas].dia : DIAS_PARA_VOLTAR;
+  if (diasDoPreco(l, hoje) < dia) return null;
+  if (dadas > 0 && diasDesde(l.ultimo_toque_em ?? l.created_at, hoje) < DIAS_ENTRE_VOLTAS) return null;
+  return naTrilha ? { numero: dadas + 1, ...VOLTAS_DO_PRECO[dadas] } : { numero: 1, dia, titulo: TITULO_VOLTA_DO_PRECO, argumento: "" };
+};
 /* Começa por "Depois do preço:" como a outra, para a fila reconhecer a volta. */
 export const TITULO_VOLTA_DA_LOJA_ONLINE = "Depois do preço: a amostra da loja online";
 export const ehVoltaDoPreco = (resumo: string | null | undefined) =>
@@ -357,7 +398,10 @@ export function filaDaVez(leads: LeadPainel[], hoje: string, nichoEscolhido: str
      última chamada sai com 22 dias de preço, e sem esta trava o contato ia
      de "última chamada" direto para "encerrar" no mesmo clique. Em 01/12,
      todos os que não responderam aparecem juntos para encerrar. */
-  const deveEncerrar = (l: LeadPainel) => !porMandar(l) && !(blackNoAr(hoje) && l.black_em) && diasDoPreco(l, hoje) >= DIAS_PARA_ENCERRAR;
+  /* Na trilha (30/11), só encerra quem recebeu as três voltas e passou um
+     dia em silêncio depois da última; antes disso a vez é da volta. */
+  const trilhaAberta = (l: LeadPainel) => voltasPermitidas(l) > 1 && (voltasDadas(l) < voltasPermitidas(l) || diasDesde(l.ultimo_toque_em ?? l.created_at, hoje) < 1);
+  const deveEncerrar = (l: LeadPainel) => !porMandar(l) && !(blackNoAr(hoje) && l.black_em) && !trilhaAberta(l) && diasDoPreco(l, hoje) >= DIAS_PARA_ENCERRAR;
   const jaVoltei = (l: LeadPainel) => Boolean(l.preco_em && l.ultimo_toque_em && Date.parse(l.ultimo_toque_em) - Date.parse(l.preco_em) > 60000);
 
   /* A última chamada da Black (26/11): recebeu a Black, ficou em silêncio e
@@ -369,7 +413,7 @@ export function filaDaVez(leads: LeadPainel[], hoje: string, nichoEscolhido: str
   const ultimaChamada = comPreco.filter((l) => blackNoAr(hoje) && Boolean(l.black_em) && !jaVoltei(l) && diasDoPreco(l, hoje) >= DIAS_PARA_VOLTAR);
   por("black", ultimaChamada.sort((a, b) => (b.black_em ?? "").localeCompare(a.black_em ?? "") || desempate(a, b)));
 
-  const naVezDoPreco = comPreco.filter((l) => !usados.has(l.id) && !adiado(l) && (porMandar(l) || deveEncerrar(l) || (!jaVoltei(l) && diasDoPreco(l, hoje) >= DIAS_PARA_VOLTAR)));
+  const naVezDoPreco = comPreco.filter((l) => !usados.has(l.id) && !adiado(l) && (porMandar(l) || deveEncerrar(l) || Boolean(voltaNaVez(l, hoje))));
   aguardando += comPreco.filter((l) => !usados.has(l.id)).length - naVezDoPreco.length;
   // A volta primeiro, o preço mais recente no topo; quem é para encerrar fica no fim.
   por("preco", naVezDoPreco.sort((a, b) => Number(deveEncerrar(a)) - Number(deveEncerrar(b)) || (b.preco_em ?? "").localeCompare(a.preco_em ?? "") || desempate(a, b)), deveEncerrar);

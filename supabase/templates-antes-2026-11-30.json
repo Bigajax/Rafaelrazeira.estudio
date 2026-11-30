@@ -1,0 +1,371 @@
+[
+ {
+  "id": "a56bbcfa-7918-4cb1-9d95-deb9f2f2e10d",
+  "owner_id": "17af82c6-dc44-488b-b793-990dcd23a417",
+  "titulo": "Primeiro toque, só a pergunta",
+  "canal": "whatsapp",
+  "categoria": "abertura_fria",
+  "ordem": 1,
+  "conteudo": "{Saudacao}, tudo bem? Aqui é o Rafael, de Maringá, faço site pra loja. Vi a {empresa} e fiquei com uma dúvida: vocês vendem só pelo direct ou já têm site?"
+ },
+ {
+  "id": "ad1a8861-502e-41d2-b68a-b17c602deb6c",
+  "owner_id": "17af82c6-dc44-488b-b793-990dcd23a417",
+  "titulo": "Loja de celular: direto na prévia",
+  "canal": "whatsapp",
+  "categoria": "abertura_fria",
+  "ordem": 2,
+  "conteudo": "{Saudacao}, tudo bem? Aqui é o Rafael, faço vitrine digital pra loja. Achei a {empresa} no Google.\n\nMonto de graça uma prévia do site de vocês: os aparelhos com foto e preço, e o pedido caindo no WhatsApp da loja.\n\nPosso montar?"
+ },
+ {
+  "id": "4df381c1-00a1-412d-a4e5-ad6d4b66167c",
+  "owner_id": "17af82c6-dc44-488b-b793-990dcd23a417",
+  "titulo": "Loja online: o que eu faço, com saída",
+  "canal": "whatsapp",
+  "categoria": "abertura_fria",
+  "ordem": 3,
+  "conteudo": "{Saudacao}, tudo bem? Aqui é o Rafael, de Maringá. Eu faço loja online pra loja como a sua: a cliente escolhe a peça, paga no Pix ou no cartão, e o pedido cai no seu painel.\n\nTe mostro como ficaria com as suas peças? Se não for a hora, tranquilo."
+ },
+ {
+  "id": "76fd4de4-7bff-47ca-9774-6e10ae859d36",
+  "owner_id": "17af82c6-dc44-488b-b793-990dcd23a417",
+  "titulo": "Loja online: achei no Google",
+  "canal": "whatsapp",
+  "categoria": "abertura_fria",
+  "ordem": 4,
+  "conteudo": "Oi, {saudacao}! Achei a sua loja procurando {nicho} em {cidade}.\n\nEu faço loja online pra cliente pagar direto no site, sem passar pelo direct.\n\nTe mostro como funciona?"
+ },
+ {
+  "id": "7b57fd07-54bf-47e0-b977-4ae69c6081b4",
+  "owner_id": "17af82c6-dc44-488b-b793-990dcd23a417",
+  "titulo": "Chegou pelo anúncio: quem sou e o que ela pediu",
+  "canal": "whatsapp",
+  "categoria": "abertura_morna",
+  "ordem": 2,
+  "conteudo": "{Saudacao}, {nome}, tudo bem? Rafael aqui, do estúdio. Chegou o seu pedido da vitrine grátis da {instagram}, já tô com o perfil aberto.\n\nMonto hoje a prévia do site da loja, com as fotos do Instagram de vocês. De graça.\n\nQual peça mais sai aí? Começo por ela."
+ },
+ {
+  "id": "e71efe69-2e42-4eb7-9101-c0dbfd9a36e8",
+  "owner_id": "17af82c6-dc44-488b-b793-990dcd23a417",
+  "titulo": "Depois de curtir ou comentar",
+  "canal": "whatsapp",
+  "categoria": "abertura_morna",
+  "ordem": 2,
+  "conteudo": "Oi, {nome}! Vi que você passou por aqui. Eu monto a prévia do site da loja de graça, com as fotos do Instagram.\n\nQuer ver como ficaria a {empresa}?"
+ },
+ {
+  "id": "069352aa-b691-40ca-9eab-39d95ac2235b",
+  "owner_id": "17af82c6-dc44-488b-b793-990dcd23a417",
+  "titulo": "Chegou pelo anúncio, mas o @ não abriu",
+  "canal": "whatsapp",
+  "categoria": "abertura_morna",
+  "ordem": 2,
+  "conteudo": "{Saudacao}, {nome}, tudo bem? Rafael aqui, do estúdio. Chegou o seu pedido da vitrine grátis, mas o {instagram} não abriu aqui.\n\nMe manda o @ certo da loja que eu começo hoje?"
+ },
+ {
+  "id": "65ba1495-48fc-4555-9e78-291dbeea593e",
+  "owner_id": "17af82c6-dc44-488b-b793-990dcd23a417",
+  "titulo": "Loja online: chegou pelo anúncio, a amostra",
+  "canal": "whatsapp",
+  "categoria": "abertura_morna",
+  "ordem": 3,
+  "conteudo": "{Saudacao}, {nome}, tudo bem? Rafael aqui, do estúdio. Chegou o seu pedido da amostra da loja online da {instagram}, já tô com o perfil aberto.\n\nMonto com as peças de vocês e te mando até amanhã.\n\nQual peça mais sai aí? Começo por ela."
+ },
+ {
+  "id": "25c80c98-72a2-4818-a880-d2eb12771aff",
+  "owner_id": "17af82c6-dc44-488b-b793-990dcd23a417",
+  "titulo": "Retorno 3, a saída honrosa (8 a 10 dias)",
+  "canal": "whatsapp",
+  "categoria": "encerramento",
+  "ordem": 6,
+  "conteudo": "{nome}, {saudacao}. Vou parar de te chamar pra não virar chateação. Se um dia a {empresa} precisar de site, é só me mandar mensagem aqui.\n\nSucesso aí!"
+ },
+ {
+  "id": "d375c017-6552-4954-89db-bee71073bea5",
+  "owner_id": "17af82c6-dc44-488b-b793-990dcd23a417",
+  "titulo": "Retorno 1, a hora ruim (2 a 3 dias)",
+  "canal": "whatsapp",
+  "categoria": "follow_up",
+  "ordem": 4,
+  "conteudo": "{nome}, {saudacao}! Acho que te peguei na correria. Era só isto: posso montar a prévia do site da {empresa}, de graça, pra você ver?"
+ },
+ {
+  "id": "1bb1cc0c-bf65-40b1-ae4f-74984640e63a",
+  "owner_id": "17af82c6-dc44-488b-b793-990dcd23a417",
+  "titulo": "Retorno 2, mostra em vez de pedir (4 a 6 dias)",
+  "canal": "whatsapp",
+  "categoria": "follow_up",
+  "ordem": 5,
+  "conteudo": "{nome}, última por aqui. Olha uma loja que eu fiz, pra você ver o tipo de coisa:\n\n[link]\n\nSe um dia quiser uma assim pra {empresa}, é só me chamar."
+ },
+ {
+  "id": "e2e07b82-df2d-42b0-9ca6-a554e39aba88",
+  "owner_id": "17af82c6-dc44-488b-b793-990dcd23a417",
+  "titulo": "Chegou por indicação",
+  "canal": "whatsapp",
+  "categoria": "indicacao",
+  "ordem": 7,
+  "conteudo": "{Saudacao}, {nome}, tudo bem? Aqui é o Rafael, de Maringá, faço site pra loja. Me passaram o contato da {empresa}.\n\nVocês já têm site?"
+ },
+ {
+  "id": "017eba22-a42a-43b6-9306-cc0bb07e94b6",
+  "owner_id": "17af82c6-dc44-488b-b793-990dcd23a417",
+  "titulo": "Quando o preço trava",
+  "canal": "whatsapp",
+  "categoria": "objecao",
+  "ordem": 8,
+  "conteudo": "Entendo, {nome}. No valor eu não mexo, mas na entrada sim: R$ 100 pra começar e o resto só quando estiver no ar.\n\nAssim dá?"
+ },
+ {
+  "id": "ef7a469b-48b9-439a-84ff-931c2bd5118b",
+  "owner_id": "17af82c6-dc44-488b-b793-990dcd23a417",
+  "titulo": "Desconto de 10% (escreva o motivo deste caso)",
+  "canal": "whatsapp",
+  "categoria": "objecao",
+  "ordem": 9,
+  "conteudo": "{nome}, consigo 10% de desconto por [o motivo deste caso]: R$ 899 em vez de R$ 999, uma vez só, sem mensalidade. R$ 199 pra começar e R$ 700 na entrega.\n\nO resto não muda: o pedido no seu WhatsApp e o painel pra trocar preço e foto.\n\nFecho assim?"
+ },
+ {
+  "id": "c2453bc4-a461-46be-bbad-ca4272d2828b",
+  "owner_id": "17af82c6-dc44-488b-b793-990dcd23a417",
+  "titulo": "Último recurso: R$ 799 à vista no Pix",
+  "canal": "whatsapp",
+  "categoria": "objecao",
+  "ordem": 10,
+  "conteudo": "{nome}, a menor condição que eu faço: R$ 799 à vista no Pix, em vez dos R$ 999. Ela só existe porque o pagamento vem inteiro na frente.\n\nO resto fica igual: pronta em 5 dias úteis, com o pedido no seu WhatsApp e o painel pra trocar preço e foto.\n\nTe mando o Pix?"
+ },
+ {
+  "id": "49cb8402-2d65-4424-ab68-b1fb4ae8b80c",
+  "owner_id": "17af82c6-dc44-488b-b793-990dcd23a417",
+  "titulo": "Vou ver com o sócio: o resumo pra encaminhar",
+  "canal": "whatsapp",
+  "categoria": "objecao",
+  "ordem": 11,
+  "conteudo": "Deixo pronto pra você só encaminhar:\n\nA vitrine da {empresa}: {link}\nÉ o site da loja: a cliente escolhe a peça e o pedido chega pronto no WhatsApp. Vem com painel pra trocar as peças pelo celular.\nR$ 199 pra começar e R$ 800 na entrega. R$ 999 no total, sem mensalidade.\n\nVocês conseguem conversar até amanhã?"
+ },
+ {
+  "id": "9c7f4b03-4964-41a2-a4d6-704b89c6839c",
+  "owner_id": "17af82c6-dc44-488b-b793-990dcd23a417",
+  "titulo": "É mensal? (só se a pessoa perguntar)",
+  "canal": "whatsapp",
+  "categoria": "objecao",
+  "ordem": 12,
+  "conteudo": "Não é mensal: paga uma vez e acabou.\n\nO único custo à parte é o domínio, o endereço .com.br: R$ 40 por ano no registro.br, no seu nome."
+ },
+ {
+  "id": "68d8d37e-ec9a-4700-988a-f54d36efebcf",
+  "owner_id": "17af82c6-dc44-488b-b793-990dcd23a417",
+  "titulo": "Loja online: por que tem mensalidade? (só se perguntar)",
+  "canal": "whatsapp",
+  "categoria": "objecao",
+  "ordem": 13,
+  "conteudo": "A vitrine é uma vez só porque o pedido fecha no WhatsApp. Na loja online o pagamento passa pelo site, então tem sistema rodando todo dia.\n\nO mensal paga isso, mais o relatório e o suporte."
+ },
+ {
+  "id": "b4c26c2d-3d91-4801-bbc6-e92f116e5523",
+  "owner_id": "17af82c6-dc44-488b-b793-990dcd23a417",
+  "titulo": "Prévia pronta, mensagem 1: só o presente",
+  "canal": "whatsapp",
+  "categoria": "previa",
+  "ordem": 9,
+  "conteudo": "{nome}, olha como ficou a {empresa}:\n\n{link}\n\nÉ uma amostra por enquanto. Ficou com a cara de vocês?"
+ },
+ {
+  "id": "bb4afc39-72d9-413d-8903-81cdc3363cb2",
+  "owner_id": "17af82c6-dc44-488b-b793-990dcd23a417",
+  "titulo": "Prévia, mensagem 2: o preço (só depois que responder)",
+  "canal": "whatsapp",
+  "categoria": "previa",
+  "ordem": 10,
+  "conteudo": "Pra ela virar o site da loja, no número de vocês, começa com R$ 199 no Pix. Os outros R$ 800 só na entrega. R$ 999 no total, sem mensalidade.\n\nVem com um painel no celular pra vocês mesmos trocarem peça e preço.\n\nTe mando o Pix dos R$ 199?"
+ },
+ {
+  "id": "fb8f9cc6-1cb4-4539-8c5a-43448f268ea1",
+  "owner_id": "17af82c6-dc44-488b-b793-990dcd23a417",
+  "titulo": "Prévia sem resposta: volta com novidade",
+  "canal": "whatsapp",
+  "categoria": "previa",
+  "ordem": 11,
+  "conteudo": "{nome}, {saudacao}! Atualizei a vitrine com o que entrou de novo no feed de vocês, e {topo} tá no topo:\n\n{link}\n\nFaltou alguma peça?"
+ },
+ {
+  "id": "eb48e317-4576-43ee-a255-d13afd1a0a13",
+  "owner_id": "17af82c6-dc44-488b-b793-990dcd23a417",
+  "titulo": "Disse que ia fazer e sumiu: um dado, sem Pix",
+  "canal": "whatsapp",
+  "categoria": "previa",
+  "ordem": 12,
+  "conteudo": "Oi, {nome}! Tô deixando a vitrine da {instagram} pronta pra ligar no número de vocês.\n\nOs pedidos caem neste WhatsApp mesmo?"
+ },
+ {
+  "id": "9aaa0bf6-ce51-49c0-81c4-0211a23d38c0",
+  "owner_id": "17af82c6-dc44-488b-b793-990dcd23a417",
+  "titulo": "Amostra pronta: condição única R$ 899",
+  "canal": "whatsapp",
+  "categoria": "previa",
+  "ordem": 13,
+  "conteudo": "Oi, {nome}! A vitrine da {instagram} continua no ar:\n\n{link}\n\nComo ela já tá montada, consigo fazer por R$ 899 em vez de R$ 999: R$ 199 pra começar e R$ 700 na entrega, ou em até 12x no cartão (com os juros do cartão). Sem mensalidade.\n\nFecho a de vocês, ou posso tirar do ar?"
+ },
+ {
+  "id": "3d705c39-c1ba-41c4-8d2c-78569651d00b",
+  "owner_id": "17af82c6-dc44-488b-b793-990dcd23a417",
+  "titulo": "Quero colocar no ar: o botão da amostra",
+  "canal": "whatsapp",
+  "categoria": "previa",
+  "ordem": 14,
+  "conteudo": "Boa! Pra ela ir pro ar no número de vocês: R$ 199 no Pix pra começar e R$ 800 na entrega. R$ 999 no total, sem mensalidade.\n\nTe mando o Pix dos R$ 199?"
+ },
+ {
+  "id": "a85efead-1852-4a6c-a849-a8e87c5f1495",
+  "owner_id": "17af82c6-dc44-488b-b793-990dcd23a417",
+  "titulo": "Gostou e não perguntou: o próximo passo",
+  "canal": "whatsapp",
+  "categoria": "previa",
+  "ordem": 15,
+  "conteudo": "Que bom que curtiu! Te explico em duas linhas como ela vai pro número de vocês?"
+ },
+ {
+  "id": "3d0d7ea6-543a-44da-8d8c-855959a5d045",
+  "owner_id": "17af82c6-dc44-488b-b793-990dcd23a417",
+  "titulo": "Eu consigo atualizar? O painel",
+  "canal": "whatsapp",
+  "categoria": "previa",
+  "ordem": 16,
+  "conteudo": "Consegue, pelo celular: tira a foto, põe nome, preço e numeração, e a peça aparece no site na hora. Acabou um número, é só marcar que ele some."
+ },
+ {
+  "id": "9cf4a028-0854-4f91-93e6-d4dc8cb78cb5",
+  "owner_id": "17af82c6-dc44-488b-b793-990dcd23a417",
+  "titulo": "Dá pra comprar direto no site? A compra fecha no WhatsApp",
+  "canal": "whatsapp",
+  "categoria": "previa",
+  "ordem": 17,
+  "conteudo": "Nessa vitrine a compra fecha no WhatsApp: a cliente escolhe a peça e o tamanho, e o pedido chega pronto pra vocês. O pagamento vocês combinam na conversa, como já fazem hoje."
+ },
+ {
+  "id": "ed3bd217-f282-4ebf-a6f5-c5c5c9903693",
+  "owner_id": "17af82c6-dc44-488b-b793-990dcd23a417",
+  "titulo": "Black R$ 799 até 30/11: só a amostra",
+  "canal": "whatsapp",
+  "categoria": "previa",
+  "ordem": 18,
+  "conteudo": "Oi! 🔥 Condição de Black pra vocês: a vitrine que eu montei da loja vai pro ar por R$ 799 à vista, em vez de R$ 999.\n\n{link}\n\nVale até 30/11. Seguro a de vocês?"
+ },
+ {
+  "id": "3d3dbcc3-ae61-4fb4-af34-7de4fb290e5f",
+  "owner_id": "17af82c6-dc44-488b-b793-990dcd23a417",
+  "titulo": "Black R$ 799 até 30/11: já viu o preço",
+  "canal": "whatsapp",
+  "categoria": "previa",
+  "ordem": 19,
+  "conteudo": "Oi! 🔥 Lembra da vitrine que eu montei pra vocês? Na Black ela vai pro ar por R$ 799 à vista, em vez de R$ 999.\n\n{link}\n\nVale até 30/11. Seguro a de vocês?"
+ },
+ {
+  "id": "38178a37-c5f6-4644-927c-4540f39602f4",
+  "owner_id": "17af82c6-dc44-488b-b793-990dcd23a417",
+  "titulo": "Depois do preço: uma volta, com a saída",
+  "canal": "whatsapp",
+  "categoria": "previa",
+  "ordem": 20,
+  "conteudo": "Oi, {nome}! A vitrine da {instagram} ainda tá no ar:\n\n{link}\n\nDeixo mais uns dias ou posso tirar?"
+ },
+ {
+  "id": "f897fd29-b797-4153-a38f-887ca1ce6120",
+  "owner_id": "17af82c6-dc44-488b-b793-990dcd23a417",
+  "titulo": "Depois da Black: uma volta, com a data",
+  "canal": "whatsapp",
+  "categoria": "previa",
+  "ordem": 21,
+  "conteudo": "Oi, {nome}! A Black da vitrine da {instagram}, R$ 799 à vista, vai até dia 30.\n\nSeguro a de vocês ou posso tirar do ar?"
+ },
+ {
+  "id": "7b325b3e-da4f-4a34-90d3-86b2e4a5af56",
+  "owner_id": "17af82c6-dc44-488b-b793-990dcd23a417",
+  "titulo": "Loja online: amostra pronta, só o presente",
+  "canal": "whatsapp",
+  "categoria": "previa",
+  "ordem": 22,
+  "conteudo": "{nome}, olha a amostra da loja online da {empresa}:\n\n{link}\n\nÉ uma amostra por enquanto. Ficou com a cara de vocês?"
+ },
+ {
+  "id": "d15764f4-9b64-4e9b-ae21-11955424b1e8",
+  "owner_id": "17af82c6-dc44-488b-b793-990dcd23a417",
+  "titulo": "Loja online: o preço (só depois que responder)",
+  "canal": "whatsapp",
+  "categoria": "previa",
+  "ordem": 23,
+  "conteudo": "São dois valores: R$ 1.990 pra montar a loja, no Pix ou em até 12x no cartão (com os juros do cartão), e R$ 249,90 por mês depois que ela estiver no ar.\n\nO mensal cobre o sistema, o relatório das vendas e o suporte.\n\nTe mando a proposta com tudo escrito?"
+ },
+ {
+  "id": "6028853c-fcc5-4ba9-b243-4ee8be502fed",
+  "owner_id": "17af82c6-dc44-488b-b793-990dcd23a417",
+  "titulo": "Loja online: quem já tem a vitrine (R$ 991)",
+  "canal": "whatsapp",
+  "categoria": "previa",
+  "ordem": 24,
+  "conteudo": "Oi, {nome}! Dá pra cliente pagar direto na vitrine da {empresa}: Pix, cartão e frete calculado, sem passar pelo WhatsApp.\n\nComo vocês já têm a vitrine, são R$ 991 pra ligar e R$ 249,90 por mês depois de entregue.\n\nQuer ver como fica na de vocês?"
+ },
+ {
+  "id": "460d2af9-496a-4383-aafc-b5d599bb7fea",
+  "owner_id": "17af82c6-dc44-488b-b793-990dcd23a417",
+  "titulo": "Depois do preço: a amostra da loja online",
+  "canal": "whatsapp",
+  "categoria": "previa",
+  "ordem": 25,
+  "conteudo": "Oi, {nome}! A amostra da loja online da {empresa} ainda tá no ar:\n\n{link}\n\nDeixo mais uns dias ou posso tirar?"
+ },
+ {
+  "id": "f1d128ec-3dda-4b6d-a8d7-d44842ad21d1",
+  "owner_id": "17af82c6-dc44-488b-b793-990dcd23a417",
+  "titulo": "Enviando a proposta",
+  "canal": "whatsapp",
+  "categoria": "proposta",
+  "ordem": 11,
+  "conteudo": "Aqui o orçamento da vitrine da {empresa}, com tudo escrito:\n\n[link da proposta]"
+ },
+ {
+  "id": "0deb9202-8ab9-47e6-a667-1f52fb289a6b",
+  "owner_id": "17af82c6-dc44-488b-b793-990dcd23a417",
+  "titulo": "Proposta sem resposta",
+  "canal": "whatsapp",
+  "categoria": "proposta",
+  "ordem": 12,
+  "conteudo": "Oi, {nome}! Conseguiu ver a proposta da {empresa}?\n\nSe não for pra agora, me fala sem cerimônia."
+ },
+ {
+  "id": "e6ac8370-2343-4550-9647-3e6f5561167a",
+  "owner_id": "17af82c6-dc44-488b-b793-990dcd23a417",
+  "titulo": "Cobrança da parcela",
+  "canal": "whatsapp",
+  "categoria": "proposta",
+  "ordem": 13,
+  "conteudo": "Oi, {nome}! Tudo certo com a vitrine aí?\n\nFalta só o restante, {saldo}. Te mando o Pix por aqui?"
+ },
+ {
+  "id": "43488ef7-ed00-491c-a1c5-645c481d8d8f",
+  "owner_id": "17af82c6-dc44-488b-b793-990dcd23a417",
+  "titulo": "Reativar contato antigo (mais de 30 dias)",
+  "canal": "whatsapp",
+  "categoria": "reativacao",
+  "ordem": 13,
+  "conteudo": "{Saudacao}, {nome}, tudo bem? Rafael aqui, a gente conversou um tempo atrás sobre o site da {empresa}.\n\nAinda faz sentido pra vocês?"
+ },
+ {
+  "id": "f9baee58-f153-4df3-90a0-de14174d4094",
+  "owner_id": "17af82c6-dc44-488b-b793-990dcd23a417",
+  "titulo": "Segundo toque, depois que responder",
+  "canal": "whatsapp",
+  "categoria": "segundo_toque",
+  "ordem": 3,
+  "conteudo": "Entendi! Então posso montar uma prévia do site da {empresa} com as fotos de vocês, de graça, pra você ver como fica antes de decidir qualquer coisa.\n\nQuer?"
+ },
+ {
+  "id": "4f0b56ea-9070-4803-b92c-20266624283f",
+  "owner_id": "17af82c6-dc44-488b-b793-990dcd23a417",
+  "titulo": "Loja online: depois do sim, a amostra",
+  "canal": "whatsapp",
+  "categoria": "segundo_toque",
+  "ordem": 4,
+  "conteudo": "Fechou! Vou montar uma amostra com as suas peças, pra você ver como fica antes de decidir.\n\nQual peça mais sai aí? Começo por ela."
+ }
+]

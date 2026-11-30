@@ -528,6 +528,9 @@ export type LeadPainel = Lead & {
   preco_em?: string | null;
   /* A última saída com o template da Black (03/11), para a aba Black. */
   black_em?: string | null;
+  /* Quantas voltas saíram DEPOIS do último preço (30/11/2026): a trilha de
+     três voltas, cada uma com um argumento. Ver `VOLTAS_DO_PRECO`. */
+  voltas_do_preco?: number;
   /* A última coisa que a pessoa disse foi "quero colocar no ar" e ninguém
      respondeu ainda (01/11). Fura as filas. */
   quer_no_ar?: boolean;

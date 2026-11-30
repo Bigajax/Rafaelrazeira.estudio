@@ -179,6 +179,15 @@ export async function painelHoje() {
     const antes = precoPorLead.get(t.lead_id);
     if (!antes || t.created_at > antes) precoPorLead.set(t.lead_id, t.created_at);
   }
+  /* As voltas DEPOIS do último preço (30/11/2026): a trilha tem três, e a
+     fila precisa saber qual é a da vez. Segunda passada porque o último preço
+     só se conhece depois da primeira. */
+  const voltasPorLead = new Map<string, number>();
+  for (const t of toques) {
+    if (t.direcao !== "saida" || !ehVoltaDoPreco(t.resumo)) continue;
+    const preco = precoPorLead.get(t.lead_id);
+    if (preco && t.created_at > preco) voltasPorLead.set(t.lead_id, (voltasPorLead.get(t.lead_id) ?? 0) + 1);
+  }
 
   /* O NÚMERO DE RESULTADO (01/11): nos últimos 30 dias, quantos viram o
      preço e quantos fecharam. É a pergunta que diz se o que mudou no preço
@@ -220,6 +229,7 @@ export async function painelHoje() {
     previa_url: amostraPorLead.get(l.id) ?? null,
     preco_em: precoPorLead.get(l.id) ?? null,
     black_em: blackPorLead.get(l.id) ?? null,
+    voltas_do_preco: voltasPorLead.get(l.id) ?? 0,
     quer_no_ar: ehPedidoNoAr(ultimaEntrada.get(l.id)?.resumo) && l.saidas_seguidas === 0,
     ultima_entrada: ultimaEntrada.get(l.id)?.resumo ?? null,
     cobranca: cobrancasPorLead.get(l.id) ?? null,

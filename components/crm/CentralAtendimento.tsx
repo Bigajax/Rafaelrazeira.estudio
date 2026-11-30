@@ -42,6 +42,9 @@ import {
   TITULO_VOLTA_DA_BLACK,
   TITULO_VOLTA_DA_LOJA_ONLINE,
   TITULO_VOLTA_DO_PRECO,
+  VOLTAS_DO_PRECO,
+  voltaNaVez,
+  voltasPermitidas,
   diasDoPreco,
   filaDaVez,
   marcaDe,
@@ -114,6 +117,15 @@ function motivoDe({ lead: l, grupo, encerrar, esfriou }: Linha, hoje: string, ag
   return { texto: `${NOME_ESTAGIO[l.estagio]} · ${l.proxima_acao_em ? `retorno ${dataCurta(l.proxima_acao_em)}` : "sem retorno marcado"}`, alto: false };
 }
 
+/* A volta da vez na trilha de três (30/11/2026): cada uma com um argumento.
+   Quem viu o preço antes de 30/11 fica na volta única de 10/11. */
+function voltaDoPreco(l: LeadPainel, hoje: string) {
+  const d = dias(diasDoPreco(l, hoje));
+  const v = voltaNaVez(l, hoje);
+  if (!v || voltasPermitidas(l) === 1) return { titulo: TITULO_VOLTA_DO_PRECO, porque: `Viu o preço há ${d} e não respondeu: uma volta só, com a saída aberta` };
+  return { titulo: v.titulo, porque: `Viu o preço há ${d} e não respondeu: volta ${v.numero} de ${VOLTAS_DO_PRECO.length}, ${v.argumento}` };
+}
+
 /* O template que o "Mandar mensagem" abre já escolhido. Sem pedido, o modal
    decide pela etapa e pela escada do silêncio. */
 function sugestaoDe({ lead: l, grupo, encerrar }: Linha, hoje: string) {
@@ -136,7 +148,9 @@ function sugestaoDe({ lead: l, grupo, encerrar }: Linha, hoje: string) {
     const d = dias(diasDoPreco(l, hoje));
     return l.black_em
       ? { titulo: TITULO_VOLTA_DA_BLACK, porque: `Recebeu a Black há ${d} e não respondeu: uma volta só, com a saída aberta` }
-      : { titulo: ehLojaOnline(l) ? TITULO_VOLTA_DA_LOJA_ONLINE : TITULO_VOLTA_DO_PRECO, porque: `Viu o preço há ${d} e não respondeu: uma volta só, com a saída aberta` };
+      : ehLojaOnline(l)
+        ? { titulo: TITULO_VOLTA_DA_LOJA_ONLINE, porque: `Viu o preço há ${d} e não respondeu: uma volta só, com a saída aberta` }
+        : voltaDoPreco(l, hoje);
   }
   return undefined;
 }

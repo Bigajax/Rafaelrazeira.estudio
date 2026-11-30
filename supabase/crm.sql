@@ -1910,3 +1910,42 @@ update public.crm_templates
 update public.crm_templates
    set conteudo = E'Oi, {nome}! Tudo certo com a vitrine aí?\n\nFalta só o restante, {saldo}. Te mando o Pix por aqui?'
  where titulo = E'Cobrança da parcela';
+
+-- ============================================================
+-- 26/11/2026: a saudação na abertura (JÁ RODADO pelo
+-- scripts/saudacao-na-abertura-2026-11-26.mjs --gravar; este bloco é o
+-- registro). O Rafael: "começar com o bom dia, boa tarde ou boa noite, tudo
+-- bem? antes do Rafael aqui, é mais acolhedor". Os 8 templates em que o
+-- Rafael se apresenta abrem por {Saudacao} (a hora de Maringá no envio, nunca
+-- escrita por extenso). Sem nome de gente: "Boa tarde, tudo bem? Rafael aqui".
+-- O texto de antes está em supabase/templates-antes-2026-11-26.json.
+-- ============================================================
+update public.crm_templates set conteudo = regexp_replace(conteudo, '^(Fala|Oi), \{nome\}! (Rafael aqui|Aqui é o Rafael)', '{Saudacao}, {nome}, tudo bem? \2') where conteudo ~ '^(Fala|Oi), \{nome\}! (Rafael aqui|Aqui é o Rafael)';
+update public.crm_templates set conteudo = regexp_replace(conteudo, '^Oi, \{saudacao\}! (Aqui é o Rafael)', '{Saudacao}, tudo bem? \1') where conteudo ~ '^Oi, \{saudacao\}! Aqui é o Rafael';
+
+-- ============================================================
+-- 30/11/2026: os argumentos com reforço e a trilha de três voltas (JÁ RODADO
+-- pelo scripts/argumentos-com-reforco-2026-11-30.mjs --gravar; este bloco é o
+-- registro). O Rafael: "os argumentos são muito diretos e sem reforço". A
+-- volta única depois do preço vira três (lib/crm/atendimento.ts,
+-- VOLTAS_DO_PRECO), cada uma com um argumento. Os R$ 69 são o plano Essencial
+-- da Nuvemshop no mensal, conferidos em 30/11/2026. O texto de antes está em
+-- supabase/templates-antes-2026-11-30.json.
+-- ============================================================
+update public.crm_templates
+   set titulo = E'Depois do preço: volta 1, a hospedagem', conteudo = E'Oi, {nome}! Uma coisa que eu não te contei: a hospedagem da vitrine fica por minha conta.\n\nNa Nuvemshop, o plano pago mais barato é R$ 69 por mês, R$ 828 no ano. Aqui é uma vez só, sem mensalidade.\n\n{link}\n\nDeixo a de vocês no ar?'
+ where titulo = E'Depois do preço: uma volta, com a saída';
+update public.crm_templates
+   set conteudo = E'Pra ela virar o site da loja, no número de vocês, começa com R$ 199 no Pix. Os outros R$ 800 só na entrega. R$ 999 no total, sem mensalidade.\n\nO cliente escolhe a peça e o tamanho, e o pedido chega pronto no WhatsApp de vocês. E vem um painel no celular pra trocarem peça e preço sozinhos.\n\nTe mando o Pix dos R$ 199?'
+ where titulo = E'Prévia, mensagem 2: o preço (só depois que responder)';
+update public.crm_templates
+   set conteudo = E'Não é mensal: paga uma vez e acabou. A hospedagem fica por minha conta.\n\nPra comparar: na Nuvemshop, o plano pago mais barato é R$ 69 por mês. Em um ano são R$ 828.\n\nO único custo à parte é o domínio, o endereço .com.br: R$ 40 por ano no registro.br, no seu nome.'
+ where titulo = E'É mensal? (só se a pessoa perguntar)';
+insert into public.crm_templates (owner_id, titulo, canal, categoria, conteudo, ordem)
+select t.owner_id, E'Depois do preço: volta 2, o painel', 'whatsapp', 'previa', E'{nome}, olha como funciona o painel que vem com a vitrine:\n\nChegou modelo novo, você tira a foto, põe o preço e ele já está no site. Sem depender de mim.\n\nFica fácil pra vocês?', 26
+  from (select distinct owner_id from public.crm_templates) t
+ where not exists (select 1 from public.crm_templates x where x.owner_id = t.owner_id and x.titulo = E'Depois do preço: volta 2, o painel');
+insert into public.crm_templates (owner_id, titulo, canal, categoria, conteudo, ordem)
+select t.owner_id, E'Depois do preço: volta 3, uma loja no ar', 'whatsapp', 'previa', E'Oi, {nome}! Essa é a da Japa Modas, de Ribeirão Preto, que eu entreguei e já está no ar:\n\nhttps://www.japamodasurf.com.br\n\nA de vocês fica do mesmo jeito. Se não for a hora, me fala sem cerimônia que eu tiro do ar. Se for, os pedidos caem neste número?', 27
+  from (select distinct owner_id from public.crm_templates) t
+ where not exists (select 1 from public.crm_templates x where x.owner_id = t.owner_id and x.titulo = E'Depois do preço: volta 3, uma loja no ar');
