@@ -217,7 +217,7 @@ textarea.caixa{min-height:84px}
   <section class="abre">
     <span class="selo"><i aria-hidden="true"></i>Para o NEAM · Núcleo Empresarial dos Arquitetos de Maringá</span>
     <h1>O que <em>mudar</em> no site.</h1>
-    <p class="lead">O site do núcleo já está no ar como prévia. Abra com calma, no celular e no computador, e me diga o que mudaria. São só duas perguntas.</p>
+    <p class="lead">O site do núcleo já está no ar como prévia. Abra com calma, no celular e no computador, e me diga o que mudaria. Cada pessoa do núcleo responde a sua parte.</p>
     <div class="botoes">
       <a class="pilula clara" href="https://neam-acim.vercel.app" target="_blank" rel="noopener">Abrir a prévia</a>
       <a class="pilula rosa" href="#quadro">Responder <span aria-hidden="true">↓</span></a>
@@ -226,7 +226,7 @@ textarea.caixa{min-height:84px}
 
   <div class="passos">
     <div><span>01</span><b>Abra a prévia</b><small>No celular e no computador, com calma.</small></div>
-    <div><span>02</span><b>Responda aqui</b><small>Frase solta vale. Salva sozinho, de qualquer aparelho.</small></div>
+    <div><span>02</span><b>Responda aqui</b><small>Frase solta vale. Cada um responde a sua, e ninguém apaga a do outro.</small></div>
     <div><span>03</span><b>Eu volto com a nova versão</b><small>Com as alterações feitas, pelo mesmo link da prévia.</small></div>
   </div>
 
@@ -245,6 +245,7 @@ textarea.caixa{min-height:84px}
           <p>A prévia: <a href="https://neam-acim.vercel.app" target="_blank" rel="noopener">neam-acim.vercel.app</a></p>
           <div class="campo"><label for="alteracoes">Que alterações vocês querem, ou que sugestões têm?<span class="ajuda">Grande ou pequena: um texto, uma foto, uma seção que falta ou que sobra. Diga onde fica, por exemplo "no calendário".</span></label><textarea class="caixa" id="alteracoes" name="alteracoes" rows="5"></textarea></div>
           <div class="campo"><label for="referenciasPrevia">Algum site de referência para essas mudanças?<span class="ajuda">Cole o link e diga o que gostou nele: a cor, o jeito de mostrar os eventos, uma seção.</span></label><textarea class="caixa" id="referenciasPrevia" name="referenciasPrevia" rows="3"></textarea></div>
+          <div class="campo"><label for="nome">Seu nome<span class="ajuda">Para eu saber de quem é cada sugestão.</span></label><input class="caixa" id="nome" name="nome" type="text" autocomplete="name" placeholder="Ex.: Ana, coordenação" /></div>
         </section>
 
       </form>
@@ -260,7 +261,10 @@ textarea.caixa{min-height:84px}
         <p>As respostas chegaram. Eu leio tudo e volto com a nova versão da prévia. Se quiser, me avise também pelo WhatsApp.</p>
         <div class="botoes">
           <a class="pilula rosa" id="zap" href="https://wa.me/5544991246187" target="_blank" rel="noopener">Avisar no WhatsApp</a>
-          <button class="pilula clara" id="rever" type="button">Rever as respostas</button>
+          <button class="pilula clara" id="rever" type="button">Rever a minha resposta</button>
+        </div>
+        <div class="botoes">
+          <button class="texto" id="outra" type="button">Outra pessoa vai responder neste aparelho</button>
         </div>
       </div>
     </div>
@@ -283,7 +287,14 @@ textarea.caixa{min-height:84px}
   var rodape = document.getElementById("rodape");
   var feito = document.getElementById("feito");
   var selo = document.getElementById("salvo");
-  var passo = 0, timer = null, seloTimer = null, enviado = null;
+  var passo = 0, timer = null, seloTimer = null, enviado = null, id = null;
+  /* cada pessoa tem o próprio arquivo: o id nasce aqui e fica no aparelho */
+  function novoId() {
+    var r = (window.crypto && crypto.randomUUID) ? crypto.randomUUID() : (Date.now().toString(36) + "-" + Math.random().toString(36).slice(2, 12));
+    return r.toLowerCase();
+  }
+  try { id = localStorage.getItem(LOCAL + "-id"); } catch (e) {}
+  if (!id) { id = novoId(); try { localStorage.setItem(LOCAL + "-id", id); } catch (e) {} }
 
   barra.style.gridTemplateColumns = "repeat(" + TOTAL + ", minmax(0, 1fr))";
   barra.setAttribute("aria-valuemax", TOTAL);
@@ -343,7 +354,7 @@ textarea.caixa{min-height:84px}
   }
 
   function guardarLocal(d) {
-    try { localStorage.setItem(LOCAL, JSON.stringify({ respostas: d, em: Date.now() })); } catch (e) {}
+    try { localStorage.setItem(LOCAL, JSON.stringify({ respostas: d, em: Date.now(), enviado: enviado })); } catch (e) {}
   }
 
   function salvar(silencioso) {
@@ -354,7 +365,7 @@ textarea.caixa{min-height:84px}
     return fetch(API, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ loja: LOJA, acao: "salvar", dados: dados })
+      body: JSON.stringify({ loja: LOJA, acao: "pessoa", id: id, dados: dados })
     }).then(function (r) { return r.json(); }).then(function (j) {
       if (!j.ok) throw new Error(j.erro || "falhou");
       if (!silencioso) avisar("Salvo");
@@ -385,7 +396,7 @@ textarea.caixa{min-height:84px}
       return;
     }
     seguir.disabled = true;
-    var quem = "";
+    var quem = (document.getElementById("nome").value || "").trim();
     enviado = { em: new Date().toISOString(), por: quem };
     salvar(true).then(function () {
       var msg = "Oi Rafael, " + (quem ? "aqui é " + quem + ". " : "") + "Respondi as alterações da prévia do site do NEAM.";
@@ -409,24 +420,21 @@ textarea.caixa{min-height:84px}
     irAoCartao();
   });
 
-  /* abrir: o que está no servidor, a não ser que o aparelho tenha algo mais novo */
+  document.getElementById("outra").addEventListener("click", function () {
+    id = novoId(); enviado = null;
+    try { localStorage.setItem(LOCAL + "-id", id); localStorage.removeItem(LOCAL); } catch (e) {}
+    form.reset();
+    document.getElementById("rever").click();
+  });
+
+  /* abrir: só o que ESTE aparelho escreveu; a resposta dos outros não aparece aqui */
   var local = null, passoSalvo = 0;
   try {
     local = JSON.parse(localStorage.getItem(LOCAL) || "null");
     passoSalvo = parseInt(localStorage.getItem(LOCAL + "-passo2") || "0", 10) || 0;
   } catch (e) {}
   mostrar(passoSalvo);
-  fetch(API + "?loja=" + LOJA, { cache: "no-store" })
-    .then(function (r) { return r.json(); })
-    .then(function (j) {
-      var remoto = j && j.ok && j.respostas;
-      enviado = (remoto && remoto.enviado) || null;
-      var emRemoto = remoto && remoto.atualizado ? Date.parse(remoto.atualizado) : 0;
-      if (local && local.em > emRemoto) preencher(local.respostas);
-      else if (remoto && remoto.respostas) preencher(remoto.respostas);
-      else if (local) preencher(local.respostas);
-    })
-    .catch(function () { if (local) preencher(local.respostas); });
+  if (local) { preencher(local.respostas); enviado = local.enviado || null; }
 })();
 </script>
 </body>

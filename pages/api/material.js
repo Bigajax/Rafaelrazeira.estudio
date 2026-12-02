@@ -134,6 +134,25 @@ export default async function handler(req, res) {
       return responder(res, 200, { ok: true });
     }
 
+    /* UMA RESPOSTA POR PESSOA (02/12, as alterações da prévia do NEAM): quando várias
+       pessoas respondem o mesmo link, o "salvar" acima apaga uma à outra, porque grava
+       o respostas.json inteiro. Aqui cada pessoa grava o próprio arquivo,
+       <loja>/pessoas/<id>.json; o id nasce no aparelho dela (crypto.randomUUID) e só
+       ela o conhece. Ler todas: node scripts/respostas-por-pessoa.mjs <loja> */
+    if (b.acao === "pessoa") {
+      const id = String(b.id || "");
+      if (!/^[a-z0-9-]{8,60}$/.test(id)) return erro(res, 400, "id inválido");
+      const texto = JSON.stringify({ ...(b.dados || {}), id, atualizado: new Date().toISOString() });
+      if (texto.length > LIMITE_RESPOSTAS) return erro(res, 413, "respostas grandes demais");
+      const r = await storage(`object/${BUCKET}/${loja}/pessoas/${id}.json`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json", "x-upsert": "true", "cache-control": "no-cache" },
+        body: texto,
+      });
+      if (!r.ok) return erro(res, 502, "não consegui salvar");
+      return responder(res, 200, { ok: true });
+    }
+
     if (b.acao === "apagar") {
       const caminho = String(b.caminho || "");
       if (!caminho.startsWith(`${loja}/fotos/`) || caminho.includes("..")) return erro(res, 400, "caminho inválido");
