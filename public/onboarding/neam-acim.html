@@ -135,6 +135,7 @@ h1{margin-top:22px;font:400 clamp(40px,7.4vw,76px)/1.02 var(--titulo);letter-spa
 @keyframes entraTras{from{opacity:0;transform:translateX(-28px)}to{opacity:1;transform:none}}
 .bloco h2{font:500 clamp(26px,5vw,36px)/1.06 var(--titulo);letter-spacing:-.03em}
 .bloco > p{margin-top:8px;color:var(--suave);font-size:15px}
+.bloco > p a{color:var(--verde);font-weight:500;text-underline-offset:3px;white-space:nowrap}
 
 .campo{margin-top:22px}
 .campo > label,.campo > legend{display:block;font:500 15.5px/1.4 var(--body);color:var(--ink)}
@@ -216,7 +217,7 @@ textarea.caixa{min-height:84px}
   <section class="abre">
     <span class="selo"><i aria-hidden="true"></i>Para o NEAM · Núcleo Empresarial dos Arquitetos de Maringá</span>
     <h1>Antes do desenho, <em>o objetivo.</em></h1>
-    <p class="lead">Antes de propor qualquer coisa, quero entender o que o núcleo quer que aconteça. São cinco blocos curtos, e nenhuma pergunta é obrigatória.</p>
+    <p class="lead">O primeiro bloco é novo: o que mudar na prévia do site. Os outros cinco são os que vocês já responderam, e ficam aqui para revisar. Nenhuma pergunta é obrigatória.</p>
     <div class="botoes">
       <a class="pilula rosa" href="#quadro">Começar <span aria-hidden="true">↓</span></a>
     </div>
@@ -234,6 +235,14 @@ textarea.caixa{min-height:84px}
       <div class="contador"><span id="contaPasso"></span><span id="contaNome"></span></div>
 
       <form id="form" novalidate>
+
+        <!-- 02/12: o bloco da prévia, primeiro, porque os outros cinco já foram respondidos em 29/10 -->
+        <section class="bloco" data-nome="A prévia">
+          <h2>O que <em>mudar</em></h2>
+          <p>O site já está no ar como prévia: <a href="https://neam-acim.vercel.app" target="_blank" rel="noopener">neam-acim.vercel.app</a>. Abra com calma, no celular e no computador.</p>
+          <div class="campo"><label for="alteracoes">Que alterações vocês querem, ou que sugestões têm?<span class="ajuda">Grande ou pequena: um texto, uma foto, uma seção que falta ou que sobra. Diga onde fica, por exemplo "no calendário".</span></label><textarea class="caixa" id="alteracoes" name="alteracoes" rows="4"></textarea></div>
+          <div class="campo"><label for="referenciasPrevia">Algum site de referência para essas mudanças?<span class="ajuda">Cole o link e diga o que gostou nele: a cor, o jeito de mostrar os eventos, uma seção.</span></label><textarea class="caixa" id="referenciasPrevia" name="referenciasPrevia" rows="3"></textarea></div>
+        </section>
 
         <section class="bloco" data-nome="O motivo">
           <h2>Por que <em>agora</em></h2>
@@ -354,7 +363,7 @@ textarea.caixa{min-height:84px}
     voltar.hidden = passo === 0;
     seguir.textContent = passo === TOTAL - 1 ? "Enviar ao estúdio" : "Continuar";
     seguir.className = "pilula " + (passo === TOTAL - 1 ? "rosa" : "preta");
-    try { localStorage.setItem(LOCAL + "-passo", passo); } catch (e) {}
+    try { localStorage.setItem(LOCAL + "-passo2", passo); } catch (e) {}
   }
 
   function irAoCartao() {
@@ -466,7 +475,7 @@ textarea.caixa{min-height:84px}
   var local = null, passoSalvo = 0;
   try {
     local = JSON.parse(localStorage.getItem(LOCAL) || "null");
-    passoSalvo = parseInt(localStorage.getItem(LOCAL + "-passo") || "0", 10) || 0;
+    passoSalvo = parseInt(localStorage.getItem(LOCAL + "-passo2") || "0", 10) || 0;
   } catch (e) {}
   mostrar(passoSalvo);
   fetch(API + "?loja=" + LOJA, { cache: "no-store" })
