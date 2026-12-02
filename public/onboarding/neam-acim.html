@@ -4,7 +4,7 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <meta name="robots" content="noindex, nofollow" />
-<title>Onboarding NEAM · Rafael Razeira Estúdio</title>
+<title>A prévia do site · NEAM · Rafael Razeira Estúdio</title>
 <meta name="theme-color" content="#FFFFFF" />
 
 <meta property="og:image" content="https://rafaelrazeira.com.br/assets/og-rr.png?v=2" />
@@ -12,8 +12,8 @@
 <meta property="og:image:height" content="630" />
 <meta property="og:type" content="website" />
 <meta property="og:site_name" content="Rafael Razeira Estúdio" />
-<meta property="og:title" content="Onboarding · NEAM" />
-<meta property="og:description" content="Antes de desenhar qualquer coisa: o que o núcleo quer que aconteça." />
+<meta property="og:title" content="A prévia do site · NEAM" />
+<meta property="og:description" content="O site do núcleo está no ar como prévia. O que vocês mudariam?" />
 <meta property="og:url" content="https://rafaelrazeira.com.br/onboarding/neam-acim" />
 
 <!-- ============================================================
@@ -172,7 +172,7 @@ textarea.caixa{min-height:84px}
 }
 @media(hover:hover) and (pointer:fine){.texto:hover{color:var(--ink);text-decoration-color:currentColor}}
 .texto[hidden]{display:inline-block;visibility:hidden}
-.rodape[hidden],.contador[hidden]{display:none}
+.rodape[hidden],.contador[hidden],.barra[hidden]{display:none}
 
 /* ——— O fim ——— */
 .feito{display:none;text-align:center;padding:16px 0 6px}
@@ -210,103 +210,41 @@ textarea.caixa{min-height:84px}
     <img src="/assets/marca/rr-monograma.webp" width="44" height="24" alt="" />
     <img class="nome" src="/assets/marca/rr-nome.webp" width="132" height="22" alt="Rafael Razeira Estúdio" />
   </div>
-  <span class="topo-rotulo">Onboarding</span>
+  <span class="topo-rotulo">A prévia</span>
 </header>
 
 <main>
   <section class="abre">
     <span class="selo"><i aria-hidden="true"></i>Para o NEAM · Núcleo Empresarial dos Arquitetos de Maringá</span>
-    <h1>Antes do desenho, <em>o objetivo.</em></h1>
-    <p class="lead">O primeiro bloco é novo: o que mudar na prévia do site. Os outros cinco são os que vocês já responderam, e ficam aqui para revisar. Nenhuma pergunta é obrigatória.</p>
+    <h1>O que <em>mudar</em> no site.</h1>
+    <p class="lead">O site do núcleo já está no ar como prévia. Abra com calma, no celular e no computador, e me diga o que mudaria. São só duas perguntas.</p>
     <div class="botoes">
-      <a class="pilula rosa" href="#quadro">Começar <span aria-hidden="true">↓</span></a>
+      <a class="pilula clara" href="https://neam-acim.vercel.app" target="_blank" rel="noopener">Abrir a prévia</a>
+      <a class="pilula rosa" href="#quadro">Responder <span aria-hidden="true">↓</span></a>
     </div>
   </section>
 
   <div class="passos">
-    <div><span>01</span><b>Responda no seu ritmo</b><small>Frase solta vale. Uns 7 minutos.</small></div>
-    <div><span>02</span><b>Salva sozinho</b><small>Pode parar e voltar pelo mesmo link, de qualquer aparelho.</small></div>
-    <div><span>03</span><b>Eu volto com a leitura</b><small>Verba, prazo e quem aprova a gente conversa na reunião.</small></div>
+    <div><span>01</span><b>Abra a prévia</b><small>No celular e no computador, com calma.</small></div>
+    <div><span>02</span><b>Responda aqui</b><small>Frase solta vale. Salva sozinho, de qualquer aparelho.</small></div>
+    <div><span>03</span><b>Eu volto com a nova versão</b><small>Com as alterações feitas, pelo mesmo link da prévia.</small></div>
   </div>
 
   <section class="quadro" id="quadro">
     <div class="cartao">
-      <div class="barra" id="barra" role="progressbar" aria-valuemin="1"></div>
-      <div class="contador"><span id="contaPasso"></span><span id="contaNome"></span></div>
+      <div class="barra" id="barra" role="progressbar" aria-valuemin="1" hidden></div>
+      <div class="contador" hidden><span id="contaPasso"></span><span id="contaNome"></span></div>
 
       <form id="form" novalidate>
 
-        <!-- 02/12: o bloco da prévia, primeiro, porque os outros cinco já foram respondidos em 29/10 -->
+        <!-- 02/12: só as duas perguntas da prévia. Gravam em neam-acim-alteracoes/respostas.json,
+             separado do onboarding de 29/10 (neam-acim/respostas.json): a /api/material grava o
+             arquivo inteiro a cada salvamento, e no mesmo slug estas duas apagariam as antigas. -->
         <section class="bloco" data-nome="A prévia">
           <h2>O que <em>mudar</em></h2>
-          <p>O site já está no ar como prévia: <a href="https://neam-acim.vercel.app" target="_blank" rel="noopener">neam-acim.vercel.app</a>. Abra com calma, no celular e no computador.</p>
-          <div class="campo"><label for="alteracoes">Que alterações vocês querem, ou que sugestões têm?<span class="ajuda">Grande ou pequena: um texto, uma foto, uma seção que falta ou que sobra. Diga onde fica, por exemplo "no calendário".</span></label><textarea class="caixa" id="alteracoes" name="alteracoes" rows="4"></textarea></div>
+          <p>A prévia: <a href="https://neam-acim.vercel.app" target="_blank" rel="noopener">neam-acim.vercel.app</a></p>
+          <div class="campo"><label for="alteracoes">Que alterações vocês querem, ou que sugestões têm?<span class="ajuda">Grande ou pequena: um texto, uma foto, uma seção que falta ou que sobra. Diga onde fica, por exemplo "no calendário".</span></label><textarea class="caixa" id="alteracoes" name="alteracoes" rows="5"></textarea></div>
           <div class="campo"><label for="referenciasPrevia">Algum site de referência para essas mudanças?<span class="ajuda">Cole o link e diga o que gostou nele: a cor, o jeito de mostrar os eventos, uma seção.</span></label><textarea class="caixa" id="referenciasPrevia" name="referenciasPrevia" rows="3"></textarea></div>
-        </section>
-
-        <section class="bloco" data-nome="O motivo">
-          <h2>Por que <em>agora</em></h2>
-          <p>As perguntas vão da mais importante para a menos. Se precisar parar no meio, o essencial já chegou.</p>
-          <div class="campo"><label for="motivo">O que fez vocês procurarem o estúdio agora?<span class="ajuda">Um pedido pronto ("queremos um site") ou um incômodo ("ninguém acha a gente"). Do jeito que vier.</span></label><textarea class="caixa" id="motivo" name="motivo" rows="3"></textarea></div>
-          <div class="campo"><label for="data">Tem alguma data puxando isso?<span class="ajuda">Um evento, uma nova edição, troca de gestão, reunião com patrocinador.</span></label><input class="caixa" id="data" name="data" type="text" /></div>
-        </section>
-
-        <section class="bloco" data-nome="A prioridade">
-          <h2>Se só uma coisa pudesse <em>acontecer</em></h2>
-          <fieldset class="campo">
-            <legend>Qual seria?<span class="ajuda">Uma só. As outras podem vir depois.</span></legend>
-            <div class="chips">
-              <label class="chip"><input type="radio" name="principal" value="associados" /><span>Mais arquitetos no núcleo<small>adesão de novos associados</small></span></label>
-              <label class="chip"><input type="radio" name="principal" value="patrocinio" /><span>Vender cotas de patrocínio<small>lojas, construtoras, fornecedores</small></span></label>
-              <label class="chip"><input type="radio" name="principal" value="eventos" /><span>Encher os eventos<small>inscrições nos Talks e nas edições</small></span></label>
-              <label class="chip"><input type="radio" name="principal" value="diretorio" /><span>Dar vitrine aos associados<small>quem é quem, com o trabalho de cada um</small></span></label>
-              <label class="chip"><input type="radio" name="principal" value="institucional" /><span>Mostrar o que já foi feito<small>para a ACIM, a cidade e a imprensa</small></span></label>
-              <label class="chip"><input type="radio" name="principal" value="outro" /><span>Outra coisa<small>conta no campo abaixo</small></span></label>
-            </div>
-          </fieldset>
-          <div class="campo"><label for="porque">Por que essa e não as outras?</label><textarea class="caixa" id="porque" name="porque" rows="2"></textarea></div>
-          <fieldset class="campo">
-            <legend>Quando alguém chega até vocês, o que ela deveria fazer?<span class="ajuda">Pode marcar mais de um.</span></legend>
-            <div class="chips">
-              <label class="chip"><input type="checkbox" name="acao" value="associar" /><span>Se associar</span></label>
-              <label class="chip"><input type="checkbox" name="acao" value="inscrever" /><span>Se inscrever num evento</span></label>
-              <label class="chip"><input type="checkbox" name="acao" value="patrocinar" /><span>Pedir a cota de patrocínio</span></label>
-              <label class="chip"><input type="checkbox" name="acao" value="contratar" /><span>Achar e contratar um associado</span></label>
-            </div>
-          </fieldset>
-        </section>
-
-        <section class="bloco" data-nome="Os números">
-          <h2>Os números <em>de hoje</em></h2>
-          <p>Mais ou menos vale. Sem o ponto de partida, não dá para saber depois se funcionou.</p>
-          <div class="campo"><label for="nAssociados">Quantos associados o núcleo tem hoje?</label><input class="caixa" id="nAssociados" name="nAssociados" type="text" inputmode="numeric" placeholder="Ex.: uns 40" /></div>
-          <div class="campo"><label for="nInscritos">Quantas pessoas vão, em média, num evento?</label><input class="caixa" id="nInscritos" name="nInscritos" type="text" inputmode="numeric" /></div>
-          <div class="campo"><label for="nPatrocinadores">Quantos patrocinadores vocês têm hoje?</label><input class="caixa" id="nPatrocinadores" name="nPatrocinadores" type="text" inputmode="numeric" /></div>
-          <div class="campo"><label for="meta">Daqui a seis meses, qual desses números precisa mudar, e para quanto?</label><textarea class="caixa" id="meta" name="meta" rows="2"></textarea></div>
-        </section>
-
-        <section class="bloco" data-nome="O que existe">
-          <h2>O que existe e <em>quem cuida</em></h2>
-          <fieldset class="campo">
-            <legend>Vocês já têm</legend>
-            <div class="chips">
-              <label class="chip"><input type="checkbox" name="existe" value="logo" /><span>Logo em arquivo</span></label>
-              <label class="chip"><input type="checkbox" name="existe" value="site" /><span>Site ou domínio</span></label>
-              <label class="chip"><input type="checkbox" name="existe" value="fotos" /><span>Fotos e vídeos dos eventos</span></label>
-              <label class="chip"><input type="checkbox" name="existe" value="projetos" /><span>Autorização para mostrar projetos dos associados</span></label>
-            </div>
-          </fieldset>
-          <div class="campo"><label for="links">Links do que já existe<span class="ajuda">Site, Linktree, pasta do Drive com fotos, o que tiver.</span></label><textarea class="caixa" id="links" name="links" rows="2"></textarea></div>
-          <div class="campo"><label for="cuida">Depois de pronto, quem vai alimentar: foto, texto, data de evento?<span class="ajuda">E se isso muda quando troca a gestão.</span></label><textarea class="caixa" id="cuida" name="cuida" rows="2"></textarea></div>
-          <div class="campo"><label for="acim">A ACIM tem alguma regra de marca que precisa ser seguida?</label><input class="caixa" id="acim" name="acim" type="text" /></div>
-        </section>
-
-        <section class="bloco" data-nome="Referências">
-          <h2>Referências, e <em>quem respondeu</em></h2>
-          <div class="campo"><label for="referencias">Um site, núcleo, associação ou evento que vocês admiram<span class="ajuda">Cole o link e diga o que gostou nele.</span></label><textarea class="caixa" id="referencias" name="referencias" rows="2"></textarea></div>
-          <div class="campo"><label for="evitar">E algo que vocês não querem de jeito nenhum</label><textarea class="caixa" id="evitar" name="evitar" rows="2"></textarea></div>
-          <div class="campo"><label for="nome">Seu nome e seu papel no núcleo</label><input class="caixa" id="nome" name="nome" type="text" autocomplete="name" placeholder="Ex.: Ana, coordenação" /></div>
-          <div class="campo"><label for="whatsapp">Seu WhatsApp, para eu marcar a conversa</label><input class="caixa" id="whatsapp" name="whatsapp" type="tel" autocomplete="tel" inputmode="tel" placeholder="(44) 9 0000-0000" /></div>
         </section>
 
       </form>
@@ -319,7 +257,7 @@ textarea.caixa{min-height:84px}
       <div class="feito" id="feito" role="status">
         <span class="ok" aria-hidden="true"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5 10 17.5 19 7" /></svg></span>
         <h2>Recebido.</h2>
-        <p>As respostas chegaram. Eu leio tudo e volto com o próximo passo. Se quiser, me avise também pelo WhatsApp.</p>
+        <p>As respostas chegaram. Eu leio tudo e volto com a nova versão da prévia. Se quiser, me avise também pelo WhatsApp.</p>
         <div class="botoes">
           <a class="pilula rosa" id="zap" href="https://wa.me/5544991246187" target="_blank" rel="noopener">Avisar no WhatsApp</a>
           <button class="pilula clara" id="rever" type="button">Rever as respostas</button>
@@ -333,9 +271,9 @@ textarea.caixa{min-height:84px}
 
 <script>
 (function () {
-  var LOJA = "neam-acim";
+  var LOJA = "neam-acim-alteracoes";
   var API = "/api/material";
-  var LOCAL = "onboarding-" + LOJA;
+  var LOCAL = "previa-" + LOJA;
   var form = document.getElementById("form");
   var blocos = Array.prototype.slice.call(form.querySelectorAll(".bloco"));
   var TOTAL = blocos.length;
@@ -447,10 +385,10 @@ textarea.caixa{min-height:84px}
       return;
     }
     seguir.disabled = true;
-    var quem = (document.getElementById("nome").value || "").trim();
+    var quem = "";
     enviado = { em: new Date().toISOString(), por: quem };
     salvar(true).then(function () {
-      var msg = "Oi Rafael, " + (quem ? "aqui é " + quem + ". " : "") + "Terminamos o onboarding do NEAM.";
+      var msg = "Oi Rafael, " + (quem ? "aqui é " + quem + ". " : "") + "Respondi as alterações da prévia do site do NEAM.";
       document.getElementById("zap").href = "https://wa.me/5544991246187?text=" + encodeURIComponent(msg);
       form.hidden = true; rodape.hidden = true;
       document.querySelector(".contador").hidden = true;
@@ -466,7 +404,7 @@ textarea.caixa{min-height:84px}
   document.getElementById("rever").addEventListener("click", function () {
     feito.classList.remove("ver");
     form.hidden = false; rodape.hidden = false;
-    document.querySelector(".contador").hidden = false;
+    
     mostrar(0, "tras");
     irAoCartao();
   });
