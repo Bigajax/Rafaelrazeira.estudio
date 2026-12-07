@@ -835,6 +835,12 @@
   .painel .card:not(:hover, :focus-within) .responder:not([data-destaque]) {
     pointer-events: none;
   }
+  /* escondido, o "Mover" não ocupa largura: senão empurra o "Responder" da
+     vez para cima do status */
+  .painel .card:not(:hover, :focus-within) .mover {
+    width: 0;
+    overflow: hidden;
+  }
   .painel .card[data-espera="true"] .cardRodape {
     padding-right: 88px;
   }
