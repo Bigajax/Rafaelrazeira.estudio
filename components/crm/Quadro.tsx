@@ -1009,17 +1009,19 @@ function Coluna({
           <span className={p.contagem}>{leads.length}</span>
         </div>
         <p>{ETAPAS_VISUAIS[estagio].descricao}</p>
-        <div className={p.colunaResumo}>
-          {comValor ? <b>{valorPipeline(soma)}</b> : <b />}
-          {pedindo > 0 ? (
-            <span>
-              <i />
-              {pedindo} {pedindo === 1 ? "espera" : "esperam"} você
-            </span>
-          ) : (
-            <span>{String(indice + 1).padStart(2, "0")} / 07</span>
-          )}
-        </div>
+        {/* Só o que é notícia (07/12/2026): a soma onde há valor combinado
+            e quem espera o Rafael. O "01 / 07" de posição saiu. */}
+        {comValor || pedindo > 0 ? (
+          <div className={p.colunaResumo} data-indice={indice}>
+            {comValor ? <b>{valorPipeline(soma)}</b> : <b />}
+            {pedindo > 0 ? (
+              <span>
+                <i />
+                {pedindo} {pedindo === 1 ? "espera" : "esperam"} você
+              </span>
+            ) : null}
+          </div>
+        ) : null}
       </header>
       <div
         ref={setNodeRef}

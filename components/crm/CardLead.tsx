@@ -195,6 +195,22 @@ function Fala({ lead, hoje }: { lead: LeadPainel; hoje: string }) {
       </p>
     );
   const texto = limparFala(lead.ultima_fala);
+  /* O formulário do site entra como "entrada", mas não é resposta a nada:
+     em verde, "Respondeu há 73 dias: Preencheu o formulário" dizia que era a
+     vez do Rafael num lead que nunca falou com ele. */
+  if (/^Preencheu o formulário/i.test(texto))
+    return (
+      <p className={p.fala} data-de="voce">
+        Chegou pelo formulário, {quando}
+      </p>
+    );
+  /* "Respondeu (marcado à mão)" não tem o que citar. */
+  if (/^Respondeu\b/i.test(texto))
+    return (
+      <p className={p.fala} data-de="lead">
+        <b>Respondeu {quando}</b>
+      </p>
+    );
   return (
     <p className={p.fala} data-de="lead" title={texto}>
       <b>Respondeu {quando}:</b> {texto ? `"${texto}"` : ""}

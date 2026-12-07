@@ -631,14 +631,15 @@
   display: flex;
   align-items: center;
   gap: 5px;
-  font-size: 9px;
-  color: #6b7072;
+  font-size: 10.5px;
+  font-weight: 600;
+  color: #1d6a45;
 }
 .painel .colunaResumo i {
-  width: 5px;
-  height: 5px;
+  width: 6px;
+  height: 6px;
   border-radius: 50%;
-  background: #d89940;
+  background: #1fa865;
 }
 .painel .colunaLista {
   display: flex;
@@ -802,7 +803,41 @@
 /* Só com mouse de verdade: os seis pontos, o "Mover" e o "Responder" que
    não é a vez aparecem ao passar o mouse ou com o foco do teclado. No toque
    eles ficam sempre à vista, porque não existe "passar o mouse". */
+/* O status usa a linha inteira e não quebra (07/12/2026): ele quebrava em
+   três linhas porque o "Mover" invisível continuava ocupando o lugar. */
+.painel .card .status {
+  flex: 1;
+  max-width: none;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
 @media (hover: hover) and (pointer: fine) {
+  /* Com mouse, as ações flutuam sobre o fim da linha do status em vez de
+     reservar espaço; o "Responder" da vez fica sempre à vista, e o status
+     dele deixa o lugar livre. */
+  .painel .cardRodape {
+    position: relative;
+  }
+  .painel .cardAcoes {
+    position: absolute;
+    right: 0;
+    top: 50%;
+    transform: translateY(-50%);
+    padding-left: 22px;
+  }
+  /* o fundo só aparece junto com as ações, para não apagar o fim do status */
+  .painel .card:is(:hover, :focus-within) .cardAcoes {
+    background: linear-gradient(90deg, transparent, #fff 20px);
+  }
+  .painel .card:not(:hover, :focus-within) .arrastador,
+  .painel .card:not(:hover, :focus-within) .mover,
+  .painel .card:not(:hover, :focus-within) .responder:not([data-destaque]) {
+    pointer-events: none;
+  }
+  .painel .card[data-espera="true"] .cardRodape {
+    padding-right: 88px;
+  }
   .painel .card .arrastador,
   .painel .card .mover,
   .painel .card .responder:not([data-destaque]) {
@@ -954,12 +989,15 @@
   font-weight: 500;
   color: #5d6f60;
 }
+/* Sem passo (07/12/2026): o amarelo em 327 cards da Lista virava ruído.
+   Fica um contorno pontilhado, discreto: é falta, não alarme. */
 .painel .proximaAcao[data-vazia="true"] {
-  background: #fcf9f1;
-  border-color: #f2ead8;
+  background: transparent;
+  border: 1px dashed #dedcd3;
 }
 .painel .proximaAcao[data-vazia="true"] p {
-  color: #85692f;
+  color: #8a8f90;
+  font-weight: 400;
 }
 .painel .cardRodape {
   display: flex;
