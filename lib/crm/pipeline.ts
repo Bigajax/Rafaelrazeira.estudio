@@ -1,7 +1,11 @@
+import { esperaPorMim } from "./atendimento";
 import { dinheiroCurto, urgencia } from "./regras";
 import { ehNoPipeline, type Estagio, type LeadPainel } from "./tipos";
 
-export type FocoPipeline = "todos" | "hoje" | "atrasados" | "sem_passo";
+/* "espera" (07/12/2026): quem falou por último e está esperando o Rafael, o
+   mesmo critério do "N esperam você" da coluna. É o filtro de quem
+   responder primeiro. */
+export type FocoPipeline = "todos" | "espera" | "hoje" | "atrasados" | "sem_passo";
 export const ETAPAS_VISUAIS: Record<
   Estagio,
   { descricao: string; vazio: string }
@@ -50,6 +54,7 @@ export const ETAPAS_VISUAIS: Record<
 export function noFoco(lead: LeadPainel, foco: FocoPipeline, hoje: string) {
   if (foco === "todos") return true;
   if (!ehNoPipeline(lead.estagio)) return false;
+  if (foco === "espera") return esperaPorMim(lead, hoje);
   return urgencia(lead, hoje) === (foco === "atrasados" ? "atrasado" : foco);
 }
 export function resumoPipeline(leads: LeadPainel[], hoje: string) {
@@ -65,6 +70,7 @@ export function resumoPipeline(leads: LeadPainel[], hoje: string) {
   ).length;
   return {
     ativos: ativos.length,
+    esperam: ativos.filter((l) => esperaPorMim(l, hoje)).length,
     aberto: ativos.reduce((s, l) => s + Number(l.ticket_estimado ?? 0), 0),
     propostas: naMesa.length,
     naMesa: naMesa.reduce((s, l) => s + Number(l.ticket_estimado ?? 0), 0),

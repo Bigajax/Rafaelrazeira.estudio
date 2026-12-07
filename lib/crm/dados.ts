@@ -588,12 +588,45 @@ type EsperaNoTrilho = Pick<
 /* ============================================================
    KANBAN
    ============================================================ */
+/* A última fala de cada lead (07/12/2026), de qualquer lado, para o card do
+   Funil. Só os toques dos últimos 120 dias: quem não falou nada nesse tempo
+   não precisa da linha, e a leitura do Funil fica leve. */
+type ToqueCurto = { lead_id: string; direcao: string; resumo: string | null; created_at: string };
+export function ultimaFalaPorLead(toques: ToqueCurto[]) {
+  const mapa = new Map<string, ToqueCurto>();
+  for (const t of toques) {
+    const antes = mapa.get(t.lead_id);
+    if (!antes || t.created_at > antes.created_at) mapa.set(t.lead_id, t);
+  }
+  return mapa;
+}
+
 export async function quadro() {
   const supabase = await clienteServidor();
+  const desde = `${somarDias(hojeSP(), -120)}T00:00:00-03:00`;
 
   /* O card enxuto, e paginado (30/11/2026): o `select("*")` de uma vez só
      parava nas 1.000 linhas do PostgREST, e o estúdio já tem 795. */
-  const data = (await lerCards(supabase)).sort((a, b) => a.posicao - b.posicao);
+  const [cards, toques] = await Promise.all([
+    lerCards(supabase),
+    lerTodos<ToqueCurto>(supabase, "crm_interacoes", "lead_id, direcao, resumo, created_at", {
+      coluna: "created_at",
+      inicio: desde,
+      fim: `${somarDias(hojeSP(), 1)}T00:00:00-03:00`,
+    }),
+  ]);
+  const ultimas = ultimaFalaPorLead(toques);
+  const data = cards
+    .map((l) => {
+      const u = ultimas.get(l.id);
+      return {
+        ...l,
+        ultima_fala: u?.resumo ?? null,
+        ultima_direcao: (u?.direcao as "entrada" | "saida" | undefined) ?? null,
+        ultima_em: u?.created_at ?? null,
+      };
+    })
+    .sort((a, b) => a.posicao - b.posicao);
 
   const leads = ordenarColuna(data);
 

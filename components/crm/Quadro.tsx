@@ -68,9 +68,11 @@ import {
   TIPOS_PROJETO,
   type Estagio,
   type LeadPainel,
+  type Template,
 } from "@/lib/crm/tipos";
 import { esperaPorMim } from "@/lib/crm/atendimento";
-import { CardLead, CardVoando } from "./CardLead";
+import { CardLead, CardVoando, ETAPAS_COM_VALOR } from "./CardLead";
+import { ModalMensagem } from "./ModalMensagem";
 import { ModalContrato } from "./ModalContrato";
 import { ModalNovoLead } from "./ModalNovoLead";
 import { ModalPassagem } from "./ModalPassagem";
@@ -132,8 +134,11 @@ export function Quadro({
   nichos,
   anuncios,
   hoje,
+  templates,
 }: {
   leads: LeadPainel[];
+  /* Para o "Responder" do card abrir a mensagem ali mesmo (07/12/2026). */
+  templates: Template[];
   nichos: string[];
   /* Os anúncios que já trouxeram lead, para o filtro (18/09). Vazio
      enquanto a campanha não trouxe ninguém, e aí o filtro nem aparece. */
@@ -172,6 +177,8 @@ export function Quadro({
   const [fechando, setFechando] = useState<LeadPainel | null>(null);
   const [erro, setErro] = useState<string | null>(null);
   const [novo, setNovo] = useState(false);
+  /* O lead que está sendo respondido pelo card, sem ir para a ficha. */
+  const [respondendo, setRespondendo] = useState<LeadPainel | null>(null);
   const quadroRef = useRef<HTMLDivElement>(null);
   const saidaRef = useRef<HTMLElement>(null);
   useEffect(() => {
@@ -534,19 +541,31 @@ export function Quadro({
           className={p.indicadores}
           aria-label="Resumo das oportunidades nesta seleção"
         >
-          <div className={p.indicador} data-cor="verde">
+          {/* "Em aberto R$ 121 mil" somava R$ 999 por lead que nunca
+              respondeu (07/12/2026). No lugar, quem está esperando o Rafael,
+              e o número leva ao filtro. */}
+          <button
+            type="button"
+            className={p.indicador}
+            data-cor="verde"
+            aria-pressed={foco === "espera"}
+            onClick={() => setFoco(foco === "espera" ? "todos" : "espera")}
+          >
             <span className={p.iconeIndicador}>
-              <IconePipeline nome="dinheiro" />
+              <IconePipeline nome="pessoas" />
             </span>
             <div>
-              <span>Em aberto</span>
-              <strong>{valorPipeline(placar.aberto)}</strong>
+              <span>Esperam você</span>
+              <strong>
+                {placar.esperam}
+                <em> {placar.esperam === 1 ? "contato" : "contatos"}</em>
+              </strong>
               <small>
                 {placar.ativos}{" "}
                 {placar.ativos === 1 ? "oportunidade" : "oportunidades"} no funil
               </small>
             </div>
-          </div>
+          </button>
           <div className={p.indicador} data-cor="azul">
             <span className={p.iconeIndicador}>
               <IconePipeline nome="proposta" />
@@ -715,6 +734,7 @@ export function Quadro({
               {(
                 [
                   ["todos", "Todos", placar.ativos],
+                  ["espera", "Esperam você", placar.esperam],
                   ["hoje", "Para hoje", placar.hoje],
                   ["atrasados", "Atrasados", placar.atrasados],
                   ["sem_passo", "Sem próxima data", placar.semPasso],
@@ -801,6 +821,7 @@ export function Quadro({
               pede={pedeNaColuna(estagio)}
               visivelNoCelular={colunaMovel === estagio}
               aoTrocarEstagio={trocarEstagio}
+              aoResponder={setRespondendo}
               desabilitado={salvando}
               arrastando={Boolean(arrastando)}
               filtrando={filtrando}
@@ -819,7 +840,7 @@ export function Quadro({
           {salvando ? (
             <span role="status">Salvando mudança…</span>
           ) : (
-            <span>Valores estimados, antes do fechamento.</span>
+            <span>Valores só da Proposta em diante.</span>
           )}
         </div>
         <DragOverlay>
@@ -866,6 +887,7 @@ export function Quadro({
                       hoje={hoje}
                       assentando={assentando === lead.id}
                       aoTrocarEstagio={trocarEstagio}
+                      aoResponder={setRespondendo}
                       desabilitado={salvando}
                     />
                   ))}
@@ -896,6 +918,13 @@ export function Quadro({
         />
       )}
       {novo && <ModalNovoLead aoFechar={() => setNovo(false)} />}
+      {respondendo && (
+        <ModalMensagem
+          lead={respondendo}
+          templates={templates}
+          aoFechar={() => setRespondendo(null)}
+        />
+      )}
     </div>
   );
 }
@@ -933,6 +962,7 @@ function Coluna({
   pede,
   visivelNoCelular,
   aoTrocarEstagio,
+  aoResponder,
   desabilitado,
   arrastando,
   filtrando,
@@ -946,6 +976,7 @@ function Coluna({
   pede: string;
   visivelNoCelular: boolean;
   aoTrocarEstagio: (lead: LeadPainel, estagio: Estagio) => void;
+  aoResponder: (lead: LeadPainel) => void;
   desabilitado: boolean;
   arrastando: boolean;
   filtrando: boolean;
@@ -956,7 +987,9 @@ function Coluna({
     data: { estagio },
     disabled: desabilitado,
   });
-  const soma = leads.reduce((s, l) => s + Number(l.ticket_estimado ?? 0), 0);
+  /* Soma em reais só onde há número combinado (07/12/2026). */
+  const comValor = ETAPAS_COM_VALOR.includes(estagio);
+  const soma = comValor ? leads.reduce((s, l) => s + Number(l.ticket_estimado ?? 0), 0) : 0;
   /* Só quem espera o Rafael falar (10/11): pela data vencida, as sete
      colunas diziam que TODOS os 574 cards pediam atenção, e aviso em tudo
      não avisa de nada. É a mesma régua do número do Hoje no menu. */
@@ -977,7 +1010,7 @@ function Coluna({
         </div>
         <p>{ETAPAS_VISUAIS[estagio].descricao}</p>
         <div className={p.colunaResumo}>
-          <b>{valorPipeline(soma)}</b>
+          {comValor ? <b>{valorPipeline(soma)}</b> : <b />}
           {pedindo > 0 ? (
             <span>
               <i />
@@ -1004,6 +1037,7 @@ function Coluna({
               hoje={hoje}
               assentando={assentando === lead.id}
               aoTrocarEstagio={aoTrocarEstagio}
+              aoResponder={aoResponder}
               desabilitado={desabilitado}
             />
           ))}

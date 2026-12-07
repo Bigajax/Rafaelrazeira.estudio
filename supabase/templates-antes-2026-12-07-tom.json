@@ -1,0 +1,22 @@
+[
+  {
+    "id": "38178a37-c5f6-4644-927c-4540f39602f4",
+    "titulo": "Depois do preço: volta 1, a hospedagem",
+    "conteudo": "Oi, {nome}! Uma coisa que eu não te contei: a hospedagem da vitrine fica por minha conta.\n\nNa Nuvemshop, o plano pago mais barato é R$ 79 por mês, R$ 948 no ano. Aqui é uma vez só, sem mensalidade.\n\n{link}\n\nDeixo a de vocês no ar?"
+  },
+  {
+    "id": "9103be20-6526-4b2c-a42a-c480bbe71be4",
+    "titulo": "Depois do preço: volta 2, o painel",
+    "conteudo": "{nome}, olha como funciona o painel que vem com a vitrine:\n\nChegou modelo novo, você tira a foto, põe o preço e ele já está no site. Sem depender de mim.\n\nFica fácil pra vocês?"
+  },
+  {
+    "id": "73cf5746-f68d-4f45-92ea-630d17218268",
+    "titulo": "Depois do preço: volta 3, uma loja no ar",
+    "conteudo": "Oi, {nome}! Essa é a da Japa Modas, de Ribeirão Preto, que eu entreguei e já está no ar:\n\nhttps://www.japamodasurf.com.br\n\nA de vocês fica do mesmo jeito. Se não for a hora, me fala sem cerimônia que eu tiro do ar. Se for, os pedidos caem neste número?"
+  },
+  {
+    "id": "eb48e317-4576-43ee-a255-d13afd1a0a13",
+    "titulo": "Disse que ia fazer e sumiu: um dado, sem Pix",
+    "conteudo": "Oi, {nome}! Tô deixando a vitrine da {instagram} pronta pra ligar no número de vocês.\n\nOs pedidos caem neste WhatsApp mesmo?"
+  }
+]

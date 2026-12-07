@@ -538,6 +538,12 @@ export type LeadPainel = Lead & {
      quer_no_ar. A fila lê nele a recusa ("Não tenho interesse, obrigado"),
      para não pôr quem disse não como quem espera resposta. */
   ultima_entrada?: string | null;
+  /* A ÚLTIMA FALA, de qualquer lado (07/12/2026): o card do Funil mostra
+     "Respondeu: ..." ou "Você falou por último", para não precisar abrir a
+     ficha. Montada em memória pelo `quadro()` com `ultimaFalaPorLead`. */
+  ultima_fala?: string | null;
+  ultima_direcao?: "entrada" | "saida" | null;
+  ultima_em?: string | null;
   /* ---------- A COBRANÇA QUE VIAJA COM O LEAD (20/08) ----------
      A parcela vencida deste cliente, quando existe. Ela NÃO vem da view
      `crm_leads_painel` (view congela a lista de colunas no create, e a nota

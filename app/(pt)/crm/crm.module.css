@@ -4732,6 +4732,60 @@
   color: var(--ink-fraco);
   padding: 2px 2px 0;
 }
+.app .msgModal p.msgGrupoRot {
+  margin: 14px 0 6px;
+}
+/* ---------- A CONVERSA NO MODAL (07/12/2026) ----------
+   As últimas falas, como uma conversa se lê, acima do texto que vai sair. */
+.msgConversa {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  max-height: 210px;
+  overflow-y: auto;
+  margin: 0 0 12px;
+  padding: 10px;
+  border-radius: 12px;
+  background: var(--paper-2, #eef2ef);
+}
+.app .msgConversa p {
+  margin: 0;
+  max-width: 88%;
+  padding: 6px 9px;
+  border-radius: 10px;
+  font: 400 12.5px/1.45 var(--body);
+  color: var(--ink);
+  background: #fff;
+  overflow-wrap: anywhere;
+}
+.app .msgConversa p[data-de="voce"] {
+  align-self: flex-end;
+  background: #dff3e7;
+}
+.app .msgConversa p b {
+  font-weight: 700;
+  margin-right: 6px;
+}
+.app .msgConversa p span {
+  color: var(--ink-fraco);
+  font-size: 11px;
+  margin-right: 6px;
+}
+.app .msgEscrever {
+  width: 100%;
+  padding: 11px 14px;
+  border: 1.5px dashed var(--painel-borda-ativa, #b4dcc7);
+  border-radius: 12px;
+  background: var(--painel-acento-suave, #e2f3ea);
+  color: var(--painel-acento, #0a8450);
+  font: 700 13px var(--body);
+  cursor: pointer;
+  text-align: left;
+}
+.app .msgEscrever:disabled {
+  cursor: progress;
+  opacity: 0.8;
+}
 /* cada opção é uma linha; a escolhida se abre com o texto dentro (06/11/2026) */
 .msgOpcao {
   border: 1.5px solid var(--line);
@@ -9451,6 +9505,20 @@
   color: #c5d2cb;
 }
 :global(html[data-crm-tema="escuro"]) .app .barraEstado b { color: #f2f8f5; }
+/* A Meta parada (07/12/2026): rosa, a cor de "atrasado" no CRM, no mesmo
+   lugar de sempre. No escuro também, por isso vem depois do tema. */
+.app .barraEstado[data-alerta="true"],
+:global(html[data-crm-tema="escuro"]) .app .barraEstado[data-alerta="true"] {
+  border-color: #f3b6cb;
+  background: rgba(253, 236, 242, .94);
+  color: #b81250;
+}
+.app .barraEstado[data-alerta="true"] > span:first-child,
+.app .barraEstado[data-alerta="true"] > span:first-child b,
+:global(html[data-crm-tema="escuro"]) .app .barraEstado[data-alerta="true"] > span:first-child b {
+  color: #b81250;
+  font-weight: 700;
+}
 :global(html[data-crm-tema="escuro"]) .app .barraEstado small { color: #92a59c; }
 :global(html[data-crm-tema="escuro"]) .app .botaoTema {
   border-color: rgba(255, 255, 255, .18);

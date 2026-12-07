@@ -147,6 +147,18 @@ export function dataCurta(iso: string | null): string {
   return `${d}/${m}/${a.slice(2)}`;
 }
 
+/* "hoje às 16:47", "ontem", "há 5 dias": para a linha da conversa no card
+   (07/12/2026). Pelo dia de Maringá e não pelo relógio, para o servidor e o
+   navegador escreverem a mesma coisa. */
+export function quandoFoi(timestamp: string | null | undefined, hoje = hojeSP()): string {
+  if (!timestamp) return "";
+  const dias = diasDesde(timestamp, hoje);
+  if (dias <= 0)
+    return `hoje às ${new Intl.DateTimeFormat("pt-BR", { timeZone: FUSO, hour: "2-digit", minute: "2-digit" }).format(new Date(timestamp))}`;
+  if (dias === 1) return "ontem";
+  return `há ${dias} dias`;
+}
+
 export function horaCurta(timestamp: string): string {
   return new Intl.DateTimeFormat("pt-BR", {
     timeZone: FUSO,
@@ -263,6 +275,38 @@ export const amostraNoLote = (
    cadastro, para o card anotado sem toque nenhum. */
 export const momentoDoContato = (lead: Pick<Lead, "ultimo_toque_em" | "created_at">): string =>
   lead.ultimo_toque_em ?? lead.created_at;
+
+/* ---------- A FALA LIMPA (07/12/2026) ----------
+   O resumo de um toque carrega o jeito como ele foi registrado: a varredura
+   grava `WhatsApp (varredura de 07/12): "texto"`, o modal grava
+   `Título do template · "texto"`. O card mostra só o que foi dito. Quando o
+   resumo é só um título ("Preencheu o formulário"), ele mesmo é a fala. */
+export function limparFala(resumo: string | null | undefined): string {
+  if (!resumo) return "";
+  let t = resumo.trim();
+  const citado = t.match(/"([\s\S]+)"\s*$/);
+  if (citado) t = citado[1];
+  t = t.replace(/^WhatsApp \([^)]*\):\s*/, "").replace(/^\[áudio\]\s*/, "(áudio) ");
+  return t.replace(/\s+/g, " ").trim();
+}
+
+/* ---------- A GELADEIRA AUTOMÁTICA (07/12/2026) ----------
+   Decisão do Rafael: 494 de 763 cards estavam "atrasados", e aviso em tudo
+   não avisa de nada. Quem recebeu a minha última mensagem e não teve toque
+   nenhum em 30 dias vai para a Geladeira, com retorno em 60 dias (ele volta
+   ao Hoje nessa data, não some). Conversa, Proposta e Negociação ficam de
+   fora: ali a pessoa já falou, e a decisão é minha. */
+export const DIAS_PARA_GELADEIRA = 30;
+export const ETAPAS_QUE_ESFRIAM: readonly Estagio[] = ["lista", "contatado", "follow_up", "previa"];
+export function vaiParaGeladeira(
+  lead: Pick<Lead, "estagio" | "proxima_acao_em" | "ultimo_toque_em" | "created_at"> & { saidas_seguidas: number },
+  hoje = hojeSP(),
+): boolean {
+  if (!ETAPAS_QUE_ESFRIAM.includes(lead.estagio)) return false;
+  if ((lead.saidas_seguidas ?? 0) < 1) return false;
+  if (lead.proxima_acao_em && lead.proxima_acao_em >= hoje) return false;
+  return diasDesde(lead.ultimo_toque_em ?? lead.created_at, hoje) > DIAS_PARA_GELADEIRA;
+}
 
 export function urgencia(lead: Pick<Lead, "estagio" | "proxima_acao_em">, hoje = hojeSP()): Urgencia {
   if (!ehAtivo(lead.estagio)) return "agendado";

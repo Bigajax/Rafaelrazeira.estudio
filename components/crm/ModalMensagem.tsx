@@ -37,6 +37,7 @@
 import { useEffect, useState } from "react";
 import { registrarToque } from "@/app/(pt)/crm/acoes";
 import { lerHistoricoAtendimento } from "@/app/(pt)/crm/acoes-atendimento";
+import { escreverComAConversa } from "@/app/(pt)/crm/acoes-conversa";
 import { ehToqueDeBlack, ehToqueDePreco, ehVoltaDoPreco, IMAGEM_BLACK, type HistoricoAtendimento } from "@/lib/crm/atendimento";
 import { dadosDaOficina } from "@/app/(pt)/crm/acoes-producao";
 import {
@@ -46,6 +47,7 @@ import {
   ehLojaDeCelular,
   ehLojaDeCelularTitulo,
   hojeSP,
+  limparFala,
   somarDias,
   linkDirectInstagram,
   linkWhatsapp,
@@ -68,6 +70,13 @@ import s from "@/app/(pt)/crm/crm.module.css";
    passam pelo render de variáveis; só pela saudação, que é do relógio. */
 const ID_ABERTURA = "__abertura";
 const ID_PESQUISA = "__pesquisa";
+/* A resposta escrita pela IA lendo a conversa (07/12/2026). O título é o
+   que vai para o resumo do toque. */
+const ID_CONVERSA = "__conversa";
+const TITULO_CONVERSA = "Resposta escrita com a conversa";
+/* Quanto do texto enviado entra no resumo do toque (07/12/2026): o bastante
+   para a IA e a ficha lerem depois o que foi dito. */
+const TEXTO_NO_RESUMO = 600;
 
 /* O retorno de quem não tem data no futuro: o "Retorno 1" da escada. */
 const DIAS_DE_RETORNO = 3;
@@ -148,14 +157,43 @@ export function ModalMensagem({
     };
   }, [lead.id]);
 
+  /* ---------- ESCREVER COM A CONVERSA (07/12/2026) ----------
+     O Rafael: os templates "não validam o momento da história que a pessoa
+     estava falando comigo". Quando a pessoa falou por último, a IA já
+     começa a escrever ao abrir; nos outros casos, é um clique. */
+  const falouPorUltimo = lead.toques_entrada > 0 && lead.saidas_seguidas === 0;
+  const [conversa, setConversa] = useState<{ estado: "nada" | "escrevendo" | "pronta" | "erro"; texto: string; erro?: string }>({
+    estado: "nada",
+    texto: "",
+  });
+  const escreverComConversa = () => {
+    setConversa({ estado: "escrevendo", texto: "" });
+    void escreverComAConversa(lead.id)
+      .then((r) => {
+        if (!r.ok) return setConversa({ estado: "erro", texto: "", erro: r.erro });
+        setConversa({ estado: "pronta", texto: r.mensagem });
+        setEscolhido(ID_CONVERSA);
+        setEditado(null);
+      })
+      .catch(() => setConversa({ estado: "erro", texto: "", erro: "A IA não respondeu. Os modelos de mensagem continuam abaixo." }));
+  };
+  useEffect(() => {
+    if (falouPorUltimo) escreverComConversa();
+    // só ao abrir: escrever de novo é o botão
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [lead.id]);
+
   const textoDe = (id: string) => {
+    if (id === ID_CONVERSA) return aplicarSaudacao(conversa.texto);
     if (id === ID_ABERTURA && aAbertura) return aplicarSaudacao(aAbertura);
     if (id === ID_PESQUISA && daPesquisa) return aplicarSaudacao(daPesquisa);
     const t = templates.find((x) => x.id === id);
     return t ? renderTemplate(t.conteudo, { ...lead, oficina }) : "";
   };
   const tituloDe = (id: string) =>
-    id === ID_ABERTURA
+    id === ID_CONVERSA
+      ? TITULO_CONVERSA
+      : id === ID_ABERTURA
       ? "Abertura da pesquisa"
       : id === ID_PESQUISA
         ? aAbertura
@@ -292,12 +330,19 @@ export function ModalMensagem({
   }, [aoFechar]);
 
   /* Registra e fecha, sem esperar: o link já levou a pessoa para a conversa. */
+  /* O resumo leva o TEXTO que saiu, depois do título (07/12/2026). Até aqui
+     só o título ficava, e a linha do tempo não sabia o que tinha sido dito
+     (nem a IA, nem o Rafael lendo a ficha). O título continua na frente:
+     a fila reconhece o preço e as voltas pelo começo do resumo. */
   const registrar = (canal: Canal) => {
+    const titulo = tituloDe(escolhido) || `Mensagem no ${NOME_CANAL[canal]}`;
+    const enviado = texto.replace(/\s+/g, " ").trim();
+    const corte = enviado.length > TEXTO_NO_RESUMO ? `${enviado.slice(0, TEXTO_NO_RESUMO - 1)}…` : enviado;
     const registro = registrarToque(lead.id, {
       canal,
       direcao: "saida",
       proxima_acao_em: temFuturo ? undefined : retorno,
-      resumo: tituloDe(escolhido) || `Mensagem no ${NOME_CANAL[canal]}`,
+      resumo: corte ? `${titulo} · "${corte}"` : titulo,
     });
     aoEnviar?.(registro);
     aoFechar();
@@ -316,7 +361,12 @@ export function ModalMensagem({
       vivo = false;
     };
   }, [lead.id]);
-  const jaEnviada = historico.find((i) => i.direcao === "saida" && i.resumo === tituloDe(escolhido));
+  const jaEnviada =
+    escolhido === ID_CONVERSA
+      ? undefined
+      : historico.find(
+          (i) => i.direcao === "saida" && (i.resumo === tituloDe(escolhido) || i.resumo?.startsWith(`${tituloDe(escolhido)} · `)),
+        );
   const ultima = historico[0];
   const minutosDaUltima = ultima?.direcao === "saida" ? Math.floor((Date.now() - Date.parse(ultima.created_at)) / 60000) : null;
   const quandoFoi = (iso: string) => new Date(iso).toLocaleDateString("pt-BR", { timeZone: "America/Sao_Paulo", day: "2-digit", month: "2-digit" });
@@ -353,12 +403,51 @@ export function ModalMensagem({
           </p>
         )}
 
+        {/* A CONVERSA, à vista antes de escrever (07/12/2026): sem abrir a
+            ficha para lembrar o que a pessoa disse. */}
+        {historico.length > 0 ? (
+          <div className={s.msgConversa} aria-label="A conversa até agora">
+            {[...historico]
+              .slice(0, 6)
+              .reverse()
+              .map((i) => (
+                <p key={i.id} data-de={i.direcao === "entrada" ? "lead" : "voce"}>
+                  <b>{i.direcao === "entrada" ? "Cliente" : "Você"}</b>
+                  <span>{quandoFoi(i.created_at)}</span>
+                  {limparFala(i.resumo) || "(sem texto)"}
+                </p>
+              ))}
+          </div>
+        ) : null}
+
+        <div className={s.msgLista}>
+          {conversa.estado === "pronta" ? (
+            opcao(ID_CONVERSA, TITULO_CONVERSA, true)
+          ) : (
+            <button
+              type="button"
+              className={s.msgEscrever}
+              onClick={escreverComConversa}
+              disabled={conversa.estado === "escrevendo"}
+            >
+              {conversa.estado === "escrevendo" ? "Lendo a conversa e escrevendo…" : "Escrever com a conversa"}
+            </button>
+          )}
+          {conversa.estado === "erro" ? <p className={s.erro}>{conversa.erro}</p> : null}
+          {conversa.estado === "pronta" ? (
+            <button type="button" className={s.msgVerTodas} onClick={escreverComConversa}>
+              Escrever outra
+            </button>
+          ) : null}
+        </div>
+
         {semNada ? (
           <p>Você ainda não tem template nenhum. Crie o primeiro em Templates e ele aparece aqui.</p>
         ) : (
           <>
+            <p className={s.msgGrupoRot}>Ou usar um modelo</p>
             <div className={s.msgLista}>
-              {partida ? opcao(partida.id, tituloDe(partida.id), true) : null}
+              {partida ? opcao(partida.id, tituloDe(partida.id), conversa.estado !== "pronta") : null}
               {doMomento.map((i) => opcao(i.id, i.titulo))}
               {verTodas
                 ? grupos.map((g) => (

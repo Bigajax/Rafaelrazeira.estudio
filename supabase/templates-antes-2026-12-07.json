@@ -1,0 +1,12 @@
+[
+  {
+    "id": "38178a37-c5f6-4644-927c-4540f39602f4",
+    "titulo": "Depois do preço: volta 1, a hospedagem",
+    "conteudo": "Oi, {nome}! Uma coisa que eu não te contei: a hospedagem da vitrine fica por minha conta.\n\nNa Nuvemshop, o plano pago mais barato é R$ 69 por mês, R$ 828 no ano. Aqui é uma vez só, sem mensalidade.\n\n{link}\n\nDeixo a de vocês no ar?"
+  },
+  {
+    "id": "9c7f4b03-4964-41a2-a4d6-704b89c6839c",
+    "titulo": "É mensal? (só se a pessoa perguntar)",
+    "conteudo": "Não é mensal: paga uma vez e acabou. A hospedagem fica por minha conta.\n\nPra comparar: na Nuvemshop, o plano pago mais barato é R$ 69 por mês. Em um ano são R$ 828.\n\nO único custo à parte é o domínio, o endereço .com.br: R$ 40 por ano no registro.br, no seu nome."
+  }
+]

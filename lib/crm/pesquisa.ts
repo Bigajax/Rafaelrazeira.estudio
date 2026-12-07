@@ -42,6 +42,8 @@
 
 import { projetos } from "@/data/portfolio";
 import type { Dossie, Interacao, Lead, Template } from "@/lib/crm/tipos";
+import { limparFala } from "@/lib/crm/regras";
+import { TOM_DA_CASA } from "@/lib/crm/tom";
 
 /* O que a pesquisa devolve: o dossiê sem o envelope de status, que é a
    rota quem escreve (ela sabe se está começando, terminou ou falhou). */
@@ -990,5 +992,73 @@ Responda SOMENTE com um JSON neste formato, sem texto antes nem depois:
      na hora de colar, não na hora de sugerir. */
   const mensagem = semSaudacaoFixa(cru);
 
+  return { mensagem, custo_usd };
+}
+
+/* ============================================================
+   ESCREVER COM A CONVERSA (07/12/2026)
+
+   O "Responder" do card do Funil e o botão do modal de mensagem. Diferente
+   do `sugerirResposta`, não pede nada colado: a conversa já está no banco
+   (as varreduras do WhatsApp gravam o texto de verdade, e desde 07/12 o
+   modal grava o texto que saiu). Lê os últimos toques em ordem, do mais
+   antigo ao mais novo, e escreve a próxima mensagem no tom da casa.
+   ============================================================ */
+export async function escreverComConversa(
+  lead: Lead,
+  interacoes: Pick<Interacao, "direcao" | "canal" | "resumo" | "created_at">[],
+): Promise<{ mensagem: string; custo_usd?: number }> {
+  const ultimas = [...interacoes].sort((a, b) => a.created_at.localeCompare(b.created_at)).slice(-14);
+  if (!ultimas.length) throw new Error("Este lead ainda não tem conversa registrada para a IA ler.");
+  const quemFalouPorUltimo = ultimas[ultimas.length - 1].direcao === "entrada" ? "a pessoa" : "o Rafael";
+
+  const conversa = ultimas
+    .map((i) => {
+      const quando = new Intl.DateTimeFormat("pt-BR", {
+        timeZone: "America/Sao_Paulo",
+        day: "2-digit",
+        month: "2-digit",
+        hour: "2-digit",
+        minute: "2-digit",
+      }).format(new Date(i.created_at));
+      return `[${quando}] ${i.direcao === "saida" ? "Rafael" : "Cliente"}: ${limparFala(i.resumo) || "(sem texto)"}`;
+    })
+    .join("\n");
+
+  const d = lead.dossie?.status === "ok" ? lead.dossie : null;
+  const dados = [
+    `Loja: ${lead.empresa || lead.nome}${lead.instagram ? ` (${lead.instagram})` : ""}`,
+    lead.nicho ? `Ramo: ${lead.nicho}` : null,
+    lead.cidade ? `Cidade: ${lead.cidade}` : null,
+    `Etapa no funil: ${lead.estagio}`,
+    d?.resumo ? `O que o negócio é: ${d.resumo}` : null,
+  ]
+    .filter(Boolean)
+    .join("\n");
+
+  const pedido = `${TOM_DA_CASA}
+
+O LEAD
+${dados}
+
+A CONVERSA ATÉ AGORA (do mais antigo ao mais novo). Algumas linhas são só o registro de um passo ("Preencheu o formulário", o título de um modelo de mensagem) e não a fala literal; as que estão entre aspas ou parecem fala, são o que foi dito. "(áudio)" é a transcrição de um áudio:
+${conversa}
+
+Quem falou por último foi ${quemFalouPorUltimo}.
+${quemFalouPorUltimo === "a pessoa" ? "Escreva a resposta do Rafael ao que a pessoa disse." : "A pessoa não respondeu à última mensagem do Rafael. Escreva uma retomada leve, que traga algo novo ou útil e não repita o que já foi dito, sem cobrar resposta."}
+
+Responda SOMENTE com um JSON neste formato, sem texto antes nem depois:
+{"mensagem": "a mensagem pronta para mandar"}`;
+
+  const { texto, custo_usd } = await chamarModelo({ pedido, comBusca: false, max_tokens: 6000, esforco: "medium" });
+  const inicio = texto.indexOf("{");
+  const fim = texto.lastIndexOf("}");
+  if (inicio === -1 || fim <= inicio) throw new Error("A IA respondeu fora do formato. Tente de novo.");
+  const bruto = JSON.parse(texto.slice(inicio, fim + 1)) as { mensagem?: unknown };
+  const cru = typeof bruto.mensagem === "string" ? bruto.mensagem.trim() : "";
+  if (!cru) throw new Error("A IA devolveu a mensagem vazia. Tente de novo.");
+  /* Travessão que escapar vira vírgula (regra da casa), e a saudação vira
+     variável para o relógio resolver na hora do envio. */
+  const mensagem = semSaudacaoFixa(cru.replace(/\s*—\s*/g, ", "));
   return { mensagem, custo_usd };
 }

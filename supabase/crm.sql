@@ -1984,3 +1984,20 @@ grant select, insert, update, delete on public.crm_compromissos to authenticated
 
 -- A conferência: tem que sair UMA linha, com rowsecurity = true.
 select tablename, rowsecurity from pg_tables where schemaname = 'public' and tablename = 'crm_compromissos';
+
+-- ============================================================
+-- 07/12/2026: O TOM DAS VOLTAS (só o `conteudo`, rodado por script)
+-- Quatro templates terminavam em pergunta de fechamento ("os pedidos caem
+-- neste número?", "Deixo a de vocês no ar?", "tiro do ar"). O Rafael: "tá
+-- muito direto, as pessoas não gostam de fechar assim". Reescritos no tom
+-- das 13 voltas aprovadas em 07/12: saudação, sem pedir decisão, porta
+-- aberta. A conta da Nuvemshop saiu da volta 1 (fica no "É mensal?").
+--   "Depois do preço: volta 1, a hospedagem"
+--   "Depois do preço: volta 2, o painel"
+--   "Depois do preço: volta 3, uma loja no ar"
+--   "Disse que ia fazer e sumiu: um dado, sem Pix"
+-- Script: scripts/tom-das-voltas-2026-12-07.mjs (tem --voltar). O texto de
+-- antes: supabase/templates-antes-2026-12-07-tom.json.
+-- No mesmo dia: o preço da Nuvemshop no "É mensal?" e na volta 1 passou de
+-- R$ 69/R$ 828 para R$ 79/R$ 948 (o antes em supabase/templates-antes-2026-12-07.json).
+-- ============================================================

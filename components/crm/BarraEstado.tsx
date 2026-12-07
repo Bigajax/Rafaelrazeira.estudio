@@ -81,12 +81,17 @@ export async function BarraEstado() {
   }
   const leadsHoje = doDia?.length ?? 0;
   const ultimoLead = ultimo?.[0]?.created_at ?? null;
+  /* O ALERTA (07/12/2026): o anúncio parou de gastar em 04/12 e ficou três
+     dias assim, com a barra em cinza miúdo. Com a Meta lida e zero gasto
+     depois das 10h (de manhã cedo o zero é normal), a pílula fica rosa, a
+     cor de "atrasado" no CRM. Mesmo lugar, para não tapar o quadro. */
+  const parada = Boolean(meta && meta.gasto === 0 && Number(horaSP(new Date().toISOString()).slice(0, 2)) >= 10);
 
   return (
-    <footer className={s.barraEstado} aria-label="Como está o dia do estúdio">
+    <footer className={s.barraEstado} data-alerta={parada || undefined} aria-label="Como está o dia do estúdio">
       <span data-vivo={meta ? (meta.gasto > 0 ? "sim" : "parado") : "sem"}>
         <i aria-hidden />
-        Meta hoje
+        {parada ? "Meta parada hoje" : "Meta hoje"}
         {meta ? (
           <>
             <b>{reais(meta.gasto)}</b>
