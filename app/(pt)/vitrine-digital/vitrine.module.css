@@ -5217,3 +5217,111 @@ html:has(.site) { scroll-behavior: smooth }
 :has(.heroNoite) .header .brandLogoClara { display: block }
 :has(.heroNoite) .header .brandLogoEscura { display: none }
 @media (max-width: 480px) { .header .brandLogo { height: 26px } }
+
+/* ---------- AS QUATRO CORREÇÕES DA REVISÃO DO CODEX (09/12/2026) ---------- */
+/* os números do rodapé do formulário preto: o verde escuro dava perto de 2,9:1 sobre #0f0f11 */
+.site.estruturaCentro.estruturaCentro .hero.heroNoite .modalForm .tagStub b { color: #2fc983 }
+/* o filtro com poucas lojas no celular: o cartão de 440px era maior que a tela de 390 e o
+   nome e o "Abrir" caíam na borda esfumada. Com filtro, o cartão cabe na tela, a fila
+   começa da esquerda e a máscara sai. A fila andando ("Todas") não muda. */
+@media (max-width: 720px) {
+  .site.estruturaCentro.estruturaCentro .fonesJanela:not(.fonesRolando) { -webkit-mask-image: none; mask-image: none }
+  .site.estruturaCentro.estruturaCentro .fonesJanela:not(.fonesRolando) .fones { justify-content: flex-start; padding-inline: var(--pad); gap: 12px; scroll-padding-inline: var(--pad) }
+  .site.estruturaCentro.estruturaCentro .fonesJanela:not(.fonesRolando) .fone { width: calc(100vw - 2 * var(--pad)) }
+  .site.estruturaCentro.estruturaCentro .fonesJanela:not(.fonesRolando) .fone a:first-child { height: auto; aspect-ratio: 350 / 245 }
+  .site.estruturaCentro.estruturaCentro .fonesJanela:not(.fonesRolando) .fone .foneTela { top: 20px; left: 20px; width: calc(100% - 20px); height: auto; aspect-ratio: 8 / 5 }
+}
+
+/* ============================================================
+   A LEITURA DE DESIGN DO CODEX, APROVADA PELO RAFAEL (09/12/2026)
+   Três mudanças no miolo da página em português:
+   1. o verde nos títulos fica só no hero e no preço; lojas, passos e estúdio têm o título
+      numa cor só e alinhado à esquerda (eram seis títulos seguidos com a mesma fórmula);
+   2. o estúdio ganha composição própria, sem botão rosa;
+   3. o vazio entre as lojas e o depoimento (duas seções brancas seguidas somavam 180px)
+      encolhe. Trocar o respiro de TODAS as seções para 72px foi medido e descartado: tirava
+      1,6% da altura da página.
+   ============================================================ */
+/* ---------- 1a. as lojas: o título à esquerda, os filtros na mesma linha ---------- */
+.site.tipoTitulo.tipoTitulo.estruturaCentro .mb.lojasLegenda h2,
+.site.tipoTitulo.tipoTitulo.estruturaCentro .mb.passosNoite h2,
+.site.tipoTitulo.tipoTitulo.estruturaCentro .mb.quemEstudio h2 {
+  margin: 0; max-width: none; text-align: left; font-size: clamp(32px, 3.6vw, 48px); line-height: 1.05; letter-spacing: -.04em;
+}
+.site.tipoTitulo.tipoTitulo.estruturaCentro .mb.lojasLegenda h2 em,
+.site.tipoTitulo.tipoTitulo.estruturaCentro .mb.quemEstudio h2 em { display: block; color: inherit }
+.site.tipoTitulo.tipoTitulo.estruturaCentro .mb.passosNoite h2 em { display: inline; color: inherit }
+.site.estruturaCentro.estruturaCentro .mb.lojasLegenda { text-align: left }
+.site.estruturaCentro.estruturaCentro .mb.lojasLegenda .mbLead { margin: 14px 0 0; max-width: 430px; text-align: left }
+@media (min-width: 861px) {
+  .site.estruturaCentro.estruturaCentro .mb.lojasLegenda { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 40px; align-items: end }
+  .site.estruturaCentro.estruturaCentro .mb.lojasLegenda > h2 { grid-column: 1; grid-row: 1 }
+  .site.estruturaCentro.estruturaCentro .mb.lojasLegenda > .mbLead { grid-column: 1; grid-row: 2 }
+  .site.estruturaCentro.estruturaCentro .mb.lojasLegenda > .abas { grid-column: 2; grid-row: 1 / 3; margin: 0 }
+  .site.estruturaCentro.estruturaCentro .mb.lojasLegenda > .fonesJanela { grid-column: 1 / -1 }
+  .site.estruturaCentro.estruturaCentro .mb.lojasLegenda > h2,
+  .site.estruturaCentro.estruturaCentro .mb.lojasLegenda > .mbLead,
+  .site.estruturaCentro.estruturaCentro .mb.lojasLegenda > .abas { margin-inline: max(0px, calc((100% - 1152px) / 2)) }
+  .site.estruturaCentro.estruturaCentro .mb.lojasLegenda > .abas { margin-left: 0 }
+}
+@media (max-width: 860px) {
+  .site.estruturaCentro.estruturaCentro .mb.lojasLegenda > .abas { margin-top: 22px }
+}
+/* ---------- 1b. os passos: o título à esquerda e o R$0 por mês na mesma linha ---------- */
+.site.estruturaCentro.estruturaCentro .mb.passosNoite { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 40px; align-items: end }
+.site.estruturaCentro.estruturaCentro .mb.passosNoite > h2 { grid-column: 1; grid-row: 1 }
+.site.estruturaCentro.estruturaCentro .mb.passosNoite > .passosZero { grid-column: 2; grid-row: 1; margin: 0 0 6px; max-width: none; text-align: right }
+.site.estruturaCentro.estruturaCentro .mb.passosNoite > .passosCartoes { grid-column: 1 / -1; grid-row: 2; width: 100% }
+.site.estruturaCentro.estruturaCentro .mb.passosNoite > h2,
+.site.estruturaCentro.estruturaCentro .mb.passosNoite > .passosZero { margin-inline: max(0px, calc((100% - 1152px) / 2)) }
+.site.estruturaCentro.estruturaCentro .mb.passosNoite > h2 { margin-right: 0 }
+.site.estruturaCentro.estruturaCentro .mb.passosNoite > .passosZero { margin-left: 0 }
+@media (max-width: 900px) {
+  .site.estruturaCentro.estruturaCentro .mb.passosNoite { grid-template-columns: minmax(0, 1fr) }
+  .site.estruturaCentro.estruturaCentro .mb.passosNoite > .passosZero { grid-column: 1; grid-row: 3; margin: 22px 0 0; text-align: left }
+  .site.estruturaCentro.estruturaCentro .mb.passosNoite > h2,
+  .site.estruturaCentro.estruturaCentro .mb.passosNoite > .passosZero,
+  .site.estruturaCentro.estruturaCentro .mb.passosNoite > .passosCartoes { margin-inline: auto; width: 100%; max-width: 520px }
+  .site.estruturaCentro.estruturaCentro .mb.passosNoite > .passosCartoes { margin-top: 24px }
+}
+/* ---------- 2. o estúdio: texto de um lado, a assinatura do outro ---------- */
+.site.estruturaCentro.estruturaCentro .mb.quemEstudio { text-align: left }
+.site.estruturaCentro.estruturaCentro .quemEstudio .quemEstudioGrade {
+  margin: 0 auto; max-width: 1088px; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 360px); align-items: center;
+}
+.site.estruturaCentro.estruturaCentro .quemEstudio .quemEstudioGrade > div:first-child { padding-right: clamp(32px, 5.6vw, 72px) }
+.site.estruturaCentro.estruturaCentro .mb.quemEstudio .mbLead { margin: 18px 0 0; max-width: 500px; text-align: left }
+.site.estruturaCentro.estruturaCentro .quemEstudio .quemAssinatura {
+  display: grid; justify-items: start; gap: 16px; padding-left: clamp(32px, 5.6vw, 72px); border-left: 1px solid #e3e3df;
+}
+.site.estruturaCentro.estruturaCentro .quemEstudio .quemAssinatura img { display: block; width: 72px; height: 72px; border-radius: 50%; object-fit: cover; object-position: 50% 22% }
+.site.estruturaCentro.estruturaCentro .quemEstudio .quemAssinatura p { margin: 0; display: grid; gap: 3px }
+.site.estruturaCentro.estruturaCentro .quemEstudio .quemAssinatura b { font: 600 18px/1.2 var(--body); color: var(--ink) }
+.site.estruturaCentro.estruturaCentro .quemEstudio .quemAssinatura small { font: 400 15px/1.3 var(--body); color: #5b6063 }
+.site.estruturaCentro.estruturaCentro .quemEstudio .quemAssinatura a { font: 500 15px/1.3 var(--body); color: var(--ink); text-decoration: underline; text-underline-offset: 4px }
+.site.estruturaCentro.estruturaCentro .quemEstudio .quemAssinatura a:focus-visible { outline: 2px solid var(--rosa); outline-offset: 3px; border-radius: 4px }
+@media (max-width: 720px) {
+  .site.estruturaCentro.estruturaCentro .quemEstudio .quemEstudioGrade { grid-template-columns: minmax(0, 1fr); row-gap: 24px }
+  .site.estruturaCentro.estruturaCentro .quemEstudio .quemEstudioGrade > div:first-child { padding-right: 0 }
+  .site.estruturaCentro.estruturaCentro .quemEstudio .quemAssinatura { padding: 24px 0 0; border-left: 0; border-top: 1px solid #e3e3df; grid-template-columns: auto 1fr; align-items: center; column-gap: 14px; row-gap: 12px }
+  .site.estruturaCentro.estruturaCentro .quemEstudio .quemAssinatura a { grid-column: 1 / -1 }
+}
+/* ---------- 3. o vazio entre as lojas e o depoimento ---------- */
+.site.estruturaCentro.estruturaCentro .mb.depoClaro { padding-top: clamp(24px, 3vw, 36px) }
+/* o alinhamento dos títulos à esquerda com a coluna de 1152px dos cartões: a margem em
+   porcentagem contava a largura da célula da grade, não a da seção, e o título ficava 43px
+   à esquerda dos cartões. --recuo é a folga da coluna dentro da seção. */
+.site.estruturaCentro.estruturaCentro .mb:is(.lojasLegenda, .passosNoite) { --recuo: max(0px, calc((100vw - 2 * var(--pad) - 1152px) / 2)) }
+@media (min-width: 861px) {
+  .site.estruturaCentro.estruturaCentro .mb.lojasLegenda > h2,
+  .site.estruturaCentro.estruturaCentro .mb.lojasLegenda > .mbLead { margin-left: var(--recuo); margin-right: 0 }
+  .site.estruturaCentro.estruturaCentro .mb.lojasLegenda > .abas { margin: 0 var(--recuo) 0 0 }
+}
+@media (min-width: 901px) {
+  .site.estruturaCentro.estruturaCentro .mb.passosNoite > h2 { margin-left: var(--recuo); margin-right: 0 }
+  .site.estruturaCentro.estruturaCentro .mb.passosNoite > .passosZero { margin: 0 var(--recuo) 6px 0 }
+}
+.site.estruturaCentro.estruturaCentro .quemEstudio .quemEstudioGrade { max-width: 1152px }
+/* a margem do título precisa do mesmo peso da regra que a zera (o .tipoTitulo dobrado) */
+@media (min-width: 861px) { .site.tipoTitulo.tipoTitulo.estruturaCentro .mb.lojasLegenda > h2 { margin-left: var(--recuo) } }
+@media (min-width: 901px) { .site.tipoTitulo.tipoTitulo.estruturaCentro .mb.passosNoite > h2 { margin-left: var(--recuo) } }

@@ -297,9 +297,17 @@ function useCtaDoTopo() {
   useEffect(() => {
     const alvo = document.querySelector('[data-cta="hero_abrir"]');
     if (!alvo) { setMostrar(true); return; }
-    const io = new IntersectionObserver(([x]) => setMostrar(!x.isIntersecting && x.boundingClientRect.top < 80), { rootMargin: "-80px 0px 0px 0px" });
+    /* 09/12/2026 (revisão do Codex): o botão do topo também some quando um
+       botão igual, de dentro de uma seção, está na tela (o quem faz, o preço,
+       o fechamento). Eram dois rosas na mesma tela do computador; a barra do
+       celular já fazia isso desde 24/11 (ver MobileBar). */
+    let passou = false; const visiveis = new Set<Element>();
+    const atualizar = () => setMostrar(passou && visiveis.size === 0);
+    const io = new IntersectionObserver(([x]) => { passou = !x.isIntersecting && x.boundingClientRect.top < 80; atualizar(); }, { rootMargin: "-80px 0px 0px 0px" });
     io.observe(alvo);
-    return () => io.disconnect();
+    const botoes = new IntersectionObserver(es => { for (const e of es) { if (e.isIntersecting) visiveis.add(e.target); else visiveis.delete(e.target); } atualizar(); }, { rootMargin: "-80px 0px 0px 0px" });
+    document.querySelectorAll('main [data-cta-dest="form"]:not([data-cta="hero_abrir"])').forEach(b => botoes.observe(b));
+    return () => { io.disconnect(); botoes.disconnect(); };
   }, []);
   return mostrar;
 }
@@ -792,7 +800,8 @@ function HeroForm() {
         diz quem faz, em que ordem e quando.
         A manchete virou pergunta e perdeu o imperativo; o botão é onde
         ele volta, agora na voz de quem clica. */}
-    <button className={`${s.button} ${s.acao}`} disabled={enviando}>{enviando ? t.etiqueta.enviando : t.etiqueta.enviar}</button>
+    {/* "Agora não" não recebe prévia: o botão deixa de prometer a loja (Codex, 09/12/2026) */}
+    <button className={`${s.button} ${s.acao}`} disabled={enviando}>{enviando ? t.etiqueta.enviando : preco === "nao_cabe" ? t.etiqueta.guardar : t.etiqueta.enviar}</button>
     {linkWa
       ? <Pendente href={linkWa} />
       : <small className={s.tagMicro}>
@@ -818,7 +827,7 @@ function HeroForm() {
               O "resto só depois de você aprovar" saiu: virou a quarta
               condição de uma linha que já tinha três, e ela continua
               dita no passo 04 e no selo do processo. */}
-          {t.etiqueta.micro}
+          {preco === "nao_cabe" ? t.etiqueta.microFrio : t.etiqueta.micro}
         </small>}
     {/* o canhoto: o picote separa o que você dá do que eu já provei, que são
         as duas metades da decisão. Fatos verificáveis, não adjetivos: os 9

@@ -340,7 +340,8 @@ export function Etapas() {
           {telas[i]}
         </li>)}
       </ol>
-      <p className={s.passosZero}><b>{c.zero}</b>{c.zeroResto}</p>
+      {/* sobe para a linha do título, à direita, e fica curto (09/12/2026) */}
+      <p className={s.passosZero}><b>{c.zero}</b>{c.zeroCurto}</p>
     </section>;
   }
   return <section ref={ref} className={`${s.section} ${s.mb} ${s.mbAnim} ${s.etapas} ${visto ? s.mbVisto : ""}`} id="como">
@@ -463,15 +464,20 @@ export function QuemFazCurto() {
   if (lang === "pt") {
     const e = t.mb.quem.estudio;
     return <section ref={ref} className={`${s.section} ${s.mb} ${s.mbAnim} ${s.quemEstudio} ${visto ? s.mbVisto : ""}`}>
-      <H2Letras a={e.h2a} b={preencher(e.h2b, { c: String(CENTENA) })} />
-      <p className={s.mbLead}>{e.texto}</p>
-      <p className={s.quemPilula}>
-        <Image src="/assets/rafael-quemfaz-retrato-inteiro.webp" width={104} height={139} sizes="52px" alt="" />
-        <span><b>{e.nome}</b><small>{e.papel}</small></span>
-      </p>
-      <div className={s.mbAcoes}>
-        <a className={`${s.button} ${s.acao}`} href="#hero-form" data-cta="quem_faz" data-cta-dest="form">{t.mb.fim.cta}</a>
-        <a className={`${s.button} ${s.outline}`} href={`https://www.instagram.com/${insta.handle.replace(/^@/, "")}/`} target="_blank" rel="noopener" data-cta="instagram_quem" data-cta-dest="instagram"><IconeInstagram id="insta-degrade-quem" size={18} />{insta.handle}</a>
+      {/* a composição própria (09/12/2026, leitura do Codex aprovada pelo Rafael): o
+          texto de um lado, a assinatura do outro, um fio entre os dois. Sem cartão e
+          sem botão rosa: a seção apresenta o estúdio, e o preço, logo abaixo, conduz
+          a ação. Antes era título, parágrafo, pílula e botão, igual a um convite. */}
+      <div className={s.quemEstudioGrade}>
+        <div>
+          <H2Letras a={e.h2a} b={preencher(e.h2b, { c: String(CENTENA) })} />
+          <p className={s.mbLead}>{e.texto}</p>
+        </div>
+        <div className={s.quemAssinatura}>
+          <Image src="/assets/rafael-quemfaz-retrato-inteiro.webp" width={144} height={192} sizes="72px" alt="" />
+          <p><b>{e.nome}</b><small>{e.papel}</small></p>
+          <a href={`https://www.instagram.com/${insta.handle.replace(/^@/, "")}/`} target="_blank" rel="noopener" data-cta="instagram_quem" data-cta-dest="instagram">{insta.handle}</a>
+        </div>
       </div>
     </section>;
   }

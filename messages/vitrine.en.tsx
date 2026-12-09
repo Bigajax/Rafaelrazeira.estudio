@@ -104,6 +104,7 @@ export const en: VitrineMessages = {
     precoPergunta: <>The storefront costs <b>{R(v.total)}</b>, with <b>{R(v.entrada)}</b> to start.<span>Does that fit right now?</span></>,
     precoCabe: "It fits",
     precoNao: "Not now",
+    guardar: "Save my contact", microFrio: "Your contact is saved. When the price fits, come back here and ask for the preview.",
     precoErro: "Pick one of the two so I know how to answer you.",
     micro: <><b>The preview is on me.</b> Like it? <b>{R(v.total)}</b> in total: <b>{R(v.entrada)}</b> to start and the rest only after you approve. Don't like it? Just say so.</>,
     stub: { projetos: "STOREFRONTS DESIGNED", prazo: "7", prazoRotulo: "BUSINESS DAYS", mensal: `${o.simbolo}0`, mensalRotulo: "MONTHLY FEE" },
@@ -314,7 +315,7 @@ export const en: VitrineMessages = {
         { n: "02", t: `Like it? ${R(v.entrada)} to start`, p: "Then you send the store's material and I build the whole catalog. The balance only after approval.", chip: `${R(v.entrada)} now · ${R(v.saldo)} on delivery` },
         { n: "03", t: "Live within 7 business days, with the panel yours", p: "Change price, photo and stock yourself, from your phone. No monthly fee.", chip: "" },
       ],
-      cartoes: { agora: "now", entrada: R(v.entrada), parte: v.entrada / v.total, saldo: `${R(v.saldo)} on delivery`, saldoResto: ", only after you approve.", zero: `${R(0)} per month.`, zeroResto: " Custom domain optional, yearly and paid straight to the registrar.", previaAlt: "A store preview open on a phone" },
+      cartoes: { agora: "now", entrada: R(v.entrada), parte: v.entrada / v.total, saldo: `${R(v.saldo)} on delivery`, saldoResto: ", only after you approve.", zero: `${R(0)} per month.`, zeroResto: " Custom domain optional, yearly and paid straight to the registrar.", zeroCurto: " No monthly fee.", previaAlt: "A store preview open on a phone" },
       bento: {
         painel: { t: "The panel is yours", p: ["Change price and photo on the spot", "Mark sold out or in stock", "Add a new item and it's on the storefront the same minute"], alt: "The store panel adding an item: photo, name, category, price and sizes, then the item showing up in the list", legenda: "The real panel, adding an item. It is the same in every store." },
         previa: { t: "The preview lands on your WhatsApp", p: "Within 24h, at no cost.", msg: "Hi! The @yourstore storefront is ready, built with the photos you sent:", link: "yourstore.vercel.app" },

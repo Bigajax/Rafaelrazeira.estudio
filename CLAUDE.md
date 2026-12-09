@@ -42,3 +42,14 @@ encosta no dev server. Sem ele, o build cai na `.next` do dev e a tela do dev fi
 sem script (24/11/2026: o Rafael abriu o CRM em `localhost:3000` e não conseguiu nem entrar).
 Se o dev já estiver quebrado e não der para fechar o terminal dele, sobe-se outro ao lado:
 `NEXT_DIST_DIR=.next-dev3001 npx next dev -p 3001`.
+
+## Dois agentes neste repositório (desde 09/12/2026)
+
+O Codex trabalha aqui como **diretor de design e revisor**: lê, opina e não edita nada além
+do `EM-ANDAMENTO.md`. As regras dele estão no `AGENTS.md`.
+
+- **Antes de começar**, ler o `EM-ANDAMENTO.md` (inclusive as "Notas do Codex" no fim).
+- **Ao terminar**, atualizar o topo dele: o que está no ar, o que está só na máquina, os
+  arquivos em uso e o que ficou pendente.
+- Mudou uma regra de design ou de copy? Mudar também a seção "O design hoje" do `AGENTS.md`,
+  senão o Codex revisa pela régua velha.

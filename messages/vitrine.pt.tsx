@@ -181,6 +181,9 @@ export const pt = {
     precoPergunta: <>A vitrine custa <b>{R(v.total)}</b>, com <b>{R(v.entrada)}</b> para começar.<span>Cabe no seu momento?</span></>,
     precoCabe: "Cabe",
     precoNao: "Agora não",
+    /* quem escolhe "Agora não" não vai receber prévia: o botão e a linha de baixo dizem isso
+       ANTES do envio (revisão do Codex, 09/12/2026) */
+    guardar: "Guardar meu contato", microFrio: "Seu contato fica guardado. Quando o valor couber, é só voltar aqui e pedir a prévia.",
     precoErro: "Faltou só essa. Responde sem medo: as duas respostas estão certas.",
     micro: <><b>A prévia é por minha conta.</b> Gostou? <b>{R(v.total)}</b> no total: <b>{R(v.entrada)}</b> para começar e o resto só depois de aprovar. Não gostou? Me diz sem dó.</>,
     /* o canhoto: {n} é o placar de projetos no ar */
@@ -457,7 +460,7 @@ export const pt = {
       /* ---------- os três cartões da página preta (09/12/2026) ----------
          Um cartão por passo, cada um com a sua tela. Os valores saem de
          lib/oferta.ts; `parte` é a fração da entrada no total (a barra). */
-      cartoes: { agora: "agora", entrada: R(v.entrada), parte: v.entrada / v.total, saldo: `${R(v.saldo)} na entrega`, saldoResto: ", só depois de você aprovar.", zero: `${R(0)} por mês.`, zeroResto: " Domínio próprio opcional, anual e pago direto no registrador.", previaAlt: "A prévia de uma loja aberta no celular" },
+      cartoes: { agora: "agora", entrada: R(v.entrada), parte: v.entrada / v.total, saldo: `${R(v.saldo)} na entrega`, saldoResto: ", só depois de você aprovar.", zero: `${R(0)} por mês.`, zeroResto: " Domínio próprio opcional, anual e pago direto no registrador.", zeroCurto: " Sem mensalidade.", previaAlt: "A prévia de uma loja aberta no celular" },
       bento: {
         painel: { t: "O painel é seu", p: ["Troca preço e foto na hora", "Marca esgotado ou pronta entrega", "Cadastra peça nova e ela entra na vitrine no mesmo minuto"], alt: "O painel da loja cadastrando uma peça: a foto, o nome, a categoria, o preço e os tamanhos, e a peça aparecendo na lista", legenda: "O painel cadastrando uma peça, de verdade. É o mesmo em todas as lojas." },
         previa: { t: "A prévia chega no seu WhatsApp", p: "Em até 24h, sem custo.", msg: "Oi! A vitrine da @sualoja ficou pronta, montei com as fotos que você mandou:", link: "sualoja.vercel.app" },
