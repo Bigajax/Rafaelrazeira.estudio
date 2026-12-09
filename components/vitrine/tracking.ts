@@ -345,6 +345,9 @@ const NOME_MP: Record<string, string> = {
   /* o passo que passou a existir em 06/08 e é o único que não depende do
      WhatsApp: o lead está gravado no banco. Só Mixpanel, é diagnóstico. */
   LeadSalvo:        "Lead salvo",
+  /* a pergunta do preço do formulário (09/12/2026): só Mixpanel */
+  RespondeuPreco:   "Respondeu o preço",
+  LeadFrio:         "Lead frio",
   PropostaSolicitada: "Solicitou proposta da vitrine",
   DemoVitrine: "Assistiu à demonstração da vitrine",
   ErroFormularioProposta: "Erro ao preencher a proposta",

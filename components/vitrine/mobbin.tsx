@@ -128,6 +128,26 @@ export function Placar() {
     io.observe(el);
     return () => io.disconnect();
   }, []);
+  /* ---------- a página preta (09/12/2026) ----------
+     No pt, o placar é uma frase e a grade das logos dos clientes (as mesmas
+     da fileira do hero, LOJAS_DA_FAIXA). O trio de números com os ícones
+     coloridos continua abaixo, para o /en. */
+  const lang = useLang();
+  if (lang === "pt") return <section ref={ref} className={`${s.mb} ${s.placar} ${s.placarNoite}`} aria-label={preencher(m.noiteTitulo, valores)}>
+    <div className={s.placarNoiteTexto}>
+      <h2>{preencher(m.noiteTitulo, valores)}</h2>
+      <p>{preencher(m.noiteTexto, { ...valores, k: String(LOJAS_DA_FAIXA.length) })}</p>
+    </div>
+    <ul className={s.placarGrade}>
+      {LOJAS_DA_FAIXA.map(([k, w]) => {
+        /* eslint-disable-next-line @next/next/no-img-element */
+        const logo = <img src={`/assets/lojas/${k}-branca.webp`} width={w} height={56} alt={LOJAS_NOMES[k]} loading="lazy" decoding="async" />;
+        return <li key={k}>{LOJAS_LINKS[k]
+          ? <a href={LOJAS_LINKS[k]} target="_blank" rel="noopener" data-cta={`placar_${k}`} data-cta-dest="loja">{logo}</a>
+          : <span>{logo}</span>}</li>;
+      })}
+    </ul>
+  </section>;
   return <section ref={ref} className={`${s.mb} ${s.placar} ${visto ? s.placarVisto : ""}`} aria-label={m.rotulo}>
     <div className={s.placarMiolo}>
       {/* o rótulo "Como funciona, em três números" saiu da tela em 28/10: +100
@@ -172,7 +192,14 @@ export function LojasNoAr() {
      entra na tela, e o CSS solta o letraSurge; o parágrafo sobe atrás. A
      frase nítida fica para o leitor de tela. */
   const [ref, visto] = useVisto();
-  return <section ref={ref} className={`${s.section} ${s.mb} ${s.mbAnim} ${s.lojasAr} ${visto ? s.mbVisto : ""}`} id="projetos">
+  /* ---------- a página preta (09/12/2026) ----------
+     No pt cada cartão ganha o nome, o endereço e um "Abrir" embaixo (escolha
+     do Rafael entre três desenhos: fila, lista com janela e mosaico). A seção
+     chegou a ir para o preto e voltou ao branco a pedido dele, no mesmo dia.
+     O "Abrir" repete o link do
+     cartão, por isso fica fora do Tab e do leitor de tela. O /en não muda. */
+  const noite = useLang() === "pt";
+  return <section ref={ref} className={`${s.section} ${s.mb} ${s.mbAnim} ${s.lojasAr} ${noite ? s.lojasLegenda : ""} ${visto ? s.mbVisto : ""}`} id="projetos">
     <H2Letras a={m.h2a} b={m.h2b} />
     <p className={s.mbLead}>{m.lead}</p>
     <div className={s.abas} role="tablist" aria-label={m.abasAria}>
@@ -204,6 +231,12 @@ export function LojasNoAr() {
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img className={s.foneIcone} src={`/assets/lojas/${k}-icone.webp`} width={63} height={63} alt="" loading="lazy" decoding="async" />
             </a>
+            {noite && <div className={s.foneLegenda} aria-hidden>
+              <span><b>{LOJAS_NOMES[k]}</b><small>{dominio(k)}</small></span>
+              <a href={LOJAS_LINKS[k]} target="_blank" rel="noopener" tabIndex={-1} data-cta={`fones_abrir_${k}`} data-cta-dest="loja">{m.abrirCurto}
+                <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round"><path d="M7 17 17 7M9 7h8v8" /></svg>
+              </a>
+            </div>}
           </li>))}
       </ul>
     </div>
@@ -269,6 +302,46 @@ export function Etapas() {
      for all your needs" do Mobbin: o painel grande, a prévia chegando no
      WhatsApp, o pedido montado (o balão do hero) e o R$0 por mês. */
   const [ref, visto] = useVisto();
+  /* ---------- três passos, três cartões (09/12/2026), só no pt ----------
+     O Rafael não gostava da dobra: a linha fina dos passos em cima e quatro
+     cartões cinzas embaixo, fora da ordem dos passos. Das três do canvas
+     (três cartões, linha do tempo, lista com tela grande) entrou a primeira:
+     um cartão por passo, cada um com a sua tela (a prévia chegando, a
+     entrada com a barra do saldo, o painel), no preto, e o R$0 por mês numa
+     linha embaixo. Saíram o cartão do pedido (o hero já mostra o balão), o
+     calendário de doze meses e a lista do painel. O /en segue no bento. */
+  const lang = useLang();
+  if (lang === "pt") {
+    const c = m.cartoes;
+    const telas = [
+      <div key="a" className={`${s.passoTela} ${s.passoTelaPrevia}`}>
+        <span className={s.passoFone}>
+          <picture>
+            <source type="image/avif" srcSet="/assets/fones/japa.avif" />
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src="/assets/fones/japa.webp" width={780} height={1688} alt={c.previaAlt} loading="lazy" decoding="async" />
+          </picture>
+        </span>
+        <div className={s.passoBalao} aria-hidden><IconeWhatsApp size={18} /><span>{bt.previa.msg}<br /><u>{bt.previa.link}</u></span></div>
+      </div>,
+      <div key="b" className={`${s.passoTela} ${s.passoTelaValor}`}>
+        <p><b>{c.entrada}</b><span>{c.agora}</span></p>
+        <span className={s.passoBarra} aria-hidden><i style={{ width: `${Math.round(c.parte * 100)}%` }} /></span>
+        <p><b>{c.saldo}</b>{c.saldoResto}</p>
+      </div>,
+      <div key="c" className={`${s.passoTela} ${s.passoTelaPainel}`}><span><VideoPainel alt={bt.painel.alt} /></span></div>,
+    ];
+    return <section ref={ref} className={`${s.section} ${s.mb} ${s.mbAnim} ${s.passosNoite} ${visto ? s.mbVisto : ""}`} id="como">
+      <H2Letras a={m.h2a} b={m.h2b} />
+      <ol className={s.passosCartoes}>
+        {m.itens.map((it, i) => <li key={it.n}>
+          <div className={s.passoTexto}><span className={s.etapaN}>{it.n}</span><h3>{it.t}</h3><p>{it.p}</p></div>
+          {telas[i]}
+        </li>)}
+      </ol>
+      <p className={s.passosZero}><b>{c.zero}</b>{c.zeroResto}</p>
+    </section>;
+  }
   return <section ref={ref} className={`${s.section} ${s.mb} ${s.mbAnim} ${s.etapas} ${visto ? s.mbVisto : ""}`} id="como">
     <H2Letras a={m.h2a} b={m.h2b} />
     <ol className={s.passosLinha}>
@@ -379,6 +452,28 @@ export function QuemFazCurto() {
   const t = useVit();
   const insta = t.header.insta;
   const [ref, visto] = useVisto();
+  /* ---------- a voz de estúdio (09/12/2026), só no pt ----------
+     Das três do canvas (o estúdio sem retrato, o estúdio com o fundador
+     assinando, sem a seção) entrou a segunda: título e parágrafo de empresa,
+     centrados, e o Rafael pequeno numa pílula. O anúncio que vende é ele
+     falando para a câmera, então a pessoa não some de vez. O /en segue no
+     "sou eu" com o retrato grande, abaixo. */
+  const lang = useLang();
+  if (lang === "pt") {
+    const e = t.mb.quem.estudio;
+    return <section ref={ref} className={`${s.section} ${s.mb} ${s.mbAnim} ${s.quemEstudio} ${visto ? s.mbVisto : ""}`}>
+      <H2Letras a={e.h2a} b={preencher(e.h2b, { c: String(CENTENA) })} />
+      <p className={s.mbLead}>{e.texto}</p>
+      <p className={s.quemPilula}>
+        <Image src="/assets/rafael-quemfaz-retrato-inteiro.webp" width={104} height={139} sizes="52px" alt="" />
+        <span><b>{e.nome}</b><small>{e.papel}</small></span>
+      </p>
+      <div className={s.mbAcoes}>
+        <a className={`${s.button} ${s.acao}`} href="#hero-form" data-cta="quem_faz" data-cta-dest="form">{t.mb.fim.cta}</a>
+        <a className={`${s.button} ${s.outline}`} href={`https://www.instagram.com/${insta.handle.replace(/^@/, "")}/`} target="_blank" rel="noopener" data-cta="instagram_quem" data-cta-dest="instagram"><IconeInstagram id="insta-degrade-quem" size={18} />{insta.handle}</a>
+      </div>
+    </section>;
+  }
   return <section ref={ref} className={`${s.section} ${s.mb} ${s.mbAnim} ${s.quemCurto} ${visto ? s.mbVisto : ""}`}>
     <div className={s.quemCurtoGrid}>
       <div className={s.quemCurtoFoto}>
@@ -441,6 +536,42 @@ export function Preco() {
   const m = t.mb.preco;
   const [ref, visto] = useVisto();
   useCheckoutDireto(!!m.direto);
+  /* ---------- a conta em duas partes (09/12/2026), só no pt ----------
+     Dois cartões lado a lado: "Para começar" em preto, com o botão, e "Na
+     entrega" em cinza claro, com o atalho do Pix. O incluso fica embaixo, nos
+     três grupos. A objeção mais comum é o valor, e este desenho faz da
+     entrada o número grande da seção. O /en segue no cartão do trilho. */
+  const lang = useLang();
+  if (lang === "pt") {
+    const d = m.duas;
+    return <section ref={ref} className={`${s.section} ${s.mb} ${s.mbAnim} ${s.precoDuas} ${visto ? s.mbVisto : ""}`} id="oferta">
+      <H2Letras a={d.h2a} b={d.h2b} />
+      <p className={s.mbLead}>{d.lead}</p>
+      <div className={s.precoPartes}>
+        <div className={s.precoParteA}>
+          <span>{d.comecar.rotulo}</span>
+          <b>{d.comecar.valor}</b>
+          <p>{d.comecar.texto}</p>
+          <a className={`${s.button} ${s.acao}`} href="#hero-form" data-cta="oferta_abrir" data-cta-dest="form">{m.cta}</a>
+        </div>
+        <div className={s.precoParteB}>
+          <span>{d.entrega.rotulo}</span>
+          <b>{d.entrega.valor}</b>
+          <p>{d.entrega.texto}</p>
+          {m.direto && <p className={s.precoDuasDireto}>
+            {m.direto.texto} <button type="button" data-checkout-item="entrada_pix" data-cta="oferta_entrada_pix" data-cta-dest="checkout">{m.direto.botao}</button>
+          </p>}
+        </div>
+      </div>
+      <div className={s.precoDuasGrupos}>
+        {m.grupos.map(([titulo, ids]) => <div key={titulo}>
+          <p>{titulo}</p>
+          <ul>{ids.map(id => <li key={id}>{t.oferta.itens[id]}</li>)}</ul>
+        </div>)}
+      </div>
+      <p className={s.precoDuasTermos}><Link href={t.processo.termosHref}>{m.termos}</Link></p>
+    </section>;
+  }
   return <section ref={ref} className={`${s.section} ${s.mb} ${s.mbAnim} ${s.preco} ${visto ? s.mbVisto : ""}`} id="oferta">
     <p className={s.mbEyebrow}>{m.eyebrow}</p>
     <H2Letras a={m.h2a} b={m.h2b} />
@@ -496,6 +627,7 @@ export function Depoimentos() {
   const [i, setI] = useState(0);
   const [parado, setParado] = useState(false);
   const [refDepo, vistoDepo] = useVisto();
+  const lang = useLang();
   useEffect(() => {
     if (n < 2 || parado || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     const id = setInterval(() => setI(x => (x + 1) % n), TROCA_MS);
@@ -503,6 +635,42 @@ export function Depoimentos() {
   }, [parado, n]);
   const it = m.itens[i];
   const papel = it.loja ? `${it.loja} · ${it.cliente ? m.cliente : m.previa}` : (it.cliente ? m.cliente : m.previa);
+  /* ---------- o depoimento claro (09/12/2026), só no pt ----------
+     O Rafael achou ruim o bloco escuro com o celular ao lado e pediu outra
+     forma. Das três do canvas (a conversa, a frase grande no branco, o cartão
+     com a loja ao lado) entrou a segunda: a frase grande e centrada, quem
+     disse logo abaixo e a loja da Iconic numa janela entrando por baixo, que
+     é a prova do que ele elogia. Os outros dois trechos dele (it.q) ficam
+     em corpo de leitura embaixo da frase (pedido do Rafael, no mesmo dia). O /en segue no desenho de 28/10, abaixo. */
+  if (lang === "pt" && it.destaque) {
+    const palavras = it.destaque.split(" ");
+    const verdeDesde = it.destaqueFim && it.destaque.endsWith(it.destaqueFim) ? palavras.length - it.destaqueFim.split(" ").length : palavras.length;
+    return <section className={`${s.mb} ${s.depoClaro}`} aria-label={m.titulo}>
+      <figure>
+        <blockquote>
+          <p>“{palavras.slice(0, verdeDesde).join(" ")} {verdeDesde < palavras.length && <em>{palavras.slice(verdeDesde).join(" ")}</em>}”</p>
+          <div className={s.depoClaroResto}>{it.q.map(q => <p key={q}>{q}</p>)}</div>
+        </blockquote>
+        <figcaption>
+          <span className={s.depoClaroFoto}>
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            {it.foto && <img src={it.foto} width={52} height={52} alt="" loading="lazy" decoding="async" />}
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            {it.k && <img className={s.depoClaroSelo} src={`/assets/lojas/${it.k}-icone.webp`} width={20} height={20} alt="" loading="lazy" decoding="async" />}
+          </span>
+          <span><b>{it.quem}</b><small>{it.loja}, {m.clienteDoEstudio}</small></span>
+        </figcaption>
+        {it.site && it.k && <a className={s.depoClaroJanela} href={it.site} target="_blank" rel="noopener" aria-label={preencher(t.mb.lojasAr.abrir, { nome: it.loja ?? "" })} data-cta={`depo_${it.k}`} data-cta-dest="loja">
+          <span className={s.depoClaroBarra} aria-hidden><i /><i /><i /><span>{it.dominio}</span></span>
+          <picture>
+            <source type="image/avif" srcSet={`/assets/fones/${it.k}-desk.avif`} />
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src={`/assets/fones/${it.k}-desk.webp`} width={1024} height={640} alt="" loading="lazy" decoding="async" />
+          </picture>
+        </a>}
+      </figure>
+    </section>;
+  }
   /* sem manchete e sobre o branco (28/10, pedido do Rafael): a frase grande
      já é o título da seção; aria-label guarda o nome para o leitor de tela */
   return <section ref={refDepo} className={`${s.mb} ${s.depo} ${vistoDepo ? s.depoVisto : ""}`} aria-label={m.titulo} onMouseEnter={() => setParado(true)} onMouseLeave={() => setParado(false)}>
@@ -620,6 +788,44 @@ export function FimNovo({ marcas }: { marcas?: { slug: string; nome: string }[] 
   const m = t.mb.fim;
   const [ref, visto] = useVisto();
   const metade = Math.ceil(FAIXA.length / 2);
+  /* ---------- o convite com o campo do @ (09/12/2026), só na /vitrine-digital em pt ----------
+     O Rafael não gostava dos ícones coloridos empilhados nas laterais. Das
+     três do canvas (o espelho do hero, as lojas subindo, o campo do @) entrou
+     a terceira: um cartão preto arredondado, o título de um lado e o campo
+     "@sualoja" do outro. Enviar o campo abre o formulário com o @ já levado,
+     pelo mesmo evento do campo do hero do /en. A /loja-online passa `marcas`
+     e segue no desenho dos carretéis, como o /en. */
+  const lang = useLang();
+  if (lang === "pt" && !marcas) {
+    const c = m.convite;
+    const abrir = (e: React.FormEvent<HTMLFormElement>) => {
+      e.preventDefault();
+      /* o link digitado letra por letra (09/12): cortar a barra a cada tecla,
+         como o campo do hero faz, impedia o "instagram.com/" de se formar e o
+         valor saía "https:instagram.comloja". Aqui a barra só é cortada no
+         envio, depois de o endereço ter sido reconhecido. */
+      const arroba = String(new FormData(e.currentTarget).get("arroba") || "").trim().replace(/^(?:https?:\/\/)?(?:www\.)?instagram\.com\//i, "").replace(/[/?#].*$/, "");
+      window.dispatchEvent(new CustomEvent("vitrine:abrir-form", { detail: { arroba } }));
+    };
+    return <section ref={ref} className={`${s.section} ${s.mb} ${s.mbAnim} ${s.fimConvite} ${visto ? s.mbVisto : ""}`} id="fim">
+      <div className={s.fimConviteCartao}>
+        <div>
+          <H2Letras a={m.h2a} b={m.h2b} />
+          <p className={s.mbLead}>{c.lead}</p>
+        </div>
+        <div>
+          <form className={s.fimConviteCampo} onSubmit={abrir} noValidate>
+            <input name="arroba" aria-label={t.etiqueta.instaAria} placeholder={c.ph} autoCapitalize="off" autoCorrect="off" spellCheck={false} enterKeyHint="go"
+                   onInput={e => { e.currentTarget.value = e.currentTarget.value.replace(/^\s*(?:https?:\/\/)?(?:www\.)?instagram\.com\//i, "").replace(/[@\s]/g, ""); }} />
+            <button data-cta="final" data-cta-dest="form">{c.botao}
+              <svg aria-hidden viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round"><path d="M5 12h14M13 6l6 6-6 6" /></svg>
+            </button>
+          </form>
+          <p className={s.fimConviteMicro}><b>{c.microForte}</b>{c.micro}</p>
+        </div>
+      </div>
+    </section>;
+  }
   return <section ref={ref} className={`${s.section} ${s.mb} ${s.mbAnim} ${s.fimNovo} ${visto ? s.mbVisto : ""}`} id="fim">
     <div className={s.fimGrade}>
       <Carretel lojas={marcas ?? FAIXA.slice(0, metade)} ativo={visto} marcas={!!marcas} />
@@ -638,9 +844,36 @@ export function FimNovo({ marcas }: { marcas?: { slug: string; nome: string }[] 
 
 /* o rodapé saiu de dentro do FimNovo em 28/10: com o FAQ por último, ele
    precisa vir depois do <main>, e não colado no convite final */
-export function Rodape() {
+export function Rodape({ noite }: { noite?: boolean } = {}) {
   const t = useVit();
   const lang = useLang();
+  /* ---------- o rodapé preto com a logo grande (09/12/2026) ----------
+     Escolha do Rafael entre três. Só a /vitrine-digital em pt passa `noite`;
+     a /arquitetos, a /vitrine/iphone e o /en seguem no rodapé claro. A logo
+     continua sendo os dois pedaços do ARQUIVO, só que grandes e em branco
+     (filtro), nunca texto digitado. */
+  if (noite) {
+    const n = t.mb.rodape.noite;
+    const nome = (x: string) => x.charAt(0) + x.slice(1).toLowerCase();
+    const legais = (l: { href: string }) => l.href === "/termos" || l.href === "/privacidade";
+    return <footer className={`${s.footer} ${s.rodapeNoite}`}>
+      <div className={s.rodapeNoiteTopo}>
+        <p>{n.frase}</p>
+        <nav aria-label={t.mb.rodape.navAria}><span>{n.links}</span>{t.rodape.links.filter(l => !legais(l)).map(l => <Link key={l.href} href={l.href}>{nome(l.label)}</Link>)}</nav>
+        <div><span>{n.contato}</span>
+          <a href={linkWhatsApp(t.mb.rodape.msg)} target="_blank" rel="noopener" data-cta="rodape_contato" data-cta-dest="whatsapp"><IconeWhatsApp size={16} />{WHATSAPP_EXIBIDO}</a>
+          <a href={`https://www.instagram.com/${t.header.insta.handle.replace(/^@/, "")}/`} target="_blank" rel="noopener" data-cta="instagram_rodape" data-cta-dest="instagram"><IconeInstagram id="insta-degrade-rodape" size={16} />{t.header.insta.handle}</a>
+        </div>
+      </div>
+      <div className={s.rodapeNoitePe}>
+        <a href="#topo" aria-label={`${t.marca.nome} ${t.marca.sufixo}`}>
+          <Image src="/assets/marca/rr-monograma.webp" width={176} height={96} alt="" />
+          <Image src="/assets/marca/rr-nome.webp" width={593} height={96} alt="" />
+        </a>
+        <small>{t.rodape.links.filter(legais).map(l => <Link key={l.href} href={l.href}>{nome(l.label)}</Link>)}<span>{n.copy}</span></small>
+      </div>
+    </footer>;
+  }
   /* ---------- o rodapé claro com a logo de verdade (28/10, pedido do Rafael) ----------
      Era um bloco grafite com "RAFAEL RAZEIRA / ESTÚDIO" DIGITADO, contra a
      regra da logo em arquivo (2 Regras da casa/feedback-sem-texto-vazado).

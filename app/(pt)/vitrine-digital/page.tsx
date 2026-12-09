@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Instrument_Sans, Inter } from "next/font/google";
+import { Schibsted_Grotesk, Inter } from "next/font/google";
 import { Analytics, FAQ, Header, Hero, MobileBar } from "@/components/vitrine/sections";
 import { Depoimentos, Etapas, FimNovo, LojasNoAr, Placar, Preco, QuemFazCurto, Rodape } from "@/components/vitrine/mobbin";
 import { SemAncoraDoAnuncio } from "@/components/vitrine/SemAncoraDoAnuncio";
@@ -13,7 +13,14 @@ const body = Inter({ subsets: ["latin"], variable: "--font-body" });
    a primeira não desenhava nenhuma letra e a mono só cinco rótulos, que
    passaram para a mono do sistema (ver `.semFontesExtras` no CSS) */
 /* as manchetes na Instrument Sans desde 28/10, ver `.tipoTitulo` no CSS */
-const titulo = Instrument_Sans({ subsets: ["latin"], variable: "--font-titulo" });
+/* ---------- 09/12/2026: Schibsted Grotesk nos títulos, só nesta página ----------
+   Escolha do Rafael na repaginada preta, entre quatro testes (Instrument Sans,
+   Geist, Hanken Grotesk e esta). Ele queria a Milling, que é paga e não está no
+   Google Fonts; esta foi a mais próxima das gratuitas. A variável é a mesma
+   (--font-titulo), então o CSS não muda. As outras páginas seguem na Instrument
+   Sans. Se o build da Vercel cair no next/font, ver a armadilha
+   next-font-google-quebra-na-vercel no cofre (hospedar com next/font/local). */
+const titulo = Schibsted_Grotesk({ subsets: ["latin"], variable: "--font-titulo" });
 
 /* o título e a descrição moram no dicionário desde 11/09/2026, junto com o
    resto do texto da página; `alternates` aponta a irmã em inglês */
@@ -46,7 +53,7 @@ export const metadata: Metadata = {
 export default function VitrineDigitalPage() {
   /* o provider entrega o dicionário pt aos componentes (useT); a
      /en/vitrine-digital faz o mesmo com o en */
-  return <LangProvider lang="pt" messages={pt}><div className={`${styles.site} ${styles.botoesApple} ${styles.tipoTitulo} ${styles.estruturaCentro} ${styles.semFontesExtras} ${titulo.variable} ${body.variable}`}>
+  return <LangProvider lang="pt" messages={pt}><div className={`${styles.site} ${styles.botoesApple} ${styles.tipoTitulo} ${styles.estruturaCentro} ${styles.semFontesExtras} ${styles.letraDoHero} ${titulo.variable} ${body.variable}`}>
     {/* apaga o #hero-form/#contratar que vem do anúncio antes de o navegador pular (ver o componente) */}
     <SemAncoraDoAnuncio />
     <Header />
@@ -66,7 +73,7 @@ export default function VitrineDigitalPage() {
       <FimNovo />
       <FAQ />
     </main>
-    <Rodape />
+    <Rodape noite />
     <MobileBar />
     <Analytics />
   </div></LangProvider>;

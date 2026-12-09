@@ -11,11 +11,12 @@ import { ligarAncoras } from "@/components/vitrine/ancora";
 import { diagnosticoDoArroba, enviarLeadVitrine, registrarSuspeito, type DiagnosticoArroba } from "@/components/vitrine/lead-flow";
 import type { LojaEncontrada } from "@/components/lead";
 import { linkEmail, linkWhatsApp } from "@/lib/contato";
-import { focarSemContar, initTracking } from "@/components/vitrine/tracking";
+import { focarSemContar, initTracking, mpTrack } from "@/components/vitrine/tracking";
 import { projetos } from "@/data/portfolio";
 import { SeletorIdioma } from "@/components/idioma/SeletorIdioma";
 import { useLang, useT } from "@/components/i18n";
 import { PerguntasDaPrevia } from "@/components/vitrine/obrigado";
+import { GradeHero } from "@/components/vitrine/GradeHero";
 import { PARES, preencher } from "@/lib/idiomas";
 import { OFERTA } from "@/lib/oferta";
 import type { VitrineMessages } from "@/messages/vitrine.pt";
@@ -477,6 +478,12 @@ function HeroForm() {
   const [recusas, setRecusas] = useState(0);
   /* a loja que a Meta encontrou, mostrada na confirmação */
   const [loja, setLoja] = useState<LojaEncontrada | null>(null);
+  /* ---------- a pergunta do preço (09/12/2026) ----------
+     Obrigatória no pt. "nao_cabe" grava o lead, mas ele vai para a
+     Geladeira e não vira Contact (ver lead-flow.ts e pages/api/lead.js). */
+  const [preco, setPreco] = useState<"" | "cabe" | "nao_cabe">("");
+  const [precoFalta, setPrecoFalta] = useState(false);
+  const [frio, setFrio] = useState(false);
   const envioSuspeito = useGuardaDeFormulario();
   async function submit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
@@ -510,8 +517,11 @@ function HeroForm() {
     /* telefone ou e-mail no campo do @ nem vai à rota (ver ErroArroba) */
     const diag = diagnosticoDoArroba(String(f.get("instagram") || ""));
     if (diag) { setInstaDiag(diag); return; }
+    /* sem a resposta do preço o envio para aqui, antes de ir à rota */
+    if (lang === "pt" && !preco) { setPrecoFalta(true); return; }
     setEnviando(true);
-    const { salvo, linkWa: link, arrobaInvalido, loja: lojaAchada, id: leadId } = await enviarLeadVitrine({
+    const { salvo, linkWa: link, arrobaInvalido, loja: lojaAchada, id: leadId, frio: leadFrio } = await enviarLeadVitrine({
+      ...(lang === "pt" && preco ? { extra: { investimento: preco } } : {}),
       nome: String(f.get("nome") || ""),
       whatsapp: String(f.get("whatsapp") || ""),
       email: String(f.get("email") || ""),
@@ -526,6 +536,9 @@ function HeroForm() {
     /* o @ não existe na Meta: o campo volta para a pessoa, sem WhatsApp e
        sem confirmação, porque não há prévia possível a partir dele */
     if (arrobaInvalido) { setInstaInvalido(String(f.get("instagram") || "")); setRecusas(n => n + 1); return; }
+    /* o lead frio cai numa confirmação própria: sem festa, sem as perguntas
+       da prévia e sem o botão do WhatsApp, porque não há prévia a caminho */
+    if (salvo && leadFrio) { setFrio(true); setEnviado(true); return; }
     setLoja(lojaAchada);
     setLinkWa(link);
     if (salvo) {
@@ -548,6 +561,9 @@ function HeroForm() {
   /* com as perguntas embaixo, o "Pedido recebido" vira uma linha com o ✓
      pequeno ao lado (28/10): grande, ele empurrava a janela para fora da
      tela do celular */
+  if (enviado && frio) return <div id="hero-form" className={`${s.tag} ${s.tagConfirm}`} role="status">
+    <p className={s.formTitle}>{t.form.frioTitulo}<br /><span>{t.form.frioSub}</span></p>
+  </div>;
   if (enviado) return <div id="hero-form" className={`${s.tag} ${s.tagConfirm}${leadDetalhes ? ` ${s.tagConfirmCurta}` : ""}`} role="status">
     {/* o alfinete saiu em 28/10, a pedido do Rafael (a anatomia dele está no histórico do git) */}
     {/* o ✓ que se desenha (28/10): a confirmação no desenho da página, no
@@ -743,6 +759,21 @@ function HeroForm() {
       <ErroArroba arroba={instaInvalido} diag={instaDiag} recusas={recusas} />
       <CampoIsca />
     </div>
+    {/* ---------- a pergunta do preço (09/12/2026) ----------
+        Botões e não <label>: a regra `.tag label` desenha a caixa do campo
+        de texto. `type="button"` para o toque não enviar o formulário. */}
+    {lang === "pt" && <div className={s.precoBloco} role="radiogroup" aria-labelledby="preco-pergunta">
+      <p id="preco-pergunta" className={s.precoPergunta}>{t.etiqueta.precoPergunta}</p>
+      <div className={s.precoOpcoes}>
+        {([["cabe", t.etiqueta.precoCabe], ["nao_cabe", t.etiqueta.precoNao]] as const).map(([k, rotulo]) =>
+          <button key={k} type="button" role="radio" aria-checked={preco === k} className={s.precoOpcao}
+                  onClick={() => { setPreco(k); setPrecoFalta(false); mpTrack("RespondeuPreco", { resposta: k }); }}>
+            {/* o ✓ só aparece na escolhida: a cor sozinha não confirma */}
+            {preco === k && <svg aria-hidden viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round"><path d="M5 12.5 10 17.5 19 7" /></svg>}
+            {rotulo}</button>)}
+      </div>
+      {precoFalta && <small className={s.tagErro} role="alert">{t.etiqueta.precoErro}</small>}
+    </div>}
     {/* O rótulo era "ME CHAMA HOJE", e ele passou a brigar com a linha
         de baixo: "eu olho sua loja ANTES de te chamar" promete estudo, o
         botão prometia agora. Duas velocidades no mesmo par de linhas, e
@@ -852,7 +883,14 @@ export function letraALetra(n: React.ReactNode, cont = { i: 0 }): React.ReactNod
 }
 
 /* as logos das lojas no ar, no hero: [arquivo em /assets/lojas, largura a 56px de altura] */
-export const LOJAS_DA_FAIXA: [string, number][] = [["iconic", 188], ["japa", 316], ["arena", 91], ["sneakerspot", 201], ["jk", 94], ["fulltime", 85], ["mm", 54], ["fardo", 191]];
+/* 09/12/2026: entram a Outlet Brasil, a Xavier's Sports e a Ciclo Skate Shop
+   (pedido do Rafael: "as outras vitrines que fecharam comigo"). A Ciclo ficou
+   FORA da fileira: a logo dela é um selo ilustrado, que em branco a 22px
+   vira um borrão; entra quando houver uma versão de traço. A lista veio
+   dos cards em Ganho no CRM; a PR Grife também fechou, mas a logo dela é um
+   componente, sem arquivo. As três entram SEM link em LOJAS_LINKS: nenhum
+   endereço delas foi conferido. */
+export const LOJAS_DA_FAIXA: [string, number][] = [["iconic", 188], ["japa", 316], ["arena", 91], ["sneakerspot", 201], ["jk", 94], ["fulltime", 85], ["mm", 54], ["fardo", 191], ["outlet", 109], ["xaviers", 89]];
 /* o site de cada loja (28/10, pedido do Rafael): todos abertos com curl no
    mesmo dia, o domínio próprio quando a loja tem. A JK fica SEM link: o
    jkimports.vercel.app cai em "Pagamento pendente" (o saldo em aberto), e
@@ -864,7 +902,7 @@ export const LOJAS_LINKS: Record<string, string> = {
   fulltime: "https://fulltimeskateboards.com.br", mm: "https://mm-calcados.vercel.app",
   fardo: "https://fardoesportes.com.br",
 };
-export const LOJAS_NOMES: Record<string, string> = { iconic: "Iconic Sneakers", japa: "Japa Modas", arena: "Arena Imports", sneakerspot: "SneakerSpot", jk: "JK Imports", fulltime: "Full Time Skateboards", mm: "M&M Calçados", fardo: "Fardo Esportes" };
+export const LOJAS_NOMES: Record<string, string> = { iconic: "Iconic Sneakers", japa: "Japa Modas", arena: "Arena Imports", sneakerspot: "SneakerSpot", jk: "JK Imports", fulltime: "Full Time Skateboards", mm: "M&M Calçados", fardo: "Fardo Esportes", outlet: "Outlet Brasil", xaviers: "Xavier's Sports", ciclo: "Ciclo Skate Shop" };
 /* o campo do @ do hero: não envia nada, só abre o modal com o @ levado.
    O evento é da janela porque o modal mora no fim do Hero e escuta lá
    (ModalDoFormulario). O botão guarda o data-cta="hero_abrir": a pílula do
@@ -876,6 +914,20 @@ function EntradaDoHero() {
     const arroba = String(new FormData(e.currentTarget).get("arroba") || "").trim();
     window.dispatchEvent(new CustomEvent("vitrine:abrir-form", { detail: { arroba } }));
   };
+  /* ---------- um botão só (09/12/2026) ----------
+     Pedido do Rafael na repaginada preta: a primeira tela pede um toque, e
+     WhatsApp, @ e a pergunta do preço ficam todos no modal. É um <a> para
+     #hero-form, o mesmo caminho dos outros botões da página (o modal escuta
+     esse clique). Guarda o data-cta="hero_abrir": a pílula do topo e a barra
+     do celular medem a visibilidade dele. O campo do @ continua abaixo, no
+     código, para o /en, que não mudou. */
+  if (useLang() === "pt") return <>
+    <a className={`${s.button} ${s.acao} ${s.heroBotaoUnico}`} href="#hero-form" data-cta="hero_abrir" data-cta-dest="form">
+      {t.hero.cta}
+      <span aria-hidden><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round"><path d="M5 12h14M13 6l6 6-6 6" /></svg></span>
+    </a>
+    <p className={s.heroMicro}>{t.hero.micro}</p>
+  </>;
   return <>
     <form className={s.heroEntrada} onSubmit={abrir} noValidate>
       <label>
@@ -891,7 +943,10 @@ function EntradaDoHero() {
 
 export function Hero() {
   const t = useVit();
-  return <section className={s.hero} id="topo">
+  const noite = useLang() === "pt";
+  return <section className={`${s.hero}${noite ? ` ${s.heroNoite}` : ""}`} id="topo">
+    {/* a luz sobre a grade (ver GradeHero): o canvas mede e escuta o PAI, que é esta seção */}
+    {noite && <GradeHero className={s.heroGrade} />}
     <div className={s.heroGrid}>
       <div className={s.heroCopy}>
         {/* "PARA LOJAS" era categoria, não público, e loja é todo mundo.
@@ -904,7 +959,19 @@ export function Hero() {
             não entra mais nada sem sair outra coisa. */}
         {/* a etiqueta virou selo claro (28/10): o símbolo do Instagram na frente,
             a frase em caixa de frase; era bloco preto em mono, torto */}
-        <p className={`${s.eyebrow} ${s.seloHero}`}><IconeInstagram id="insta-degrade-selo" size={16} />{t.hero.eyebrow}</p>
+        {/* 09/12/2026: no pt o selo ganha o aro no degradê do Instagram e troca o
+            símbolo. O Rafael não gostou do quadrado cheio ("o ícone do instagram
+            não gosto") e escolheu, entre três testes, o contorno com o TRAÇO no
+            degradê, sem bloco de cor (ver .heroNoite .seloHero) */}
+        <p className={`${s.eyebrow} ${s.seloHero}`}>
+          {noite
+            ? <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="url(#insta-traco-selo)" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+                <defs><linearGradient id="insta-traco-selo" x1="0" y1="24" x2="24" y2="0" gradientUnits="userSpaceOnUse"><stop offset="0" stopColor="#f9ce34" /><stop offset=".5" stopColor="#ee2a7b" /><stop offset="1" stopColor="#8a3df0" /></linearGradient></defs>
+                <rect x="3.5" y="3.5" width="17" height="17" rx="5" /><circle cx="12" cy="12" r="3.9" /><circle cx="17" cy="7" r=".6" fill="#ee2a7b" stroke="#ee2a7b" />
+              </svg>
+            : <IconeInstagram id="insta-degrade-selo" size={16} />}
+          {t.hero.eyebrow}
+        </p>
         {/* ---------- a manchete virou a OFERTA (26/08) ----------
             Aqui morava a pergunta do direct ("quantas vendas você perdeu
             essa semana"), que era o hook H01 do lote 01 palavra por
@@ -1010,7 +1077,9 @@ export function Hero() {
             (a da Japa é o nome recortado do selo, que tem onda, sol e
             telefone); o cinza sai do CSS, então o mesmo arquivo serve claro
             e escuro. A legenda diz "no ar", não "vendem": venda não medi. */}
-        <div className={s.logosLojas}>
+        {/* 09/12/2026: no pt a fileira sai do hero. As mesmas logos estão na grade
+            do placar, uma rolagem abaixo, e o Rafael pediu para não repetir. */}
+        {!noite && <div className={s.logosLojas}>
           <p>{t.hero.lojas}</p>
           {/* no celular a fileira roda numa linha só (28/10, pedido do Rafael:
               "não quero 2 linhas"); a segunda volta (`copia`) só existe para o
@@ -1025,7 +1094,7 @@ export function Hero() {
                 : <span key={`${copia}-${k}`} {...extra}>{logo}</span>;
             }))}
           </div>
-        </div>
+        </div>}
         {/* a seta que pede a rolagem (28/10): fina, cinza, descendo e voltando
             devagar. É link para a moldura logo abaixo, então também serve de
             atalho; parada para quem pede menos movimento */}
@@ -1070,10 +1139,10 @@ export function Hero() {
                 No celular a captura do topo (500x1900, só WebP): a longa
                 ficava cinza no iPhone (5 Armadilhas/captura-longa-some-no-iphone).
                 As capturas saem de star-point-wheat.vercel.app. */}
-            <source media="(max-width: 720px)" type="image/webp" srcSet="/assets/demo/star-point-topo.webp" />
-            <source type="image/webp" sizes="min(1040px, 72vw)" srcSet="/assets/case-star-point-desk-1100.webp 1100w, /assets/case-star-point-desk.webp 1440w" />
+            <source media="(max-width: 720px)" type="image/webp" srcSet="/assets/demo/sneakerspot-topo.webp" />
+            <source type="image/webp" sizes="min(1040px, 72vw)" srcSet="/assets/case-sneakerspot-desk-1100.webp 1100w, /assets/case-sneakerspot-desk.webp 1440w" />
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img className={s.molduraShot} src="/assets/case-star-point-desk.webp" width={1440} height={4600} alt="" loading="lazy" decoding="async" fetchPriority="low" />
+            <img className={s.molduraShot} src="/assets/case-sneakerspot-desk.webp" width={1440} height={4600} alt="" loading="lazy" decoding="async" fetchPriority="low" />
           </picture>
         </div>
       </div>
@@ -2183,6 +2252,24 @@ export function FAQ() {
   const lang = useLang();
   const d = t.faq.duvida;
   const ajuda = lang === "en" ? linkEmail(d.msg) : linkWhatsApp(d.msg);
+  /* ---------- as três mais perguntadas já abertas (09/12/2026), só no pt ----------
+     Escolha do Rafael entre três desenhos. As três primeiras da lista são as
+     que mais chegam no WhatsApp (ver o comentário do dicionário): aparecem
+     respondidas em três cartões, sem toque. As outras ficam embaixo, em duas
+     colunas, abrindo como antes (<details>). O /en segue no desenho de 28/10. */
+  if (lang === "pt") return <section className={`${s.section} ${s.faqTres}`} id="faq">
+    <div className={s.faqTresTopo}>
+      <h2>{t.faq.titulo}</h2>
+      <a href={ajuda} target="_blank" rel="noopener" data-cta="faq_duvida" data-cta-dest="whatsapp"><IconeWhatsApp size={18} />{d.botao}</a>
+    </div>
+    <div className={s.faqTresCartoes}>
+      {t.faq.itens.slice(0, 3).map(({ p: pergunta, r: resposta }) => <div key={pergunta}><h3>{pergunta}</h3><p>{resposta}</p></div>)}
+    </div>
+    <div className={s.faqTresLista}>{t.faq.itens.slice(3).map(({ p: pergunta, r: resposta }) => <details key={pergunta}>
+      <summary><span>{pergunta}</span><i aria-hidden /></summary>
+      <p>{resposta}</p>
+    </details>)}</div>
+  </section>;
   return <section className={`${s.section} ${s.faqSecao}`} id="faq">
     <div className={s.faqGrade}>
       <div className={s.faqLado}>

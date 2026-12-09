@@ -66,16 +66,28 @@ export const pt = {
        prévia sem custo, a frase é verdade, e é o título do anúncio que
        vende ("Você vê pronta antes de pagar", h27u): quem clica tem de
        reconhecer a página. */
-    h1: <>Veja sua loja pronta antes de <em>pagar.</em></>,
+    /* ---------- 09/12/2026: a manchete sai do "antes de pagar" ----------
+       Decisão do Rafael, com a página indo para o preto. Em dezembro o h27u
+       trouxe 32 leads e nenhum passou da prévia, e "antes de pagar" na
+       manchete é a isca de quem não tem caixa. A frase nova fala do dono
+       que já vende: reconhece o direct e aponta o que falta. "Loja online",
+       nunca "site" (ver 2 Regras da casa/loja-online-nao-site no cofre), e
+       não "vender online", porque quem vende pelo direct já vende online.
+       O "antes de pagar" continua dito na linha miúda, como garantia.
+       ATENÇÃO: o anúncio h27u ainda diz "Você vê pronta antes de pagar".
+       Esta manchete sobe junto com os criativos novos, não antes. */
+    h1: <>Seu Instagram já vende.<br /><em>Falta a loja online.</em></>,
     /* a linha do anúncio h27u, na ordem dele (24/11) */
     micro: <><b>A prévia é por minha conta.</b> Gostou? {R(v.entrada)} para começar, {R(v.total)} no total, sem mensalidade.</>,
     /* 24/11/2026: a frase passou a PEDIR o @ (o Rafael: "tem que ter algo
        indicando para colocar o @"). Com o campo logo abaixo, "Mando a
        prévia" não dizia o que a pessoa faz; o anúncio h27u diz "Manda o @
        da sua", e a página repete. */
-    lead: <>Manda o <b>@ da sua loja</b> aqui embaixo. Em até 24h eu te mando a prévia com as suas peças, pronta para receber pedido no WhatsApp.</>,
+    /* sem "manda o @ aqui embaixo" desde 09/12: o campo saiu do hero, que
+       ficou com um botão só (o formulário abre depois do toque) */
+    lead: <>O cliente vê a peça, o tamanho e o preço, e <b>pede sem precisar te perguntar.</b> Em até 24h eu te mando a prévia da sua, com as suas peças.</>,
     faixa: "Pronta em 7 dias úteis · Sem mensalidade · Você mesmo atualiza ·",
-    phoneAria: "A loja da Star Point, de Maringá, rolando dentro de uma janela de navegador: categorias, peças com preço e tamanho e reserva pelo WhatsApp",
+    phoneAria: "A loja online da SneakerSpot rolando dentro de uma janela de navegador: categorias, peças com preço e pedido pelo WhatsApp",
     /* 28/10: as logos são só quem PAGOU, e o canhoto conta todas as vitrines
        com link (as amostras incluídas). Com "no ar" nos dois, 8 e 108 pareciam
        se contradizer; agora um diz cliente e o outro diz desenhadas */
@@ -85,11 +97,13 @@ export const pt = {
     cta2: "Ver lojas no ar",
     modalAria: "Pedir a prévia da sua loja",
     modalFechar: "Fechar",
-    liveTag: "No ar: Star Point, de Maringá · Ver lojas que já usam ↓",
+    liveTag: "No ar: SneakerSpot · Ver lojas que já usam ↓",
     pedido: {
       k: "Pedido no seu WhatsApp",
-      /* o pedido do vídeo do h27u (24/11): o Samba, o 41 e a retirada na loja */
-      texto: <>Oi, Star Point! Quero o <b>Samba OG Branco</b>, tam <b>41</b>. Retiro na loja.</>,
+      /* 09/12: a SneakerSpot na moldura, a pedido do Rafael. O par e o número
+         são os da mensagem real que a vitrine dela escreve (o quadro do L11).
+         Sem "retiro na loja": a SneakerSpot entrega em mãos, não tem balcão. */
+      texto: <>Oi, SneakerSpot! Quero o <b>adidas Hyperboost preto</b>, número <b>41</b>.</>,
       hora: "agora",
     },
   },
@@ -103,6 +117,10 @@ export const pt = {
     /* 24h, a mesma promessa da página (era "ainda hoje", 28/10) */
     okSub: "Vou olhar sua loja e te mando a prévia no WhatsApp em até 24h.",
     okCta: "Me chama no WhatsApp agora",
+    /* a confirmação de quem respondeu "Agora não" à pergunta do preço
+       (09/12/2026): sem prometer prévia, porque esse lead não recebe */
+    frioTitulo: "Contato guardado.",
+    frioSub: "Quando o valor couber, é só voltar aqui e pedir a sua prévia. Ela continua por minha conta.",
     /* o "Falta um toque": a gravação falhou e o WhatsApp abriu no lugar */
     pendenteTitulo: "Falta um toque.",
     pendenteTexto: <>Abri o WhatsApp com sua mensagem pronta. Toque em <b>enviar</b> lá para eu receber, senão ela não chega.</>,
@@ -152,6 +170,18 @@ export const pt = {
     /* o botão do modal, em caixa de frase (o form.enviar é da oferta) */
     enviar: "Quero ver a minha loja",
     enviando: "Enviando…",
+    /* ---------- a pergunta do preço (09/12/2026) ----------
+       Obrigatória, antes do botão. Em dezembro o anúncio trouxe 32 leads e
+       nenhum passou da prévia: 16 de 27 vendiam de casa, e nos áudios a
+       resposta ao preço era "abri a loja ontem". Quem diz "Agora não" é
+       gravado, vai para a Geladeira do CRM e não conta como Contact na
+       Meta. Os números vêm de OFERTA, nunca digitados aqui. */
+    /* os dois números em negrito e a pergunta em linha própria (09/12, na
+       revisão com o Rafael): numa frase corrida o preço sumia */
+    precoPergunta: <>A vitrine custa <b>{R(v.total)}</b>, com <b>{R(v.entrada)}</b> para começar.<span>Cabe no seu momento?</span></>,
+    precoCabe: "Cabe",
+    precoNao: "Agora não",
+    precoErro: "Faltou só essa. Responde sem medo: as duas respostas estão certas.",
     micro: <><b>A prévia é por minha conta.</b> Gostou? <b>{R(v.total)}</b> no total: <b>{R(v.entrada)}</b> para começar e o resto só depois de aprovar. Não gostou? Me diz sem dó.</>,
     /* o canhoto: {n} é o placar de projetos no ar */
     /* "criadas" e não "desenhadas" (28/10): para o Rafael, desenhada soa
@@ -327,14 +357,14 @@ export const pt = {
        (mensalidade: o cartão R$0 por mês; prazo: o passo 03; quem atualiza: o
        cartão do painel; pagar tudo antes: o trilho do preço) */
     titulo: "Perguntas antes de contratar",
-    duvida: { texto: "Não achou a sua?", link: "Me chama no WhatsApp", msg: "Oi Rafael, tenho uma dúvida sobre a vitrine digital." },
+    duvida: { texto: "Não achou a sua?", link: "Me chama no WhatsApp", botao: "Chamar no WhatsApp", msg: "Oi Rafael, tenho uma dúvida sobre a vitrine digital." },
     /* as três primeiras voltaram em 24/11: são as perguntas que mais chegam
        no WhatsApp (6 Diário/leitura-whatsapp-2026-11-01), e quem pergunta
        ali já saiu da página. As respostas repetem o que a página afirma. */
     itens: [
-      { p: "Isso é um site?", r: "É o site da sua loja. Abre no celular por um link, com as peças, a foto, o preço e os tamanhos, e o pedido chega pronto no seu WhatsApp.", nao: false },
+      { p: "Isso é um site?", r: "É a loja online da sua marca. Abre no celular por um link, com as peças, a foto, o preço e os tamanhos, e o pedido chega pronto no seu WhatsApp.", nao: false },
       { p: "Tem mensalidade?", r: `Não. São ${R(v.total)} uma vez só. O único custo por fora é o domínio próprio, se você quiser um: é opcional, anual e pago direto no registrador.`, nao: false },
-      { p: "Eu consigo atualizar sozinho?", r: "Consegue. A loja vem com um painel que abre no celular: você troca preço e foto, marca esgotado e cadastra peça nova na hora, sem me chamar.", nao: false },
+      { p: "Eu consigo atualizar sozinho?", r: "Consegue. A loja vem com um painel que abre no celular: você troca preço e foto, marca esgotado e cadastra peça nova na hora.", nao: false },
       { p: "A vitrine recebe pagamentos dos meus clientes?", r: "Não. A vitrine organiza o catálogo e leva o pedido pronto para o WhatsApp da loja, onde você combina pagamento e entrega.", nao: true },
       { p: "Quantos produtos estão incluídos?", r: "A vitrine não tem limite de produtos. Os 60 primeiros eu cadastro para você, com foto, preço e tamanhos; os outros você mesmo cadastra no painel, em minutos e sem me chamar.", nao: false },
       /* as três de 28/10: as respostas são as dos termos (public/termos.html,
@@ -362,9 +392,17 @@ export const pt = {
     /* o quem faz desta página (28/10): fatos no lugar dos três "sem". {c} é a
        mesma centena do placar (as vitrines no ar), para os dois números baterem.
        Maringá já está no site (a legenda da foto e a /landing). */
-    quem: { texto: "Rafael Razeira, de Maringá. Criei cada uma das mais de {c} vitrines do estúdio, do layout ao endereço no ar. E a conversa é no meu WhatsApp, do primeiro oi à entrega.", assinatura: "Rafael Razeira" },
+    quem: { texto: "Rafael Razeira, de Maringá. Criei cada uma das mais de {c} vitrines do estúdio, do layout ao endereço no ar. E a conversa é no meu WhatsApp, do primeiro oi à entrega.", assinatura: "Rafael Razeira",
+      /* ---------- a voz de estúdio (09/12/2026) ----------
+         O Rafael quer atuar como agência, e o "sou eu" com o retrato grande
+         vendia uma pessoa. A seção fala como empresa e ele assina pequeno,
+         como fundador. Nada de "nossa equipe": quem faz é ele, e "o estúdio"
+         é voz de empresa sem afirmar um time que não existe. {c} é a centena. */
+      estudio: { h2a: "Um estúdio de Maringá.", h2b: "Mais de {c} lojas criadas.", texto: "O Rafael Razeira Estúdio desenha, monta e publica a loja online da sua marca. A conversa é pelo WhatsApp, do primeiro oi à entrega.", nome: "Rafael Razeira", papel: "fundador e designer do estúdio" } },
     /* o rodapé desta página (28/10): a frase é a mesma promessa do selo do hero */
-    rodape: { frase: "Vitrines digitais para lojas que vendem pelo Instagram. Maringá, PR.", navAria: "Rodapé", copy: "© 2026 Rafael Razeira Estúdio", contato: "Fale comigo", msg: "Oi Rafael, vim pelo site do estúdio." },
+    rodape: { frase: "Vitrines digitais para lojas que vendem pelo Instagram. Maringá, PR.", navAria: "Rodapé", copy: "© 2026 Rafael Razeira Estúdio", contato: "Fale comigo", msg: "Oi Rafael, vim pelo site do estúdio.",
+      /* o rodapé preto com a logo grande (09/12/2026), só na /vitrine-digital em pt */
+      noite: { frase: "Lojas online para quem vende pelo Instagram.", links: "O estúdio", contato: "Fale com o estúdio", copy: "© 2026 Rafael Razeira Estúdio, Maringá, PR" } },
     placar: {
       /* os três números empurram para a prévia (28/10): o "8 lojas clientes"
          saiu, porque ao lado do 108 convidava a pergunta errada; quem são
@@ -374,6 +412,13 @@ export const pt = {
       /* "+100" e não "108" (28/10, pedido do Rafael): {c} é a centena cheia
          abaixo do total, e o componente conta de 0 até ela */
       itens: [["+{c}", "vitrines criadas"], ["24h", "até a prévia"], [R(0), "para ver a sua"]] as [string, string][],
+      /* ---------- o placar da página preta (09/12/2026) ----------
+         O Rafael não gostou do trio de números com as duas fileiras de
+         ícones coloridos sobre o preto. Vira uma frase e a grade das logos
+         dos clientes, numa cor só. {c} é a centena cheia e {k} é quantas
+         logos a grade tem, para a frase não envelhecer quando entrar outra. */
+      noiteTitulo: "Mais de {c} vitrines criadas.",
+      noiteTexto: "Estas {k} já são clientes do estúdio. A prévia da sua sai em até 24h, e ver não custa nada.",
     },
     lojasAr: {
       /* em duas partes (28/10): o componente monta o <h2> com o <em> e
@@ -386,6 +431,8 @@ export const pt = {
       abasAria: "Filtrar por tipo de loja",
       abas: [["todas", "Todas"], ["sneakers", "Sneakers"], ["moda", "Moda"], ["esporte", "Esporte"], ["skate", "Skate"]] as [string, string][],
       abrir: "Abrir a vitrine da {nome} em nova aba",
+      /* a legenda embaixo de cada cartão, n(09/12/2026) */
+      abrirCurto: "Abrir",
     },
     jornada: {
       h2: <>Do Instagram ao pedido. <em>Nenhum passo é seu.</em></>,
@@ -407,6 +454,10 @@ export const pt = {
          dos passos. O painel é o da Xavier's Sports, a captura que a página
          antiga já usava; a mensagem da prévia é a que o Rafael manda de
          verdade (print de 28/10), com o @ trocado pelo genérico. */
+      /* ---------- os três cartões da página preta (09/12/2026) ----------
+         Um cartão por passo, cada um com a sua tela. Os valores saem de
+         lib/oferta.ts; `parte` é a fração da entrada no total (a barra). */
+      cartoes: { agora: "agora", entrada: R(v.entrada), parte: v.entrada / v.total, saldo: `${R(v.saldo)} na entrega`, saldoResto: ", só depois de você aprovar.", zero: `${R(0)} por mês.`, zeroResto: " Domínio próprio opcional, anual e pago direto no registrador.", previaAlt: "A prévia de uma loja aberta no celular" },
       bento: {
         painel: { t: "O painel é seu", p: ["Troca preço e foto na hora", "Marca esgotado ou pronta entrega", "Cadastra peça nova e ela entra na vitrine no mesmo minuto"], alt: "O painel da loja cadastrando uma peça: a foto, o nome, a categoria, o preço e os tamanhos, e a peça aparecendo na lista", legenda: "O painel cadastrando uma peça, de verdade. É o mesmo em todas as lojas." },
         previa: { t: "A prévia chega no seu WhatsApp", p: "Em até 24h, sem custo.", msg: "Oi! A vitrine da @sualoja ficou pronta, montei com as fotos que você mandou:", link: "sualoja.vercel.app" },
@@ -428,7 +479,16 @@ export const pt = {
       pix: null as string | null,
       /* a lista do incluso em três grupos (28/10): os números são posições
          em `oferta.itens`, para o texto de cada item continuar num lugar só */
-      grupos: [["O site", [0, 1, 2, 4]], ["O painel", [5, 3]], ["A entrega", [6, 7, 8]]] as [string, number[]][],
+      /* ---------- a conta em duas partes (09/12/2026) ----------
+         Escolha do Rafael entre três desenhos (cartão preto, duas partes,
+         recibo). O título sai de "O site da sua loja" para "A loja online da
+         sua marca": a regra de 09/12 (loja online, nunca "site") vence a
+         decisão de 24/11, e ele foi avisado da troca. Os valores vêm de
+         lib/oferta.ts. As duas frases de apoio são novas. */
+      duas: { h2a: "A loja online da sua marca por", h2b: `${R(v.total)}.`, lead: "Em duas partes, sem mensalidade. A prévia é sem custo.",
+        comecar: { rotulo: "Para começar", valor: R(v.entrada), texto: "Só se você gostar da prévia. Aí o estúdio monta o catálogo inteiro." },
+        entrega: { rotulo: "Na entrega", valor: R(v.saldo), texto: "Só depois de você aprovar a loja pronta. Pix ou cartão em até 4x." } },
+      grupos: [["A loja", [0, 1, 2, 4]], ["O painel", [5, 3]], ["A entrega", [6, 7, 8]]] as [string, number[]][],
       cta: "Quero ver a minha loja",
       /* a compra direta no cartão (28/10, pedido do Rafael): quem não quer
          esperar a prévia paga a entrada ali mesmo. O botão abre o checkout
@@ -447,14 +507,22 @@ export const pt = {
       /* o nome da seção em texto puro, para o aria-label (o h2 saiu da tela em 28/10) */
       titulo: "O que dizem no WhatsApp",
       lead: "Mensagens reais, copiadas da conversa: de clientes e de lojistas que viram a prévia.",
-      cliente: "Cliente", previa: "Viu a prévia", pontosAria: "Escolher o depoimento",
+      cliente: "Cliente", clienteDoEstudio: "cliente do estúdio", previa: "Viu a prévia", pontosAria: "Escolher o depoimento",
       /* só o Luciano, da Iconic (28/10, pedido do Rafael), com a foto dele;
          as outras seis frases ficaram guardadas na conversa de 28/10 */
       itens: [
-        { q: ["Parabéns pelo trabalho! Parabéns pela agilidade e prestatividade! Você se antecipou em várias coisas que não tínhamos pedido e principalmente em fazer uma entrega com rapidez."], quem: "Luciano", loja: "Iconic Sneakers", cliente: true, k: "iconic", foto: "/assets/depo/luciano.webp",
-          /* o destaque (28/10): um trecho EXATO da segunda frase, com as reticências dizendo que é recorte; a mensagem inteira continua embaixo */
-          destaque: "…já tínhamos desistido de pegar esta Black Friday, mas ainda deu tempo hábil por causa do seu empenho!", site: "https://iconicsneakers.com.br", dominio: "iconicsneakers.com.br", tela: "/assets/demo/iconic-vitrine" },
-      ] as { q: string[]; quem: string; loja?: string; cliente: boolean; k?: string; foto?: string; destaque?: string; site?: string; dominio?: string; tela?: string }[],
+        /* ---------- o destaque trocado em 09/12/2026 (escolha do Rafael) ----------
+           Ele pediu uma frase "mais impactante e vendável". Depoimento não se
+           escreve: o destaque novo é outro trecho EXATO da mesma mensagem do
+           Luciano, e as reticências no fim dizem que a frase dele continua
+           ("...e principalmente em fazer uma entrega com rapidez"). Embaixo
+           ficam os outros dois trechos dele, também exatos, sem repetir o
+           destaque. Até 09/12 o destaque era o da Black Friday. */
+        { q: ["Parabéns pelo trabalho! Parabéns pela agilidade e prestatividade!", "…já tínhamos desistido de pegar esta Black Friday, mas ainda deu tempo hábil por causa do seu empenho!"], quem: "Luciano", loja: "Iconic Sneakers", cliente: true, k: "iconic", foto: "/assets/depo/luciano.webp",
+          destaque: "Você se antecipou em várias coisas que não tínhamos pedido…",
+          /* o fim do destaque que vai em verde no desenho claro; tem de ser o final EXATO do destaque */
+          destaqueFim: "que não tínhamos pedido…", site: "https://iconicsneakers.com.br", dominio: "iconicsneakers.com.br", tela: "/assets/demo/iconic-vitrine" },
+      ] as { q: string[]; quem: string; loja?: string; cliente: boolean; k?: string; foto?: string; destaque?: string; destaqueFim?: string; site?: string; dominio?: string; tela?: string }[],
     },
     fim: {
       h2: <>Sua loja pode ser <em>a próxima.</em></>,
@@ -462,6 +530,10 @@ export const pt = {
       lead: "Deixa o @ que eu desenho a prévia da sua vitrine em até 24h, sem custo.",
       cta: "Quero ver a minha loja",
       cta2: "Ver o preço",
+      /* ---------- o convite com o campo do @ (09/12/2026) ----------
+         Escolha do Rafael entre três fechamentos. Na voz do estúdio; o campo
+         abre o formulário com o @ já levado. Os valores vêm de lib/oferta.ts. */
+      convite: { lead: "Deixe o @ da sua loja. O estúdio desenha a prévia em até 24h, sem custo.", ph: "@sualoja", botao: "Quero ver", microForte: "A prévia é sem custo.", micro: ` Gostou? ${R(v.entrada)} para começar, ${R(v.total)} no total.` },
     },
   },
 

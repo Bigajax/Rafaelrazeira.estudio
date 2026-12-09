@@ -2591,6 +2591,32 @@ html:has(.site) { scroll-behavior: smooth }
 }
 .site.estruturaCentro.estruturaCentro .modalForm .tagConfirm { border: 0 }
 
+/* ---------- a pergunta do preço no formulário (09/12/2026) ----------
+   Sem cartão em volta: a primeira versão era um cartão cinza com duas pílulas
+   brancas, e lia como mais um campo de texto, com botões que pareciam
+   desabilitados. Agora é a frase, com os dois números em negrito, e duas
+   pílulas no cinza dos campos; a escolhida fica em tinta, com o ✓.
+   A classe dobrada é de propósito: regra de botão mais pesada do que uma
+   classe só já devolveu o canto quadrado noutra tela (ver
+   licao-css-custom-vence-tailwind). */
+/* mais tinta (09/12, segunda volta: "está muito apagado"): texto em tinta e
+   não em cinza, a pergunta maior, e as pílulas brancas com contorno de tinta
+   no lugar do cinza dos campos, que as deixava com cara de desligadas */
+.precoBloco.precoBloco { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; margin-top: 16px; padding-top: 16px; border-top: 1px solid #e6e6e3; text-align: left }
+.precoPergunta.precoPergunta { margin: 0; font: 400 16px/1.4 var(--body); letter-spacing: 0; color: var(--ink); text-wrap: pretty }
+.precoPergunta.precoPergunta b { font-weight: 700; color: var(--ink) }
+.precoPergunta.precoPergunta span { display: block; margin-top: 4px; font: 600 18px/1.3 var(--body); letter-spacing: -.01em; color: var(--ink) }
+.precoOpcoes { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px }
+.precoOpcao.precoOpcao {
+  display: inline-flex; align-items: center; justify-content: center; gap: 7px;
+  min-height: 52px; padding: 0 12px; border: 0; border-radius: 999px; background: #fff; box-shadow: inset 0 0 0 1.5px var(--ink);
+  font: 600 16px var(--body); letter-spacing: 0; text-transform: none; color: var(--ink); cursor: pointer;
+  transition: background .15s ease, color .15s ease, box-shadow .15s ease;
+}
+@media (hover: hover) and (pointer: fine) { .precoOpcao.precoOpcao:hover { background: #f3f3f1 } }
+.precoOpcao.precoOpcao[aria-checked="true"] { background: var(--ink); color: #fff }
+.precoOpcao.precoOpcao:focus-visible { outline: 2px solid var(--rosa); outline-offset: 2px }
+
 /* sem barras de rolagem no modal (28/10): o cartão saía 7px mais largo que
    o modal (a largura de 100% somada ao canhoto que vaza -24px dos lados) e
    2px mais alto, e isso bastava para o navegador pôr as duas barras. O cartão
@@ -4573,3 +4599,607 @@ html:has(.site) { scroll-behavior: smooth }
   .site.estruturaCentro.estruturaCentro .depo,
   .site.estruturaCentro.estruturaCentro .fimNovo { border-radius: 28px }
 }
+
+/* ============================================================
+   O HERO NOITE (09/12/2026)
+   A repaginada preta, escolhida pelo Rafael entre três testes: a arte do
+   estático que ele aprovou em novembro (preto, três fios verticais, a batida
+   em verde claro) na primeira tela da página. Só no pt: a classe .heroNoite
+   entra pelo Hero. O resto da página segue claro; o hero sobe por baixo da
+   pílula do topo para o preto começar na borda da janela.
+   Tudo aqui tem a especificidade dobrada porque as regras do hero claro
+   também têm (ver licao-css-custom-vence-tailwind no cofre).
+   ============================================================ */
+.site.estruturaCentro.estruturaCentro .hero.heroNoite {
+  --noite: #0b0b0c; --noite-fio: #1f1f23; --noite-tinta: #f5f5f3; --noite-texto: #a9adaf; --noite-verde: #2fc983;
+  position: relative; margin-top: -90px; padding-top: calc(clamp(32px, 4vw, 56px) + 90px);
+  width: 100vw; margin-left: calc(50% - 50vw);
+  /* a grade de quadrados da Vitria (09/12, pedido do Rafael) no lugar dos três
+     fios verticais: 56px, a mesma célula do canvas que acende por cima dela */
+  isolation: isolate;
+  background-color: var(--noite);
+  background-image: linear-gradient(90deg, #ffffff12 1px, transparent 1px), linear-gradient(#ffffff12 1px, transparent 1px);
+  background-size: 56px 56px;
+}
+.heroGrade { position: absolute; inset: 0; z-index: -1; width: 100%; height: 100%; pointer-events: none }
+.site.estruturaCentro.estruturaCentro .hero.heroNoite .heroGrid { margin-inline: auto }
+.site.tipoTitulo.tipoTitulo.estruturaCentro .hero.heroNoite .heroCopy h1 { color: var(--noite-tinta); max-width: none }
+.site.tipoTitulo.tipoTitulo.estruturaCentro .hero.heroNoite .heroCopy h1 em { color: var(--noite-verde) }
+.site.estruturaCentro.estruturaCentro .hero.heroNoite .heroCopy .lead { color: var(--noite-texto); max-width: 36ch }
+.site.estruturaCentro.estruturaCentro .hero.heroNoite .heroCopy .lead b { color: var(--noite-tinta) }
+/* o selo com o aro do Instagram (09/12, escolhido entre três): o fundo em
+   duas camadas pinta o miolo escuro e deixa o degradê aparecer só na borda */
+.site.estruturaCentro.estruturaCentro .hero.heroNoite .heroCopy .seloHero {
+  position: relative; gap: 9px; padding: 9.5px 19.5px 9.5px 14.5px; color: #f5f5f3; border: 0;
+  background: #17171a;
+  /* o brilho em três cores, uma de cada lado, no lugar de uma mancha rosa só */
+  box-shadow: -10px 0 26px -14px #f9ce3480, 10px 0 26px -14px #8a3df099, 0 8px 26px -14px #ee2a7b99;
+}
+/* ---------- o aro, refeito (09/12/2026) ----------
+   O Rafael pediu mais qualidade na borda e uma animação. A borda era o
+   truque de dois fundos (um no padding-box, outro no border-box): nas curvas
+   da pílula o encontro dos dois serrilha e a espessura varia. Agora o aro é
+   uma camada própria, recortada por máscara: um anel de 1,5px de verdade.
+   O degradê virou cônico e gira devagar (uma volta a cada 9s, velocidade
+   constante), então a luz parece correr pela borda. É o único movimento
+   sozinho do hero. Com movimento reduzido, ou em navegador sem @property,
+   o aro fica parado, e continua inteiro. */
+@property --selo-giro { syntax: "<angle>"; inherits: false; initial-value: 0deg }
+.site.estruturaCentro.estruturaCentro .hero.heroNoite .heroCopy .seloHero::before {
+  content: ""; position: absolute; inset: 0; border-radius: inherit; padding: 1.5px; pointer-events: none;
+  background: conic-gradient(from var(--selo-giro), #f9ce34, #f77737 12%, #ee2a7b 30%, #8a3df0 55%, #ee2a7b 78%, #f9ce34);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor; mask-composite: exclude;
+  animation: seloGira 9s linear infinite;
+}
+@keyframes seloGira { to { --selo-giro: 360deg } }
+@media (prefers-reduced-motion: reduce) { .site.estruturaCentro.estruturaCentro .hero.heroNoite .heroCopy .seloHero::before { animation: none } }
+@media (max-width: 600px) { .site.estruturaCentro.estruturaCentro .hero.heroNoite .heroCopy .seloHero { gap: 7px; padding: 7.5px 15.5px 7.5px 11.5px } }
+.site.estruturaCentro.estruturaCentro .hero.heroNoite .heroMicro { color: var(--noite-texto) }
+.site.estruturaCentro.estruturaCentro .hero.heroNoite .heroMicro b { color: var(--noite-tinta) }
+.site.estruturaCentro.estruturaCentro .hero.heroNoite .logosLojas p { color: var(--noite-texto) }
+/* os arquivos das logos já são brancos: no preto o filtro sai */
+.site.estruturaCentro.estruturaCentro .hero.heroNoite .logosLojas img { filter: none; opacity: .62 }
+/* dez logos numa linha só no computador: o vão normal (até 48px) quebrava as duas últimas */
+@media (min-width: 901px) { .site.estruturaCentro.estruturaCentro .hero.heroNoite .logosLojas div { flex-wrap: nowrap; gap: 0 clamp(18px, 2.4vw, 32px) } }
+/* ---------- a barra do topo preta (09/12/2026) ----------
+   Escolhida pelo Rafael entre três (vidro escuro, vidro fosco claro e esta).
+   Preto sólido com um fio: é a única que fica igual sobre o hero preto, sobre
+   a foto da loja e sobre as seções claras. O vidro fosco claro quebrava no
+   branco (texto branco em fundo branco). A logo RR é um arquivo verde; o
+   filtro a leva ao branco. O seletor de idioma é de outro módulo CSS, daí o
+   seletor por pedaço do nome da classe. */
+.site.estruturaCentro.estruturaCentro:has(.heroNoite) .header {
+  background: #0b0b0c; -webkit-backdrop-filter: none; backdrop-filter: none;
+  box-shadow: inset 0 0 0 1px #2e2e33, 0 12px 32px -14px #000c;
+}
+.site.estruturaCentro.estruturaCentro:has(.heroNoite) .header .brandRR { filter: brightness(0) invert(1) }
+.site.estruturaCentro.estruturaCentro:has(.heroNoite) .header .headNav a { color: #c9cdcf }
+@media (hover: hover) and (pointer: fine) { .site.estruturaCentro.estruturaCentro:has(.heroNoite) .header .headNav a:hover { color: #fff } }
+.site.estruturaCentro.estruturaCentro:has(.heroNoite) .header .instaIcone { color: #f5f5f3 }
+.site.estruturaCentro.estruturaCentro:has(.heroNoite) .header .idiomaSuave { background: #1f1f23 }
+.site.estruturaCentro.estruturaCentro:has(.heroNoite) .header [class*="SeletorIdioma_item"] { color: #a9adaf }
+.site.estruturaCentro.estruturaCentro:has(.heroNoite) .header [class*="SeletorIdioma_ativo"] { background: #f5f5f3; color: #0b0b0c; box-shadow: none }
+.site.estruturaCentro.estruturaCentro .hero.heroNoite .setaRolar { color: var(--noite-texto) }
+/* a cena emenda no preto: a máscara dos morros esfumava até o branco */
+.site.estruturaCentro.estruturaCentro .hero.heroNoite .cena { background: var(--noite) }
+/* o botão único: o rosa da casa, com a seta num disco branco */
+.site.estruturaCentro.estruturaCentro .hero.heroNoite .heroBotaoUnico {
+  display: inline-flex; align-items: center; gap: 14px; margin-top: 30px;
+  min-height: 60px; padding: 0 12px 0 28px; border-radius: 999px;
+  font: 600 17px var(--body); letter-spacing: -.005em; text-transform: none; text-decoration: none;
+  animation: heroSobe .6s cubic-bezier(.2, .7, .2, 1) .45s both;
+}
+/* a regra dos botões que levam a uma âncora acrescenta uma seta para baixo: aqui o disco já é a seta */
+.site.botoesApple.botoesApple.estruturaCentro .hero.heroNoite .heroBotaoUnico[href^="#"]::after { content: none }
+/* tom sobre tom (09/12, escolhido entre três refinamentos do rosa): o disco é
+   o rosa escuro da casa e a seta é branca; nenhum branco dentro do botão */
+.site.estruturaCentro.estruturaCentro .hero.heroNoite .heroBotaoUnico > span { display: grid; place-items: center; flex: none; width: 36px; height: 36px; border-radius: 50%; background: var(--rosa-dark); color: #fff; transition: background .18s ease }
+.site.estruturaCentro.estruturaCentro .hero.heroNoite .heroBotaoUnico > span svg { transition: transform .18s ease }
+@media (max-width: 600px) {
+  .site.estruturaCentro.estruturaCentro .hero.heroNoite .heroBotaoUnico { align-self: stretch; justify-content: space-between; width: 100% }
+}
+@media (prefers-reduced-motion: reduce) { .site.estruturaCentro.estruturaCentro .hero.heroNoite .heroBotaoUnico { animation: none } }
+
+/* ============================================================
+   DEPOIS DO HERO NOITE: A BANDEJA E A GRADE (09/12/2026)
+   O Rafael não gostou dos morros nem do placar sobre o preto, e escolheu a
+   opção 1 de três: a janela dentro de uma bandeja cinza escura, cortada
+   reta embaixo, e o placar como uma frase ao lado da grade das logos.
+   Os morros (28/10) foram desenhados para emendar no branco; no preto
+   plano pareciam de outra página, e cortavam a base da janela.
+   ============================================================ */
+.site.estruturaCentro.estruturaCentro .hero.heroNoite .cenaFundo,
+.site.estruturaCentro.estruturaCentro .hero.heroNoite .cenaFrente { display: none }
+/* o chip "No ar: ..." sai: o selo "No ar" já está na barra da janela */
+.site.estruturaCentro.estruturaCentro.estruturaCentro .hero.heroNoite .cena .moldura .liveTag { display: none }
+.site.estruturaCentro.estruturaCentro .hero.heroNoite .cena { background: none; padding-bottom: clamp(28px, 4vw, 56px) }
+/* a bandeja é a própria .moldura: ela já centra a janela e segura o balão */
+.site.estruturaCentro.estruturaCentro .hero.heroNoite .cena .moldura {
+  padding-top: clamp(18px, 3vw, 34px); border-radius: clamp(26px, 3.4vw, 44px);
+  background: #141416; overflow: hidden;
+}
+.site.estruturaCentro.estruturaCentro .hero.heroNoite .cena .molduraTela {
+  background: #2a2a2f; border-color: transparent;
+  backdrop-filter: none; -webkit-backdrop-filter: none;
+  box-shadow: 0 40px 90px -40px #000;
+  animation: none; transform: none;
+}
+@media (min-width: 721px) {
+  /* a janela desce além da borda: o corte reto é da bandeja, não de uma folhagem */
+  .site.estruturaCentro.estruturaCentro .hero.heroNoite .cena .molduraTela { margin-bottom: -72px }
+  .site.estruturaCentro.estruturaCentro.estruturaCentro .hero.heroNoite .cena .moldura .pedido { left: clamp(20px, 4vw, 56px); bottom: 40px; top: auto }
+}
+@media (max-width: 720px) {
+  .site.estruturaCentro.estruturaCentro .hero.heroNoite .cena .moldura { padding-bottom: 18px }
+}
+
+.site.estruturaCentro.estruturaCentro .placar.placarNoite {
+  display: grid; grid-template-columns: minmax(0, 340px) minmax(0, 1fr); align-items: center;
+  gap: clamp(28px, 4.4vw, 56px); background: #0b0b0c;
+  padding-block: clamp(20px, 2.6vw, 36px) clamp(40px, 5vw, 64px);
+}
+.site.estruturaCentro.estruturaCentro .placarNoite .placarNoiteTexto { display: grid; gap: 14px; max-width: 1152px }
+.site.tipoTitulo.tipoTitulo.estruturaCentro .placarNoite .placarNoiteTexto h2 {
+  margin: 0; max-width: none; text-align: left; text-transform: none;
+  font: 400 clamp(30px, 3vw, 38px)/1.06 var(--display, var(--body)); letter-spacing: -.035em; color: #f5f5f3;
+}
+.site.estruturaCentro.estruturaCentro .placarNoite .placarNoiteTexto p { margin: 0; text-align: left; font: 400 16px/1.5 var(--body); color: #a9adaf }
+.site.estruturaCentro.estruturaCentro .placarNoite .placarGrade {
+  list-style: none; margin: 0; padding: 0;
+  display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 10px;
+}
+.site.estruturaCentro.estruturaCentro .placarNoite .placarGrade li { display: grid }
+.site.estruturaCentro.estruturaCentro .placarNoite .placarGrade :is(a, span) {
+  display: grid; place-items: center; height: 92px; border-radius: 18px; background: #141416;
+  transition: background .15s ease;
+}
+.site.estruturaCentro.estruturaCentro .placarNoite .placarGrade img { display: block; width: auto; height: auto; max-width: 70%; max-height: 28px; opacity: .82 }
+@media (hover: hover) and (pointer: fine) { .site.estruturaCentro.estruturaCentro .placarNoite .placarGrade a:hover { background: #1f1f23 } }
+.site.estruturaCentro.estruturaCentro .placarNoite .placarGrade a:focus-visible { outline: 2px solid var(--rosa); outline-offset: 2px }
+@media (max-width: 900px) {
+  .site.estruturaCentro.estruturaCentro .placar.placarNoite { grid-template-columns: minmax(0, 1fr) }
+}
+@media (max-width: 600px) {
+  .site.estruturaCentro.estruturaCentro .placarNoite .placarGrade { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px }
+  .site.estruturaCentro.estruturaCentro .placarNoite .placarGrade :is(a, span) { height: 72px; border-radius: 16px }
+  .site.estruturaCentro.estruturaCentro .placarNoite .placarGrade img { max-height: 24px }
+}
+
+/* ============================================================
+   O FORMULÁRIO NOITE (09/12/2026)
+   O modal do formulário no preto do hero, a pedido do Rafael. O dialog mora
+   dentro do Hero, então herda .heroNoite. A maior parte do texto do cartão
+   usa --ink e --ink-soft: trocar as duas variáveis aqui vira quase tudo; as
+   regras abaixo cobrem o que tinha cor escrita à mão.
+   ============================================================ */
+.site.estruturaCentro.estruturaCentro .hero.heroNoite .modalForm {
+  --ink: #f5f5f3; --ink-soft: #c9cdcf; --nf-caixa: #1f1f23; --nf-fio: #2e2e33; --nf-texto: #a9adaf;
+  background: #141416; color: var(--ink); box-shadow: 0 30px 80px #000c, inset 0 0 0 1px var(--nf-fio);
+}
+.site.estruturaCentro.estruturaCentro .hero.heroNoite .modalForm::backdrop { background: #000000b3 }
+.site.estruturaCentro.estruturaCentro .hero.heroNoite .modalForm .tag { background: transparent; color: var(--ink) }
+.site.estruturaCentro.estruturaCentro .hero.heroNoite .modalForm .modalFechar { background: var(--nf-caixa); color: var(--ink) }
+.site.estruturaCentro.estruturaCentro .hero.heroNoite .modalForm .tag .tagSub { color: var(--nf-texto) }
+.site.estruturaCentro.estruturaCentro .hero.heroNoite .modalForm .tag label { background: var(--nf-caixa) }
+.site.estruturaCentro.estruturaCentro .hero.heroNoite .modalForm .tag label:focus-within { background: var(--nf-caixa) }
+.site.estruturaCentro.estruturaCentro .hero.heroNoite .modalForm .tag input { color: var(--ink); background: transparent }
+.site.estruturaCentro.estruturaCentro .hero.heroNoite .modalForm .tag input::placeholder { color: #7d8285 }
+.site.estruturaCentro.estruturaCentro .hero.heroNoite .modalForm .tagMicro { color: var(--nf-texto) }
+.site.estruturaCentro.estruturaCentro .hero.heroNoite .modalForm .tagErro { color: #ff9a90 }
+.site.estruturaCentro.estruturaCentro .hero.heroNoite .modalForm .tagStub { background: #0f0f11; border-top-color: var(--nf-fio); color: var(--nf-texto) }
+/* a pergunta do preço: contorno claro, e a escolhida em branco com a letra preta */
+.site.estruturaCentro.estruturaCentro .hero.heroNoite .modalForm .precoBloco { border-top-color: var(--nf-fio) }
+.site.estruturaCentro.estruturaCentro .hero.heroNoite .modalForm .precoOpcao { background: transparent }
+.site.estruturaCentro.estruturaCentro .hero.heroNoite .modalForm .precoOpcao[aria-checked="true"] { background: var(--ink); color: #0b0b0c }
+@media (hover: hover) and (pointer: fine) { .site.estruturaCentro.estruturaCentro .hero.heroNoite .modalForm .precoOpcao:not([aria-checked="true"]):hover { background: var(--nf-caixa) } }
+/* as confirmações */
+.site.estruturaCentro.estruturaCentro .hero.heroNoite .modalForm .tagConfirm .formTitle span { color: var(--nf-texto) }
+.site.estruturaCentro.estruturaCentro .hero.heroNoite .modalForm .tagConfirm .lojaAchada { color: var(--nf-texto) }
+.site.estruturaCentro.estruturaCentro .hero.heroNoite .modalForm .pendente { background: var(--nf-caixa) }
+.site.estruturaCentro.estruturaCentro .hero.heroNoite .modalForm .pendente p { color: var(--nf-texto) }
+.site.botoesApple.botoesApple.estruturaCentro .hero.heroNoite .modalForm :is(.tagConfirm, .pendente) .primary { background: var(--nf-caixa); border-color: var(--nf-fio); color: var(--ink) }
+/* as perguntas da prévia vêm de outro módulo (obrigado.module.css), que
+   declara as cores no próprio cartão: o seletor por pedaço do nome da classe
+   é o único jeito de alcançá-las daqui */
+.site.estruturaCentro.estruturaCentro .hero.heroNoite .modalForm [class*="obrigado_cartao"] { --ink: #f5f5f3; --texto: #c9cdcf; --suave: #a9adaf; --fio: #2e2e33; --papel: #1f1f23; color: var(--ink) }
+.site.estruturaCentro.estruturaCentro .hero.heroNoite .modalForm [class*="obrigado_chip"] { background: transparent; color: var(--ink) }
+.site.estruturaCentro.estruturaCentro .hero.heroNoite .modalForm [class*="obrigado_chip"]:is([aria-pressed="true"], [aria-checked="true"]) { background: #f5f5f3; border-color: #f5f5f3; color: #0b0b0c }
+.site.estruturaCentro.estruturaCentro .hero.heroNoite .modalForm [class*="obrigado_campo"] { color: var(--ink) }
+/* o botão Continuar é fundo --ink com letra branca: com o --ink virado para o branco a letra sumia */
+.site.estruturaCentro.estruturaCentro .hero.heroNoite .modalForm [class*="obrigado_seguir"] { color: #0b0b0c }
+
+/* ============================================================
+   O ROSA CHAPADO DA PÁGINA PRETA (09/12/2026)
+   O Rafael quis manter o rosa e pediu para melhorar. Saem o degradê claro em
+   cima (dava cara de plástico) e o brilho largo embaixo; o rosa fica liso em
+   TODOS os botões de ação da página em pt (hero, barra do topo, formulário,
+   preço), para não haver dois rosas diferentes. A faixa de luz que atravessa
+   o botão da barra a cada 7s continua: é a única coisa que se mexe sozinha.
+   ============================================================ */
+.site.botoesApple.botoesApple.estruturaCentro:has(.heroNoite) :is(.acao, .headCta) { background: var(--rosa); box-shadow: none }
+@media (hover: hover) and (pointer: fine) {
+  .site.botoesApple.botoesApple.estruturaCentro:has(.heroNoite) :is(.acao, .headCta):hover { background: #d4175a; box-shadow: none; translate: 0 0 }
+}
+.site.botoesApple.botoesApple.estruturaCentro:has(.heroNoite) :is(.acao, .headCta):active { box-shadow: none }
+.site.botoesApple.botoesApple.estruturaCentro:has(.heroNoite) :is(.acao, .headCta):disabled { background: var(--rosa-dark) }
+
+/* ---------- a animação do botão do hero ----------
+   Duas respostas, as duas ao gesto da pessoa, nenhuma sozinha:
+   1. com o mouse em cima, a seta anda 3px para a direita e o disco escurece
+      um ponto (180ms, ease): diz "isto leva a algum lugar";
+   2. no toque ou no clique, o botão encolhe 3% (120ms): é a única resposta
+      que o celular tem, e é por onde chega quase todo o tráfego do anúncio.
+   O hover fica atrás da consulta de ponteiro fino, senão gruda no celular
+   depois do toque. Com movimento reduzido, as duas somem. */
+@media (hover: hover) and (pointer: fine) {
+  .site.estruturaCentro.estruturaCentro .hero.heroNoite .heroBotaoUnico:hover > span { background: #a30f46 }
+  .site.estruturaCentro.estruturaCentro .hero.heroNoite .heroBotaoUnico:hover > span svg { transform: translateX(3px) }
+}
+/* `scale` e não `transform`: a entrada do botão (heroSobe, com fill both) segura
+   o transform para sempre, e animação vence declaração comum. Medido em 09/12:
+   com transform, o :active não encolhia nada. */
+.site.botoesApple.botoesApple.estruturaCentro .hero.heroNoite .heroBotaoUnico { transition: background .15s ease, scale .12s ease }
+.site.botoesApple.botoesApple.estruturaCentro .hero.heroNoite .heroBotaoUnico:active { scale: .97 }
+@media (prefers-reduced-motion: reduce) {
+  .site.estruturaCentro.estruturaCentro .hero.heroNoite .heroBotaoUnico > span svg { transition: none; transform: none }
+  .site.botoesApple.botoesApple.estruturaCentro .hero.heroNoite .heroBotaoUnico:active { scale: 1 }
+}
+
+/* ---------- A LETRA DO HERO NA PÁGINA TODA (09/12/2026) ----------
+   Pedido do Rafael: o texto corrido, os botões e o formulário na mesma
+   Schibsted Grotesk da manchete. A classe entra só na página em português;
+   o /en, a /loja-online e a /vitrine/iphone dividem este CSS e seguem na
+   Inter. A Inter fica como reserva enquanto a Schibsted carrega. */
+.site.letraDoHero { --body: var(--font-titulo), var(--font-body), Arial, sans-serif }
+
+/* ---------- AS LOJAS NO AR COM O NOME EMBAIXO (09/12/2026) ----------
+   O Rafael escolheu a fila (entre fila, lista com janela e mosaico) e, ao
+   ver no preto, pediu para deixar em branco. Então a seção segue clara como
+   era, e o que entra é só a legenda embaixo de cada cartão: o nome, o
+   endereço e um "Abrir". Só no pt (.lojasLegenda). */
+.site.estruturaCentro.estruturaCentro .lojasLegenda .foneLegenda {
+  display: flex; align-items: center; gap: 12px; margin-top: 16px; padding: 0 8px; text-align: left;
+}
+.site.estruturaCentro.estruturaCentro .lojasLegenda .foneLegenda > span { display: grid; gap: 3px; min-width: 0 }
+.site.estruturaCentro.estruturaCentro .lojasLegenda .foneLegenda b { font: 600 16px/1.2 var(--body); color: var(--ink) }
+.site.estruturaCentro.estruturaCentro .lojasLegenda .foneLegenda small { font: 400 14px/1.2 var(--body); color: #5b6063; overflow: hidden; text-overflow: ellipsis; white-space: nowrap }
+.site.estruturaCentro.estruturaCentro .lojasLegenda .foneLegenda a {
+  position: static; margin-left: auto; flex: none; display: inline-flex; align-items: center; gap: 7px;
+  height: 36px; padding: 0 14px; overflow: visible; border-radius: 999px;
+  background: #fff; box-shadow: inset 0 0 0 1px #d6d6d2; color: var(--ink); font: 500 13.5px var(--body);
+  transition: background .15s ease;
+}
+@media (hover: hover) and (pointer: fine) { .site.estruturaCentro.estruturaCentro .lojasLegenda .foneLegenda a:hover { background: #f1f1ef } }
+@media (max-width: 720px) {
+  .site.estruturaCentro.estruturaCentro .lojasLegenda .foneLegenda { margin-top: 12px }
+  .site.estruturaCentro.estruturaCentro .lojasLegenda .foneLegenda b { font-size: 15px }
+  .site.estruturaCentro.estruturaCentro .lojasLegenda .foneLegenda small { font-size: 13px }
+}
+
+/* ---------- OS FILTROS NA TRILHA PRETA (09/12/2026) ----------
+   Escolha do Rafael entre três (pílulas soltas, texto com linha, trilha
+   preta): a mesma pílula, em preto com o ativo claro, igual ao seletor
+   PT/EN da barra do topo. No cinza de antes mal se via qual estava marcado.
+   No celular os filtros seguem soltos e rolando de lado, com o ativo em preto
+   (testado com os inativos pretos: o marcado parecia o desligado). */
+.site.estruturaCentro.estruturaCentro .lojasLegenda .abas { gap: 2px; padding: 5px; background: #0b0b0c }
+.site.estruturaCentro.estruturaCentro .lojasLegenda .aba { min-height: 40px; padding: 0 20px; color: #c9cdcf; font-size: 15px }
+.site.estruturaCentro.estruturaCentro .lojasLegenda .aba[aria-selected="true"] { background: #f5f5f3; color: #0b0b0c; box-shadow: none }
+.site.estruturaCentro.estruturaCentro .lojasLegenda .aba:focus-visible { outline-offset: 3px }
+@media (hover: hover) and (pointer: fine) { .site.estruturaCentro.estruturaCentro .lojasLegenda .aba:not([aria-selected="true"]):hover { color: #fff } }
+@media (max-width: 720px) {
+  .site.estruturaCentro.estruturaCentro .lojasLegenda .abas { gap: 6px; padding: 4px var(--pad); background: transparent }
+  .site.estruturaCentro.estruturaCentro .lojasLegenda .aba { background: #f1f1ef; color: #3a4144; padding: 0 16px; font-size: 14px }
+  .site.estruturaCentro.estruturaCentro .lojasLegenda .aba[aria-selected="true"] { background: #0b0b0c; color: #f5f5f3 }
+}
+
+/* ---------- O DEPOIMENTO CLARO (09/12/2026), só no pt ----------
+   A frase grande e centrada no branco, quem disse logo abaixo e a loja da
+   Iconic numa janela que entra por baixo e é cortada pela seção. Não usa
+   nenhuma regra do .depo antigo (que segue no /en). */
+.site.estruturaCentro.estruturaCentro .mb.depoClaro { padding: clamp(64px, 7vw, 104px) var(--pad) 0; background: #fff; overflow: hidden }
+.site.estruturaCentro.estruturaCentro .depoClaro figure { margin: 0 auto; max-width: 1040px; display: flex; flex-direction: column; align-items: center; gap: clamp(22px, 2.4vw, 30px) }
+.site.estruturaCentro.estruturaCentro .depoClaro blockquote { margin: 0; padding: 0; border: 0 }
+.site.estruturaCentro.estruturaCentro .depoClaro blockquote > p {
+  margin: 0; max-width: 17em; text-align: center; text-wrap: balance;
+  font: 400 clamp(30px, 4.6vw, 58px)/1.08 var(--display, var(--body)); letter-spacing: -.035em; color: var(--ink);
+}
+.site.estruturaCentro.estruturaCentro .depoClaro blockquote > p em { font-style: normal; color: var(--green) }
+.site.estruturaCentro.estruturaCentro .depoClaro figcaption { display: flex; align-items: center; gap: 14px; text-align: left }
+.site.estruturaCentro.estruturaCentro .depoClaro figcaption > span:last-child { display: grid; gap: 2px }
+.site.estruturaCentro.estruturaCentro .depoClaro figcaption b { font: 600 16px/1.2 var(--body); color: var(--ink) }
+.site.estruturaCentro.estruturaCentro .depoClaro figcaption small { font: 400 14.5px/1.2 var(--body); color: #5b6063 }
+.depoClaroFoto { position: relative; flex: none; width: 52px; height: 52px }
+.site.estruturaCentro.estruturaCentro .depoClaro .depoClaroFoto > img:first-child { display: block; width: 52px; height: 52px; border-radius: 50%; object-fit: cover }
+.site.estruturaCentro.estruturaCentro .depoClaro .depoClaroFoto .depoClaroSelo { position: absolute; right: -4px; bottom: -4px; width: 20px; height: 20px; border-radius: 6px; box-shadow: 0 0 0 2px #fff }
+.site.estruturaCentro.estruturaCentro .depoClaro .depoClaroJanela {
+  display: block; width: min(100%, 860px); height: clamp(210px, 27vw, 330px); margin-top: clamp(10px, 1.6vw, 22px);
+  box-sizing: border-box; padding: 8px 8px 0; border-radius: 24px 24px 0 0; background: #e6e6e3; overflow: hidden; text-decoration: none;
+  transition: background .15s ease;
+}
+@media (hover: hover) and (pointer: fine) { .site.estruturaCentro.estruturaCentro .depoClaro .depoClaroJanela:hover { background: #d9d9d5 } }
+.site.estruturaCentro.estruturaCentro .depoClaro .depoClaroJanela:focus-visible { outline: 2px solid var(--rosa); outline-offset: 3px }
+.depoClaroBarra { display: flex; align-items: center; gap: 6px; height: 32px; padding: 0 12px; border-radius: 17px 17px 0 0; background: #f6f6f4 }
+.depoClaroBarra i { width: 9px; height: 9px; border-radius: 50%; background: #ef5f57 }
+.depoClaroBarra i:nth-child(2) { background: #f6bd3b }
+.depoClaroBarra i:nth-child(3) { background: #43c645 }
+.depoClaroBarra span { margin-left: auto; font: 500 12px var(--body); color: #5b6063 }
+.depoClaroJanela picture, .depoClaroJanela picture img { display: block; width: 100%; height: auto }
+@media (max-width: 720px) {
+  .site.estruturaCentro.estruturaCentro .depoClaro .depoClaroJanela { padding: 6px 6px 0; border-radius: 18px 18px 0 0 }
+  .depoClaroBarra { height: 26px; border-radius: 13px 13px 0 0 }
+  .depoClaroBarra i { width: 7px; height: 7px }
+}
+/* os outros dois trechos da mensagem, embaixo da frase grande (09/12, "tem que aparecer isso") */
+.site.estruturaCentro.estruturaCentro .depoClaro blockquote { display: flex; flex-direction: column; align-items: center; gap: clamp(16px, 1.8vw, 22px) }
+.site.estruturaCentro.estruturaCentro .depoClaro .depoClaroResto { max-width: 580px; text-align: center }
+.site.estruturaCentro.estruturaCentro .depoClaro .depoClaroResto p { margin: 0; font: 400 clamp(15px, 1.2vw, 17px)/1.55 var(--body); color: #4a4f52; text-wrap: pretty }
+/* a janela inteira (09/12, "está cortando"): cortada embaixo e seguida de outra
+   seção branca, parecia defeito. Agora a tela aparece toda, com a moldura fechada. */
+.site.estruturaCentro.estruturaCentro .mb.depoClaro { padding-bottom: clamp(48px, 6vw, 88px); overflow: visible }
+.site.estruturaCentro.estruturaCentro .depoClaro .depoClaroJanela { height: auto; padding: 8px; border-radius: 24px; box-shadow: 0 40px 80px -48px #14181a59 }
+.site.estruturaCentro.estruturaCentro .depoClaro .depoClaroJanela picture img { border-radius: 0 0 17px 17px }
+@media (max-width: 720px) {
+  .site.estruturaCentro.estruturaCentro .depoClaro .depoClaroJanela { padding: 6px; border-radius: 18px }
+  .site.estruturaCentro.estruturaCentro .depoClaro .depoClaroJanela picture img { border-radius: 0 0 13px 13px }
+}
+
+/* ---------- TRÊS PASSOS, TRÊS CARTÕES (09/12/2026), só no pt ----------
+   Um cartão por passo, cada um com a sua tela, no preto do hero. Não usa
+   nenhuma regra do .etapas nem do .bento (que seguem no /en). O preto vai de
+   ponta a ponta pela sombra de 100vmax recortada pelo clip-path. */
+.site.estruturaCentro.estruturaCentro .mb.passosNoite {
+  background: #0b0b0c; box-shadow: 0 0 0 100vmax #0b0b0c; clip-path: inset(0 -100vmax);
+  padding-block: clamp(64px, 7vw, 96px);
+}
+.site.tipoTitulo.tipoTitulo.estruturaCentro .mb.passosNoite h2 { color: #f5f5f3 }
+.site.tipoTitulo.tipoTitulo.estruturaCentro .mb.passosNoite h2 em { color: #2fc983 }
+.site.estruturaCentro.estruturaCentro .passosNoite .passosCartoes {
+  list-style: none; margin: clamp(28px, 3.4vw, 44px) auto 0; padding: 0; max-width: 1152px;
+  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; text-align: left;
+}
+.site.estruturaCentro.estruturaCentro .passosNoite .passosCartoes > li {
+  display: flex; flex-direction: column; min-height: 540px; border-radius: 32px; overflow: hidden;
+  background: #141416; box-shadow: inset 0 0 0 1px #232327;
+}
+.site.estruturaCentro.estruturaCentro .passosNoite .passoTexto { display: grid; gap: 10px; padding: 28px 28px 24px }
+.site.estruturaCentro.estruturaCentro .passosNoite .passoTexto .etapaN { font: 500 13px var(--mono); color: #2fc983 }
+.site.estruturaCentro.estruturaCentro .passosNoite .passoTexto h3 { margin: 0; font: 500 clamp(20px, 1.8vw, 23px)/1.16 var(--body); letter-spacing: -.02em; color: #f5f5f3 }
+.site.estruturaCentro.estruturaCentro .passosNoite .passoTexto p { margin: 0; font: 400 15px/1.5 var(--body); color: #a9adaf }
+.site.estruturaCentro.estruturaCentro .passosNoite .passoTela { position: relative; flex: 1; min-height: 290px; overflow: hidden }
+/* 1. a prévia: o celular e a mensagem que chega */
+.site.estruturaCentro.estruturaCentro .passosNoite .passoFone {
+  position: absolute; left: 50%; top: 0; width: 190px; translate: calc(-50% - 30px) 0;
+  padding: 6px 6px 0; border-radius: 28px 28px 0 0; background: #2a2a2f;
+}
+.site.estruturaCentro.estruturaCentro .passosNoite .passoFone img { display: block; width: 100%; height: auto; border-radius: 22px 22px 0 0 }
+.site.estruturaCentro.estruturaCentro .passosNoite .passoBalao {
+  position: absolute; right: 18px; bottom: 18px; width: min(250px, calc(100% - 36px)); box-sizing: border-box;
+  display: flex; gap: 10px; padding: 12px 14px; border-radius: 16px; background: #fff; box-shadow: 0 18px 40px -18px #000000b3;
+  font: 400 13.5px/1.45 var(--body); color: #3a4144;
+}
+.site.estruturaCentro.estruturaCentro .passosNoite .passoBalao svg { flex: none; margin-top: 2px; color: #25d366 }
+.site.estruturaCentro.estruturaCentro .passosNoite .passoBalao u { color: #0a7a4b }
+/* 2. a entrada e a barra do saldo */
+.site.estruturaCentro.estruturaCentro .passosNoite .passoTelaValor { display: flex; flex-direction: column; justify-content: flex-end; gap: 14px; padding: 0 28px 28px }
+.site.estruturaCentro.estruturaCentro .passosNoite .passoTelaValor p { margin: 0; font: 400 14.5px/1.45 var(--body); color: #a9adaf }
+.site.estruturaCentro.estruturaCentro .passosNoite .passoTelaValor p b { font-weight: 600; color: #f5f5f3 }
+.site.estruturaCentro.estruturaCentro .passosNoite .passoTelaValor p:first-child { display: flex; align-items: baseline; gap: 10px; font-size: 15px }
+.site.estruturaCentro.estruturaCentro .passosNoite .passoTelaValor p:first-child b { font: 400 54px/1 var(--display, var(--body)); letter-spacing: -.04em }
+.site.estruturaCentro.estruturaCentro .passosNoite .passoBarra { display: flex; height: 10px; border-radius: 99px; overflow: hidden; background: #2a2a2f }
+.site.estruturaCentro.estruturaCentro .passosNoite .passoBarra i { display: block; background: #2fc983 }
+/* 3. o painel, numa janela que sai pela direita */
+.site.estruturaCentro.estruturaCentro .passosNoite .passoTelaPainel > span {
+  position: absolute; left: 28px; top: 8px; width: 620px; padding: 7px 0 0 7px; border-radius: 16px 0 0 0; background: #2a2a2f;
+}
+.site.estruturaCentro.estruturaCentro .passosNoite .passoTelaPainel video { display: block; width: 100%; height: auto; border-radius: 10px 0 0 0 }
+.site.estruturaCentro.estruturaCentro .passosNoite .passosZero { margin: clamp(28px, 3.4vw, 44px) auto 0; max-width: 60ch; font: 400 16px/1.5 var(--body); color: #a9adaf }
+.site.estruturaCentro.estruturaCentro .passosNoite .passosZero b { font-weight: 600; color: #f5f5f3 }
+@media (max-width: 900px) {
+  .site.estruturaCentro.estruturaCentro .passosNoite .passosCartoes { grid-template-columns: minmax(0, 1fr); max-width: 520px; gap: 12px }
+  .site.estruturaCentro.estruturaCentro .passosNoite .passosCartoes > li { min-height: 0; border-radius: 26px }
+  .site.estruturaCentro.estruturaCentro .passosNoite .passoTexto { padding: 24px 22px 20px }
+  .site.estruturaCentro.estruturaCentro .passosNoite .passoTela { flex: none; height: 270px; min-height: 0 }
+  .site.estruturaCentro.estruturaCentro .passosNoite .passoTelaValor { height: auto; padding: 8px 22px 24px }
+  .site.estruturaCentro.estruturaCentro .passosNoite .passoTelaPainel > span { left: 22px }
+}
+/* os cantos arredondados da dobra preta (09/12, pedido do Rafael): o preto
+   passa a ser uma camada própria de ponta a ponta, com os quatro cantos
+   redondos, no lugar da sombra recortada (que só fazia canto reto). */
+.site.estruturaCentro.estruturaCentro .mb.passosNoite { position: relative; isolation: isolate; background: none; box-shadow: none; clip-path: none }
+.site.estruturaCentro.estruturaCentro .mb.passosNoite::before {
+  content: ""; position: absolute; z-index: -1; top: 0; bottom: 0; left: 50%; width: 100vw; translate: -50% 0;
+  border-radius: clamp(28px, 3.4vw, 48px); background: #0b0b0c;
+}
+
+/* ---------- QUEM FAZ NA VOZ DE ESTÚDIO (09/12/2026), só no pt ----------
+   Título e parágrafo de empresa, centrados, e o fundador numa pílula pequena. */
+.site.estruturaCentro.estruturaCentro .mb.quemEstudio h2 { max-width: none }
+.site.estruturaCentro.estruturaCentro .mb.quemEstudio h2 em { display: block }
+.site.estruturaCentro.estruturaCentro .quemEstudio .quemPilula {
+  display: inline-flex; align-items: center; gap: 14px; margin: 24px 0 0; padding: 8px 22px 8px 8px;
+  border-radius: 999px; background: #f3f3f1; text-align: left;
+}
+.site.estruturaCentro.estruturaCentro .quemEstudio .quemPilula img { display: block; width: 52px; height: 52px; border-radius: 50%; object-fit: cover; object-position: 50% 22% }
+.site.estruturaCentro.estruturaCentro .quemEstudio .quemPilula > span { display: grid; gap: 2px }
+.site.estruturaCentro.estruturaCentro .quemEstudio .quemPilula b { font: 600 15.5px/1.2 var(--body); color: var(--ink) }
+.site.estruturaCentro.estruturaCentro .quemEstudio .quemPilula small { font: 400 14px/1.2 var(--body); color: #5b6063 }
+
+/* ---------- O PREÇO EM DUAS PARTES (09/12/2026), só no pt ----------
+   Dois cartões: a entrada em preto com o botão, o saldo em cinza claro. O
+   incluso embaixo, em três grupos. Não usa as regras do .precoCard (o /en). */
+.site.estruturaCentro.estruturaCentro .mb.precoDuas h2 { max-width: 16ch }
+.site.estruturaCentro.estruturaCentro .precoDuas .precoPartes {
+  margin: clamp(28px, 3.4vw, 40px) auto 0; max-width: 1088px;
+  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; text-align: left;
+}
+.site.estruturaCentro.estruturaCentro .precoDuas .precoPartes > div {
+  display: flex; flex-direction: column; gap: 10px; padding: clamp(26px, 3vw, 34px) clamp(24px, 3vw, 36px) clamp(26px, 3vw, 36px); border-radius: 32px;
+}
+.site.estruturaCentro.estruturaCentro .precoDuas .precoParteA { background: #0b0b0c }
+.site.estruturaCentro.estruturaCentro .precoDuas .precoParteB { background: #f3f3f1 }
+.site.estruturaCentro.estruturaCentro .precoDuas .precoPartes > div > span { font: 500 15px/1.2 var(--body); color: var(--green) }
+.site.estruturaCentro.estruturaCentro .precoDuas .precoParteA > span { color: #2fc983 }
+.site.estruturaCentro.estruturaCentro .precoDuas .precoPartes > div > b { font: 400 clamp(56px, 6vw, 76px)/1 var(--display, var(--body)); letter-spacing: -.045em; color: var(--ink) }
+.site.estruturaCentro.estruturaCentro .precoDuas .precoParteA > b { color: #f5f5f3 }
+.site.estruturaCentro.estruturaCentro .precoDuas .precoPartes > div > p { margin: 0; font: 400 16px/1.5 var(--body); color: #5b6063; text-align: left }
+.site.estruturaCentro.estruturaCentro .precoDuas .precoParteA > p { color: #a9adaf; margin-bottom: 20px }
+.site.estruturaCentro.estruturaCentro .precoDuas .precoParteA .button { width: 100%; min-height: 58px; margin-top: auto; justify-content: center }
+.site.estruturaCentro.estruturaCentro .precoDuas .precoPartes > div > .precoDuasDireto { margin-top: auto; padding-top: 20px; font-size: 14.5px }
+.site.estruturaCentro.estruturaCentro .precoDuas .precoDuasDireto button {
+  padding: 0; border: 0; background: none; cursor: pointer; font: inherit; color: var(--ink); text-decoration: underline; text-underline-offset: 3px;
+}
+.site.estruturaCentro.estruturaCentro .precoDuas .precoDuasDireto button:focus-visible { outline: 2px solid var(--rosa); outline-offset: 3px; border-radius: 4px }
+.site.estruturaCentro.estruturaCentro .precoDuas .precoDuasGrupos {
+  margin: 28px auto 0; padding-top: 28px; max-width: 1088px; border-top: 1px solid #e3e3df;
+  display: grid; grid-template-columns: 1.3fr 1fr 1.3fr; gap: 16px; text-align: left;
+}
+.site.estruturaCentro.estruturaCentro .precoDuas .precoDuasGrupos p { margin: 0 0 9px; font: 500 14.5px/1.3 var(--body); color: #5b6063 }
+.site.estruturaCentro.estruturaCentro .precoDuas .precoDuasGrupos ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 9px }
+.site.estruturaCentro.estruturaCentro .precoDuas .precoDuasGrupos li {
+  position: relative; padding-left: 25px; font: 400 15.5px/1.4 var(--body); color: var(--ink);
+}
+.site.estruturaCentro.estruturaCentro .precoDuas .precoDuasGrupos li::before {
+  content: ""; position: absolute; left: 2px; top: 5px; width: 9px; height: 5px;
+  border-left: 2.2px solid var(--green); border-bottom: 2.2px solid var(--green); rotate: -45deg;
+}
+.site.estruturaCentro.estruturaCentro .precoDuas .precoDuasTermos { margin: 26px 0 0; font: 400 14px/1.4 var(--body) }
+.site.estruturaCentro.estruturaCentro .precoDuas .precoDuasTermos a { color: #5b6063; text-decoration: underline; text-underline-offset: 3px }
+@media (max-width: 720px) {
+  .site.estruturaCentro.estruturaCentro .precoDuas .precoPartes { grid-template-columns: minmax(0, 1fr); gap: 12px }
+  .site.estruturaCentro.estruturaCentro .precoDuas .precoPartes > div { border-radius: 26px }
+  .site.estruturaCentro.estruturaCentro .precoDuas .precoDuasGrupos { grid-template-columns: minmax(0, 1fr); gap: 22px }
+}
+/* as cores do cartão preto com o mesmo peso das regras gerais acima (a regra
+   geral dos dois cartões vencia e o R$199 saía escuro no preto), e o botão
+   na letra do corpo (herdava a mono do .button antigo) */
+.site.estruturaCentro.estruturaCentro .precoDuas .precoPartes > .precoParteA > span { color: #2fc983 }
+.site.estruturaCentro.estruturaCentro .precoDuas .precoPartes > .precoParteA > b { color: #f5f5f3 }
+.site.estruturaCentro.estruturaCentro .precoDuas .precoPartes > .precoParteA > p { color: #a9adaf; margin-bottom: 20px }
+.site.estruturaCentro.estruturaCentro .precoDuas .precoPartes > .precoParteA > .button { font: 600 17px var(--body); letter-spacing: 0; text-transform: none; border-radius: 999px }
+
+/* ---------- O FECHAMENTO: O CONVITE COM O CAMPO DO @ (09/12/2026), só no pt ----------
+   Um cartão preto arredondado, com a grade do hero, sobre o branco. O título
+   à esquerda, o campo e o botão à direita. Não usa as regras do .fimNovo. */
+.site.estruturaCentro.estruturaCentro .mb.fimConvite { background: #fff; padding-block: clamp(40px, 5vw, 64px) }
+.site.estruturaCentro.estruturaCentro .fimConvite .fimConviteCartao {
+  margin: 0 auto; max-width: 1152px; box-sizing: border-box; min-height: clamp(360px, 36vw, 480px);
+  padding: clamp(36px, 5vw, 64px) clamp(24px, 5.6vw, 72px); border-radius: clamp(28px, 3.4vw, 44px);
+  display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 460px); align-items: center; gap: clamp(28px, 5vw, 64px); text-align: left;
+  background-color: #0b0b0c; background-image: linear-gradient(90deg, #ffffff12 1px, transparent 1px), linear-gradient(#ffffff12 1px, transparent 1px); background-size: 56px 56px;
+}
+.site.tipoTitulo.tipoTitulo.estruturaCentro .mb.fimConvite h2 { margin: 0; max-width: none; text-align: left; color: #f5f5f3; font-size: clamp(34px, 4.6vw, 60px) }
+.site.tipoTitulo.tipoTitulo.estruturaCentro .mb.fimConvite h2 em { display: block; color: #2fc983 }
+.site.estruturaCentro.estruturaCentro .mb.fimConvite .mbLead { margin: 18px 0 0; max-width: 400px; text-align: left; color: #a9adaf }
+.site.estruturaCentro.estruturaCentro .fimConvite .fimConviteCampo {
+  display: flex; align-items: center; height: 72px; box-sizing: border-box; padding: 0 8px 0 26px; border-radius: 999px;
+  background: #141416; box-shadow: inset 0 0 0 1px #2e2e33; transition: box-shadow .15s ease;
+}
+.site.estruturaCentro.estruturaCentro .fimConvite .fimConviteCampo:focus-within { box-shadow: inset 0 0 0 1.5px #f5f5f3 }
+.site.estruturaCentro.estruturaCentro .fimConvite .fimConviteCampo input {
+  flex: 1; min-width: 0; height: 100%; padding: 0; border: 0; outline: 0; background: none; box-shadow: none;
+  font: 400 19px var(--body); color: #f5f5f3;
+}
+.site.estruturaCentro.estruturaCentro .fimConvite .fimConviteCampo input::placeholder { color: #6f7477; opacity: 1 }
+.site.estruturaCentro.estruturaCentro .fimConvite .fimConviteCampo button {
+  flex: none; display: inline-flex; align-items: center; gap: 10px; height: 56px; padding: 0 24px; border: 0; border-radius: 999px; cursor: pointer;
+  background: var(--rosa); color: #fff; font: 600 16.5px var(--body); transition: background .15s ease, scale .12s ease;
+}
+.site.estruturaCentro.estruturaCentro .fimConvite .fimConviteCampo button:active { scale: .97 }
+.site.estruturaCentro.estruturaCentro .fimConvite .fimConviteCampo button:focus-visible { outline: 2px solid #f5f5f3; outline-offset: 3px }
+@media (hover: hover) and (pointer: fine) { .site.estruturaCentro.estruturaCentro .fimConvite .fimConviteCampo button:hover { background: #d4175a } }
+.site.estruturaCentro.estruturaCentro .fimConvite .fimConviteMicro { margin: 14px 0 0; padding: 0 26px; font: 400 14px/1.45 var(--body); color: #a9adaf; text-align: left }
+.site.estruturaCentro.estruturaCentro .fimConvite .fimConviteMicro b { font-weight: 600; color: #f5f5f3 }
+@media (max-width: 860px) {
+  .site.estruturaCentro.estruturaCentro .fimConvite .fimConviteCartao { grid-template-columns: minmax(0, 1fr); min-height: 0 }
+}
+@media (max-width: 480px) {
+  .site.estruturaCentro.estruturaCentro .fimConvite .fimConviteCampo { height: 64px; padding: 0 6px 0 20px }
+  .site.estruturaCentro.estruturaCentro .fimConvite .fimConviteCampo input { font-size: 17px }
+  .site.estruturaCentro.estruturaCentro .fimConvite .fimConviteCampo button { height: 52px; padding: 0 18px; font-size: 15.5px }
+  .site.estruturaCentro.estruturaCentro .fimConvite .fimConviteMicro { padding: 0 20px }
+}
+@media (prefers-reduced-motion: reduce) { .site.estruturaCentro.estruturaCentro .fimConvite .fimConviteCampo button { transition: none } }
+
+/* ---------- O FAQ COM AS TRÊS MAIS PERGUNTADAS ABERTAS (09/12/2026), só no pt ---------- */
+.site.estruturaCentro.estruturaCentro :global(#faq).faqTres { text-align: left; padding-block: clamp(48px, 6vw, 84px) }
+.site.estruturaCentro.estruturaCentro .faqTres > div { margin-inline: auto; max-width: 1088px }
+.site.estruturaCentro.estruturaCentro .faqTres .faqTresTopo { display: flex; align-items: flex-end; flex-wrap: wrap; gap: 20px 40px }
+.site.tipoTitulo.tipoTitulo.estruturaCentro .faqTres .faqTresTopo h2 {
+  margin: 0; max-width: 12em; text-align: left; text-transform: none;
+  font: 400 clamp(32px, 4.2vw, 52px)/1.05 var(--display, var(--body)); letter-spacing: -.04em; color: var(--ink);
+}
+.site.estruturaCentro.estruturaCentro .faqTres .faqTresTopo a {
+  margin-left: auto; display: inline-flex; align-items: center; gap: 10px; height: 48px; padding: 0 20px; border-radius: 999px;
+  background: #fff; box-shadow: inset 0 0 0 1px #d6d6d2; color: var(--ink); font: 500 15px var(--body); text-decoration: none; transition: background .15s ease;
+}
+.site.estruturaCentro.estruturaCentro .faqTres .faqTresTopo a svg { color: #25d366 }
+@media (hover: hover) and (pointer: fine) { .site.estruturaCentro.estruturaCentro .faqTres .faqTresTopo a:hover { background: #f3f3f1 } }
+.site.estruturaCentro.estruturaCentro .faqTres .faqTresCartoes { margin-top: clamp(24px, 3vw, 36px); display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px }
+.site.estruturaCentro.estruturaCentro .faqTres .faqTresCartoes > div { display: grid; align-content: start; gap: 12px; padding: 28px 28px 30px; border-radius: 28px; background: #f3f3f1 }
+.site.estruturaCentro.estruturaCentro .faqTres .faqTresCartoes > div:first-child { background: #0b0b0c }
+.site.estruturaCentro.estruturaCentro .faqTres .faqTresCartoes h3 { margin: 0; font: 500 clamp(19px, 1.7vw, 22px)/1.2 var(--body); letter-spacing: -.02em; color: var(--ink); text-transform: none }
+.site.estruturaCentro.estruturaCentro .faqTres .faqTresCartoes p { margin: 0; font: 400 15.5px/1.5 var(--body); color: #5b6063 }
+.site.estruturaCentro.estruturaCentro .faqTres .faqTresCartoes > div:first-child h3 { color: #f5f5f3 }
+.site.estruturaCentro.estruturaCentro .faqTres .faqTresCartoes > div:first-child p { color: #a9adaf }
+.site.estruturaCentro.estruturaCentro .faqTres .faqTresLista {
+  margin-top: clamp(24px, 3vw, 36px); display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 48px; align-items: start;
+}
+.site.estruturaCentro.estruturaCentro .faqTres .faqTresLista details { border-bottom: 1px solid #e3e3df }
+.site.estruturaCentro.estruturaCentro .faqTres .faqTresLista details:nth-child(-n + 2) { border-top: 1px solid #e3e3df }
+.site.estruturaCentro.estruturaCentro .faqTres .faqTresLista summary {
+  display: flex; align-items: center; gap: 14px; min-height: 62px; padding: 8px 0; box-sizing: border-box; cursor: pointer; list-style: none;
+  font: 500 16.5px/1.3 var(--body); color: var(--ink);
+}
+.site.estruturaCentro.estruturaCentro .faqTres .faqTresLista summary::-webkit-details-marker { display: none }
+.site.estruturaCentro.estruturaCentro .faqTres .faqTresLista summary::after { content: none }
+.site.estruturaCentro.estruturaCentro .faqTres .faqTresLista summary > span { flex: 1 }
+.site.estruturaCentro.estruturaCentro .faqTres .faqTresLista summary:focus-visible { outline: 2px solid var(--rosa); outline-offset: 2px; border-radius: 6px }
+.site.estruturaCentro.estruturaCentro .faqTres .faqTresLista summary i {
+  position: relative; flex: none; width: 32px; height: 32px; border-radius: 50%; background: #f3f3f1;
+}
+.site.estruturaCentro.estruturaCentro .faqTres .faqTresLista summary i::before,
+.site.estruturaCentro.estruturaCentro .faqTres .faqTresLista summary i::after {
+  content: ""; position: absolute; left: 50%; top: 50%; width: 12px; height: 2px; margin: -1px 0 0 -6px; border-radius: 2px; background: var(--ink);
+}
+.site.estruturaCentro.estruturaCentro .faqTres .faqTresLista summary i::after { rotate: 90deg; transition: rotate .2s ease }
+.site.estruturaCentro.estruturaCentro .faqTres .faqTresLista details[open] summary i::after { rotate: 0deg }
+.site.estruturaCentro.estruturaCentro .faqTres .faqTresLista details > p { margin: 0; padding: 0 46px 20px 0; font: 400 15.5px/1.5 var(--body); color: #5b6063 }
+@media (max-width: 860px) {
+  .site.estruturaCentro.estruturaCentro .faqTres .faqTresCartoes { grid-template-columns: minmax(0, 1fr) }
+  .site.estruturaCentro.estruturaCentro .faqTres .faqTresLista { grid-template-columns: minmax(0, 1fr) }
+  .site.estruturaCentro.estruturaCentro .faqTres .faqTresLista details:nth-child(2) { border-top: 0 }
+  .site.estruturaCentro.estruturaCentro .faqTres .faqTresTopo a { margin-left: 0 }
+}
+@media (prefers-reduced-motion: reduce) { .site.estruturaCentro.estruturaCentro .faqTres .faqTresLista summary i::after { transition: none } }
+
+/* ---------- O RODAPÉ PRETO COM A LOGO GRANDE (09/12/2026), só na /vitrine-digital em pt ---------- */
+.site.estruturaCentro.estruturaCentro .footer.rodapeNoite {
+  display: block; background: #0b0b0c; color: #f5f5f3; border: 0; text-align: left;
+  padding: clamp(44px, 5vw, 64px) var(--pad) calc(30px + env(safe-area-inset-bottom));
+}
+.site.estruturaCentro.estruturaCentro .rodapeNoite > div { margin-inline: auto; max-width: 1152px }
+.site.estruturaCentro.estruturaCentro .rodapeNoite .rodapeNoiteTopo { display: flex; flex-wrap: wrap; gap: 32px 64px }
+.site.estruturaCentro.estruturaCentro .rodapeNoite .rodapeNoiteTopo > p { margin: 0 auto 0 0; max-width: 380px; font: 400 clamp(22px, 2.1vw, 26px)/1.2 var(--body); letter-spacing: -.02em; color: #f5f5f3 }
+.site.estruturaCentro.estruturaCentro .rodapeNoite .rodapeNoiteTopo :is(nav, div) { display: flex; flex-direction: column; align-items: flex-start; gap: 10px }
+.site.estruturaCentro.estruturaCentro .rodapeNoite .rodapeNoiteTopo span { font: 500 13.5px/1.3 var(--body); color: #8b9093 }
+.site.estruturaCentro.estruturaCentro .rodapeNoite .rodapeNoiteTopo a {
+  display: inline-flex; align-items: center; gap: 9px; font: 400 15.5px/1.3 var(--body); letter-spacing: 0; text-transform: none; color: #c9cdcf; text-decoration: none;
+}
+.site.estruturaCentro.estruturaCentro .rodapeNoite .rodapeNoiteTopo div a { color: #f5f5f3 }
+@media (hover: hover) and (pointer: fine) { .site.estruturaCentro.estruturaCentro .rodapeNoite a:hover { color: #fff; text-decoration: underline; text-underline-offset: 3px } }
+.site.estruturaCentro.estruturaCentro .rodapeNoite a:focus-visible { outline: 2px solid #f5f5f3; outline-offset: 3px; border-radius: 4px }
+.site.estruturaCentro.estruturaCentro .rodapeNoite .rodapeNoitePe { margin-top: clamp(56px, 9vw, 120px); display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 24px 40px }
+.site.estruturaCentro.estruturaCentro .rodapeNoite .rodapeNoitePe > a { display: inline-flex; align-items: center; gap: clamp(8px, 1.2vw, 14px); filter: brightness(0) invert(1) }
+.site.estruturaCentro.estruturaCentro .rodapeNoite .rodapeNoitePe > a img:first-child { width: clamp(72px, 11vw, 150px); height: auto }
+.site.estruturaCentro.estruturaCentro .rodapeNoite .rodapeNoitePe > a img:last-child { width: clamp(200px, 31vw, 410px); height: auto }
+.site.estruturaCentro.estruturaCentro .rodapeNoite .rodapeNoitePe small { display: flex; flex-wrap: wrap; gap: 8px 22px; margin: 0; padding: 0; border: 0; font: 400 13.5px/1.4 var(--body); color: #8b9093 }
+.site.estruturaCentro.estruturaCentro .rodapeNoite .rodapeNoitePe small a { color: #8b9093; text-decoration: none; letter-spacing: 0; text-transform: none; font: inherit }
+@media (max-width: 720px) {
+  .site.estruturaCentro.estruturaCentro .footer.rodapeNoite { padding-bottom: calc(96px + env(safe-area-inset-bottom)) }
+}
+/* o título do FAQ rente à esquerda dos cartões: uma regra antiga de h2 centrava com margem automática */
+.site.tipoTitulo.tipoTitulo.estruturaCentro :global(#faq).faqTres .faqTresTopo h2 { margin: 0 }
+/* os cantos de cima do rodapé preto arredondados (09/12, pedido do Rafael), no mesmo raio da dobra dos passos */
+.site.estruturaCentro.estruturaCentro .footer.rodapeNoite { border-radius: clamp(28px, 3.4vw, 48px) clamp(28px, 3.4vw, 48px) 0 0 }

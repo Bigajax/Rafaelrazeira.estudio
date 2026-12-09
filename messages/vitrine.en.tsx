@@ -60,6 +60,9 @@ export const en: VitrineMessages = {
     okTitulo: "Request received.",
     okSub: "I'll look at your store and email you the preview within 24h.",
     okCta: "In a hurry? Email me now",
+    /* a pergunta do preço é só do pt (09/12/2026); as chaves existem pelo tipo */
+    frioTitulo: "Contact saved.",
+    frioSub: "When the price fits, come back and ask for your preview. It's still on me.",
     /* no en o "falta um toque" é a gravação que falhou: sem WhatsApp para
        abrir, a saída é escrever direto */
     pendenteTitulo: "One more step.",
@@ -98,6 +101,10 @@ export const en: VitrineMessages = {
     instaPh: "@yourstore",
     enviar: "I want to see my store",
     enviando: "Sending…",
+    precoPergunta: <>The storefront costs <b>{R(v.total)}</b>, with <b>{R(v.entrada)}</b> to start.<span>Does that fit right now?</span></>,
+    precoCabe: "It fits",
+    precoNao: "Not now",
+    precoErro: "Pick one of the two so I know how to answer you.",
     micro: <><b>The preview is on me.</b> Like it? <b>{R(v.total)}</b> in total: <b>{R(v.entrada)}</b> to start and the rest only after you approve. Don't like it? Just say so.</>,
     stub: { projetos: "STOREFRONTS DESIGNED", prazo: "7", prazoRotulo: "BUSINESS DAYS", mensal: `${o.simbolo}0`, mensalRotulo: "MONTHLY FEE" },
   },
@@ -255,7 +262,7 @@ export const en: VitrineMessages = {
 
   faq: {
     titulo: "Questions before you hire",
-    duvida: { texto: "Didn't find yours?", link: "Email me", msg: "A question about the digital storefront" },
+    duvida: { texto: "Didn't find yours?", link: "Email me", botao: "Email the studio", msg: "A question about the digital storefront" },
     itens: [
       { p: "Does the storefront take payments from my customers?", r: "No. The storefront organizes the catalog and delivers the order ready to the store's WhatsApp, where you settle payment and delivery.", nao: true },
       { p: "How many products are included?", r: "The storefront has no product limit. I register the first 60 for you, with photo, price and sizes; the rest you add yourself in the panel, in minutes, without calling me.", nao: false },
@@ -274,11 +281,14 @@ export const en: VitrineMessages = {
   },
 
   mb: {
-    quem: { texto: "Rafael Razeira, from Maringá, Brazil. I built every one of the studio's {c}+ storefronts, from the layout to the live address. And you talk to me, by email, from the first hello to delivery.", assinatura: "Rafael Razeira" },
-    rodape: { frase: "Digital storefronts for stores that sell on Instagram. Maringá, Brazil.", navAria: "Footer", copy: "© 2026 Rafael Razeira Estúdio", contato: "Talk to me", msg: "A question from the studio site" },
+    quem: { texto: "Rafael Razeira, from Maringá, Brazil. I built every one of the studio's {c}+ storefronts, from the layout to the live address. And you talk to me, by email, from the first hello to delivery.", assinatura: "Rafael Razeira", estudio: { h2a: "A studio from Maringá, Brazil.", h2b: "Over {c} stores built.", texto: "Rafael Razeira Estúdio designs, builds and publishes your brand's online store. The conversation happens on WhatsApp, from the first hello to delivery.", nome: "Rafael Razeira", papel: "founder and designer of the studio" } },
+    rodape: { frase: "Digital storefronts for stores that sell on Instagram. Maringá, Brazil.", navAria: "Footer", copy: "© 2026 Rafael Razeira Estúdio", contato: "Talk to me", msg: "A question from the studio site", noite: { frase: "Online stores for those who sell on Instagram.", links: "The studio", contato: "Talk to the studio", copy: "© 2026 Rafael Razeira Estúdio, Maringá, Brazil" } },
     placar: {
       rotulo: "How it works, in three numbers",
       itens: [["+{c}", "storefronts designed"], ["24h", "to the preview"], [R(0), "to see yours"]] as [string, string][],
+      /* só o pt usa (a página preta, 09/12/2026); as chaves existem pelo tipo */
+      noiteTitulo: "Over {c} storefronts designed.",
+      noiteTexto: "These {k} are already studio clients. Your preview arrives within 24h, and seeing it costs nothing.",
     },
     lojasAr: {
       h2a: "See live stores", h2b: "in seconds.",
@@ -286,6 +296,7 @@ export const en: VitrineMessages = {
       abasAria: "Filter by store type",
       abas: [["todas", "All"], ["sneakers", "Sneakers"], ["moda", "Fashion"], ["esporte", "Sports"], ["skate", "Skate"]] as [string, string][],
       abrir: "Open the {nome} storefront in a new tab",
+      abrirCurto: "Open",
     },
     jornada: {
       h2: <>From Instagram to the order. <em>None of the steps is yours.</em></>,
@@ -303,6 +314,7 @@ export const en: VitrineMessages = {
         { n: "02", t: `Like it? ${R(v.entrada)} to start`, p: "Then you send the store's material and I build the whole catalog. The balance only after approval.", chip: `${R(v.entrada)} now · ${R(v.saldo)} on delivery` },
         { n: "03", t: "Live within 7 business days, with the panel yours", p: "Change price, photo and stock yourself, from your phone. No monthly fee.", chip: "" },
       ],
+      cartoes: { agora: "now", entrada: R(v.entrada), parte: v.entrada / v.total, saldo: `${R(v.saldo)} on delivery`, saldoResto: ", only after you approve.", zero: `${R(0)} per month.`, zeroResto: " Custom domain optional, yearly and paid straight to the registrar.", previaAlt: "A store preview open on a phone" },
       bento: {
         painel: { t: "The panel is yours", p: ["Change price and photo on the spot", "Mark sold out or in stock", "Add a new item and it's on the storefront the same minute"], alt: "The store panel adding an item: photo, name, category, price and sizes, then the item showing up in the list", legenda: "The real panel, adding an item. It is the same in every store." },
         previa: { t: "The preview lands on your WhatsApp", p: "Within 24h, at no cost.", msg: "Hi! The @yourstore storefront is ready, built with the photos you sent:", link: "yourstore.vercel.app" },
@@ -315,6 +327,9 @@ export const en: VitrineMessages = {
       h2: <>Complete storefront for <em>{R(v.total)}.</em></>,
       h2a: "Complete storefront for", h2b: `${R(v.total)}.`,
       lead: "Half to start, half on delivery. The balance only after you approve.",
+      duas: { h2a: "Your brand's online store for", h2b: `${R(v.total)}.`, lead: "In two parts, no monthly fee. The preview is free.",
+        comecar: { rotulo: "To start", valor: R(v.entrada), texto: "Only if you like the preview. Then the studio builds the full catalog." },
+        entrega: { rotulo: "On delivery", valor: R(v.saldo), texto: "Only after you approve the finished store." } },
       linhas: [[R(v.entrada), "to start"], [R(v.saldo), "on delivery, after approval"]] as [string, string][],
       pix: null as string | null,
       grupos: [["The site", [0, 1, 2, 4]], ["The panel", [5, 3]], ["Delivery", [6, 7, 8]]] as [string, number[]][],
@@ -328,14 +343,14 @@ export const en: VitrineMessages = {
       h2: <>What they say <em>on WhatsApp.</em></>,
       titulo: "What they say on WhatsApp",
       lead: "Real messages, copied from the conversation: from clients and from store owners who saw the preview. In Portuguese, as written.",
-      cliente: "Client", previa: "Saw the preview", pontosAria: "Choose the testimonial",
+      cliente: "Client", clienteDoEstudio: "studio client", previa: "Saw the preview", pontosAria: "Choose the testimonial",
       /* só o Luciano, da Iconic (28/10, pedido do Rafael), com a foto dele;
          as outras seis frases ficaram guardadas na conversa de 28/10 */
       itens: [
         { q: ["Parabéns pelo trabalho! Parabéns pela agilidade e prestatividade! Você se antecipou em várias coisas que não tínhamos pedido e principalmente em fazer uma entrega com rapidez."], quem: "Luciano", loja: "Iconic Sneakers", cliente: true, k: "iconic", foto: "/assets/depo/luciano.webp",
           /* o destaque (28/10): um trecho EXATO da segunda frase, com as reticências dizendo que é recorte; a mensagem inteira continua embaixo */
           destaque: "…já tínhamos desistido de pegar esta Black Friday, mas ainda deu tempo hábil por causa do seu empenho!", site: "https://iconicsneakers.com.br", dominio: "iconicsneakers.com.br", tela: "/assets/demo/iconic-vitrine" },
-      ] as { q: string[]; quem: string; loja?: string; cliente: boolean; k?: string; foto?: string; destaque?: string; site?: string; dominio?: string; tela?: string }[],
+      ] as { q: string[]; quem: string; loja?: string; cliente: boolean; k?: string; foto?: string; destaque?: string; destaqueFim?: string; site?: string; dominio?: string; tela?: string }[],
     },
     fim: {
       h2: <>Your store could be <em>the next one.</em></>,
@@ -343,6 +358,7 @@ export const en: VitrineMessages = {
       lead: "Leave your @ and I'll design your storefront preview within 24h, at no cost.",
       cta: "I want to see my store",
       cta2: "See the price",
+      convite: { lead: "Leave your store's @. The studio designs the preview within 24h, free.", ph: "@yourstore", botao: "Show me", microForte: "The preview is free.", micro: ` Like it? ${R(v.entrada)} to start, ${R(v.total)} in total.` },
     },
   },
 

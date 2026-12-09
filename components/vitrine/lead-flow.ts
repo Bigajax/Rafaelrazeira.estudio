@@ -108,7 +108,7 @@ export async function enviarLeadVitrine(d: {
      colunas que a rota já grava (vende, site, investimento, necessidade).
      Só strings, e só as chaves que a rota conhece entram no banco. */
   extra?: Record<string, string>;
-}): Promise<{ salvo: boolean; linkWa: string; arrobaInvalido: boolean; loja: LojaEncontrada | null; id?: string | null }> {
+}): Promise<{ salvo: boolean; linkWa: string; arrobaInvalido: boolean; loja: LojaEncontrada | null; id?: string | null; frio?: boolean }> {
   /* ---------- o Lead saiu de antes para DEPOIS da gravação (10/09) ----------
      Ele era disparado aqui em cima, antes de qualquer coisa, e o motivo era
      bom: não perder o evento numa navegação. Mas a navegação só acontece no
@@ -149,10 +149,21 @@ export async function enviarLeadVitrine(d: {
        os únicos que chegam como Lead na Mixpanel. O repetido não passa por
        aqui: a mesma pessoa preenchendo o segundo formulário da página já
        contou no primeiro. */
+    /* ---------- o lead frio não ensina a campanha (09/12/2026) ----------
+       Quem respondeu "Agora não" à pergunta do preço está gravado e tem
+       card na Geladeira, mas não vira Lead nem Contact: o Contact é o que a
+       campanha otimiza, e em dezembro ela aprendeu a trazer quem preenche,
+       não quem paga (32 leads, nenhum além da prévia). Quem decide é a
+       rota (`frio`); aqui só se obedece. Só a Mixpanel fica sabendo. */
+    if (resposta.frio) {
+      mpTrack("LeadFrio", { cta_position: d.ctaPosition });
+      mpTrack("LeadSalvo", { cta_position: d.ctaPosition, plano: d.plano, repetido: !!resposta.repetido, cabe: false });
+      return { salvo: true, linkWa, arrobaInvalido: false, loja: resposta.loja ?? null, id: resposta.id ?? null, frio: true };
+    }
     if (!resposta.repetido) {
       trackLead({ ctaPosition: d.ctaPosition, plano: d.plano, nome: d.nome, whatsapp: d.whatsapp, email: d.email, abriuWhats: false });
     }
-    mpTrack("LeadSalvo", { cta_position: d.ctaPosition, plano: d.plano, repetido: !!resposta.repetido });
+    mpTrack("LeadSalvo", { cta_position: d.ctaPosition, plano: d.plano, repetido: !!resposta.repetido, ...(d.extra?.investimento ? { cabe: d.extra.investimento === "cabe" } : {}) });
     return { salvo: true, linkWa, arrobaInvalido: false, loja: resposta.loja ?? null, id: resposta.id ?? null };
   }
 

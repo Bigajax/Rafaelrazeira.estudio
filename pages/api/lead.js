@@ -242,7 +242,12 @@ async function crmREST(url, chave, caminho, opcoes = {}) {
   });
 }
 
-async function sincronizarCRM(linha, utm, { emIngles = false, faixa = "", naoConferido = false } = {}) {
+/* o dia de Brasília daqui a N dias, no formato da coluna proxima_acao_em */
+function daquiADias(n) {
+  return new Intl.DateTimeFormat("en-CA", { timeZone: "America/Sao_Paulo" }).format(new Date(Date.now() + n * 86400000));
+}
+
+async function sincronizarCRM(linha, utm, { emIngles = false, faixa = "", naoConferido = false, frio = false } = {}) {
   const url = process.env.SUPABASE_URL;
   /* A faixa canônica decide (é ela que o formulário manda desde 11/09, nos
      dois idiomas); a regex no texto fica só para o envio que ainda vier
@@ -283,7 +288,10 @@ async function sincronizarCRM(linha, utm, { emIngles = false, faixa = "", naoCon
      o toque ser útil dois meses depois. */
   const resumo = [
     `Preencheu o formulário da /${linha.pagina}`,
-    linha.investimento ? `investimento: ${linha.investimento}` : "",
+    /* a resposta da pergunta do preço (09/12/2026) entra por extenso */
+    linha.investimento === "cabe" ? "disse que o valor cabe"
+      : linha.investimento === "nao_cabe" ? "disse que o valor não cabe agora"
+      : linha.investimento ? `investimento: ${linha.investimento}` : "",
     linha.plano ? `plano: ${linha.plano}` : "",
   ]
     .filter(Boolean)
@@ -350,7 +358,9 @@ async function sincronizarCRM(linha, utm, { emIngles = false, faixa = "", naoCon
   try {
     const existente = await procurar();
     if (existente) {
-      await Promise.all([registrarInteracao(existente), completarAtribuicao(existente), trazerParaHoje(existente)]);
+      /* o lead frio (09/12/2026) deixa o toque registrado, mas não sobe para a
+         fila do dia: ele mesmo disse que agora não */
+      await Promise.all([registrarInteracao(existente), completarAtribuicao(existente), frio ? null : trazerParaHoje(existente)]);
       return { ok: true, novo: false, id: existente };
     }
 
@@ -365,7 +375,14 @@ async function sincronizarCRM(linha, utm, { emIngles = false, faixa = "", naoCon
       cidade: null,
       tipo_projeto: tipoDoLead(linha),
       origem: origemDaUtm(utm),
-      estagio: "lista",
+      /* ---------- o lead frio nasce na Geladeira (09/12/2026) ----------
+         Quem respondeu "Agora não" à pergunta do preço não recebe amostra:
+         o card nasce na Geladeira, com a volta em 60 dias (o mesmo prazo de
+         PADRAO_DO_DESTINO em lib/crm/regras.ts). O caso: em dezembro, 32
+         leads do anúncio e nenhum passou da prévia; nos áudios, "abri a
+         loja ontem" e "estou zerado". Cada um custou uma amostra montada. */
+      estagio: frio ? "geladeira" : "lista",
+      ...(frio ? { proximo_passo: "Reativar: disse no formulário que o valor não cabe agora", proxima_acao_em: daquiADias(60) } : {}),
       /* Sem próximo passo de propósito: quem chega pelo site cai no grupo
          "sem próximo passo" do painel Hoje, que é exatamente onde ele
          precisa ser visto e decidido. Inventar um retorno automático aqui
@@ -383,6 +400,8 @@ async function sincronizarCRM(linha, utm, { emIngles = false, faixa = "", naoCon
            inglês, e combinar o pagamento por lá (sem Stripe nesta fase) */
         emIngles ? "LEAD EM INGLÊS: responder por e-mail, em inglês. Pagamento combinado por e-mail." : "",
         /* o @ que a Meta não achou (ver a exceção do @ no handler) */
+        frio ? "DISSE NO FORMULÁRIO QUE O VALOR NÃO CABE AGORA: sem amostra. Voltar na data." : "",
+        linha.investimento === "cabe" ? "Disse no formulário que o valor cabe." : "",
         naoConferido ? "@ NÃO CONFERIDO NA META (conta pessoal ou @ errado): confirmar o perfil antes de desenhar a prévia." : "",
         linha.pagina.startsWith("landing-page")
           ? (naoAnuncia
@@ -674,7 +693,7 @@ export default async function handler(req, res) {
       /* Só o que veio preenchido sobrescreve: o envio do hero sem plano não
          apaga o plano escolhido no formulário da oferta um minuto antes. */
       const novidade = {};
-      for (const k of ["plano", "canal", "url", "utm_content", "utm_term", "referrer"]) {
+      for (const k of ["plano", "canal", "url", "utm_content", "utm_term", "referrer", "investimento"]) {
         if (linha[k]) novidade[k] = linha[k];
       }
       r = await comTimeout(`${base}?id=eq.${repetido.id}`, {
@@ -738,7 +757,21 @@ export default async function handler(req, res) {
      errava o preço: a pessoa real sumia do pipeline. O card nasce com a
      nota "@ não conferido"; a isca e o relógio continuam fora. */
   const soCard = suspeito === "arroba" && !repetido;
-  const [aviso, crm, push] = soCard
+  /* ---------- o lead frio (09/12/2026) ----------
+     A pergunta do preço do formulário da /vitrine-digital. Quem responde
+     "Agora não" é gravado e vira card na Geladeira, sem e-mail e sem vibrar
+     o telefone, e a resposta desta rota diz `frio` para o navegador não
+     disparar Lead nem Contact. A decisão mora aqui e não só na tela: o
+     Contact é o que a campanha otimiza. Só a página pt exata; o envio sem a
+     resposta (página em cache no deploy) segue como lead normal. */
+  const frio = pagina === "vitrine-digital" && linha.investimento === "nao_cabe" && !suspeito;
+  const [aviso, crm, push] = frio && !repetido
+    ? [
+        { enviado: false, motivo: "frio" },
+        await sincronizarCRM(linha, utm, { emIngles, frio: true }),
+        { enviado: false, motivo: "frio" },
+      ]
+    : soCard
     ? [
         { enviado: false, motivo: "suspeito" },
         await sincronizarCRM(linha, utm, { emIngles, faixa: texto(b.investimento_faixa, 32), naoConferido: true }),
@@ -767,6 +800,9 @@ export default async function handler(req, res) {
       /* true quando a linha existente foi atualizada em vez de nascer outra:
          o navegador não conta o Contact de novo */
       repetido: !!repetido,
+      /* true quando a pessoa respondeu que o valor não cabe agora: o
+         navegador mostra a tela fria e não mede Lead nem Contact */
+      frio,
       avisado: aviso.enviado,
       /* Separado do `avisado` de propósito: dá para ver no teste que o e-mail
          saiu e o push não, que é justamente o caso de variável faltando. */
