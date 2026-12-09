@@ -38,9 +38,19 @@ function carregarEnv() {
 }
 carregarEnv();
 
+/* ---------- duas formas de entrar (09/12/2026) ----------
+   O API Secret do projeto passou a ser recusado (401 "API secret Invalid" nos três
+   servidores, EUA, Europa e Índia) e a tela do projeto não tem mais botão de gerar outro.
+   O caminho que a Mixpanel mantém é a Service Account: usuário e segredo, mais o
+   project_id na consulta. Com MIXPANEL_SA_USER e MIXPANEL_SA_SECRET no .env.local o
+   script usa a conta de serviço; sem eles, tenta o segredo antigo. */
+const SA_USER = process.env.MIXPANEL_SA_USER, SA_SECRET = process.env.MIXPANEL_SA_SECRET;
+const PROJETO = process.env.MIXPANEL_PROJECT_ID || "4043044";
 const SEGREDO = process.env.MIXPANEL_API_SECRET;
-if (!SEGREDO) {
-  console.error("Falta MIXPANEL_API_SECRET no .env.local.");
+const AUTH = "Basic " + Buffer.from(SA_USER && SA_SECRET ? `${SA_USER}:${SA_SECRET}` : `${SEGREDO}:`).toString("base64");
+const QS_PROJETO = SA_USER && SA_SECRET ? `&project_id=${PROJETO}` : "";
+if (!SEGREDO && !(SA_USER && SA_SECRET)) {
+  console.error("Falta MIXPANEL_SA_USER e MIXPANEL_SA_SECRET (ou o MIXPANEL_API_SECRET antigo) no .env.local.");
   console.error("mixpanel.com → engrenagem → Project Settings → Access Keys.");
   process.exit(1);
 }
@@ -66,8 +76,8 @@ const DATACENTER = ["Prineville", "Luleå", "Lulea", "San Jose", "Ashburn", "Boa
 const CASA = ["Maringá", "Sarandi"];
 
 console.log(`Puxando ${de} até ${ate}…`);
-const r = await fetch(`https://data.mixpanel.com/api/2.0/export?from_date=${diaUtc(de, -1)}&to_date=${[diaUtc(ate, 1), hoje].sort()[0]}`, {
-  headers: { Authorization: "Basic " + Buffer.from(SEGREDO + ":").toString("base64") },
+const r = await fetch(`https://data.mixpanel.com/api/2.0/export?from_date=${diaUtc(de, -1)}&to_date=${[diaUtc(ate, 1), hoje].sort()[0]}${QS_PROJETO}`, {
+  headers: { Authorization: AUTH },
 });
 if (!r.ok) {
   console.error(`A Mixpanel recusou (${r.status}):`, (await r.text()).slice(0, 300));

@@ -576,6 +576,11 @@ function medirLeitura() {
   const inicio = Date.now();
   const marcos = [25, 50, 75, 100];
   let maior = 0;
+  /* 09/12/2026: o marco de 25% fica a mais de duas telas e meia do topo numa página de
+     ~8.800px. Na leitura de 08 e 09/12, 18 visitantes e nenhum chegou lá, e não dava para
+     saber se alguém tinha rolado uma tela ou nenhuma. `telas` guarda o máximo rolado em
+     telas do aparelho, com uma casa, e sai junto no Saida. */
+  let telas = 0;
   let agendado = false;
 
   const segundos = () => Math.round((Date.now() - inicio) / 1000);
@@ -586,6 +591,7 @@ function medirLeitura() {
     /* página menor que a tela: não há o que rolar, e dividir por zero daria
        Infinity. Conta como 100% porque a pessoa já viu tudo. */
     const pct = rolavel <= 0 ? 100 : Math.round((window.scrollY / rolavel) * 100);
+    telas = Math.max(telas, Math.round((window.scrollY / Math.max(1, window.innerHeight)) * 10) / 10);
     for (const m of marcos) {
       if (pct >= m && maior < m) {
         maior = m;
@@ -643,6 +649,7 @@ function medirLeitura() {
     mpTrack("Saida", {
       segundos: segundos(),
       profundidade_max: maior,
+      telas_roladas: telas,
       rolou: maior > 0,
       interagiu,
       ...(ultimoCampo ? { form_ultimo_campo: ultimoCampo } : {}),

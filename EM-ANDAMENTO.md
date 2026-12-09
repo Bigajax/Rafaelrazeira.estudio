@@ -36,6 +36,12 @@ Conferidas no navegador em 390 e 1366, sem enviar o formulário. As duas sugest�
 - O vazio entre lojas e depoimento foi de 180px para 120px (88px no celular). Os 72px em
   todas as seções foram medidos e descartados: tiravam 1,6% da altura.
 
+**Anúncios (09/12, à noite):** na Meta, o conjunto `previa-gratis · L19 · lojista-qualificado · br`
+foi **ligado em 09/12 à noite**, com R$ 50 por dia e quatro anúncios: os estáticos L19-VD-E1, E2 e
+E3 e o vídeo animado `L19-VD-V1` (20,2 s). Só para donos de negócio, sem quem já enviou o
+formulário. O conjunto antigo e o h27u estão pausados. Ler em 7 dias, pelo lead que chega à amostra. A direção do
+Codex de enquadrar de perto foi aplicada; a de encolher a letra, não (ver o documento do lote).
+
 ## Arquivos em uso pelo Claude
 
 - `app/(pt)/vitrine-digital/vitrine.module.css`
@@ -142,3 +148,26 @@ foram bloqueadas durante a inspeção. Não rodei build nem subi servidor.
 As vozes misturadas, o FAQ sobre agência e as dívidas de marca continuam sendo
 as pendências já registradas pelo Claude, sem tratá-las como descobertas novas.
 Nenhum arquivo de implementação foi alterado.
+
+### 09/12/2026: direção do vídeo animado, esboço 3
+
+Rafael pediu análise do artifact `https://claude.ai/artifact/RQbLAUjAJvgmfQR6jbQVpj`
+e anexou a prancha com seis cenas, total de 22,5s. O link ficou na verificação
+de segurança do Claude tanto na consulta web quanto no Chrome. A análise se
+baseia na imagem anexada; não foi possível avaliar a reprodução, as transições
+ou o áudio. O MP4 local de 17,6s é outra versão e não foi tratado como o esboço 3.
+
+Direção recomendada: preservar a compra real da SneakerSpot, o 41 digitado e
+a mensagem exata do pedido; dar mais escala aos elementos que provam o fluxo.
+Trocar a repetição do celular inteiro por enquadramentos do produto, campo e
+mensagem. No WhatsApp, diminuir a área vazia acima do balão. Tirar a cena
+isolada da promessa e integrar sua informação à demonstração.
+
+Proposta para testar, sem afirmar que é o ritmo atual: cinco cenas em 18s,
+gancho 0–2s; produto 2–6s; número e botão 6–9s; pedido no WhatsApp 9–13s;
+fechamento 13–18s. Em 1080×1920, títulos em Schibsted 72px/78px, peso 400,
+entreletra -0,04em; legendas em 44px/52px. Verde #2fc983 só no destaque que
+importa em cada cena, rosa #e31b62 na ação final. Conferir os enquadramentos
+em 390px e manter a zona segura já registrada no lote 19.
+
+São recomendações de direção para o Claude, sem alteração dos criativos.
