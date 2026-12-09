@@ -328,10 +328,18 @@ export function Header() {
           num R. O mesmo arquivo entra duas vezes, cada cópia recortada numa
           metade, e as duas chegam dos lados até se encontrarem; depois o
           nome sai de dentro dele. Ver `.brandMono` no CSS. */}
-      <span className={s.brandMono}>
-        <Image className={`${s.brandRR} ${s.rrEsq}`} src="/assets/marca/rr-monograma.webp" width={55} height={30} alt="" />
-        <Image className={`${s.brandRR} ${s.rrDir}`} src="/assets/marca/rr-monograma.webp" width={55} height={30} alt="" />
-      </span>
+      {/* a logo nova (09/12/2026, o rebranding para razeira.studio): uma peça só, em
+          curvas, no lugar das duas metades do RR. Ver LogoRazeira.tsx. */}
+      {/* o símbolo "r." no topo (09/12/2026, à noite): o Rafael gerou o desenho
+          (Downloads/Logo minimalista "r." em magenta.png) e pediu este no header,
+          no lugar do nome por extenso. O arquivo dele veio sobre fundo preto
+          opaco; o recorte transparente, em versão clara e escura, está em
+          public/assets/marca/r-ponto-*.webp (156px de altura, para tela 3x). As
+          duas entram e o CSS mostra a que contrasta com a barra. */}
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img className={`${s.brandLogo} ${s.brandLogoEscura}`} src="/assets/marca/r-ponto-escura.webp" width={133} height={156} alt="" />
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img className={`${s.brandLogo} ${s.brandLogoClara}`} src="/assets/marca/r-ponto-clara.webp" width={133} height={156} alt="" />
       {/* só o RR no topo (24/11, pedido do Rafael): o nome escrito saiu do
           cabeçalho e fica no rodapé; o nome da marca segue no aria-label */}
     </a>

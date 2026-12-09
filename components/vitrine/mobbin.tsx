@@ -29,6 +29,7 @@ import { useLang, useT } from "@/components/i18n";
 import { EMAIL, linkEmail, linkWhatsApp, WHATSAPP_EXIBIDO } from "@/lib/contato";
 import { preencher } from "@/lib/idiomas";
 import { projetos } from "@/data/portfolio";
+import { LogoRazeira } from "@/components/vitrine/LogoRazeira";
 import type { VitrineMessages } from "@/messages/vitrine.pt";
 import { Bubble, IconeInstagram, IconeWhatsApp, letraALetra, LOJAS_DA_FAIXA, LOJAS_LINKS, LOJAS_NOMES, NO_AR, Pedido } from "@/components/vitrine/sections";
 
@@ -867,8 +868,7 @@ export function Rodape({ noite }: { noite?: boolean } = {}) {
       </div>
       <div className={s.rodapeNoitePe}>
         <a href="#topo" aria-label={`${t.marca.nome} ${t.marca.sufixo}`}>
-          <Image src="/assets/marca/rr-monograma.webp" width={176} height={96} alt="" />
-          <Image src="/assets/marca/rr-nome.webp" width={593} height={96} alt="" />
+          <LogoRazeira />
         </a>
         <small>{t.rodape.links.filter(legais).map(l => <Link key={l.href} href={l.href}>{nome(l.label)}</Link>)}<span>{n.copy}</span></small>
       </div>

@@ -721,7 +721,7 @@ export const SlidePost = forwardRef<HTMLDivElement, PropsSlide>(function SlidePo
       {blocoLivre}
       <img className={`${s.rr} ${escura(cor.bg) ? s.rrClaro : s.rrEscuro}`} src="/marketing/rr.png" alt="" />
       {total > 1 ? <span className={s.cont}>{String(i + 1).padStart(2, "0")}/{String(total).padStart(2, "0")}</span> : null}
-      <span className={`${s.arroba} ${src ? s.arrobaSobre : ""}`}>@rafaelrazeira.estudio</span>
+      <span className={`${s.arroba} ${src ? s.arrobaSobre : ""}`}>@razeira.studio</span>
     </div>
   );
 });

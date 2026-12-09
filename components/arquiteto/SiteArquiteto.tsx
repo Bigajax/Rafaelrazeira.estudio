@@ -604,7 +604,7 @@ function Rodape() {
       </div>
       <div className={s.rodapeLinks}>
         <a href={linkWhatsApp("Oi Rafael! Vim pela página do site para arquiteto.")} target="_blank" rel="noopener" data-cta="rodape_contato" data-cta-dest="whatsapp"><IconeWhatsApp size={16} />{WHATSAPP_EXIBIDO}</a>
-        <a href="https://www.instagram.com/rafaelrazeira.estudio/" target="_blank" rel="noopener" data-cta="instagram_rodape" data-cta-dest="instagram"><IconeInstagram id="insta-rodape-arq" size={16} />@rafaelrazeira.estudio</a>
+        <a href="https://www.instagram.com/razeira.studio/" target="_blank" rel="noopener" data-cta="instagram_rodape" data-cta-dest="instagram"><IconeInstagram id="insta-rodape-arq" size={16} />@razeira.studio</a>
       </div>
     </div>
   </footer>;

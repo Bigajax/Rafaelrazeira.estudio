@@ -5203,3 +5203,17 @@ html:has(.site) { scroll-behavior: smooth }
 .site.tipoTitulo.tipoTitulo.estruturaCentro :global(#faq).faqTres .faqTresTopo h2 { margin: 0 }
 /* os cantos de cima do rodapé preto arredondados (09/12, pedido do Rafael), no mesmo raio da dobra dos passos */
 .site.estruturaCentro.estruturaCentro .footer.rodapeNoite { border-radius: clamp(28px, 3.4vw, 48px) clamp(28px, 3.4vw, 48px) 0 0 }
+
+/* ---------- A LOGO NOVA, razeira.studio (09/12/2026) ----------
+   Uma peça só em curvas (LogoRazeira.tsx); as letras herdam a cor, o ponto é rosa. */
+.brandLogo { display: block; flex: none; height: 19px; width: auto; color: var(--ink) }
+:has(.heroNoite) .header .brandLogo { color: #f5f5f3 }
+@media (max-width: 480px) { .brandLogo { height: 17px } }
+.site.estruturaCentro.estruturaCentro .rodapeNoite .rodapeNoitePe > a { filter: none; color: #f5f5f3 }
+.site.estruturaCentro.estruturaCentro .rodapeNoite .rodapeNoitePe > a svg { display: block; width: clamp(240px, 44vw, 560px); height: auto }
+/* o símbolo "r." no topo: 28px de altura; a clara na barra preta, a escura na clara */
+.header .brandLogo { height: 28px; width: auto }
+.header .brandLogoClara { display: none }
+:has(.heroNoite) .header .brandLogoClara { display: block }
+:has(.heroNoite) .header .brandLogoEscura { display: none }
+@media (max-width: 480px) { .header .brandLogo { height: 26px } }

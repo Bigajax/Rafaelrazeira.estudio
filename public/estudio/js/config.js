@@ -353,7 +353,7 @@ const CONFIG_ESTUDIO = {
   footer: {
     name: "Rafael Razeira Estúdio",
     email: "rafaelrazeira.estudio@gmail.com",
-    instagram: { handle:"@rafaelrazeira.estudio", url:"https://www.instagram.com/rafaelrazeira.estudio/" },
+    instagram: { handle:"@razeira.studio", url:"https://www.instagram.com/razeira.studio/" },
     whatsapp: { display:"(44) 99124-6187", url:`https://wa.me/${WHATSAPP_NUMBER}` },
     location: "Maringá, PR · Atendo o Brasil inteiro",
     legal: [
@@ -407,7 +407,7 @@ const CONFIG_LP = {
     navCta: "QUERO VER A MINHA PRONTA",
     /* O Instagram do estúdio no topo (09/10/2026): só na LP, a /estudio
        segue sem. O header.js desenha quando o campo existe. */
-    instagram: { handle: "@rafaelrazeira.estudio", linha: "Instagram", aria: "Abrir o Instagram do estúdio, @rafaelrazeira.estudio" },
+    instagram: { handle: "@razeira.studio", linha: "Instagram", aria: "Abrir o Instagram do estúdio, @razeira.studio" },
   },
 
   /* ---------- a oferta mudou de natureza (02/09) ----------
@@ -789,7 +789,7 @@ const CONFIG_LP = {
   footer: {
     name: "RAFAEL RAZEIRA ESTÚDIO",
     email: "rafaelrazeira.estudio@gmail.com",
-    instagram: { handle:"@rafaelrazeira.estudio", url:"https://www.instagram.com/rafaelrazeira.estudio/" },
+    instagram: { handle:"@razeira.studio", url:"https://www.instagram.com/razeira.studio/" },
     whatsapp: { display:"(44) 99124-6187", url:`https://wa.me/${WHATSAPP_NUMBER}` },
     location: "MARINGÁ · PR · ATENDO O BRASIL INTEIRO",
     legal: [
@@ -840,7 +840,7 @@ const EMAIL_ESTUDIO = "rafaelrazeira.estudio@gmail.com";
 const CONFIG_LP_EN = {
   brand: {
     name: "RAFAEL RAZEIRA", suffix: "STUDIO", navCta: "I WANT TO SEE MINE",
-    instagram: { handle: "@rafaelrazeira.estudio", linha: "Instagram", aria: "Open the studio Instagram, @rafaelrazeira.estudio" },
+    instagram: { handle: "@razeira.studio", linha: "Instagram", aria: "Open the studio Instagram, @razeira.studio" },
   },
 
   hero: {

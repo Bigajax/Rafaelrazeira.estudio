@@ -25,12 +25,12 @@ export const en: VitrineMessages = {
     title: "Your store's website, ready before you pay",
     description: `I design a preview of your storefront at no cost. Catalog with photo, price and size, orders arriving ready on WhatsApp, full project for ${R(v.total)}.`,
   },
-  marca: { nome: "RAFAEL RAZEIRA", sufixo: "STUDIO" },
+  marca: { nome: "RAZEIRA", sufixo: "STUDIO" },
   header: {
     cta: "I want to see my store",
     navAria: "Page sections",
     nav: [["#projetos", "Live stores"], ["#como", "How it works"], ["#oferta", "Pricing"]] as [string, string][],
-    insta: { handle: "@rafaelrazeira.estudio", linha: "Instagram", aria: "Open the studio Instagram, @rafaelrazeira.estudio" },
+    insta: { handle: "@razeira.studio", linha: "Instagram", aria: "Open the studio Instagram, @razeira.studio" },
   },
 
   hero: {
@@ -281,8 +281,8 @@ export const en: VitrineMessages = {
   },
 
   mb: {
-    quem: { texto: "Rafael Razeira, from Maringá, Brazil. I built every one of the studio's {c}+ storefronts, from the layout to the live address. And you talk to me, by email, from the first hello to delivery.", assinatura: "Rafael Razeira", estudio: { h2a: "A studio from Maringá, Brazil.", h2b: "Over {c} stores built.", texto: "Rafael Razeira Estúdio designs, builds and publishes your brand's online store. The conversation happens on WhatsApp, from the first hello to delivery.", nome: "Rafael Razeira", papel: "founder and designer of the studio" } },
-    rodape: { frase: "Digital storefronts for stores that sell on Instagram. Maringá, Brazil.", navAria: "Footer", copy: "© 2026 Rafael Razeira Estúdio", contato: "Talk to me", msg: "A question from the studio site", noite: { frase: "Online stores for those who sell on Instagram.", links: "The studio", contato: "Talk to the studio", copy: "© 2026 Rafael Razeira Estúdio, Maringá, Brazil" } },
+    quem: { texto: "Rafael Razeira, from Maringá, Brazil. I built every one of the studio's {c}+ storefronts, from the layout to the live address. And you talk to me, by email, from the first hello to delivery.", assinatura: "Rafael Razeira", estudio: { h2a: "A studio from Maringá, Brazil.", h2b: "Over {c} stores built.", texto: "Razeira Studio designs, builds and publishes your brand's online store. The conversation happens on WhatsApp, from the first hello to delivery.", nome: "Rafael Razeira", papel: "founder and designer of the studio" } },
+    rodape: { frase: "Digital storefronts for stores that sell on Instagram. Maringá, Brazil.", navAria: "Footer", copy: "© 2026 Razeira Studio", contato: "Talk to me", msg: "A question from the studio site", noite: { frase: "Online stores for those who sell on Instagram.", links: "The studio", contato: "Talk to the studio", copy: "© 2026 Razeira Studio, Maringá, Brazil" } },
     placar: {
       rotulo: "How it works, in three numbers",
       itens: [["+{c}", "storefronts designed"], ["24h", "to the preview"], [R(0), "to see yours"]] as [string, string][],

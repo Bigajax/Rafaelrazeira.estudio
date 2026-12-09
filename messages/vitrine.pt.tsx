@@ -37,13 +37,13 @@ export const pt = {
     title: "O site da sua loja, pronto antes de pagar",
     description: `Manda o @ da sua loja e veja o site dela pronto em até 24h, sem custo. Vitrine digital com foto, preço e tamanho, pedido pronto no WhatsApp. ${R(v.total)}, sem mensalidade.`,
   },
-  marca: { nome: "RAFAEL RAZEIRA", sufixo: "ESTÚDIO" },
+  marca: { nome: "RAZEIRA", sufixo: "STUDIO" },
   header: {
     /* sem a seta desde 28/10: o botão abre o modal, não desce a página */
     cta: "Quero ver a minha loja",
     navAria: "Seções da página",
     nav: [["#projetos", "Lojas no ar"], ["#como", "Como funciona"], ["#oferta", "Preço"]] as [string, string][],
-    insta: { handle: "@rafaelrazeira.estudio", linha: "Instagram", aria: "Abrir o Instagram do estúdio, @rafaelrazeira.estudio" },
+    insta: { handle: "@razeira.studio", linha: "Instagram", aria: "Abrir o Instagram do estúdio, @razeira.studio" },
   },
 
   hero: {
@@ -398,11 +398,11 @@ export const pt = {
          vendia uma pessoa. A seção fala como empresa e ele assina pequeno,
          como fundador. Nada de "nossa equipe": quem faz é ele, e "o estúdio"
          é voz de empresa sem afirmar um time que não existe. {c} é a centena. */
-      estudio: { h2a: "Um estúdio de Maringá.", h2b: "Mais de {c} lojas criadas.", texto: "O Rafael Razeira Estúdio desenha, monta e publica a loja online da sua marca. A conversa é pelo WhatsApp, do primeiro oi à entrega.", nome: "Rafael Razeira", papel: "fundador e designer do estúdio" } },
+      estudio: { h2a: "Um estúdio de Maringá.", h2b: "Mais de {c} lojas criadas.", texto: "O Razeira Studio desenha, monta e publica a loja online da sua marca. A conversa é pelo WhatsApp, do primeiro oi à entrega.", nome: "Rafael Razeira", papel: "fundador e designer do estúdio" } },
     /* o rodapé desta página (28/10): a frase é a mesma promessa do selo do hero */
-    rodape: { frase: "Vitrines digitais para lojas que vendem pelo Instagram. Maringá, PR.", navAria: "Rodapé", copy: "© 2026 Rafael Razeira Estúdio", contato: "Fale comigo", msg: "Oi Rafael, vim pelo site do estúdio.",
+    rodape: { frase: "Vitrines digitais para lojas que vendem pelo Instagram. Maringá, PR.", navAria: "Rodapé", copy: "© 2026 Razeira Studio", contato: "Fale comigo", msg: "Oi Rafael, vim pelo site do estúdio.",
       /* o rodapé preto com a logo grande (09/12/2026), só na /vitrine-digital em pt */
-      noite: { frase: "Lojas online para quem vende pelo Instagram.", links: "O estúdio", contato: "Fale com o estúdio", copy: "© 2026 Rafael Razeira Estúdio, Maringá, PR" } },
+      noite: { frase: "Lojas online para quem vende pelo Instagram.", links: "O estúdio", contato: "Fale com o estúdio", copy: "© 2026 Razeira Studio, Maringá, PR" } },
     placar: {
       /* os três números empurram para a prévia (28/10): o "8 lojas clientes"
          saiu, porque ao lado do 108 convidava a pergunta errada; quem são
