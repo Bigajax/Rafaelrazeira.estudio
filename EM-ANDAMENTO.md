@@ -5,16 +5,16 @@ estão no `AGENTS.md`.
 
 ## Estado (Claude, 10/12/2026, à noite)
 
-**No ar:** o commit `4b42a06`: a `/loja-online` inteira no desenho da /vitrine-digital e a letra
-Schibsted no portfólio e na /servicos. Conferido em produção.
+**No ar:** o commit `a372c4f`: a `/loja-online` e o `/portfolio` (pt) no desenho da /vitrine-digital.
+O portfólio só tem clientes que pagaram (`data/portfolio-clientes.ts`). Conferidos em produção.
 
-**Só na máquina, sem commit:** o `/portfolio` novo (pt), só com clientes que pagaram e estão no ar.
-- `components/portfolio/PortfolioNoite.tsx`, `portfolio-noite.module.css`, `data/portfolio-clientes.ts`
-  e `app/(pt)/portfolio/page.tsx`. O /en/portfolio segue no `PortfolioPage` antigo.
-- Conferido em 1366 e 390: links, imagens, sem rolagem lateral, sem erro no console. Build: exit 0.
-- Espera o Rafael ver antes de publicar.
+**Só na máquina, sem commit:** a `/servicos` nova, só com vitrine digital e loja online.
+- `components/servicos/ServicosNoite.tsx`, `servicos-noite.module.css` e `app/(pt)/servicos/page.tsx`.
+- Conferida em 1366 e 390: links, perguntas, sem rolagem lateral, sem erro no console. Build: exit 0.
+- Espera o Rafael ver (e escolher a manchete entre três) antes de publicar.
 
-**Próximo:** a `/servicos` (só vitrine digital e loja online), no mesmo desenho.
+**Pendente desta frente:** a home (`public/estudio`), o /en, a /vitrine/iphone e a /arquitetos
+ainda estão no desenho e na marca antigos.
 
 ## Estado (Claude, 09/12/2026)
 

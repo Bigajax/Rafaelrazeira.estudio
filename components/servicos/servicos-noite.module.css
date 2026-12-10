@@ -1,0 +1,87 @@
+/* A /servicos no desenho da /vitrine-digital (10/12/2026). Ver ServicosNoite.tsx.
+   A pílula, o hero e o convite final vêm de portfolio-noite.module.css; aqui só o que é desta página.
+   Onde uma regra daqui precisa vencer uma de lá, a classe vem repetida: a ordem entre módulos não é garantida. */
+
+/* a manchete é mais longa que a do portfólio: corpo menor */
+.hero.hero h1 { max-width: 15em; font-size: clamp(38px, 5.6vw, 80px); line-height: 1; letter-spacing: -.045em; }
+
+/* a frase de apoio sem palavra órfã, e o convite final em duas linhas inteiras */
+.hero.hero p { max-width: 36em; text-wrap: pretty; }
+.fim.fim h2 { font-size: clamp(36px, 4.6vw, 62px); }
+.fim.fim h2 em { display: block; }
+
+.secao { padding: clamp(40px, 5vw, 72px) 0; background: #fff; }
+.h2 { margin: 0; font: 400 clamp(34px, 4.2vw, 56px)/1.04 var(--font-titulo), sans-serif; letter-spacing: -.04em; color: #14181a; text-wrap: balance; }
+.cabeca { display: flex; align-items: flex-end; justify-content: space-between; gap: 24px 40px; flex-wrap: wrap; }
+
+/* os dois painéis: o claro para a vitrine, o preto para a loja online */
+.dois { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.painel { display: flex; flex-direction: column; align-items: flex-start; padding: clamp(14px, 1.6vw, 20px) clamp(14px, 1.6vw, 20px) clamp(28px, 3vw, 40px); border-radius: clamp(24px, 2.6vw, 36px); background: #f3f3f1; color: #4a4f52; }
+.painel > :not(.janela) { margin-inline: clamp(10px, 1.6vw, 20px); }
+.janela { align-self: stretch; padding: 8px; border-radius: clamp(16px, 1.8vw, 22px); background: #e4e4e1; }
+.barra { display: flex; align-items: center; gap: 6px; height: 30px; padding: 0 10px; border-radius: 12px 12px 0 0; background: #f6f6f4; }
+.barra i { width: 9px; height: 9px; border-radius: 50%; background: #d0d0cc; }
+.barra span { margin-left: auto; font: 500 12px/1 var(--font-titulo), sans-serif; color: #5b6063; }
+.janela img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; object-position: top; border-radius: 0 0 12px 12px; }
+.painel h2 { margin-top: clamp(24px, 2.6vw, 36px); margin-bottom: 0; font: 400 clamp(32px, 3.6vw, 48px)/1.02 var(--font-titulo), sans-serif; letter-spacing: -.04em; color: #14181a; }
+.promessa { margin-top: 14px; margin-bottom: 0; max-width: 26em; font: 400 clamp(17px, 1.5vw, 19px)/1.45 var(--font-titulo), sans-serif; color: #14181a; }
+.passos { align-self: stretch; margin-top: 24px; margin-bottom: 0; padding: 0; list-style: none; counter-reset: passo; box-shadow: inset 0 1px 0 #dcdcd8; }
+.passos li { counter-increment: passo; display: flex; gap: 14px; padding: 13px 0; box-shadow: inset 0 -1px 0 #dcdcd8; font: 400 15.5px/1.45 var(--font-titulo), sans-serif; }
+.passos li::before { content: "0" counter(passo); flex: none; padding-top: 3px; font: 500 12px/1.45 ui-monospace, "SFMono-Regular", Menlo, monospace; color: #0c9159; }
+.valor { display: flex; flex-direction: column; gap: 8px; margin-top: 28px; margin-bottom: 0; }
+.valor b { font: 400 clamp(40px, 4.4vw, 60px)/1 var(--font-titulo), sans-serif; letter-spacing: -.045em; color: #14181a; white-space: nowrap; }
+.valor span { font: 400 15.5px/1.4 var(--font-titulo), sans-serif; }
+.ir { display: inline-flex; align-items: center; gap: 10px; min-height: 52px; margin-top: 26px; padding: 0 24px; border-radius: 999px; background: #14181a; color: #fff; font: 600 15.5px/1 var(--font-titulo), sans-serif; text-decoration: none; transition: background-color .2s, transform .12s; }
+.ir svg { transition: transform .25s cubic-bezier(.2, .7, .2, 1); }
+.ir:active { transform: scale(.97); }
+.ir:focus-visible, .chipZap:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+@media (hover: hover) and (pointer: fine) { .ir:hover svg { transform: translateX(3px); } }
+
+.painelNoite { background-color: #0b0b0c; color: #a9adaf; }
+.painelNoite .janela { background: #232327; }
+.painelNoite .barra { background: #151517; }
+.painelNoite .barra i { background: #3a3a40; }
+.painelNoite .barra span { color: #2fc983; }
+.painelNoite h2, .painelNoite .promessa, .painelNoite .valor b { color: #f5f5f3; }
+.painelNoite .passos { box-shadow: inset 0 1px 0 #2e2e33; }
+.painelNoite .passos li { box-shadow: inset 0 -1px 0 #2e2e33; }
+.painelNoite .passos li::before { color: #2fc983; }
+.painelNoite .ir { background: #f5f5f3; color: #0b0b0c; }
+
+/* lado a lado */
+.tabela { width: 100%; margin-top: clamp(28px, 3.4vw, 44px); border-collapse: collapse; table-layout: fixed; font: 400 16px/1.45 var(--font-titulo), sans-serif; color: #4a4f52; }
+.tabela thead th { padding: 0 20px 14px 0; text-align: left; font: 500 17px/1.2 var(--font-titulo), sans-serif; color: #14181a; }
+.tabela thead td { width: 22%; }
+.tabela tbody tr { box-shadow: inset 0 1px 0 #e2e2df; }
+.tabela tbody tr:last-child { box-shadow: inset 0 1px 0 #e2e2df, inset 0 -1px 0 #e2e2df; }
+.tabela tbody th { padding: 18px 20px 18px 0; text-align: left; vertical-align: top; font: 500 16px/1.45 var(--font-titulo), sans-serif; color: #14181a; }
+.tabela tbody td { padding: 18px 20px 18px 0; vertical-align: top; }
+.ponte { margin: clamp(28px, 3vw, 40px) 0 0; max-width: 40em; font: 400 clamp(17px, 1.5vw, 19px)/1.5 var(--font-titulo), sans-serif; color: #4a4f52; }
+.ponte b { font-weight: 600; color: #14181a; }
+
+/* as perguntas */
+.chipZap { display: inline-flex; align-items: center; gap: 10px; min-height: 48px; padding: 0 20px; border-radius: 999px; box-shadow: inset 0 0 0 1px #d4d4d1; font: 500 15.5px/1 var(--font-titulo), sans-serif; color: #14181a; text-decoration: none; }
+.chipZap:hover { box-shadow: inset 0 0 0 1px #14181a; }
+.faq { margin-top: clamp(28px, 3.4vw, 44px); display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 48px; align-items: start; }
+.faq details { box-shadow: inset 0 -1px 0 #e2e2df; }
+.faq summary { display: flex; align-items: center; justify-content: space-between; gap: 20px; min-height: 64px; padding: 14px 0; cursor: pointer; list-style: none; font: 500 17px/1.35 var(--font-titulo), sans-serif; color: #14181a; }
+.faq summary::-webkit-details-marker { display: none; }
+.faq summary::after { content: "+"; flex: none; width: 30px; height: 30px; display: grid; place-items: center; border-radius: 50%; background: #f3f3f1; font-size: 18px; line-height: 1; transition: transform .25s cubic-bezier(.2, .7, .2, 1); }
+.faq details[open] summary::after { transform: rotate(45deg); }
+.faq summary:focus-visible { outline: 2px solid #14181a; outline-offset: 3px; }
+.faq details p { margin: 0 0 20px; max-width: 36em; font: 400 16px/1.55 var(--font-titulo), sans-serif; color: #4a4f52; }
+
+@media (max-width: 860px) {
+  .dois, .faq { grid-template-columns: minmax(0, 1fr); }
+}
+/* no celular a tabela vira uma lista: o assunto em cima, e cada resposta com o nome do serviço */
+@media (max-width: 700px) {
+  .tabela, .tabela tbody, .tabela tr, .tabela th, .tabela td { display: block; }
+  .tabela thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .tabela tbody tr { padding: 18px 0; }
+  .tabela tbody th { padding: 0 0 10px; font-size: 17px; }
+  .tabela tbody td { padding: 0; }
+  .tabela tbody td + td { margin-top: 10px; }
+  .tabela tbody td::before { content: attr(data-servico); display: block; margin-bottom: 2px; font: 500 13px/1.4 var(--font-titulo), sans-serif; color: #0c9159; }
+}
+@media (prefers-reduced-motion: reduce) { .ir, .ir svg, .faq summary::after { transition: none; } }

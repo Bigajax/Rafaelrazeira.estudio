@@ -72,8 +72,9 @@ com legenda, o depoimento só com a frase e, do "para quem é" ao rodapé, o mes
 preto das etapas, preço em dois cartões, convite final preto, perguntas em duas colunas, rodapé
 preto). O CSS dela mora em `components/loja-online/noite.module.css`. O `/portfolio` em português
 foi refeito no mesmo dia (`components/portfolio/PortfolioNoite.tsx`): seis lojas de clientes
-pagantes com a foto grande, lista em `data/portfolio-clientes.ts`. A `/servicos` só trocou a
-letra para a Schibsted; o desenho ainda é o antigo.
+pagantes com a foto grande, lista em `data/portfolio-clientes.ts`. A `/servicos` também
+(`components/servicos/ServicosNoite.tsx`): só vitrine digital e loja online, em dois painéis e
+uma tabela lado a lado.
 
 As outras páginas (`/en`, a home, `/vitrine/iphone`, `/arquitetos`) ainda não acompanharam:
 têm a marca antiga e, algumas, o desenho antigo. Isso é dívida conhecida, não é para apontar
