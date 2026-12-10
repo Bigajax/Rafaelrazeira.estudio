@@ -40,14 +40,15 @@ import { diagnosticoDoArroba, enviarLeadVitrine, ESPACO_NO_ARROBA, registrarSusp
 import type { LojaEncontrada } from "@/components/lead";
 import { focarSemContar, initTracking } from "@/components/vitrine/tracking";
 import { ligarAncoras } from "@/components/vitrine/ancora";
-import { IconeInstagram, IconeWhatsApp, letraALetra, textoDe } from "@/components/vitrine/sections";
-import Link from "next/link";
+import { IconeWhatsApp, letraALetra, textoDe } from "@/components/vitrine/sections";
 import { LojasFotos } from "./LojasFotos";
-import { QuemFazGrande } from "./QuemFazGrande";
+import { QuemFazCurto, Rodape } from "@/components/vitrine/mobbin";
 import q from "./quem-faz.module.css";
+import n from "./noite.module.css";
+import { GradeHero } from "@/components/vitrine/GradeHero";
 import { LangProvider } from "@/components/i18n";
 import { pt } from "@/messages/vitrine.pt";
-import { linkWhatsApp, WHATSAPP_EXIBIDO } from "@/lib/contato";
+import { linkWhatsApp } from "@/lib/contato";
 import { DEGRAUS, MENSALIDADE_ECOMMERCE } from "@/lib/oferta-performance";
 
 const PAGINA = "loja-online";
@@ -258,16 +259,22 @@ function Hero() {
      alterar cores"; "este CTA está ruim"): a manchete sai do centro e vai para a
      esquerda, grande; o texto e os botões na metade da direita. O botão é a pílula com a seta
      no fim, num círculo branco, a mesma do botão flutuante. Classes em quem-faz.module.css. */
-  return <section className={`${v.hero} ${q.fiosHero} ${q.heroW}`} id="topo">
+  /* 10/12/2026: o hero no desenho da /vitrine-digital (o "hero 2", escolhido pelo Rafael entre três no
+     artefato): a mesma composição, no preto com a grade, em Schibsted Grotesk. Os fios verticais
+     deram lugar à grade (classes em noite.module.css). */
+  return <section className={`${v.hero} ${q.heroW} ${n.noite}`} id="topo">
+    {/* a luz sobre a grade: o canvas mede e escuta o pai, que é esta seção */}
+    <GradeHero className={n.heroGrade} />
     {/* a linha de rótulos presa aos fios saiu no mesmo dia (pedido do Rafael: "não gosto dessa parte") */}
     <h1 className={q.heroTitulo}><span className={v.soLeitor}>{textoDe(H1)}</span><span aria-hidden>{letraALetra(H1)}</span></h1>
     <div className={q.heroBase}>
-      <p className={q.heroLead}>Pix, cartão e frete direto no seu site: a venda fecha mesmo quando você não pode responder. Amostra com as suas peças em até 24h, sem custo.</p>
+      <p className={`${q.heroLead} ${n.lead}`}>Pix, cartão e frete direto na sua loja: a venda fecha mesmo quando você não pode responder. Amostra com as suas peças em até 24h, sem custo.</p>
       <div className={q.heroAcoes} data-hero-acoes>
         {/* o texto escolhido pelo Rafael em 07/11, entre quatro: diz o que a pessoa
             faz ao clicar (o formulário só pede o @ e o WhatsApp) */}
-        <a className={q.heroCta} href="#hero-form" data-cta="hero_abrir" data-cta-dest="form"><span>{CTA}</span><span className={q.heroCtaSeta} aria-hidden><SetaDireita /></span></a>
-        <a className={`${q.heroLink} ${q.heroDesce}`} href="#como-funciona" data-cta="hero_como" data-cta-dest="como-funciona">Ver como funciona<span className={q.heroDesceSeta}><SetaBaixo /></span></a>
+        <a className={`${q.heroCta} ${n.cta}`} href="#hero-form" data-cta="hero_abrir" data-cta-dest="form"><span>{CTA}</span><span className={`${q.heroCtaSeta} ${n.ctaSeta}`} aria-hidden><SetaDireita /></span></a>
+        {/* o "Ver como funciona" saiu do hero em 10/12: o quadro aprovado tem um botão só, como o
+            hero da vitrine; o caminho segue no menu do topo */}
       </div>
     </div>
     {/* a faixa de logos e a seta para a moldura saíram em 07/11 (pedido do Rafael):
@@ -286,7 +293,7 @@ function Hero() {
         {/* a legenda de cima da moldura saiu em 07/11 (pedido do Rafael). O aviso de
             demonstração fica no chip "Demonstração" da barra do navegador e no rótulo
             do vídeo: o chip NÃO pode sair, o checkout não está no ar em loja nenhuma. */}
-        <div className={`${v.molduraTela} ${q.molduraTelaW}`}>
+        <div className={`${v.molduraTela} ${q.molduraTelaW} ${n.janela}`}>
           <div className={v.browserBar}>
             <span className={v.dots} aria-hidden><i /><i /><i /></span>
             <span className={v.urlChip}>iconicsneakers.com.br</span>
@@ -309,7 +316,9 @@ function Hero() {
         mesmo dia, mas aquela era outra, no meio da página; esta foi pedida aqui.)
         Pela armadilha da Japa (5 Armadilhas/windows-reduced-motion): com "reduzir
         movimento" ela anda devagar em vez de parar, e não pausa no toque. */}
-    <FaixaNome />
+    {/* a faixa gigante com "RAFAEL RAZEIRA . ESTÚDIO" saiu em 10/12: é o nome antigo da marca, em
+        tinta preta, e o quadro aprovado do hero preto termina na janela. Para voltar, é tirar o false. */}
+    {false && <FaixaNome />}
   </section>;
 }
 
@@ -333,17 +342,27 @@ const DEPO = pt.mb.depo.itens[0];
 const DEPO_GRANDE = "Parabéns pela agilidade e prestatividade!";
 const DEPO_FRASE = "Você se antecipou em várias coisas que não tínhamos pedido e principalmente em fazer uma entrega com rapidez.";
 function Depoimento() {
-  return <Secao className={s.depo} aria-label="O que diz um cliente do estúdio">
-    <figure className={s.depoFigura}>
-      {/* o rótulo no lugar das aspas verdes (08/11, "faz sentido não ter título aqui?"): a frase
-          já é o título; o rótulo põe o depoimento no mesmo sistema das outras seções */}
-      <p className={`${s.rotuloW} ${s.depoRotulo} ${s.sobe}`} style={d(0)}>(Quem já contratou)</p>
-      <blockquote className={`${s.depoFrase} ${s.sobe}`} style={d(0)}><span className={s.depoGrande}>{DEPO_GRANDE}</span>{" "}<span className={s.depoResto}>{DEPO_FRASE}</span></blockquote>
-      <figcaption className={`${s.depoQuem} ${s.sobe}`} style={d(2)}>
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        {DEPO.foto && <img src={DEPO.foto} width={44} height={44} alt="" loading="lazy" decoding="async" />}
-        <span><b>{DEPO.quem}</b>{DEPO.loja}, cliente do estúdio</span>
-      </figcaption>
+  /* ---------- o depoimento no desenho da /vitrine-digital (10/12/2026, opção 2 do Rafael) ----------
+     Das três do canvas entrou a "só a frase, à esquerda": a frase grande ocupa a
+     largura, o resto da mensagem e quem disse numa coluna à direita, sem imagem
+     (a seção de cima já mostra a Iconic). Saíram os fios e o rótulo "(Quem já
+     contratou)". O verde só na última palavra, como o destaque da vitrine. */
+  const palavras = DEPO_GRANDE.split(" ");
+  return <Secao className={n.depo} aria-label="O que diz um cliente do estúdio">
+    <figure className={n.depoGrade}>
+      <blockquote className={`${n.depoFrase} ${s.sobe}`} style={d(0)}>“{palavras.slice(0, -1).join(" ")} <em>{palavras[palavras.length - 1]}”</em></blockquote>
+      <div className={`${n.depoLado} ${s.sobe}`} style={d(1)}>
+        <p className={n.depoResto}>{DEPO_FRASE}</p>
+        <figcaption className={n.depoQuem}>
+          <span className={n.depoFoto}>
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            {DEPO.foto && <img src={DEPO.foto} width={52} height={52} alt="" loading="lazy" decoding="async" />}
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            {DEPO.k && <img className={n.depoSelo} src={`/assets/lojas/${DEPO.k}-icone.webp`} width={20} height={20} alt="" loading="lazy" decoding="async" />}
+          </span>
+          <span><b>{DEPO.quem}</b><small>{DEPO.loja}, cliente do estúdio</small></span>
+        </figcaption>
+      </div>
     </figure>
   </Secao>;
 }
@@ -464,27 +483,26 @@ function Titulo({ className = "", children }: { className?: string; children: Re
    pequena e o convite como texto com a seta, sem botão. A marca segue só o
    monograma (pedido do Rafael no mesmo dia, antes). */
 /* para os links que descem na própria página (08/11): o ↗ dizia "outro site" */
-const SetaBaixo = () => <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden><path d="M12 5v14M6 13l6 6 6-6" /></svg>;
 /* para o que abre fora da página (o WhatsApp do topo) */
 const SetaDiagonal = () => <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden><path d="M6 18 18 6M9 6h9v9" /></svg>;
 const SetaDireita = () => <svg viewBox="0 0 32 24" width="28" height="21" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden><path d="M3 12h25M21 5l7 7-7 7" /></svg>;
 function Topo() {
-  return <header className={s.topo}>
-    {/* o monograma volta ao topo da própria página (08/11, pedido do Rafael); antes ia para /estudio */}
-    <a className={s.marca} href="/loja-online" aria-label="Rafael Razeira Estúdio, voltar ao topo"
+  /* 10/12/2026: a barra em pílula preta da /vitrine-digital, com o símbolo "r." da marca nova
+     (razeira.studio) no lugar do monograma RR. O que cada coisa faz não mudou: o símbolo volta ao
+     topo, os três atalhos descem na página e a ponta direita é a conversa no WhatsApp (o convite
+     de mandar o @ fica no hero e na pílula flutuante, decisão de 08/11). */
+  return <header className={n.topo}>
+    <a className={n.topoMarca} href="/loja-online" aria-label="Razeira Studio, voltar ao topo"
        onClick={e => { e.preventDefault(); scrollTo({ top: 0, behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" }); }}>
-      {/* só o monograma no topo (07/11, pedido do Rafael); maior no mesmo dia ("aumenta a logo"), 66px, na proporção do arquivo (55x30) */}
       {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img src="/assets/marca/rr-monograma.webp" width={66} height={36} alt="" />
+      <img src="/assets/marca/r-ponto-clara.webp" width={133} height={156} alt="" />
     </a>
-    <nav className={s.topoNav} aria-label="Seções">
+    <nav className={n.topoNav} aria-label="Seções">
       <a href="#projetos">Lojas no ar</a>
       <a href="#como-funciona">Como funciona</a>
       <a href="#oferta">Preço</a>
     </nav>
-    {/* o convite saiu do topo em 08/11 (pedido do Rafael: "este CTA está repetindo"): o hero e a
-       pílula flutuante já levam o "Mandar o @"; no topo fica a conversa direta */}
-    <a className={s.topoCta} href={linkWhatsApp("Oi Rafael! Vim pela página da loja online e quero tirar uma dúvida.")} target="_blank" rel="noopener" data-cta="topo_whatsapp" data-cta-dest="whatsapp" aria-label="Vamos conversar no WhatsApp"><SetaDiagonal />Vamos conversar</a>
+    <a className={n.topoCta} href={linkWhatsApp("Oi Rafael! Vim pela página da loja online e quero tirar uma dúvida.")} target="_blank" rel="noopener" data-cta="topo_whatsapp" data-cta-dest="whatsapp" aria-label="Vamos conversar no WhatsApp"><SetaDiagonal />Vamos conversar</a>
   </header>;
 }
 
@@ -573,15 +591,15 @@ function BarraCelular() {
 const PARA_QUEM: [string, string][] = [
   ["Quem já vende pelo Instagram", "E perde venda esperando para responder o direct."],
   ["Lojas com estoque por tamanho", "Roupa, tênis e acessório: o cliente vê a numeração que tem e escolhe sozinho."],
-  ["Quem quer receber pelo site", "Pix e cartão caindo na conta da loja, sem fechar cada venda na conversa."],
+  ["Quem quer receber pela loja online", "Pix e cartão caindo na conta da loja, sem fechar cada venda na conversa."],
 ];
 
 const PERGUNTAS: [string, string][] = [
   ["O dinheiro da venda cai para quem?", "Para a sua loja. O pagamento entra na conta do Mercado Pago da loja, e as taxas são as do Mercado Pago, cobradas por ele. O estúdio não passa a mão no dinheiro da venda."],
-  ["Posso continuar vendendo pelo WhatsApp?", "Pode. Dá para deixar o cliente escolher entre pagar no site ou chamar no WhatsApp, ou ficar só com um dos dois. Quem prefere conversar continua conversando."],
+  ["Posso continuar vendendo pelo WhatsApp?", "Pode. Dá para deixar o cliente escolher entre pagar na loja online ou chamar no WhatsApp, ou ficar só com um dos dois. Quem prefere conversar continua conversando."],
   ["Como funciona o frete?", "O cliente digita o CEP e vê as opções do Melhor Envio com prazo e preço. Você também pode oferecer entrega na sua região e retirada na loja."],
   ["A loja online emite nota e etiqueta?", "Não sozinha. Cada pedido pago chega com o nome, o CPF e o endereço do cliente, que é o que você usa para emitir a nota e a etiqueta. Quando você despacha, marca como enviado com o rastreio e o cliente recebe por e-mail."],
-  ["Para que serve a mensalidade?", `São ${MENSAL} por mês, só depois da entrega: para a loja ficar sempre no ar, com os relatórios de quem entrou e o que olharam, e o suporte comigo.`],
+  ["Para que serve a mensalidade?", `São ${MENSAL} por mês, só depois da entrega: para a loja ficar sempre no ar, com os relatórios de quem entrou e o que olharam, e o suporte do estúdio.`],
   /* 07/11: a primeira dúvida prática de quem paga. Sem "eu te ajudo a abrir":
      é promessa do Rafael, e ele não confirmou */
   ["Preciso ter conta no Mercado Pago?", "Sim, no nome da loja: é nela que o dinheiro das vendas cai."],
@@ -589,41 +607,11 @@ const PERGUNTAS: [string, string][] = [
   ["O que é a amostra?", "É a sua loja montada com peças do seu Instagram, para você ver como ficaria antes de decidir. Ela não custa nada e não obriga a nada."],
 ];
 
-/* ---------- o rodapé (07/11, "ajusta esta parte") ----------
-   Era o Rodape da vitrine, no cinza. Agora no branco, com um fio em cima e as
-   quatro colunas presas aos fios: a marca (a logo em arquivo, nunca digitada),
-   os links, o contato e o copyright com a volta ao topo. O WhatsApp daqui não
-   conta como Lead (rodape_contato em FORA_DO_LEAD, tracking.ts). */
-function RodapeLoja() {
-  const r = MSGS.mb.rodape;
-  return <footer className={s.rodapeW}>
-    <div>
-      <a href="#topo" className={s.rodapeMarca} aria-label="Rafael Razeira Estúdio">
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src="/assets/marca/rr-monograma.webp" width={55} height={30} alt="" />
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src="/assets/marca/rr-nome.webp" width={150} height={25} alt="" loading="lazy" decoding="async" />
-      </a>
-      <p>{r.frase}</p>
-    </div>
-    <nav aria-label="Rodapé">{MSGS.rodape.links.map(l => <Link key={l.href} href={l.href}>{l.label}</Link>)}</nav>
-    <div>
-      <p className={s.rotuloW}>({r.contato})</p>
-      <a href={linkWhatsApp(r.msg)} target="_blank" rel="noopener" data-cta="rodape_contato" data-cta-dest="whatsapp"><IconeWhatsApp size={16} />{WHATSAPP_EXIBIDO}</a>
-      <a href={`https://www.instagram.com/${pt.header.insta.handle.replace(/^@/, "")}/`} target="_blank" rel="noopener" data-cta="instagram_rodape" data-cta-dest="instagram"><IconeInstagram id="insta-degrade-rodape-loja" size={16} />{pt.header.insta.handle}</a>
-    </div>
-    <div>
-      <small>{r.copy}</small>
-      <a href="#topo" className={s.rodapeTopo}>Voltar ao topo ↑</a>
-    </div>
-  </footer>;
-}
-
 export function LojaOnline() {
   return <LangProvider lang="pt" messages={MSGS}><div className={s.page}>
     <Topo />
     <main>
-      <div className={VITRINE}><Hero /></div>
+      <div className={`${VITRINE} ${n.sobe}`}><Hero /></div>
       {/* o placar saiu em 07/11 e, na revisão da copy do mesmo dia, a faixa de logos
           também: o convite final já mostra as mesmas marcas girando */}
 
@@ -651,130 +639,116 @@ export function LojaOnline() {
         </div>
       </Secao>}
 
-      {/* ---------- para quem é (07/11, pedido do Rafael, no jeito do wolfstudio.cc) ----------
-          Logo depois da comparação: quem chegou pelo anúncio se reconhece (ou não)
-          em segundos. O rótulo na metade da esquerda, os três perfis numerados na
-          da direita, a partir do fio do meio. Nada de promessa de resultado: são
-          perfis de loja e o que a loja online faz. */}
-      <Secao className={`${s.secao} ${s.secaoFios}`} id="para-quem">
-        <div className={s.metades}>
-          <div><p className={`${s.rotuloW} ${s.paraQuemRotulo}`}>(Para quem é)</p></div>
-          <ol className={s.paraQuem}>
+      {/* ---------- do "para quem é" ao fim, no desenho da /vitrine-digital (10/12/2026) ----------
+          O Rafael pediu a página inteira com a minha decisão, depois de escolher o hero,
+          as lojas e o depoimento. Saíram os fios verticais em todas as seções e o nome
+          gigante "RAFAEL RAZEIRA" (QuemFazGrande, o nome antigo). Entraram: o "para
+          quem é" com o título à esquerda e as três linhas à direita (três cartões iguais é o
+          genérico que a régua recusa); as etapas no bloco preto com a grade, como o
+          "Da prévia à loja no ar" da vitrine; o painel no branco liso; o "Um estúdio
+          de Maringá" da vitrine; o preço em dois cartões (o preto para começar, o claro
+          para o mês); o convite final no bloco preto arredondado; as perguntas em duas
+          colunas; e o rodapé preto da vitrine. A copy é a de novembro, com a voz do
+          estúdio no lugar do "eu" (regra de 09/12). O desenho antigo fica no git. */}
+      <Secao className={n.secao} id="para-quem">
+        <div className={`${n.wrap} ${n.paraQuem}`}>
+          <Titulo className={n.h2}>Para quem é a loja online.</Titulo>
+          <ul className={n.paraQuemLista}>
             {PARA_QUEM.map(([titulo, linha], i) => <li key={titulo} className={s.sobe} style={d(i + 1)}>
-              <span className={s.paraQuemNum}>{String(i + 1).padStart(2, "0")}.</span>
-              <p className={s.paraQuemTitulo}>{titulo}</p>
+              <h3>{titulo}</h3>
               <p>{linha}</p>
             </li>)}
+          </ul>
+        </div>
+      </Secao>
+
+      <Secao className={n.blocoNoite} id="como-funciona">
+        <div className={n.wrap}>
+          <div className={n.cabeca}>
+            <Titulo className={`${n.h2} ${n.h2Noite}`}>Da amostra à loja vendendo.</Titulo>
+            <p className={`${n.cabecaNota} ${s.sobe}`} style={d(1)}><b>Amostra sem custo.</b> Você só paga se gostar.</p>
+          </div>
+          <ol className={n.etapas}>
+            <li className={s.sobe} style={d(1)}><span className={n.etapaN}>01</span><h3>Manda o @ da loja</h3><p>Em até 24h você recebe a amostra com as suas peças, sem custo.</p></li>
+            <li className={s.sobe} style={d(2)}><span className={n.etapaN}>02</span><h3>Gostou? {IMPLANTACAO} para montar a sua loja</h3><p>No Pix ou no cartão em até 12x.</p></li>
+            <li className={s.sobe} style={d(3)}><span className={n.etapaN}>03</span><h3>Pronta em {LOJA.prazo}</h3><p>Com as peças cadastradas e o pagamento caindo na conta da loja.</p></li>
+            <li className={s.sobe} style={d(4)}><span className={n.etapaN}>04</span><h3>{MENSAL} por mês, só depois da entrega</h3><p>A loja sempre no ar, os relatórios e o suporte do estúdio.</p></li>
           </ol>
         </div>
       </Secao>
 
-      <Secao className={`${s.secao} ${s.secaoFios}`} id="como-funciona">
-        {/* ---------- da amostra à loja vendendo (07/11, opção A do Rafael) ----------
-            Era "Do Instagram ao pedido pago" com o celular da Loja de exemplo: os
-            passos da compra já estão no cartão "Na loja online" logo acima, e o
-            vídeo do hero mostra a compra. Aqui fica o que faltava antes do preço:
-            o que acontece depois que a pessoa manda o @. Prazo e valores vêm de
-            DEGRAUS.loja; a amostra em 24h é a promessa da casa. */}
-        <div className={s.wrap}>
-          {/* 07/11 (pedido do Rafael: "faz nesse também"): o título à esquerda e as
-              quatro etapas presas às quatro colunas dos fios, uma por coluna */}
-          <Titulo className={`${s.h2} ${s.tituloEsq}`}>Da amostra à <em>loja vendendo.</em></Titulo>
-          <ol className={s.etapas}>
-            <li className={s.sobe} style={d(1)}><span className={s.num}>(01)</span><p className={s.passoTitulo}>Manda o @ da loja</p><p>Em até 24h você recebe a amostra com as suas peças, sem custo.</p></li>
-            <li className={s.sobe} style={d(2)}><span className={s.num}>(02)</span><p className={s.passoTitulo}>Gostou? {IMPLANTACAO} para montar a sua loja</p><p>No Pix ou no cartão em até 12x.</p></li>
-            <li className={s.sobe} style={d(3)}><span className={s.num}>(03)</span><p className={s.passoTitulo}>Pronta em {LOJA.prazo}</p><p>Com as peças cadastradas e o pagamento caindo na conta da loja.</p></li>
-            <li className={s.sobe} style={d(4)}><span className={s.num}>(04)</span><p className={s.passoTitulo}>{MENSAL} por mês, só depois da entrega</p><p>A loja sempre no ar, os relatórios e o suporte comigo.</p></li>
-          </ol>
-        </div>
-      </Secao>
-
-      {/* 07/11 (pedido do Rafael: "agora aqui"): o cinza saiu, o branco com os fios, o
-          texto na metade da esquerda e o painel na da direita, a partir do fio do meio */}
-      <Secao className={`${s.secao} ${s.secaoFios}`} id="painel">
-        <div className={`${s.wrap} ${s.painel}`}>
+      <Secao className={n.secao} id="painel">
+        <div className={`${n.wrap} ${n.painel}`}>
           <div>
-            <Titulo className={s.h2}>Você cuida da loja <em>pelo celular.</em></Titulo>
-            <p className={`${s.lead} ${s.sobe}`} style={d(1)}>A loja vem com um painel feito para quem vende, não para programador.</p>
-            {/* os quatro itens em uma linha cada (08/11, a sugestão 3 aprovada pelo Rafael) */}
-            <ul className={s.lista}>
+            <Titulo className={n.h2}>Você cuida da loja pelo celular.</Titulo>
+            <p className={`${n.lead} ${s.sobe}`} style={d(1)}>A loja vem com um painel feito para quem vende, não para programador.</p>
+            <ul className={n.checks}>
               <li className={s.sobe} style={d(2)}>Peça com foto, preço e estoque por tamanho.</li>
               <li className={s.sobe} style={d(3)}>Vendeu no balcão? Um toque baixa o estoque.</li>
               <li className={s.sobe} style={d(4)}>Pedidos pagos numa lista, prontos para enviar.</li>
               <li className={s.sobe} style={d(5)}>Relatório de quem entrou e do que olharam.</li>
             </ul>
           </div>
-          <div className={`${s.moldura} ${s.sobe}`} style={d(2)}><VideoPainel /></div>
+          <div className={`${n.moldura} ${s.sobe}`} style={d(2)}><VideoPainel /></div>
         </div>
       </Secao>
 
-      <QuemFazGrande cta={CTA} insta={pt.header.insta.handle} />
+      {/* o "Um estúdio de Maringá" da vitrine, o mesmo componente; o QuemFazGrande fica no arquivo */}
+      <div className={VITRINE}><QuemFazCurto /></div>
 
-      {/* ---------- o preço nas colunas dos fios (07/11, "ajusta esta parte") ----------
-          Era o cartão cinza centrado. Agora: o título à esquerda; de borda a borda,
-          com um fio em cima, o valor na metade da esquerda e o que vem na loja na
-          da direita, a partir do fio do meio. A linha de baixo do título saiu: o
-          "começa depois da entrega" já está na mensalidade. */}
-      <Secao className={`${s.secao} ${s.secaoFios} ${q.ctaZona}`} id="oferta">
-        <div className={s.wrap}>
-          <Titulo className={`${s.h2} ${s.tituloEsq}`}>Loja online por <em>{IMPLANTACAO}.</em></Titulo>
-        </div>
-        <div className={`${s.metades} ${s.precoW} ${s.sobe}`} style={d(1)}>
-          <div>
-            <p className={s.rotuloW}>(Para montar a loja)</p>
-            <p className={s.valor}>{IMPLANTACAO}</p>
-            <p className={s.nota}>No Pix à vista ou no cartão em até 12x, com os juros do cartão.</p>
-            <div className={s.mensal}>
-              <b>{MENSAL} por mês</b>
-              <span>Começa depois da entrega: a loja sempre no ar, os relatórios e o suporte comigo.</span>
-            </div>
-            <div className={s.acoesW}>
+      <Secao className={`${n.secao} ${q.ctaZona}`} id="oferta">
+        <div className={n.wrap}>
+          <Titulo className={`${n.h2} ${n.h2Centro}`}>Loja online por <em>{IMPLANTACAO}.</em></Titulo>
+          <p className={`${n.leadCentro} ${s.sobe}`} style={d(1)}>Para montar a loja, e a mensalidade só depois da entrega. A amostra é sem custo.</p>
+          <div className={`${n.precoCartoes} ${s.sobe}`} style={d(2)}>
+            <div className={n.precoPreto}>
+              <p className={n.precoRotulo}>Para montar a loja</p>
+              <p className={n.precoValor}>{IMPLANTACAO}</p>
+              <p className={n.precoTexto}>No Pix à vista ou no cartão em até 12x, com os juros do cartão.</p>
               <a className={q.heroCta} href="#hero-form" data-cta="oferta" data-cta-dest="form"><span>{CTA}</span><span className={q.heroCtaSeta} aria-hidden><SetaDireita /></span></a>
             </div>
+            <div className={n.precoClaro}>
+              <p className={n.precoRotulo}>Por mês, depois da entrega</p>
+              <p className={n.precoValor}>{MENSAL}</p>
+              <p className={n.precoTexto}>A loja sempre no ar, os relatórios e o suporte do estúdio.</p>
+              <p className={n.jaTem}><b>Já tem a vitrine do estúdio?</b> O que você pagou nela abate do valor, e a loja online sai por {real(LOJA.valor)}.</p>
+            </div>
           </div>
-          <div>
-            <p className={s.rotuloW}>(O que vem na loja)</p>
-            <ul className={s.lista}>
-              {LOJA.inclui.map(i => <li key={i}>{i}</li>)}
-              <li>O painel no celular, com estoque por tamanho</li>
-              <li>Pronta em {LOJA.prazo}</li>
-            </ul>
-            <p className={s.jaTem}><b>Já tem a vitrine do estúdio?</b> O que você pagou nela abate do valor, e a loja online sai por {real(LOJA.valor)}.</p>
+          <ul className={`${n.checks} ${n.inclui}`}>
+            {LOJA.inclui.map(i => <li key={i}>{i}</li>)}
+            <li>O painel no celular, com estoque por tamanho</li>
+            <li>Pronta em {LOJA.prazo}</li>
+          </ul>
+        </div>
+      </Secao>
+
+      <Secao className={`${n.fim} ${q.ctaZona}`} id="fim">
+        <div className={n.fimBloco}>
+          <Titulo className={`${n.h2} ${n.h2Noite} ${n.fimTitulo}`}>Sua loja pode ser <em>a próxima.</em></Titulo>
+          <div className={`${n.fimLado} ${s.sobe}`} style={d(2)}>
+            <p>Deixe o @ da sua loja. O estúdio monta a amostra da sua loja online em até 24h, sem custo.</p>
+            <div className={n.fimAcoes}>
+              <a className={q.heroCta} href="#hero-form" data-cta="final" data-cta-dest="form"><span>{CTA}</span><span className={q.heroCtaSeta} aria-hidden><SetaDireita /></span></a>
+              <a className={n.fimLink} href="#oferta" data-cta="final_reserva" data-cta-dest="oferta">Ver o preço</a>
+            </div>
           </div>
         </div>
       </Secao>
 
-      {/* ---------- o convite final (07/11, "ajusta esta parte") ----------
-          Era o FimNovo da vitrine, centrado, com as logos das lojas girando em
-          cartões borrados dos lados (a M&M entre elas, que saiu das fotos no mesmo
-          dia). Agora no jeito do hero: o título gigante à esquerda e o texto com
-          os botões na metade da direita. O id "fim" é o que esconde o botão
-          flutuante. */}
-      <Secao className={`${s.fimW} ${q.ctaZona}`} id="fim">
-        <Titulo className={s.fimTitulo}>Sua loja pode ser <em>a próxima.</em></Titulo>
-        <div className={`${s.fimBase} ${s.sobe}`} style={d(2)}>
-          <p>Deixa o @ que eu monto a amostra da sua loja online em até 24h, sem custo.</p>
-          <div className={s.acoesW}>
-            <a className={q.heroCta} href="#hero-form" data-cta="final" data-cta-dest="form"><span>{CTA}</span><span className={q.heroCtaSeta} aria-hidden><SetaDireita /></span></a>
-            <a className={`${q.heroLink} ${q.heroDesce}`} href="#oferta" data-cta="final_reserva" data-cta-dest="oferta">Ver o preço<span className={`${q.heroDesceSeta} ${q.heroSobe}`}><SetaBaixo /></span></a>
+      <Secao className={n.secao} id="perguntas">
+        <div className={n.wrap}>
+          <div className={n.cabeca}>
+            <Titulo className={n.h2}>Perguntas antes de contratar</Titulo>
+            <a className={`${n.chipZap} ${s.sobe}`} style={d(1)} href={linkWhatsApp("Oi Rafael! Tenho uma dúvida sobre a loja online.")} target="_blank" rel="noopener" data-cta="faq_duvida" data-cta-dest="whatsapp"><IconeWhatsApp size={18} />Chamar no WhatsApp</a>
           </div>
-        </div>
-      </Secao>
-
-      {/* as perguntas nas metades dos fios (07/11): o cinza saiu */}
-      <Secao className={`${s.secao} ${s.secaoFios}`} id="perguntas">
-        <div className={`${s.metades} ${s.faqW}`}>
-          <div>
-            <Titulo className={s.h2}>Perguntas antes de contratar</Titulo>
-            <p className={`${s.corpo} ${s.sobe}`} style={d(1)}>Não achou a sua? <a className={s.link} href={linkWhatsApp("Oi Rafael! Tenho uma dúvida sobre a loja online.")} target="_blank" rel="noopener" data-cta="faq_duvida" data-cta-dest="whatsapp">Me chama no WhatsApp</a></p>
-          </div>
-          <div className={s.faq}>
-            {PERGUNTAS.map(([p, r], k) => <details key={p} className={s.sobe} style={d(k + 1)}><summary>{p}</summary><p>{r}</p></details>)}
+          <div className={n.faq}>
+            {PERGUNTAS.map(([p, r], k) => <details key={p} className={s.sobe} style={d((k % 4) + 1)}><summary>{p}</summary><p>{r}</p></details>)}
           </div>
         </div>
       </Secao>
     </main>
-    <RodapeLoja />
+    {/* o rodapé preto da vitrine (10/12/2026); o RodapeLoja de novembro fica no arquivo */}
+    <div className={VITRINE}><Rodape noite /></div>
     <ModalAmostra />
     <BarraCelular />
     <Analytics />

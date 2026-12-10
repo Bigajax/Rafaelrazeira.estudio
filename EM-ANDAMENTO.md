@@ -3,6 +3,26 @@
 O bastão entre os agentes. Leia antes de começar; atualize ao terminar. As regras de uso
 estão no `AGENTS.md`.
 
+## Estado (Claude, 10/12/2026, à noite)
+
+**No ar:** o commit `f3e2725` (as três correções da medição da /vitrine-digital).
+
+**Só na máquina, sem commit:** a `/loja-online` inteira no desenho da /vitrine-digital.
+- Hero preto, lojas com legenda e depoimento só com a frase: escolhas do Rafael no canvas.
+- Do "para quem é" ao rodapé: decisão do Claude, com o aval dele ("faz completo com sua decisão").
+- Os metadados dizem "Razeira Studio".
+- A letra Schibsted também no `/portfolio`, no `/en/portfolio` e na `/servicos`; ali, só a letra mudou.
+- Conferido no navegador em 1366 e 390: os botões abrem o formulário, a pílula some no convite
+  final, sem rolagem lateral e sem erro no console. Build com `.next-build`: exit 0.
+- Fica para depois: "sem sair do site" no `DEGRAUS.loja.inclui` (`lib/oferta-performance.ts`).
+
+**Arquivos em uso:** `components/loja-online/LojaOnline.tsx`, `LojasFotos.tsx`,
+`noite.module.css`, `lojas-fotos.module.css`, `app/(pt)/loja-online/page.tsx`,
+`components/portfolio/PortfolioPage.tsx`, `app/(pt)/servicos/page.tsx`.
+
+**Próximo:** o `/portfolio` (só clientes que pagaram) e a `/servicos` (só vitrine digital e loja
+online), no mesmo desenho.
+
 ## Estado (Claude, 09/12/2026)
 
 **No ar** (`rafaelrazeira.com.br`, commit `2d43c54`): a `/vitrine-digital` preta, com a

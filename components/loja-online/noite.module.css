@@ -1,0 +1,223 @@
+/* ============================================================
+   A /loja-online NO DESENHO DA /vitrine-digital (10/12/2026)
+   O Rafael pediu as páginas do site no desenho novo da vitrine (preto, a
+   grade de 56px, Schibsted Grotesk, a barra em pílula com o "r."), seção por
+   seção, três opções de cada no artefato. Cada seção refeita entra aqui; o
+   que ainda não foi refeito segue nos outros módulos desta pasta.
+
+   As classes vêm repetidas (.noite.noite.noite...) porque as regras do hero
+   antigo, em quem-faz.module.css e no módulo da vitrine, também vêm, e a
+   ordem entre módulos de CSS não é garantida (cofre: 5 Armadilhas/
+   licao-css-custom-vence-tailwind).
+   ============================================================ */
+
+/* a letra do hero na página toda, como na vitrine: o corpo passa a usar a
+   mesma família do título (a variável vem do next/font, em page.tsx) */
+.letra { --font-body: var(--font-titulo); }
+
+/* ---------- a barra do topo: a pílula preta com o "r." ---------- */
+.topo {
+  position: sticky; top: 10px; z-index: 30;
+  display: flex; align-items: center; justify-content: space-between; gap: 16px;
+  width: min(1120px, calc(100% - 20px)); height: 52px; margin: 10px auto 0; padding: 0 20px 0 18px;
+  border-radius: 999px; background: #0b0b0c;
+  box-shadow: inset 0 0 0 1px #2e2e33, 0 12px 32px -14px #000c;
+}
+.topoMarca { display: inline-flex; align-items: center; min-height: 44px; }
+.topoMarca img { display: block; height: 28px; width: auto; }
+.topoNav { position: absolute; left: 50%; translate: -50% 0; display: flex; gap: 4px; }
+.topoNav a {
+  padding: 8px 14px; border-radius: 999px;
+  font: 500 14px/1 var(--font-body), sans-serif; color: #c9cdcf; text-decoration: none; white-space: nowrap;
+  transition: color .15s ease, background-color .15s ease;
+}
+.topoCta {
+  display: inline-flex; align-items: center; gap: 8px; min-height: 44px;
+  font: 600 14px/1 var(--font-body), sans-serif; color: #f5f5f3; text-decoration: none; white-space: nowrap;
+}
+.topoCta svg { transition: transform .2s ease; }
+@media (hover: hover) and (pointer: fine) {
+  .topoNav a:hover { color: #fff; background-color: #ffffff14; }
+  .topoCta:hover svg { transform: translate(2px, -2px); }
+}
+.topoMarca:focus-visible, .topoNav a:focus-visible, .topoCta:focus-visible { outline: 2px solid #e31b62; outline-offset: 3px; border-radius: 999px; }
+@media (max-width: 1023px) { .topoNav { display: none; } }
+@media (max-width: 400px) {
+  .topo { top: 7px; width: calc(100% - 14px); margin-top: 7px; padding: 0 16px 0 14px; }
+  .topoMarca img { height: 26px; }
+}
+@media (prefers-reduced-motion: reduce) { .topoNav a, .topoCta svg { transition: none; } }
+
+/* ---------- o hero preto (o "hero 2" escolhido pelo Rafael em 10/12) ----------
+   A composição é a de novembro (a manchete grande à esquerda, o texto e o
+   botão na metade direita, a janela embaixo); mudam o fundo, as cores e a
+   letra. O preto sobe por baixo da pílula (62px: 10 de margem e 52 dela; 59
+   até 400px) para começar na borda da janela.
+   Quem sobe é o INVÓLUCRO (.sobe), e não o hero: o invólucro é o .site da
+   vitrine, que tem overflow: clip e cortava o que o hero passava da borda de
+   cima. Com a margem negativa no hero, ficava uma faixa branca dos lados da
+   pílula (medido em 10/12). */
+.sobe.sobe.sobe.sobe.sobe { --sobe: 62px; margin-top: calc(var(--sobe) * -1); padding-top: 0; }
+@media (max-width: 400px) { .sobe.sobe.sobe.sobe.sobe { --sobe: 59px; } }
+.noite.noite.noite.noite.noite {
+  --noite: #0b0b0c; --noite-tinta: #f5f5f3; --noite-texto: #a9adaf; --noite-verde: #2fc983;
+  position: relative; isolation: isolate;
+  margin-top: 0; padding-top: calc(clamp(40px, 4.4vw, 68px) + var(--sobe, 62px));
+  background-color: var(--noite);
+  /* a grade de 56px: a mesma célula do canvas que acende por cima (GradeHero) */
+  background-image: linear-gradient(90deg, #ffffff12 1px, transparent 1px), linear-gradient(#ffffff12 1px, transparent 1px);
+  background-size: 56px 56px;
+  border-radius: 0 0 clamp(22px, 2.6vw, 36px) clamp(22px, 2.6vw, 36px);
+}
+.heroGrade { position: absolute; inset: 0; z-index: -1; width: 100%; height: 100%; pointer-events: none; border-radius: inherit; }
+.noite.noite.noite.noite h1 { color: var(--noite-tinta); }
+.noite.noite.noite.noite h1 em { color: var(--noite-verde); }
+.noite.noite.noite .lead { color: var(--noite-texto); }
+/* o botão: tom sobre tom, como o da vitrine (o disco no rosa escuro, a seta branca) */
+.noite.noite.noite .ctaSeta { background: var(--rosa-dark, #b81250); color: #fff; }
+@media (min-width: 561px) {
+  .noite.noite.noite .cta { min-height: 60px; padding: 0 12px 0 28px; gap: 14px; font-size: 17px; }
+  .noite.noite.noite .ctaSeta { width: 36px; height: 36px; }
+}
+.noite.noite.noite .cta:focus-visible { outline-color: #fff; }
+/* a janela da demonstração sobre o preto */
+.noite.noite.noite.noite .janela {
+  background: #2a2a2f; border-color: transparent;
+  box-shadow: 0 40px 90px -40px #000;
+}
+
+/* ---------- o depoimento, opção 2 do canvas (10/12/2026) ----------
+   No branco liso, a frase grande à esquerda e, numa coluna de 360px, o resto da
+   mensagem e quem disse, alinhados pela base. Um fio fino fecha a seção. */
+.depo.depo.depo { padding: clamp(64px, 8.6vw, 110px) 0 0; background: #fff; }
+.depoGrade { margin: 0 clamp(16px, 4vw, 64px); display: grid; grid-template-columns: minmax(0, 1fr) 360px; gap: clamp(40px, 6vw, 80px); align-items: end; padding-bottom: clamp(48px, 5.6vw, 72px); box-shadow: inset 0 -1px 0 #e2e2df; }
+.depoFrase { margin: 0; font: 400 clamp(40px, 5.9vw, 76px)/1.0 var(--font-titulo), sans-serif; letter-spacing: -.045em; color: #14181a; text-wrap: balance; }
+.depoFrase em { font-style: normal; color: #0c9159; }
+.depoLado { display: flex; flex-direction: column; gap: 28px; padding-bottom: 8px; }
+.depoResto { margin: 0; font: 400 17px/1.5 var(--font-titulo), sans-serif; color: #4a4f52; }
+.depoQuem { display: flex; align-items: center; gap: 14px; }
+.depoFoto { position: relative; flex: none; width: 52px; height: 52px; }
+.depoFoto img:first-child { display: block; width: 52px; height: 52px; border-radius: 50%; object-fit: cover; }
+.depoSelo { position: absolute; right: -4px; bottom: -4px; width: 20px; height: 20px; border-radius: 6px; box-shadow: 0 0 0 2px #fff; }
+.depoQuem > span:last-child { display: flex; flex-direction: column; gap: 2px; }
+.depoQuem b { font: 600 16px/1.2 var(--font-titulo), sans-serif; color: #14181a; }
+.depoQuem small { font: 400 14.5px/1.2 var(--font-titulo), sans-serif; color: #5b6063; }
+@media (max-width: 860px) {
+  .depoGrade { grid-template-columns: minmax(0, 1fr); gap: 28px; }
+  .depoLado { padding-bottom: 0; }
+}
+
+/* ============================================================
+   Do "para quem é" ao fim (10/12/2026), no desenho da /vitrine-digital.
+   Branco liso entre dois blocos pretos com a grade; cartões com 28px de
+   canto; Schibsted no título e no texto. Classes próprias, nada de regra
+   de elemento solto.
+   ============================================================ */
+.secao { padding: clamp(72px, 8vw, 120px) 0; background: #fff; }
+.wrap { width: min(1152px, 100% - 2 * clamp(16px, 4vw, 64px)); margin-inline: auto; }
+.h2 { margin: 0; font: 400 clamp(36px, 4.6vw, 60px)/1.02 var(--font-titulo), sans-serif; letter-spacing: -.04em; color: #14181a; text-wrap: balance; }
+.h2 em { font-style: normal; color: #0c9159; }
+.h2Noite { color: #f5f5f3; }
+.h2Noite em { color: #2fc983; }
+.h2Centro { text-align: center; }
+.lead { margin: 18px 0 0; max-width: 32em; font: 400 18px/1.55 var(--font-titulo), sans-serif; color: #4a4f52; }
+.leadCentro { margin: 16px auto 0; max-width: 34em; text-align: center; font: 400 16.5px/1.5 var(--font-titulo), sans-serif; color: #4a4f52; }
+.cabeca { display: flex; align-items: flex-end; justify-content: space-between; gap: 24px 40px; flex-wrap: wrap; }
+
+/* para quem é: o título à esquerda, as três linhas à direita, separadas por fio */
+.paraQuem { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); gap: 32px clamp(40px, 6vw, 96px); align-items: start; }
+.paraQuemLista { margin: 0; padding: 0; list-style: none; box-shadow: inset 0 1px 0 #e2e2df; }
+.paraQuemLista li { padding: clamp(22px, 2.4vw, 30px) 0; box-shadow: inset 0 -1px 0 #e2e2df; }
+.paraQuemLista h3 { margin: 0; font: 400 clamp(22px, 2.2vw, 30px)/1.15 var(--font-titulo), sans-serif; letter-spacing: -.03em; color: #14181a; text-wrap: balance; }
+.paraQuemLista p { margin: 8px 0 0; max-width: 32em; font: 400 16px/1.5 var(--font-titulo), sans-serif; color: #5b6063; }
+
+/* as etapas no bloco preto */
+.blocoNoite {
+  padding: clamp(72px, 8vw, 112px) 0;
+  border-radius: clamp(28px, 3vw, 44px);
+  background-color: #0b0b0c;
+  background-image: linear-gradient(90deg, #ffffff0f 1px, transparent 1px), linear-gradient(#ffffff0f 1px, transparent 1px);
+  background-size: 56px 56px;
+}
+.cabecaNota { margin: 0 0 8px; font: 400 16px/1.4 var(--font-titulo), sans-serif; color: #a9adaf; }
+.cabecaNota b { font-weight: 600; color: #f5f5f3; }
+.etapas { margin: clamp(36px, 4vw, 56px) 0 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
+.etapas li { display: flex; flex-direction: column; min-height: 240px; padding: 26px; border-radius: 24px; background: #151517; box-shadow: inset 0 0 0 1px #26262b; }
+.etapaN { font: 500 13px/1 ui-monospace, "SFMono-Regular", Menlo, monospace; color: #2fc983; }
+.etapas h3 { margin: 56px 0 0; font: 500 clamp(19px, 1.6vw, 22px)/1.2 var(--font-titulo), sans-serif; letter-spacing: -.02em; color: #f5f5f3; text-wrap: balance; }
+.etapas p { margin: 10px 0 0; font: 400 15px/1.5 var(--font-titulo), sans-serif; color: #a9adaf; }
+
+/* o painel */
+.painel { display: grid; grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr); gap: clamp(32px, 5vw, 64px); align-items: center; }
+.moldura { padding: 10px; border-radius: 28px; background: #e8e8e6; box-shadow: 0 40px 80px #0000001a, 0 8px 24px #0000000f; }
+.moldura video { display: block; width: 100%; height: auto; aspect-ratio: 960 / 600; border-radius: 19px; background: #f8f7f3; }
+.checks { margin: 24px 0 0; padding: 0; list-style: none; display: grid; gap: 12px; }
+.checks li { position: relative; padding-left: 30px; font: 400 16px/1.45 var(--font-titulo), sans-serif; color: #14181a; }
+.checks li::before {
+  content: ""; position: absolute; left: 0; top: 3px; width: 18px; height: 18px;
+  background: #0c9159;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E") center / contain no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+
+/* o preço: o cartão preto para começar, o claro para o mês */
+.precoCartoes { margin: clamp(36px, 4vw, 52px) auto 0; max-width: 1088px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.precoPreto, .precoClaro { display: flex; flex-direction: column; align-items: flex-start; padding: clamp(28px, 3vw, 40px); border-radius: 32px; }
+.precoPreto { background: #0b0b0c; }
+.precoClaro { background: #f3f3f1; }
+.precoRotulo { margin: 0; font: 500 15px/1.3 var(--font-titulo), sans-serif; color: #0c9159; }
+.precoPreto .precoRotulo { color: #2fc983; }
+.precoValor { margin: 14px 0 0; font: 400 clamp(52px, 6.4vw, 84px)/.95 var(--font-titulo), sans-serif; letter-spacing: -.05em; color: #14181a; white-space: nowrap; }
+.precoPreto .precoValor { color: #f5f5f3; }
+.precoTexto { margin: 18px 0 0; max-width: 26em; font: 400 17px/1.5 var(--font-titulo), sans-serif; color: #4a4f52; }
+.precoPreto .precoTexto { color: #c9ccce; margin-bottom: 28px; }
+.precoPreto a { margin-top: auto; }
+.jaTem { margin: auto 0 0; padding-top: 28px; font: 400 15px/1.5 var(--font-titulo), sans-serif; color: #5b6063; }
+.jaTem b { font-weight: 600; color: #14181a; }
+.inclui { max-width: 1088px; margin: clamp(32px, 3.4vw, 44px) auto 0; padding-top: clamp(28px, 3vw, 40px); grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px 32px; box-shadow: inset 0 1px 0 #e2e2df; }
+
+/* o convite final no bloco preto */
+.fim.fim { padding: clamp(24px, 3vw, 48px) clamp(16px, 4vw, 64px); background: #fff; }
+.fimBloco {
+  max-width: 1152px; margin-inline: auto; padding: clamp(48px, 7vw, 120px) clamp(24px, 5vw, 72px);
+  display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr); gap: 32px 56px; align-items: center;
+  border-radius: clamp(28px, 3vw, 44px);
+  background-color: #0b0b0c;
+  background-image: linear-gradient(90deg, #ffffff0f 1px, transparent 1px), linear-gradient(#ffffff0f 1px, transparent 1px);
+  background-size: 56px 56px;
+}
+.fimTitulo.fimTitulo { font-size: clamp(40px, 5.4vw, 72px); }
+.fimLado p { margin: 0; max-width: 28em; font: 400 17px/1.5 var(--font-titulo), sans-serif; color: #a9adaf; }
+.fimAcoes { display: flex; align-items: center; flex-wrap: wrap; gap: 14px 22px; margin-top: 26px; }
+.fimLink { font: 500 16px/1 var(--font-titulo), sans-serif; color: #f5f5f3; text-decoration: underline; text-underline-offset: 5px; text-decoration-color: #5b6063; }
+.fimLink:hover { text-decoration-color: #f5f5f3; }
+.fimLink:focus-visible, .chipZap:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+
+/* as perguntas em duas colunas */
+.chipZap { display: inline-flex; align-items: center; gap: 10px; min-height: 48px; padding: 0 20px; border-radius: 999px; box-shadow: inset 0 0 0 1px #d4d4d1; font: 500 15.5px/1 var(--font-titulo), sans-serif; color: #14181a; text-decoration: none; }
+.chipZap:hover { box-shadow: inset 0 0 0 1px #14181a; }
+.faq { margin-top: clamp(32px, 4vw, 48px); display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 48px; align-items: start; }
+.faq details { box-shadow: inset 0 -1px 0 #e2e2df; }
+.faq summary { display: flex; align-items: center; justify-content: space-between; gap: 20px; min-height: 64px; padding: 14px 0; cursor: pointer; list-style: none; font: 500 17px/1.35 var(--font-titulo), sans-serif; color: #14181a; }
+.faq summary::-webkit-details-marker { display: none; }
+.faq summary::after { content: "+"; flex: none; width: 30px; height: 30px; display: grid; place-items: center; border-radius: 50%; background: #f3f3f1; font-size: 18px; line-height: 1; transition: transform .25s cubic-bezier(.2, .7, .2, 1); }
+.faq details[open] summary::after { transform: rotate(45deg); }
+.faq summary:focus-visible { outline: 2px solid #14181a; outline-offset: 3px; }
+.faq details p { margin: 0 0 20px; max-width: 36em; font: 400 16px/1.55 var(--font-titulo), sans-serif; color: #4a4f52; }
+
+@media (max-width: 1023px) {
+  .etapas { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .inclui { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 860px) {
+  .paraQuem, .painel, .precoCartoes, .fimBloco, .faq { grid-template-columns: minmax(0, 1fr); }
+  .etapas li { min-height: 0; }
+  .etapas h3 { margin-top: 28px; }
+  .h2Centro { text-align: left; }
+  .leadCentro { margin-left: 0; text-align: left; }
+}
+@media (max-width: 560px) {
+  .etapas, .inclui { grid-template-columns: minmax(0, 1fr); }
+  .blocoNoite { border-radius: 28px; }
+  .precoPreto a { align-self: stretch; }
+}

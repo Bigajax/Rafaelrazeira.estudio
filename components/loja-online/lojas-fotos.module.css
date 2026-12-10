@@ -87,3 +87,56 @@
   .titulo.titulo { max-width: none; white-space: nowrap; letter-spacing: -.045em; font-size: calc((100vw - 2 * clamp(16px, 4vw, 64px)) / 9.7); }
   .cabeca { margin-bottom: 24px; }
 }
+
+
+/* ============================================================
+   NO DESENHO DA /vitrine-digital (10/12/2026, a "lojas 2" escolhida pelo Rafael)
+   O branco liso, sem os três fios (eles saíram do hero junto); o título numa
+   linha só e numa cor, o subtítulo à direita; o cartão com canto de 28px; e a
+   legenda embaixo: o nome e o domínio da loja da vez, a barra das seis (cada
+   uma é um botão) e o "Abrir". As classes repetidas vencem as de novembro acima.
+   ============================================================ */
+.lojas.lojas { background: #fff; padding-top: clamp(72px, 8vw, 120px); }
+.cabeca.cabeca { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px 40px; }
+.titulo.titulo { max-width: none; font-size: clamp(40px, 5vw, 64px); line-height: 1; letter-spacing: -.045em; color: var(--ink); }
+.lead.lead { padding: 0; margin: 0 0 6px; max-width: 22em; font-size: 16.5px; line-height: 1.5; color: var(--texto); }
+.palco.palco { border-radius: clamp(16px, 2.2vw, 28px); }
+.legenda {
+  display: flex; align-items: center; gap: clamp(14px, 2vw, 24px);
+  width: min(100%, (100svh - 190px) * 16 / 9); margin: 18px auto 0;
+}
+.legendaNome { flex: none; min-width: 12em; margin: 0; display: grid; gap: 2px; }
+.legendaNome b { font: 500 17px/1.2 var(--font-body), sans-serif; color: var(--ink); }
+.legendaNome span { font-size: 14.5px; line-height: 1.3; color: var(--suave); }
+.barras { flex: 1; display: flex; gap: 6px; }
+.barras button { flex: 1; min-height: 32px; padding: 0; border: 0; background: none; cursor: pointer; display: grid; align-items: center; }
+.barras button span { display: block; height: 3px; border-radius: 3px; background: #e2e2df; transition: background-color .2s ease; }
+.barras button.barraAtiva span { background: var(--ink); }
+@media (hover: hover) and (pointer: fine) { .barras button:hover span { background: #b9b9b5; } .barras button.barraAtiva:hover span { background: var(--ink); } }
+.barras button:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; border-radius: 4px; }
+.abrir {
+  flex: none; display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 18px;
+  border-radius: 999px; box-shadow: inset 0 0 0 1px #d4d4d1;
+  font: 500 14.5px/1 var(--font-body), sans-serif; color: var(--ink); text-decoration: none;
+  transition: box-shadow .15s ease;
+}
+.abrir svg { transition: transform .2s ease; }
+@media (hover: hover) and (pointer: fine) { .abrir:hover { box-shadow: inset 0 0 0 1px var(--ink); } .abrir:hover svg { transform: translate(2px, -2px); } }
+.abrir:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+@media (max-width: 860px) {
+  .lojas.lojas { background: #fff; }
+  .cabeca.cabeca { flex-direction: column; align-items: flex-start; }
+  .legenda { width: 100%; }
+}
+@media (max-width: 560px) {
+  .lojas.lojas { padding-top: 56px; }
+  /* no celular: o nome e o "Abrir" na mesma linha, a barra embaixo, de ponta a ponta */
+  .legenda { flex-wrap: wrap; gap: 10px 14px; margin-top: 14px; }
+  .legendaNome { flex: 1; min-width: 0; }
+  .barras { order: 3; flex-basis: 100%; }
+  .barras button { min-height: 24px; }
+}
+@media (prefers-reduced-motion: reduce) { .barras button span, .abrir, .abrir svg { transition: none; } }
+/* até 860px o título volta à régua de 08/11 (uma linha, a letra pela largura): a regra de 10/12
+   acima, mais tardia, punha 40px e o "no ar." passava da tela em 390 */
+@media (max-width: 860px) { .titulo.titulo.titulo { font-size: calc((100vw - 2 * clamp(16px, 4vw, 64px)) / 9.7); } }

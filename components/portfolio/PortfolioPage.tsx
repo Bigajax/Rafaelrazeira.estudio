@@ -1,7 +1,7 @@
 import { existsSync } from "node:fs";
 import path from "node:path";
 import Link from "next/link";
-import { Archivo, Inter, JetBrains_Mono } from "next/font/google";
+import { JetBrains_Mono, Schibsted_Grotesk } from "next/font/google";
 import { projetos } from "@/data/portfolio";
 import { ProjectCard } from "@/components/portfolio/ProjectCard";
 import { SeletorIdioma } from "@/components/idioma/SeletorIdioma";
@@ -24,8 +24,11 @@ import s from "@/app/(pt)/portfolio/portfolio.module.css";
    real, e chegar nele com outro alfabeto quebrava a continuidade justo
    no clique que a vitrine promete ("VER OS N PROJETOS NO PORTFÓLIO", com o
    N contado do mesmo dado desde 28/08, dos dois lados). */
-const display = Archivo({ subsets: ["latin"], axes: ["wdth"], variable: "--font-display" });
-const body = Inter({ subsets: ["latin"], variable: "--font-body" });
+/* 10/12/2026 (pedido do Rafael: "coloque em todas a mesma tipologia da /vitrine-digital"): a
+   Schibsted Grotesk no título e no texto, no lugar da Archivo e da Inter. Uma instância só, na
+   variável do título; a do corpo aponta para ela pelo style. A Archivo tinha eixo de largura: os
+   font-stretch do CSS agora não fazem nada, e saem quando a página for refeita no desenho novo. */
+const display = Schibsted_Grotesk({ subsets: ["latin"], variable: "--font-display" });
 const mono = JetBrains_Mono({ subsets: ["latin"], variable: "--font-mono" });
 
 /* A capa pode não existir ainda (projeto novo antes da captura): a checagem
@@ -94,7 +97,7 @@ export function PortfolioPage({ lang, t }: { lang: Lang; t: PortfolioMessages })
     : linkEmail(t.contato.mensagem);
   const contatoDest = lang === "pt" ? "whatsapp" : "email";
 
-  return <div className={`${s.site} ${display.variable} ${body.variable} ${mono.variable}`} lang={lang === "pt" ? "pt-BR" : "en"}>
+  return <div className={`${s.site} ${display.variable} ${mono.variable}`} style={{ "--font-body": "var(--font-display)" } as React.CSSProperties} lang={lang === "pt" ? "pt-BR" : "en"}>
     {/* O CTA do topo NÃO abre o WhatsApp, desce para o contato no fim.
         É a mesma correção que a vitrine fez em 13/08: o primeiro botão
         visível abrindo conversa vira porta de saída para quem ainda não

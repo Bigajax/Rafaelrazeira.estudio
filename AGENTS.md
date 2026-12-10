@@ -67,9 +67,15 @@ por seção, e cada escolha foi do Rafael entre três opções.
   do selo e a grade que acende perto do ponteiro. Toda animação respeita
   `prefers-reduced-motion`.
 
-As outras páginas (`/en`, a home, `/loja-online`, `/vitrine/iphone`, `/arquitetos`) ainda
-não acompanharam: têm a marca antiga e, algumas, o desenho antigo. Isso é dívida conhecida,
-não é para apontar como descoberta.
+A `/loja-online` acompanhou em 10/12/2026 (só na máquina até o push): o hero preto, as lojas
+com legenda, o depoimento só com a frase e, do "para quem é" ao rodapé, o mesmo sistema (bloco
+preto das etapas, preço em dois cartões, convite final preto, perguntas em duas colunas, rodapé
+preto). O CSS dela mora em `components/loja-online/noite.module.css`. O `/portfolio` e a
+`/servicos` só trocaram a letra para a Schibsted; o desenho ainda é o antigo.
+
+As outras páginas (`/en`, a home, `/vitrine/iphone`, `/arquitetos`) ainda não acompanharam:
+têm a marca antiga e, algumas, o desenho antigo. Isso é dívida conhecida, não é para apontar
+como descoberta.
 
 ## As regras que valem para qualquer sugestão sua
 

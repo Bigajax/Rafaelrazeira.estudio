@@ -35,6 +35,9 @@ const LOJAS = ["iconic", "arena", "japa", "sneakerspot", "fardo", "fulltime"];
 /* medido no Wolf em 07/11: 8 capturas em 16,6s, cada uma num projeto diferente;
    cada plano fica pouco mais de um segundo, em corte seco */
 const TEMPO = 600; /* 1,25s, depois 0,9s; "mais rápido" duas vezes (Rafael, 07/11) */
+/* no toque, 1,6s (10/12/2026, decisão minha com o aval do Rafael para "fazer completo"): sem mouse não
+   há como segurar a loja da vez, e a 0,6s a legenda embaixo trocava antes de dar para ler o nome */
+const TEMPO_TOQUE = 1600;
 const dominio = (k: string) => (LOJAS_LINKS[k] ?? "").replace(/^https?:\/\/(www\.)?/, "");
 
 
@@ -42,6 +45,11 @@ export function LojasFotos() {
   const palco = useRef<HTMLDivElement>(null);
   const [vez, setVez] = useState(0);
   const [rodando, setRodando] = useState(false);
+  /* 10/12: com a legenda, o mouse em cima da seção (ou o foco num botão dela) segura a loja da vez,
+     para dar tempo de ler o nome e tocar em "Abrir" */
+  const [parado, setParado] = useState(false);
+  const [tempo, setTempo] = useState(TEMPO);
+  useEffect(() => { if (matchMedia("(hover: none)").matches) setTempo(TEMPO_TOQUE); }, []);
 
   /* só roda com o cartão na tela, a aba visível e sem "reduzir movimento" */
   useEffect(() => {
@@ -55,18 +63,24 @@ export function LojasFotos() {
     return () => { io.disconnect(); document.removeEventListener("visibilitychange", conferir); };
   }, []);
   useEffect(() => {
-    if (!rodando) return;
-    const t = setTimeout(() => setVez(v => (v + 1) % LOJAS.length), TEMPO);
+    if (!rodando || parado) return;
+    const t = setTimeout(() => setVez(v => (v + 1) % LOJAS.length), tempo);
     return () => clearTimeout(t);
-  }, [rodando, vez]);
+  }, [rodando, parado, vez, tempo]);
 
   const k = LOJAS[vez];
-  return <section className={f.lojas} id="projetos" aria-labelledby="lojas-titulo">
+  /* ---------- no desenho da /vitrine-digital (10/12/2026, a "lojas 2" do Rafael) ----------
+     A montagem de fotos de novembro fica; ganha a legenda que faltava (o nome e o domínio da loja
+     da vez, a barra das seis e o "Abrir"), porque a foto sozinha não dizia de quem era nem que dava
+     para abrir. O título numa cor só e o subtítulo de volta, como no quadro aprovado. */
+  return <section className={f.lojas} id="projetos" aria-labelledby="lojas-titulo"
+    onPointerEnter={e => { if (e.pointerType === "mouse") setParado(true); }} onPointerLeave={() => setParado(false)}
+    onFocus={() => setParado(true)} onBlur={e => { if (!e.currentTarget.contains(e.relatedTarget as Node)) setParado(false); }}>
     <div className={f.cabeca}>
-      <h2 id="lojas-titulo" className={f.titulo}>Veja o que já está <em>no ar.</em></h2>
-      {/* o subtítulo saiu em 08/11 (pedido do Rafael); o link de cada foto segue com o nome e o domínio no aria-label */}
+      <h2 id="lojas-titulo" className={f.titulo}>Veja o que já está no ar.</h2>
+      <p className={f.lead}>Vitrines de clientes do estúdio, com produto e preço reais. Toque numa para abrir.</p>
     </div>
-    <div className={`${f.moldura} ${rodando ? f.rodando : ""}`} style={{ "--tempo": `${TEMPO}ms` } as React.CSSProperties}>
+    <div className={`${f.moldura} ${rodando ? f.rodando : ""}`} style={{ "--tempo": `${tempo}ms` } as React.CSSProperties}>
       <div ref={palco} className={f.palco}>
         <a href={LOJAS_LINKS[k]} target="_blank" rel="noopener" data-cta={`fotos_${k}`} data-cta-dest="loja"
            aria-label={`Abrir o site da ${LOJAS_NOMES[k]} (${dominio(k)})`}>
@@ -78,7 +92,16 @@ export function LojasFotos() {
                  alt={i === vez ? `O site da ${LOJAS_NOMES[l]} aberto num aparelho` : ""} loading={i === 0 ? "eager" : "lazy"} decoding="async" />)}
         </a>
       </div>
-      {/* a fileira com os nomes das lojas saiu em 07/11 (pedido do Rafael) */}
+      {/* a fileira com os nomes das lojas saiu em 07/11 (pedido do Rafael); a legenda de 10/12 mostra só a da vez */}
+      <div className={f.legenda}>
+        <p className={f.legendaNome} aria-live="off"><b>{LOJAS_NOMES[k]}</b><span>{dominio(k)}</span></p>
+        <div className={f.barras} role="group" aria-label="Escolher a loja">
+          {LOJAS.map((l, i) => <button key={l} type="button" className={i === vez ? f.barraAtiva : undefined}
+            aria-label={LOJAS_NOMES[l]} aria-pressed={i === vez} onClick={() => setVez(i)}><span /></button>)}
+        </div>
+        <a className={f.abrir} href={LOJAS_LINKS[k]} target="_blank" rel="noopener" data-cta={`fotos_abrir_${k}`} data-cta-dest="loja"
+           aria-label={`Abrir a loja da ${LOJAS_NOMES[k]}`}>Abrir<svg aria-hidden viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round"><path d="M7 17 17 7M9 7h8v8" /></svg></a>
+      </div>
     </div>
   </section>;
 }

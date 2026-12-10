@@ -1,10 +1,13 @@
 import type { Metadata } from "next";
-import { Archivo, Inter, Space_Mono } from "next/font/google";
+import { Schibsted_Grotesk, Space_Mono } from "next/font/google";
 import s from "./servicos.module.css";
 import { Cabecalho, Hero, Corpo, Diferenciais, Processo, Duvidas, ChamadaFinal } from "@/components/servicos/sections";
 
-const display = Archivo({ subsets: ["latin"], axes: ["wdth"], variable: "--font-display" });
-const body = Inter({ subsets: ["latin"], variable: "--font-body" });
+/* 10/12/2026 (pedido do Rafael: "coloque em todas a mesma tipologia da /vitrine-digital"): a
+   Schibsted Grotesk no título e no texto, no lugar da Archivo e da Inter. Uma instância só, na
+   variável do título; a do corpo aponta para ela pelo style. A Archivo tinha eixo de largura: os
+   font-stretch do CSS agora não fazem nada, e saem quando a página for refeita no desenho novo. */
+const display = Schibsted_Grotesk({ subsets: ["latin"], variable: "--font-display" });
 const mono = Space_Mono({ subsets: ["latin"], weight: ["400", "700"], variable: "--font-mono" });
 
 export const metadata: Metadata = {
@@ -15,7 +18,7 @@ export const metadata: Metadata = {
 
 export default function Servicos() {
   return (
-    <div className={`${s.page} ${display.variable} ${body.variable} ${mono.variable}`}>
+    <div className={`${s.page} ${display.variable} ${mono.variable}`} style={{ "--font-body": "var(--font-display)" } as React.CSSProperties}>
       <Cabecalho />
       <main>
         <Hero />
