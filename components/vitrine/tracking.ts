@@ -22,7 +22,7 @@
    • Fire-and-forget: falha de rede nunca afeta a página.
    ============================================================ */
 
-const MIXPANEL_TOKEN = "56f4afa648bf59c45e417b084fdb4aa4";
+const MIXPANEL_TOKEN = "ef77e25ddc0285888df503694608f908";
 const MP_URL = "https://api.mixpanel.com/track?ip=1";
 const PIXEL_ID = "2445872572575348";
 const CAPI_ENDPOINT = "/api/meta-capi";

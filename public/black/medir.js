@@ -28,7 +28,7 @@
   "use strict";
 
   var PIXEL_ID = "2445872572575348";
-  var MIXPANEL_TOKEN = "56f4afa648bf59c45e417b084fdb4aa4";
+  var MIXPANEL_TOKEN = "ef77e25ddc0285888df503694608f908";
   var MP_URL = "https://api.mixpanel.com/track?ip=1";
   var CAPI = "/api/meta-capi";
   var PAGINA = "black";

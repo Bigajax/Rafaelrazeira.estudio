@@ -21,7 +21,7 @@ const WHATSAPP_NUMBER = "5544991246187";
    o "Project Token" aqui. Vazio = desligado (nenhuma chamada é feita).
    Criou o projeto com residência de dados na UE? Troque o host
    MP_URL em js/lib/tracking.js para api-eu.mixpanel.com. */
-const MIXPANEL_TOKEN = "56f4afa648bf59c45e417b084fdb4aa4";
+const MIXPANEL_TOKEN = "ef77e25ddc0285888df503694608f908";
 
 const CONFIG_ESTUDIO = {
   brand: {
