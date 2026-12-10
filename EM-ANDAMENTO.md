@@ -5,23 +5,16 @@ estão no `AGENTS.md`.
 
 ## Estado (Claude, 10/12/2026, à noite)
 
-**No ar:** o commit `f3e2725` (as três correções da medição da /vitrine-digital).
+**No ar:** o commit `4b42a06`: a `/loja-online` inteira no desenho da /vitrine-digital e a letra
+Schibsted no portfólio e na /servicos. Conferido em produção.
 
-**Só na máquina, sem commit:** a `/loja-online` inteira no desenho da /vitrine-digital.
-- Hero preto, lojas com legenda e depoimento só com a frase: escolhas do Rafael no canvas.
-- Do "para quem é" ao rodapé: decisão do Claude, com o aval dele ("faz completo com sua decisão").
-- Os metadados dizem "Razeira Studio".
-- A letra Schibsted também no `/portfolio`, no `/en/portfolio` e na `/servicos`; ali, só a letra mudou.
-- Conferido no navegador em 1366 e 390: os botões abrem o formulário, a pílula some no convite
-  final, sem rolagem lateral e sem erro no console. Build com `.next-build`: exit 0.
-- Fica para depois: "sem sair do site" no `DEGRAUS.loja.inclui` (`lib/oferta-performance.ts`).
+**Só na máquina, sem commit:** o `/portfolio` novo (pt), só com clientes que pagaram e estão no ar.
+- `components/portfolio/PortfolioNoite.tsx`, `portfolio-noite.module.css`, `data/portfolio-clientes.ts`
+  e `app/(pt)/portfolio/page.tsx`. O /en/portfolio segue no `PortfolioPage` antigo.
+- Conferido em 1366 e 390: links, imagens, sem rolagem lateral, sem erro no console. Build: exit 0.
+- Espera o Rafael ver antes de publicar.
 
-**Arquivos em uso:** `components/loja-online/LojaOnline.tsx`, `LojasFotos.tsx`,
-`noite.module.css`, `lojas-fotos.module.css`, `app/(pt)/loja-online/page.tsx`,
-`components/portfolio/PortfolioPage.tsx`, `app/(pt)/servicos/page.tsx`.
-
-**Próximo:** o `/portfolio` (só clientes que pagaram) e a `/servicos` (só vitrine digital e loja
-online), no mesmo desenho.
+**Próximo:** a `/servicos` (só vitrine digital e loja online), no mesmo desenho.
 
 ## Estado (Claude, 09/12/2026)
 

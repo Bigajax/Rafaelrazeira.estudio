@@ -1,18 +1,21 @@
 import type { Metadata } from "next";
-import { PortfolioPage } from "@/components/portfolio/PortfolioPage";
-import { pt } from "@/messages/portfolio.pt";
+import { Schibsted_Grotesk } from "next/font/google";
+import { PortfolioNoite } from "@/components/portfolio/PortfolioNoite";
 import { alternatesPara } from "@/lib/idiomas";
 
 /* Página do link da bio: quase todo mundo chega do Instagram, pelo celular.
-   Nada aqui precisa de JavaScript no cliente: são capas, links e o WhatsApp.
-   O corpo vive em components/portfolio/PortfolioPage.tsx desde 11/09/2026,
-   compartilhado com /en/portfolio; aqui só o metadata e o dicionário. */
+   Desde 10/12/2026 o pt é o PortfolioNoite (o desenho da /vitrine-digital, só
+   com clientes que pagaram e estão no ar). O /en/portfolio segue no
+   PortfolioPage, com o dicionário e a lista longa. */
+const titulo = Schibsted_Grotesk({ subsets: ["latin"], variable: "--font-titulo" });
+
+const description = "Lojas online e vitrines digitais de clientes do Razeira Studio, todas publicadas no endereço da marca. Abra qualquer uma no seu celular.";
 export const metadata: Metadata = {
-  title: pt.meta.title,
-  description: pt.meta.description,
+  title: "Portfólio",
+  description,
   alternates: alternatesPara("/portfolio"),
 };
 
 export default function Page() {
-  return <PortfolioPage lang="pt" t={pt} />;
+  return <div className={titulo.variable}><PortfolioNoite /></div>;
 }

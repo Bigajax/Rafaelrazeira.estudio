@@ -70,8 +70,10 @@ por seção, e cada escolha foi do Rafael entre três opções.
 A `/loja-online` acompanhou em 10/12/2026 (só na máquina até o push): o hero preto, as lojas
 com legenda, o depoimento só com a frase e, do "para quem é" ao rodapé, o mesmo sistema (bloco
 preto das etapas, preço em dois cartões, convite final preto, perguntas em duas colunas, rodapé
-preto). O CSS dela mora em `components/loja-online/noite.module.css`. O `/portfolio` e a
-`/servicos` só trocaram a letra para a Schibsted; o desenho ainda é o antigo.
+preto). O CSS dela mora em `components/loja-online/noite.module.css`. O `/portfolio` em português
+foi refeito no mesmo dia (`components/portfolio/PortfolioNoite.tsx`): seis lojas de clientes
+pagantes com a foto grande, lista em `data/portfolio-clientes.ts`. A `/servicos` só trocou a
+letra para a Schibsted; o desenho ainda é o antigo.
 
 As outras páginas (`/en`, a home, `/vitrine/iphone`, `/arquitetos`) ainda não acompanharam:
 têm a marca antiga e, algumas, o desenho antigo. Isso é dívida conhecida, não é para apontar
