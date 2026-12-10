@@ -348,6 +348,8 @@ const NOME_MP: Record<string, string> = {
   /* a pergunta do preço do formulário (09/12/2026): só Mixpanel */
   RespondeuPreco:   "Respondeu o preço",
   LeadFrio:         "Lead frio",
+  /* a auditoria de 10/12/2026: qual pergunta do FAQ a pessoa abriu. Só Mixpanel. */
+  AbriuFAQ:         "Abriu uma pergunta do FAQ",
   PropostaSolicitada: "Solicitou proposta da vitrine",
   DemoVitrine: "Assistiu à demonstração da vitrine",
   ErroFormularioProposta: "Erro ao preencher a proposta",
@@ -643,10 +645,18 @@ function medirLeitura() {
   addEventListener("keydown", () => aoInteragir("tecla"), { once: true });
 
   let saiu = false;
+  /* ---------- a saída que se atualiza (10/12/2026) ----------
+     Abrir a loja de um cliente numa aba nova esconde esta página, e a saída era
+     gravada ali, uma vez só: quem voltava e rolava até o preço ficava com as
+     telas roladas de antes. Agora, se a aba volta a ficar visível, a próxima
+     saída é gravada de novo, com `retorno` contando as voltas. O script de
+     leitura já usa o MAIOR valor entre as saídas de um visitante. */
+  let voltas = 0;
   const aoSair = () => {
     if (saiu) return;
     saiu = true;
     mpTrack("Saida", {
+      ...(voltas ? { retorno: voltas } : {}),
       segundos: segundos(),
       profundidade_max: maior,
       telas_roladas: telas,
@@ -658,7 +668,10 @@ function medirLeitura() {
   /* visibilitychange é o único confiável no celular: no iOS o `unload` muitas
      vezes não roda quando a pessoa troca de app ou fecha a aba. O mpTrack usa
      fetch com keepalive, que sobrevive à página morrendo. */
-  addEventListener("visibilitychange", () => { if (document.visibilityState === "hidden") aoSair(); });
+  addEventListener("visibilitychange", () => {
+    if (document.visibilityState === "hidden") aoSair();
+    else if (saiu) { saiu = false; voltas++; }
+  });
   addEventListener("pagehide", aoSair);
 }
 
@@ -769,6 +782,33 @@ export function initTracking(cfg?: Partial<ConfigTracking>) {
         { content_name: "vitrine-digital", value: CFG.valor, currency: CFG.currency });
     });
   });
+
+  /* ---------- a primeira tecla também conta (10/12/2026) ----------
+     Desde 09/12 o hero é um botão só e o formulário abre num modal, já com o
+     cursor no campo do WhatsApp. Esse foco é de código e a guarda de cima o
+     ignora, de propósito; só que a pessoa agora começa a digitar sem tocar em
+     campo nenhum, e o "tocou no formulário" só saía quando ela passava para o
+     segundo campo. Digitar é a prova mais forte de que decidiu preencher: a
+     primeira tecla de verdade (isTrusted) num campo do formulário dispara o
+     mesmo evento, com a mesma chave de sessão, então nunca conta duas vezes. */
+  document.addEventListener("input", (e) => {
+    if (!e.isTrusted) return;
+    if (!(e.target as HTMLElement)?.closest?.("#contratar, #hero-form")) return;
+    umaVezPorSessao("mp_ic_vitrine", () => {
+      conversao("InitiateCheckout",
+        { content_name: "vitrine-digital", value: CFG.valor, currency: CFG.currency },
+        { content_name: "vitrine-digital", value: CFG.valor, currency: CFG.currency });
+    });
+  });
+
+  /* qual pergunta do FAQ foi aberta (10/12/2026): diz qual dúvida trava a pessoa.
+     O `toggle` do <details> não borbulha, por isso o ouvinte é de captura. Só
+     Mixpanel, e só na abertura. */
+  document.addEventListener("toggle", (e) => {
+    const d = e.target as HTMLDetailsElement;
+    if (!d?.open || !d.closest?.("#faq")) return;
+    mpTrack("AbriuFAQ", { pergunta: (d.querySelector("summary")?.textContent || "").trim().slice(0, 80) });
+  }, true);
 }
 
 /* ---------- Lead: a conversão da campanha ----------

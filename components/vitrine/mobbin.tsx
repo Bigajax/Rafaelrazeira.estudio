@@ -576,7 +576,7 @@ export function Preco() {
           <ul>{ids.map(id => <li key={id}>{t.oferta.itens[id]}</li>)}</ul>
         </div>)}
       </div>
-      <p className={s.precoDuasTermos}><Link href={t.processo.termosHref}>{m.termos}</Link></p>
+      <p className={s.precoDuasTermos}><Link href={t.processo.termosHref} data-cta="oferta_termos" data-cta-dest="saida">{m.termos}</Link></p>
     </section>;
   }
   return <section ref={ref} className={`${s.section} ${s.mb} ${s.mbAnim} ${s.preco} ${visto ? s.mbVisto : ""}`} id="oferta">
@@ -866,7 +866,7 @@ export function Rodape({ noite }: { noite?: boolean } = {}) {
     return <footer className={`${s.footer} ${s.rodapeNoite}`}>
       <div className={s.rodapeNoiteTopo}>
         <p>{n.frase}</p>
-        <nav aria-label={t.mb.rodape.navAria}><span>{n.links}</span>{t.rodape.links.filter(l => !legais(l)).map(l => <Link key={l.href} href={l.href}>{nome(l.label)}</Link>)}</nav>
+        <nav aria-label={t.mb.rodape.navAria}><span>{n.links}</span>{t.rodape.links.filter(l => !legais(l)).map(l => <Link key={l.href} href={l.href} data-cta={`rodape_${(l.href.replace(/[^a-z]/g, "") || "inicio")}`} data-cta-dest="saida">{nome(l.label)}</Link>)}</nav>
         <div><span>{n.contato}</span>
           <a href={linkWhatsApp(t.mb.rodape.msg)} target="_blank" rel="noopener" data-cta="rodape_contato" data-cta-dest="whatsapp"><IconeWhatsApp size={16} />{WHATSAPP_EXIBIDO}</a>
           <a href={`https://www.instagram.com/${t.header.insta.handle.replace(/^@/, "")}/`} target="_blank" rel="noopener" data-cta="instagram_rodape" data-cta-dest="instagram"><IconeInstagram id="insta-degrade-rodape" size={16} />{t.header.insta.handle}</a>
@@ -876,7 +876,7 @@ export function Rodape({ noite }: { noite?: boolean } = {}) {
         <a href="#topo" aria-label={`${t.marca.nome} ${t.marca.sufixo}`}>
           <LogoRazeira />
         </a>
-        <small>{t.rodape.links.filter(legais).map(l => <Link key={l.href} href={l.href}>{nome(l.label)}</Link>)}<span>{n.copy}</span></small>
+        <small>{t.rodape.links.filter(legais).map(l => <Link key={l.href} href={l.href} data-cta={`rodape_${(l.href.replace(/[^a-z]/g, "") || "inicio")}`} data-cta-dest="saida">{nome(l.label)}</Link>)}<span>{n.copy}</span></small>
       </div>
     </footer>;
   }
