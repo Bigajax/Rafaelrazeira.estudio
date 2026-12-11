@@ -32,8 +32,11 @@ export default async function PaginaLogin({
   return (
     <div className={s.login}>
       <section className={s.loginMapa} aria-label="O que tem dentro">
+        {/* a marca nova em arquivo (11/12/2026): era "Rafael Razeira Estúdio."
+            digitado; a régua manda a logo sempre em arquivo ou curva */}
         <p className={s.loginAssina}>
-          Rafael Razeira Estúdio<i className={s.ponto}>.</i>
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src="/assets/marca/razeira-studio-clara.svg" alt="razeira.studio" width={12091} height={1604} className={s.loginLogo} />
         </p>
         <ul className={s.loginFrentes}>
           {FRENTES.map((f) => (

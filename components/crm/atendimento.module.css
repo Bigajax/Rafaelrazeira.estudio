@@ -749,3 +749,298 @@
 .central .paraEncerrar b { font-family: var(--mono, monospace); font-weight: 600; color: var(--texto); font-variant-numeric: tabular-nums; }
 .central .paraEncerrar u { text-underline-offset: 3px; color: var(--texto); }
 .central .paraEncerrar:hover u, .central .paraEncerrar:focus-visible u { text-decoration-thickness: 2px; }
+
+/* ============================================================
+   O HOJE NO DESENHO DA VITRINE-DIGITAL (11/12/2026)
+   Pedido do Rafael: "o desenho inteiro" da /vitrine-digital no CRM, uma
+   tela só para testar, começando pelo Hoje. A régua é a seção "O design
+   hoje" do AGENTS.md:
+   - Schibsted Grotesk em tudo (carregada no page.tsx do Hoje, mesma
+     variável --font-titulo), títulos em peso 400 com entreletra -0,04em;
+   - preto e branco alternados: o título e o placar numa dobra preta de
+     cantos grandes (o hero), a fila e a ficha em branco, e o cartão da vez
+     de novo em preto, porque é a peça forte da tela;
+   - preto #0b0b0c, cartão sobre o preto #141416, fio #232327, texto claro
+     #f5f5f3, apoio #a9adaf; no branco tinta #14181a, apoio #5b6063, cartão
+     #f3f3f1; verde #2fc983 no preto e #0c9159 no branco;
+   - o rosa continua sendo só o botão que vende ("Mandar mensagem");
+   - sem vidro, sem sombra, sem o chão verde: fio e cartão cinza.
+   Só no tema claro: o escuro segue como estava. A barra verde do menu é do
+   layout de todas as telas e não mudou.
+   ============================================================ */
+:global(html:not([data-crm-tema="escuro"])) .central {
+  --texto: #14181a;
+  --suave: #5b6063;
+  --acento: #14181a;
+  --borda: #e4e4e1;
+  --cartao: #f3f3f1;
+  --noite: #0b0b0c;
+  --noite-cartao: #141416;
+  --noite-fio: #232327;
+  --noite-texto: #f5f5f3;
+  --noite-suave: #a9adaf;
+  --verde-noite: #2fc983;
+  --verde-dia: #0c9159;
+  --font-titulo: var(--font-noite);
+  --body: var(--font-noite), Arial, sans-serif;
+  --mono: var(--font-noite), Arial, sans-serif;
+  gap: 22px;
+  font-family: var(--body);
+}
+:global(html:not([data-crm-tema="escuro"])) main:has(.central) { background: #fff; }
+
+/* ---------- a dobra preta: o título, a busca, as ações e o placar ---------- */
+:global(html:not([data-crm-tema="escuro"])) .central .dobra {
+  display: grid; gap: 26px;
+  padding: 30px 32px 32px; border-radius: 36px;
+  background: var(--noite); color: var(--noite-texto);
+}
+:global(html:not([data-crm-tema="escuro"])) .central .dobra .cabecalho h1 {
+  color: var(--noite-texto); font-weight: 400; letter-spacing: -.045em;
+  font-size: clamp(36px, 3.6vw, 52px); line-height: 1;
+}
+:global(html:not([data-crm-tema="escuro"])) .central .dobra .cabecalho h1 > span { color: var(--verde-noite); }
+:global(html:not([data-crm-tema="escuro"])) .central .dobra .busca input[type="search"] {
+  background: var(--noite-cartao); border-color: var(--noite-fio); color: var(--noite-texto);
+  box-shadow: none; -webkit-backdrop-filter: none; backdrop-filter: none;
+}
+:global(html:not([data-crm-tema="escuro"])) .central .dobra .busca input[type="search"]::placeholder { color: var(--noite-suave); }
+:global(html:not([data-crm-tema="escuro"])) .central .dobra .busca input[type="search"]:focus { background: var(--noite-cartao); border-color: var(--noite-texto); }
+:global(html:not([data-crm-tema="escuro"])) .central .dobra kbd { background: transparent; border-color: #3a3a40; color: var(--noite-suave); }
+/* na dobra preta, "seguir" é a pílula branca e "olhar" é a pílula de fio */
+:global(html:not([data-crm-tema="escuro"])) .central .dobra .botao:not(.primario):not(.vende) {
+  background: transparent; border-color: #3a3a40; color: var(--noite-texto); box-shadow: none;
+}
+:global(html:not([data-crm-tema="escuro"])) .central .dobra .botao:not(.primario):not(.vende):hover { background: var(--noite-cartao); border-color: var(--noite-texto); }
+:global(html:not([data-crm-tema="escuro"])) .central .dobra .primario { background: var(--noite-texto); border-color: var(--noite-texto); color: var(--noite); box-shadow: none; }
+:global(html:not([data-crm-tema="escuro"])) .central .dobra .primario:hover { background: #fff; border-color: #fff; color: var(--noite); }
+
+/* o placar: quatro cartões #141416 com fio, número grande em peso 400 */
+:global(html:not([data-crm-tema="escuro"])) .central .dobra .placar { gap: 10px; }
+:global(html:not([data-crm-tema="escuro"])) .central .dobra .placar > div {
+  background: var(--noite-cartao); border: 1px solid var(--noite-fio); border-radius: 22px;
+  box-shadow: none; padding: 14px 18px 18px;
+}
+:global(html:not([data-crm-tema="escuro"])) .central .dobra .placar dt { color: var(--noite-suave); font-weight: 500; font-size: 12.5px; }
+:global(html:not([data-crm-tema="escuro"])) .central .dobra .placar dd {
+  color: var(--noite-texto); font-weight: 400; font-size: 40px; line-height: 1.05; letter-spacing: -.045em; margin-top: 6px;
+}
+:global(html:not([data-crm-tema="escuro"])) .central .dobra .placar small,
+:global(html:not([data-crm-tema="escuro"])) .central .dobra .legenda { color: var(--noite-suave); }
+:global(html:not([data-crm-tema="escuro"])) .central .dobra .legenda b { color: var(--noite-texto); }
+:global(html:not([data-crm-tema="escuro"])) .central .dobra .faiscaLinha { stroke: var(--verde-noite); }
+:global(html:not([data-crm-tema="escuro"])) .central .dobra .faiscaArea { fill: rgba(47, 201, 131, .12); }
+:global(html:not([data-crm-tema="escuro"])) .central .dobra .composicao i[data-grupo="preco"],
+:global(html:not([data-crm-tema="escuro"])) .central .dobra .legenda li[data-grupo="preco"]::before { background: var(--verde-noite); }
+:global(html:not([data-crm-tema="escuro"])) .central .dobra .composicao i[data-grupo="amostra"],
+:global(html:not([data-crm-tema="escuro"])) .central .dobra .legenda li[data-grupo="amostra"]::before { background: rgba(47, 201, 131, .6); }
+:global(html:not([data-crm-tema="escuro"])) .central .dobra .composicao i[data-grupo="prospeccao"],
+:global(html:not([data-crm-tema="escuro"])) .central .dobra .legenda li[data-grupo="prospeccao"]::before { background: rgba(47, 201, 131, .32); }
+:global(html:not([data-crm-tema="escuro"])) .central .dobra .composicao i[data-grupo="black"],
+:global(html:not([data-crm-tema="escuro"])) .central .dobra .legenda li[data-grupo="black"]::before { background: #1a8a5a; }
+
+/* ---------- o branco: a fila e a ficha, cartão cinza sem sombra ---------- */
+:global(html:not([data-crm-tema="escuro"])) .central .fila,
+:global(html:not([data-crm-tema="escuro"])) .central .detalhe {
+  background: var(--cartao); border: 0; box-shadow: none;
+  -webkit-backdrop-filter: none; backdrop-filter: none;
+}
+:global(html:not([data-crm-tema="escuro"])) .central .fila { border-radius: 28px; }
+:global(html:not([data-crm-tema="escuro"])) .central .detalhe { border-radius: 28px; padding: 30px; background: #fff; border: 1.5px solid var(--borda); }
+:global(html:not([data-crm-tema="escuro"])) .central .filaCabecalho { border-bottom-color: var(--borda); }
+:global(html:not([data-crm-tema="escuro"])) .central .grupo h2 {
+  background: var(--cartao); border-bottom-color: var(--borda); color: var(--suave);
+  font-weight: 500; font-size: 12.5px; padding-top: 14px;
+}
+:global(html:not([data-crm-tema="escuro"])) .central .grupo:is([data-grupo="responder"], [data-grupo="novos"]) h2 { color: var(--texto); }
+:global(html:not([data-crm-tema="escuro"])) .central .grupo h2 b { background: #fff; color: var(--texto); font-weight: 500; }
+:global(html:not([data-crm-tema="escuro"])) .central .grupo:is([data-grupo="responder"], [data-grupo="novos"]) h2 b { background: #e31b62; color: #fff; }
+:global(html:not([data-crm-tema="escuro"])) .central .contato { background: transparent; border-radius: 16px; }
+:global(html:not([data-crm-tema="escuro"])) .central .contato > b,
+:global(html:not([data-crm-tema="escuro"])) .central .contatoTopo > b { font-weight: 500; letter-spacing: -.01em; }
+:global(html:not([data-crm-tema="escuro"])) .central .contato:hover:not([aria-pressed="true"]) { background: rgba(255, 255, 255, .6); }
+:global(html:not([data-crm-tema="escuro"])) .central .contato[aria-pressed="true"] {
+  background: #fff; border-color: var(--borda); box-shadow: inset 3px 0 var(--texto);
+}
+:global(html:not([data-crm-tema="escuro"])) .central .fora { background: transparent; border-top-color: var(--borda); }
+:global(html:not([data-crm-tema="escuro"])) .central .segmento select { background: #fff; }
+:global(html:not([data-crm-tema="escuro"])) .central .atalhos { border-top-color: var(--borda); }
+:global(html:not([data-crm-tema="escuro"])) .central kbd { background: #fff; border-color: #d6d6d2; color: var(--suave); }
+:global(html:not([data-crm-tema="escuro"])) .central .rolagem { scrollbar-color: #cfcfcb transparent; }
+:global(html:not([data-crm-tema="escuro"])) .central .paraEncerrar { border-top-color: var(--borda); }
+
+/* a ficha: o nome em título da casa */
+:global(html:not([data-crm-tema="escuro"])) .central .identificacao h2 { font-weight: 400; letter-spacing: -.04em; font-size: clamp(28px, 2.4vw, 36px); line-height: 1.05; }
+:global(html:not([data-crm-tema="escuro"])) .central .tituloSecao h3 { font-weight: 500; letter-spacing: -.01em; }
+:global(html:not([data-crm-tema="escuro"])) .central .avatar,
+:global(html:not([data-crm-tema="escuro"])) .central .etapa,
+:global(html:not([data-crm-tema="escuro"])) .central .marca,
+:global(html:not([data-crm-tema="escuro"])) .central .quente[data-marca] { background: var(--cartao); color: var(--texto); }
+
+/* o cartão da vez: a segunda dobra preta */
+:global(html:not([data-crm-tema="escuro"])) .central .vez {
+  background: var(--noite); border: 0; box-shadow: none; border-radius: 28px; padding: 26px 28px; color: var(--noite-texto);
+}
+:global(html:not([data-crm-tema="escuro"])) .central .vez h3 { color: var(--noite-texto); font-weight: 400; letter-spacing: -.035em; font-size: 28px; line-height: 1.1; }
+:global(html:not([data-crm-tema="escuro"])) .central .vez > p,
+:global(html:not([data-crm-tema="escuro"])) .central .vez > small { color: var(--noite-suave); }
+:global(html:not([data-crm-tema="escuro"])) .central .vez blockquote { background: var(--noite-cartao); color: var(--noite-texto); border: 1px solid var(--noite-fio); }
+:global(html:not([data-crm-tema="escuro"])) .central .vez .botao:not(.primario):not(.vende) { background: transparent; border-color: #3a3a40; color: var(--noite-texto); box-shadow: none; }
+:global(html:not([data-crm-tema="escuro"])) .central .vez .botao:not(.primario):not(.vende):hover { background: var(--noite-cartao); border-color: var(--noite-texto); }
+:global(html:not([data-crm-tema="escuro"])) .central .vez .primario { background: var(--noite-texto); border-color: var(--noite-texto); color: var(--noite); box-shadow: none; }
+:global(html:not([data-crm-tema="escuro"])) .central .vez .botao.vende { box-shadow: none; }
+:global(html:not([data-crm-tema="escuro"])) .central .vez .botao:not(.vende) .teclaNoBotao { background: transparent; border-color: #3a3a40; color: var(--noite-suave); }
+:global(html:not([data-crm-tema="escuro"])) .central .vez .acaoLeve { color: var(--noite-texto); text-decoration-color: rgba(245, 245, 243, .35); }
+:global(html:not([data-crm-tema="escuro"])) .central .vez .passo { border-top-color: var(--noite-fio); }
+:global(html:not([data-crm-tema="escuro"])) .central .vez .passo > p > b { color: var(--noite-suave); }
+:global(html:not([data-crm-tema="escuro"])) .central .vez .passo > p > span { color: var(--noite-texto); }
+:global(html:not([data-crm-tema="escuro"])) .central .vez .passo em { color: var(--noite-suave); }
+:global(html:not([data-crm-tema="escuro"])) .central .vez .passo em[data-atrasado="true"] { color: #ff9dbf; }
+:global(html:not([data-crm-tema="escuro"])) .central .vez .linkBotao,
+:global(html:not([data-crm-tema="escuro"])) .central .vez .link { color: var(--noite-texto); }
+:global(html:not([data-crm-tema="escuro"])) .central .vez .formPasso label,
+:global(html:not([data-crm-tema="escuro"])) .central .vez .formPasso small,
+:global(html:not([data-crm-tema="escuro"])) .central .vez .anotar small { color: var(--noite-suave); }
+:global(html:not([data-crm-tema="escuro"])) .central .vez .formPasso input,
+:global(html:not([data-crm-tema="escuro"])) .central .vez .anotar textarea { background: var(--noite-cartao); border-color: var(--noite-fio); color: var(--noite-texto); }
+:global(html:not([data-crm-tema="escuro"])) .central .vez .anotar { border-top-color: var(--noite-fio); }
+:global(html:not([data-crm-tema="escuro"])) .central .vez .anotar label,
+:global(html:not([data-crm-tema="escuro"])) .central .vez .etapas > span { color: var(--noite-texto); }
+:global(html:not([data-crm-tema="escuro"])) .central .vez .pilula:not([aria-pressed="true"]) { background: transparent; border-color: #3a3a40; color: var(--noite-texto); box-shadow: none; }
+:global(html:not([data-crm-tema="escuro"])) .central .vez .pilula[aria-pressed="true"] { background: var(--noite-texto); border-color: var(--noite-texto); color: var(--noite); }
+
+/* fora da dobra, os botões: preto = seguir, branco com fio = olhar */
+:global(html:not([data-crm-tema="escuro"])) .central .botao:not(.primario):not(.vende),
+:global(html:not([data-crm-tema="escuro"])) .central .pilula:not([aria-pressed="true"]) {
+  background: #fff; border: 1.5px solid var(--borda); box-shadow: none; font-weight: 500;
+}
+:global(html:not([data-crm-tema="escuro"])) .central .botao:not(.primario):not(.vende):hover,
+:global(html:not([data-crm-tema="escuro"])) .central .pilula:not([aria-pressed="true"]):not(:disabled):hover { background: #fff; border-color: var(--texto); }
+:global(html:not([data-crm-tema="escuro"])) .central .primario,
+:global(html:not([data-crm-tema="escuro"])) .central .pilula[aria-pressed="true"] { background: var(--texto); border-color: var(--texto); color: #fff; box-shadow: none; }
+:global(html:not([data-crm-tema="escuro"])) .central .primario:hover { background: #000; border-color: #000; }
+:global(html:not([data-crm-tema="escuro"])) .central .botao { font-weight: 500; }
+
+/* a conversa e o resto em branco */
+:global(html:not([data-crm-tema="escuro"])) .central .historico li { background: var(--cartao); }
+:global(html:not([data-crm-tema="escuro"])) .central .historico li[data-direcao="saida"] { background: #fff; border: 1.5px solid var(--borda); }
+:global(html:not([data-crm-tema="escuro"])) .central .passo,
+:global(html:not([data-crm-tema="escuro"])) .central .cadastro { border-color: var(--borda); }
+:global(html:not([data-crm-tema="escuro"])) .central .notas,
+:global(html:not([data-crm-tema="escuro"])) .central .proximoPasso,
+:global(html:not([data-crm-tema="escuro"])) .central .dados,
+:global(html:not([data-crm-tema="escuro"])) .central .arquivo { background: var(--cartao); border-color: transparent; }
+:global(html:not([data-crm-tema="escuro"])) .central .arquivo[data-revisando] { background: #fff; border: 1.5px solid var(--borda); }
+:global(html:not([data-crm-tema="escuro"])) .central .esqueleto i {
+  background: linear-gradient(100deg, #ecece9 20%, #f7f7f5 42%, #ecece9 64%) 0 0 / 240% 100%;
+}
+:global(html:not([data-crm-tema="escuro"])) .central .semSelecao > span { background: var(--cartao); color: var(--verde-dia); }
+:global(html:not([data-crm-tema="escuro"])) .central .semSelecao h3 { font-weight: 400; letter-spacing: -.035em; font-size: 26px; }
+:global(html:not([data-crm-tema="escuro"])) .central :is(button, a, select, input, summary):focus-visible { outline-color: var(--texto); }
+:global(html:not([data-crm-tema="escuro"])) .central .dobra :is(button, a, input):focus-visible,
+:global(html:not([data-crm-tema="escuro"])) .central .vez :is(button, a, input, textarea):focus-visible { outline-color: var(--verde-noite); }
+
+/* a dobra é mais alta que o cabeçalho antigo: a fila e a ficha encolhem o
+   mesmo tanto (eram 262px de cabeçalho e placar, agora ~300px) */
+@media (min-width: 861px) {
+  :global(html:not([data-crm-tema="escuro"])) .central { --alto: max(380px, calc(100dvh - 400px)); }
+}
+@media (max-width: 860px) {
+  :global(html:not([data-crm-tema="escuro"])) .central .dobra { padding: 22px 18px 20px; border-radius: 24px; gap: 18px; }
+  :global(html:not([data-crm-tema="escuro"])) .central .dobra .cabecalho h1 { font-size: 34px; }
+  :global(html:not([data-crm-tema="escuro"])) .central .dobra .placar > div { border-radius: 18px; padding: 12px 14px 16px; }
+  :global(html:not([data-crm-tema="escuro"])) .central .dobra .placar dd { font-size: 30px; }
+  :global(html:not([data-crm-tema="escuro"])) .central .detalhe { padding: 18px; border-radius: 22px; }
+  :global(html:not([data-crm-tema="escuro"])) .central .fila { border-radius: 22px; }
+  :global(html:not([data-crm-tema="escuro"])) .central .vez { padding: 20px; border-radius: 22px; }
+  :global(html:not([data-crm-tema="escuro"])) .central .vez h3 { font-size: 23px; }
+}
+
+/* ============================================================
+   O HOJE NO CELULAR, MAIS CURTO (11/12/2026, revisão do Codex)
+   Em 390 a dobra preta ia até ~507px e o primeiro contato começava em
+   ~578px. Agora: menos folga, título de 32px, a busca e o "+ Novo contato"
+   na mesma linha, o "Visão geral" fora (já está no menu de baixo), e o
+   placar fechado com os dois números do dia. A legenda dos grupos e os
+   dois resultados de 30 dias não somem: ficam atrás do "Ver placar
+   completo". No computador nada muda.
+   ============================================================ */
+.central .verPlacar { display: none; }
+@media (max-width: 860px) {
+  .central .soComputador { display: none; }
+  .central .cabecalho .acoes { flex-wrap: nowrap; }
+  .central .cabecalho .busca { flex: 1 1 0; }
+  .central .placar:not([data-aberto]) > div:nth-child(n + 3),
+  .central .placar:not([data-aberto]) .legenda,
+  .central .placar:not([data-aberto]) small { display: none; }
+  .central .verPlacar {
+    display: inline-flex; align-items: center; justify-self: start; min-height: 44px; padding: 0;
+    border: 0; background: none; color: var(--texto); cursor: pointer;
+    font: 500 13px/1.4 var(--body, Arial, sans-serif);
+    text-decoration: underline; text-underline-offset: 4px;
+  }
+  :global(html:not([data-crm-tema="escuro"])) .central .dobra { padding: 18px 16px 8px; gap: 12px; }
+  :global(html:not([data-crm-tema="escuro"])) .central .dobra .cabecalho h1 { font-size: 32px; line-height: 1.06; }
+  :global(html:not([data-crm-tema="escuro"])) .central .dobra .placar > div { padding: 10px 12px 12px; }
+  :global(html:not([data-crm-tema="escuro"])) .central .dobra .placar dt { font-size: 12px; }
+  :global(html:not([data-crm-tema="escuro"])) .central .dobra .placar dd { font-size: 28px; margin-top: 2px; }
+  :global(html:not([data-crm-tema="escuro"])) .central .dobra .verPlacar { color: #f5f5f3; text-decoration-color: rgba(245, 245, 243, .4); }
+}
+
+/* a ficha com a altura da fila presa no alto (11/12/2026): o --alto agora
+   muda com a rolagem (ver o efeito no CentralAtendimento), e a ficha não
+   pode crescer junto, senão a página estica enquanto se rola */
+@media (min-width: 861px) {
+  .central .detalhe { min-height: calc(100dvh - 74px); }
+}
+
+/* ---------- o Hoje no tema escuro, no preto da casa (11/12/2026) ----------
+   O par de "O TEMA ESCURO NO PRETO DA CASA" no crm.module.css: sai o verde e
+   o vidro, entra #0b0b0c / #141416 / #232327. O rosa do botão que vende não
+   muda; o principal é o grafite #3a3a40 com texto branco. */
+:global(html[data-crm-tema="escuro"]) .central {
+  --texto: #f5f5f3;
+  --suave: #a9adaf;
+  --acento: #f5f5f3;
+  --vidro: #141416;
+  --vidro-forte: #141416;
+  --vidro-borda: #232327;
+  --vidro-fio: #232327;
+  --vidro-sombra: 0 0 0 transparent;
+  --vidro-brilho: inset 0 0 0 transparent;
+  --borda: #232327;
+}
+:global(html[data-crm-tema="escuro"]) main:has(.central) { background: #0b0b0c; }
+:global(html[data-crm-tema="escuro"]) .central .cabecalho h1,
+:global(html[data-crm-tema="escuro"]) .central .identificacao h2,
+:global(html[data-crm-tema="escuro"]) .central .vez h3,
+:global(html[data-crm-tema="escuro"]) .central .placar dd { font-weight: 400; letter-spacing: -0.04em; }
+:global(html[data-crm-tema="escuro"]) .central .grupo h2 { background: #141416; color: #a9adaf; }
+:global(html[data-crm-tema="escuro"]) .central .grupo:is([data-grupo="responder"], [data-grupo="novos"]) h2 { color: #f5f5f3; }
+:global(html[data-crm-tema="escuro"]) .central .grupo h2 b { background: #232327; color: #f5f5f3; }
+:global(html[data-crm-tema="escuro"]) .central .grupo:is([data-grupo="responder"], [data-grupo="novos"]) h2 b { background: #e31b62; color: #fff; }
+:global(html[data-crm-tema="escuro"]) .central .contato:hover:not([aria-pressed="true"]) { background: #1b1b1e; }
+:global(html[data-crm-tema="escuro"]) .central .contato[aria-pressed="true"] { background: #232327; border-color: #2e2e33; box-shadow: inset 3px 0 #f5f5f3; }
+:global(html[data-crm-tema="escuro"]) .central .fora { background: transparent; }
+:global(html[data-crm-tema="escuro"]) .central .vez { background: #1b1b1e; border-color: #2e2e33; box-shadow: none; }
+:global(html[data-crm-tema="escuro"]) .central .vez > p, :global(html[data-crm-tema="escuro"]) .central .vez > small, :global(html[data-crm-tema="escuro"]) .central .espera,
+:global(html[data-crm-tema="escuro"]) .central .notas summary, :global(html[data-crm-tema="escuro"]) .central .cadastro summary { color: #c9cbcc; }
+:global(html[data-crm-tema="escuro"]) .central .vez blockquote, :global(html[data-crm-tema="escuro"]) .central .historico li { background: #1b1b1e; color: #f5f5f3; }
+:global(html[data-crm-tema="escuro"]) .central .vez blockquote { background: #141416; border: 1px solid #2e2e33; }
+:global(html[data-crm-tema="escuro"]) .central .historico li[data-direcao="saida"] { background: #232327; border-color: #2e2e33; }
+:global(html[data-crm-tema="escuro"]) .central .quente[data-marca], :global(html[data-crm-tema="escuro"]) .central .marca, :global(html[data-crm-tema="escuro"]) .central .etapa, :global(html[data-crm-tema="escuro"]) .central .avatar { background: #232327; color: #f5f5f3; }
+:global(html[data-crm-tema="escuro"]) .central .botao:not(.primario):not(.vende),
+:global(html[data-crm-tema="escuro"]) .central .pilula:not([aria-pressed="true"]) { background: transparent; border-color: #3a3a40; color: #f5f5f3; box-shadow: none; }
+:global(html[data-crm-tema="escuro"]) .central .botao:not(.primario):not(.vende):hover,
+:global(html[data-crm-tema="escuro"]) .central .pilula:not([aria-pressed="true"]):not(:disabled):hover { background: #232327; border-color: #f5f5f3; }
+:global(html[data-crm-tema="escuro"]) .central .primario { background: #3a3a40; border-color: #3a3a40; color: #fff; box-shadow: none; }
+:global(html[data-crm-tema="escuro"]) .central .primario:hover { background: #4a4a52; border-color: #4a4a52; }
+:global(html[data-crm-tema="escuro"]) .central .pilula[aria-pressed="true"] { background: #f5f5f3; border-color: #f5f5f3; color: #0b0b0c; }
+:global(html[data-crm-tema="escuro"]) .central .botao.vende { box-shadow: none; }
+:global(html[data-crm-tema="escuro"]) .central .cabecalho .busca input[type="search"] { background: #141416; border-color: #2e2e33; -webkit-backdrop-filter: none; backdrop-filter: none; box-shadow: none; }
+:global(html[data-crm-tema="escuro"]) .central kbd { border-color: #3a3a40; background: transparent; color: #a9adaf; }
+:global(html[data-crm-tema="escuro"]) .central .faiscaLinha { stroke: #2fc983; }
+:global(html[data-crm-tema="escuro"]) .central .faiscaArea { fill: rgba(47, 201, 131, .12); }
+:global(html[data-crm-tema="escuro"]) .central .esqueleto i { background: linear-gradient(100deg, #141416 20%, #232327 42%, #141416 64%) 0 0 / 240% 100%; }
+:global(html[data-crm-tema="escuro"]) .central .acaoLeve { color: #f5f5f3; text-decoration-color: rgba(245, 245, 243, .35); }
+:global(html[data-crm-tema="escuro"]) .central .vez .passo { border-top-color: #2e2e33; }

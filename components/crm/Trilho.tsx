@@ -6,7 +6,6 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
-import Image from "next/image";
 import { IconePainel } from "./IconePainel";
 import { AREAS, TODAS_AS_ROTAS, areaDoCaminho, rotaAtiva, type Area } from "@/lib/crm/areas";
 import { Paleta } from "./Paleta";
@@ -78,13 +77,15 @@ export function Trilho({ sair, contagens }: { sair: () => void; contagens: Conta
           abre sozinho com o mouse em cima e com o teclado. */}
       <nav className={s.trilho} aria-label="Seções do estúdio">
         <div className={s.trilhoPainel}>
-          <Link href="/crm/visao" className={s.trilhoMarca} aria-label="Rafael Razeira Estúdio, visão geral">
-            <Image src="/marca/rr.webp" alt="" width={36} height={36} className={s.trilhoLogo} priority />
-            <span className={s.trilhoMarcaTexto}>
-              <b>Rafael Razeira</b>
-
-              <small>Painel do estúdio</small>
-            </span>
+          <Link href="/crm/visao" className={s.trilhoMarca} aria-label="razeira.studio, visão geral">
+            {/* a marca nova (11/12/2026): o "r." com o ponto rosa com o menu
+                fechado e a razeira.studio por extenso com ele aberto, os dois em
+                arquivo (a logo nunca é texto digitado). Saíram o RR e o nome
+                "Rafael Razeira" escrito. CSS: "A BARRA PRETA" no crm.module.css. */}
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src="/assets/marca/simbolo-claro.svg" alt="" width={946} height={1132} className={s.trilhoLogoNoite} />
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src="/assets/marca/razeira-studio-clara.svg" alt="" width={12091} height={1604} className={s.trilhoNomeNoite} />
           </Link>
           <ul className={s.trilhoLista}>
             {/* 30/11: o Rafael, "ficou repetitivo isso". O ícone da área é o da

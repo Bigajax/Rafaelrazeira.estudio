@@ -154,12 +154,15 @@
 .moldura b { font: 600 clamp(16px, 2vw, 22px) var(--display); color: var(--sobre-ink) }
 .molduraViva { border-style: solid; border-color: var(--sobre-ink-fraco); animation: respira 1.8s ease-in-out infinite }
 @keyframes respira { 50% { border-color: var(--line-dark) } }
-.relogio { display: flex; gap: 8px; align-items: center; justify-content: center; font: 600 12px var(--body); color: var(--sobre-ink) }
+.relogio { display: flex; gap: 8px; align-items: center; justify-content: center; font: 600 12px var(--body); color: #a9adaf }
 .relogio i { width: 7px; height: 7px; border-radius: 50%; background: var(--green-live); animation: vivo 1.6s infinite }
 @keyframes vivo { 50% { opacity: .25 } }
+/* o apoio do erro e do relógio em cor fixa (11/12/2026, revisão do Codex): o
+   palco é escuro, mas um ancestral redefine --sobre-ink para a tinta escura,
+   e o texto saía #555d5b sobre #14181a */
 .falha { max-width: 460px; text-align: left; border-left: 3px solid var(--rosa-live); padding: 4px 0 4px 14px }
 .falha b { display: block; font: 600 15px var(--display); color: #fff; margin-bottom: 6px }
-.falha p { color: var(--sobre-ink); font-size: 13px; margin-bottom: 12px }
+.falha p { color: #a9adaf; font-size: 13px; margin-bottom: 12px }
 
 .palcoPe {
   display: flex; flex-wrap: wrap; gap: 8px 14px; align-items: center; justify-content: space-between;
@@ -499,7 +502,7 @@
   gap: 4px;
   padding: 4px;
   border-radius: 980px;
-  background: #e6ede9;
+  background: #f3f3f1;
 }
 .seg.seg {
   margin: 0;
@@ -555,7 +558,7 @@
    os controles, o consumo e os vazios ganham o canto grande; a mono sai
    da estimativa e da moldura vazia. */
 .estudio .abas {
-  background: #e6ede9;
+  background: #f3f3f1;
   border: 0;
   border-radius: 980px;
 }

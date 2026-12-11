@@ -3,18 +3,89 @@
 O bastão entre os agentes. Leia antes de começar; atualize ao terminar. As regras de uso
 estão no `AGENTS.md`.
 
+## A marca nova nas abas e nos textos miúdos (Claude, 11/12/2026, tarde)
+
+**Só na máquina, sem commit.** Pedido do Rafael com o print das abas: o ícone, os títulos e os
+nomes antigos no código. Resultado: https://claude.ai/artifact/6dM8Q96NPpjQdrjFmfc8nG
+- `public/assets/favicon.png`, `favicon-48.png` e `apple-touch-icon.png` agora são o "r." rosa
+  (do `icone-preto.svg` da pasta da marca). Imagem de compartilhamento nova `og-razeira.png`.
+- Títulos: molde `%s · Razeira Studio` (pt e en), o CRM `%s · CRM`, e reescritos /estudio,
+  /vitrine-digital (sem "site"), /en/vitrine-digital, /casos, /e-commerce, /landing-page e /en.
+- "Rafael Razeira Estúdio" virou "Razeira Studio" em ~33 arquivos (rodapés, letreiros, aria,
+  dados estruturados, prompts do CRM). A /amostra ganhou o `LogoRazeira` no topo.
+- **De fora de propósito:** `lib/propostas.ts` e as propostas/cartilhas enviadas, termos,
+  privacidade, contrato, o e-mail, e as logos em imagem (RR verde) da /arquitetos, /vitrine/iphone,
+  /turbinar e /loja-online antiga.
+tsc exit 0; build exit 0 (o primeiro caiu por falta do `pages-manifest.json` na pasta, sem erro
+de código). Títulos lidos no navegador em 17 rotas.
+
+## O CRM no desenho da /vitrine-digital (Claude, 11/12/2026)
+
+**Só na máquina, sem commit.** O Rafael pediu "o desenho inteiro" da /vitrine-digital no CRM.
+Começou pelo Hoje, depois a barra, e por fim "em todas as páginas, até no carregamento".
+- **Todas as telas** (`app/(pt)/crm/crm.module.css`, blocos do fim, a partir de "A BARRA PRETA"):
+  barra lateral e barra de estado pretas `#0b0b0c`, o "r." com o ponto rosa fechado e a
+  razeira.studio por extenso aberto (`components/crm/Trilho.tsx`), e a troca nos TOKENS: chão
+  branco, cartão `#f3f3f1`, fio `#e4e4e1`, acento em tinta `#14181a`, Schibsted em tudo
+  (`--font-noite` no `layout.tsx`, sem preload), títulos em 400 e -0,04em.
+- **Sem algarismo tabular** em todo o painel, com !important: na Schibsted o `tnum` abria
+  "R$ 4 , 5 mil". A mono do painel também virou Schibsted. A arte dos posts fica de fora.
+- **Na origem:** o "Responder" do Funil (`pipeline.module.css`) e o botão do resumo do Plano
+  (`components/plano/resumo.module.css`) saíram do verde para a tinta.
+- **Hoje:** dobra preta com título e placar e cartão da vez preto (`atendimento.module.css`,
+  `CentralAtendimento.tsx`). As outras telas NÃO têm dobra preta própria, só os tokens.
+- **Login:** lado do mapa em `#0b0b0c` e a razeira.studio em arquivo no lugar do nome digitado.
+- **Carregamento:** `components/crm/Carregando.tsx` com `simbolo-escuro.svg` no lugar do RR.
+- **Defeito do print do Rafael:** o começo do "razeira" vazava ao lado do "r." com o menu
+  fechado; agora o nome só aparece com o menu aberto.
+- **Rodada do mapa (mesmo dia):** a paleta do Ctrl K saiu do vidro verde (branca, ícone em tinta,
+  escolhido em `#f3f3f1`); a ficha do lead aberta como página ganhou o topo em cartão (a sangria
+  da janela escapava da coluna); o RR e o nome "Rafael Razeira" saíram do `Trilho.tsx` e o rótulo
+  virou "razeira.studio, visão geral". O anel de foco verde fica: é o da /vitrine-digital.
+- **Rodada da revisão do Codex (mesmo dia, aprovada pelo Rafael):** campos brancos dentro do
+  `.blocoPasso`; os quatro seletores `#e6ede9` (Plano, Suporte, AI Studio) em `#f3f3f1`; ajuda da
+  paleta em `#5b6063`; carregamento com o "r." claro no escuro (`Carregando.tsx`); a arte dos posts
+  protegida por `data-arte` na raiz do `SlidePost.tsx`; fora o `font-feature-settings !important`.
+  Hoje no celular: dobra mais curta, "Visão geral" só no computador, placar fechado com os dois
+  números e "Ver placar completo" (medido em 390: dobra até 291px, primeiro contato em 359px; eram
+  507 e 578). No computador o `--alto` da fila segue a posição visível (efeito no
+  `CentralAtendimento.tsx`; medido em 900px: 443px no topo, 742px rolado, sempre acima da barra).
+  **Tema escuro no preto da casa** (`#0b0b0c`, `#141416`, `#232327`, acento grafite `#3a3a40`).
+  O erro e o relógio do vídeo no AI Studio saíam `#555d5b` sobre `#14181a`: cor fixa `#a9adaf`.
+- **Pendente:** o Funil no escuro. Ele nunca teve regras de tema (nem antes): colunas e cartões
+  claros e texto escuro escritos à mão no `pipeline.module.css`. Pede uma passada própria.
+- **Decidido:** sem dobra preta fora do Hoje (recomendação do Codex, aceita).
+- **Cilada de hoje:** duas sessões rodando build na mesma `.next-build` apagam os arquivos uma da
+  outra (ENOENT no `_ssgManifest.js`). Usei uma pasta só minha e desfiz o que o build gravou no
+  `tsconfig.json` e no `next-env.d.ts`.
+Ficou verde de propósito o que é dado: barra de meta, "bateu", ganho, pontos de etapa, cor de área.
+Conferido logado, 1440, as 19 rotas do menu (captura + fundos verdes medidos), o Hoje em 390,
+o login numa janela anônima. tsc e build (exit 0). **Não visto:** o carregamento ao vivo (a
+captura não pegou; o arquivo é servido), tema escuro, janelas por cima, fichas de detalhe.
+
+## Anúncios (Claude, 11/12/2026)
+
+Leitura do L19 (09/12 à noite a 11/12): R$ 104, 84 LPV, **zero formulário**. Metade das visitas
+veio do vídeo in-stream do Facebook: o conjunto tinha nascido com posicionamento automático.
+**Mudado na Meta em 11/12** (ok do Rafael) para Instagram feed, Reels e Stories e Facebook feed.
+Reler em 14 ou 15/12. Detalhe no cofre: `6 Diário/leitura-anuncios-2026-12-11.md`.
+
 ## Estado (Claude, 10/12/2026, à noite)
 
-**No ar:** o commit `a372c4f`: a `/loja-online` e o `/portfolio` (pt) no desenho da /vitrine-digital.
-O portfólio só tem clientes que pagaram (`data/portfolio-clientes.ts`). Conferidos em produção.
+**No ar:** o commit `3982e19`: a `/loja-online`, o `/portfolio` (pt) e a `/servicos` no desenho da
+/vitrine-digital. Conferidos em produção.
 
-**Só na máquina, sem commit:** a `/servicos` nova, só com vitrine digital e loja online.
-- `components/servicos/ServicosNoite.tsx`, `servicos-noite.module.css` e `app/(pt)/servicos/page.tsx`.
-- Conferida em 1366 e 390: links, perguntas, sem rolagem lateral, sem erro no console. Build: exit 0.
+**Só na máquina, sem commit:** a home (`/estudio`) como página do Next, no mesmo desenho.
+- `components/estudio/EstudioNoite.tsx`, `estudio-noite.module.css`, `app/(pt)/estudio/page.tsx`.
+- `next.config.ts` sem o rewrite do `/estudio`, e `public/estudio/index.html` apagado (a pasta
+  continua, para a /landing-page, a /black e a /en/landing-page).
+- Conferida em 1366, 1920 e 390: links, imagens, sem rolagem lateral, sem erro no console; as três
+  páginas estáticas irmãs seguem abrindo. Build: exit 0.
 - Espera o Rafael ver (e escolher a manchete entre três) antes de publicar.
 
-**Pendente desta frente:** a home (`public/estudio`), o /en, a /vitrine/iphone e a /arquitetos
-ainda estão no desenho e na marca antigos.
+**Pendente desta frente:** o /en, a /vitrine/iphone, a /arquitetos e os casos ainda estão no desenho
+e na marca antigos; o título padrão do layout ainda diz "Rafael Razeira Estúdio"; a home nova não
+conta visita no Pixel nem na Mixpanel (ver a nota `pagina-estudio` no cofre).
 
 ## Estado (Claude, 09/12/2026)
 
@@ -78,6 +149,11 @@ Codex de enquadrar de perto foi aplicada; a de encolher a letra, não (ver o doc
 - **Lote 19 de anúncios:** três estáticos prontos em
   `Desktop/Estúdio/campanhas/L19 pagina preta/`; o vídeo ainda não foi gravado
   (`docs/lotes/lote-19-para-gravar.md`).
+- **Lote 19, vídeo V4 (11/12):** o V2 (Samba) e o V3 (Vomero) foram recusados porque
+  "parecem anúncio de tênis". O V4 põe a loja inteira e o dono no centro; roteiro aprovado em
+  https://claude.ai/artifact/AYucwqHgQ5CL8wHTQd8ikY. Renderizados na pasta do lote, 18 s, em
+  9:16 e 4:5: `L19-VD-V4A` (com R$999 e mensalidade R$0) e `L19-VD-V4B` (sem preço). Gerador:
+  `video4.mjs`. **Ainda não subiram na Meta.**
 
 ## Mudanças soltas que não são desta frente
 
@@ -184,3 +260,149 @@ importa em cada cena, rosa #e31b62 na ação final. Conferir os enquadramentos
 em 390px e manter a zona segura já registrada no lote 19.
 
 São recomendações de direção para o Claude, sem alteração dos criativos.
+
+### 11/12/2026: revisão do CRM preto e branco
+
+**Revisão**
+
+Li AGENTS.md, CLAUDE.md, este bastão, a régua, as cinco regras principais do
+cofre, o processo de copy, `git log -3` e os diffs desta frente. Conferi os
+arquivos pedidos e as capturas das telas do menu em 1440, Hoje em 390,
+menu aberto e fechado, paleta, ficha do lead e `x-escuro.png`. Também olhei
+Criativos, Placas, produção/criação do Marketing e Imagem/Editar do AI Studio.
+O `login.png` é só um recorte da marca, não uma captura do formulário inteiro.
+
+Limites: revisão de código e imagens, sem entrar no CRM. Não medi estilos
+computados, navegação por teclado, rolagem ou respostas das ações na sessão
+logada; uma tentativa de inspeção isolada no Chrome expirou. Não vi o
+carregamento ao vivo, os demais modais nem outras telas em 390. As capturas
+precedem parte dos últimos ajustes de CSS, portanto não comprovam o estado
+final de toda a cascata. Sem build, servidor novo ou envio de formulário.
+
+- **A abertura do Hoje demora a entregar o trabalho no celular.** Em
+  `hoje-390.png`, a dobra vai aproximadamente de y=22 a y=507 e o primeiro
+  contato começa perto de y=578. Em `components/crm/atendimento.module.css:949`,
+  `.central .dobra`, e nas regras do placar das linhas 695 e 714, o conjunto
+  de cabeçalho empilhado, legenda longa e quatro cartões em duas linhas cria
+  essa altura. Vale encolher, preservando as explicações dos números.
+- **Campos desaparecem dentro do cartão.** Na `y-lead.png`, Estágio, data e
+  Próximo passo têm praticamente o mesmo fundo do bloco. Em
+  `app/(pt)/crm/crm.module.css:3418`, os campos usam `--paper-alto`, o mesmo
+  token do `.bloco`; a troca da linha 9721 pintou os dois de `#f3f3f1`.
+  A borda `#e4e4e1` contra esse cinza tem só 1,15:1. É perda de separação
+  entre superfícies, não falta de contraste do texto. Os cartões dentro dos
+  cartões da Visão ainda são distinguíveis porque os internos são brancos.
+- **Há verde residual sem função de dado.** `app/(pt)/crm/ai-studio.module.css:502`
+  (`.segmentos.segmentos`) e `:558` (`.estudio .abas`),
+  `app/(pt)/crm/plano.module.css:469` (`.tela .anos`) e
+  `app/(pt)/crm/suporte.module.css:94` (`.filtro`) fixam `#e6ede9` nos trilhos
+  dos seletores. Isso aparece nas capturas e escapa à troca por tokens.
+  É superfície de controle; não são os verdes semânticos preservados.
+- **Paleta com ajuda fraca.** `app/(pt)/crm/crm.module.css:9781`,
+  `.paletaCampo input::placeholder`, usa `#8a8e90` no branco, 3,31:1.
+  Já `#a9adaf` sobre `#141416` dá 8,13:1 e funciona bem no Hoje.
+  Branco sobre o botão `#e31b62` dá 4,57:1. Rosa como texto pequeno sobre
+  `#0b0b0c` daria 4,31:1: não generalizar a cor do botão para links.
+- **O carregamento novo perde a letra no escuro, pelo código.**
+  `components/crm/Carregando.tsx:37` sempre usa `simbolo-escuro.svg`, cuja
+  letra é `#14181a`. Contra o chão escuro `#0f1a15`, fica perto de 1:1.
+  `components/crm/carregando.module.css:27` e `:34` não têm variante de tema
+  para imagem e aro. O defeito não foi observado em reprodução ao vivo.
+- **Duas ressalvas de evidência.** O erro do vídeo em `_crm_ai-studio.png`
+  parece ter parágrafos escuros no palco. Porém `ai-studio.module.css:162`,
+  `.falha p`, aponta hoje para `--sobre-ink`, cujo valor base é `#c9cdc6`,
+  com 11,09:1 sobre `#14181a`. Precisa conferir a cor computada antes de
+  atribuir uma regressão a esta mudança. E o rosa dos contadores em
+  `crm.module.css:9645` e `atendimento.module.css:857` é uma exceção antiga
+  explicitamente mantida no código, mas ausente da regra atual de rosa só
+  na ação principal e na marca. É divergência de documentação, não descoberta
+  de um botão extra nem motivo para apagar os sinais de cobrança nesta rodada.
+
+**Preservar:** barra preta, marca em arquivo e nome oculto no menu fechado;
+título do Hoje em 400, contato selecionado branco com filete de tinta e
+cartão da vez preto com uma ação rosa. A alternância entre abertura, mesa e
+ação já organiza a tela. Preservar também as listas úteis de Clientes e
+Projetos, as cores de dado, o foco verde e as fontes próprias das artes.
+Não há motivo para transformar essas telas em grades decorativas.
+
+**Riscos**
+
+- **O escuro já recebe parte da mudança.** Em `crm.module.css:9477`,
+  `html[data-crm-tema="escuro"] .app .main` vence `.app .main` da linha 9720
+  em cores e fundo, mesmo vindo antes. Logo, o chão não vira branco por
+  causa da ordem. Mas `.app.app` nas linhas 9708 e 9752, os títulos da 9728
+  e o bloqueio numérico da 9753 não têm condição de tema: Schibsted, pesos e
+  recursos tipográficos também mudam no escuro. A barra de estado conserva
+  regras escuras mais fortes da linha 9501. A frase de que o tema ficou
+  intacto não descreve essa combinação. Separar explicitamente tokens
+  compartilhados e cores de cada tema, sem tentar resolver tudo com mais
+  especificidade. Paleta e Hoje já têm essa separação de cores.
+- **A proteção dos posts é válida, mas frágil.** Em `crm.module.css:9728`,
+  `:not([class*="post_"] *)` exclui os descendentes de um ancestral com esse
+  trecho no nome da classe. Funciona para a prancha atual, que usa variáveis
+  diretas `--font-*`. Não exclui o próprio ancestral se ele virar um h2;
+  a regra numérica da linha 9753 já exclui raiz e descendentes. O substring
+  depende do nome gerado pelo CSS Modules e pode alcançar outro módulo.
+  Usar um atributo explícito na raiz da arte e proteger raiz e descendentes
+  em ambos os grupos de regras. Excluir seletores também não bloqueia
+  herança de tokens: conservar as fontes diretas das artes.
+- **O `!important` numérico tem justificativa, mas corta mais que `tnum`.**
+  `crm.module.css:9754` vence as dezenas de declarações locais de
+  `tabular-nums`; só mudar a herança na `.app` não bastaria. Já a linha 9755,
+  `font-feature-settings: normal !important`, bloquearia qualquer recurso
+  OpenType local futuro. Na busca desta revisão não apareceu ativação de
+  `tnum` por essa propriedade, só por `font-variant-numeric`. Manter o
+  bloqueio numérico enquanto se limpam as origens; evitar o reset amplo de
+  recursos sem necessidade. O bloco final do Hoje, linhas 962 e 963, ficou
+  redundante para descendentes com o bloqueio geral.
+- **O `--alto` não acompanha a posição visível da fila.** Em
+  `atendimento.module.css:946`, `max(380px, 100dvh - 400px)` dá 500px numa
+  janela de 900px. A ficha ainda recebe mais 84px pela linha 541. Na captura,
+  a mesa começa perto de y=313: o conjunto chega perto de y=897, atrás da
+  barra que começa em y=850. Depois que a dobra sai da tela e a fila gruda
+  em `top:14px` da linha 134, a reserva de 400px continua, desperdiçando
+  altura. É risco sustentado pela fórmula e pela captura, sem teste de
+  rolagem ao vivo. A altura deve acompanhar o topo visível da fila, seus
+  rodapés e a barra fixa, inclusive quando o cabeçalho quebra de linha.
+
+**Melhorias**
+
+1. **Trazer o primeiro contato para cima em 390.** Na dobra móvel, testar
+   padding de 18px, gap de 12px e título de 32px/34px, peso 400. Manter busca
+   e Novo contato; retirar o atalho Visão geral desse cabeçalho móvel, pois
+   já existe na navegação. Mostrar inicialmente os dois números operacionais,
+   com números de 28px e rótulos de 12px. Levar a legenda dos grupos e os
+   dois resultados para uma abertura explícita, "Ver placar completo", sem
+   apagá-los. Meta de desenho: dobra fechada entre 280 e 320px e primeiro
+   contato antes de 400px, a conferir com os dados reais. No desktop,
+   recalcular `--alto` pela posição visível: na captura de 900px, cerca de
+   440px de lista inicialmente e 740px quando grudada, reservando 84px de
+   rodapés e aproximadamente 60px para barra e folga. Ganho: mais atendimento
+   na abertura e mais fila disponível depois de rolar.
+2. **Recuperar a leitura dos controles.** Em `.blocoPasso`, pintar os campos
+   de branco e manter o cartão `#f3f3f1`, com borda de 1px `#d6d6d2` e altura
+   mínima de 44px. Não clarear todos os campos globais, pois os do chão
+   branco devem continuar cinza. Na paleta, usar placeholder `#5b6063`,
+   6,37:1 no branco. Conferir o erro do AI Studio com estilo computado e,
+   se houver o escurecimento da captura, fixar o apoio local em `#a9adaf`.
+   Ganho: localizar entrada e instrução sem depender do foco ou do hover.
+3. **Terminar a neutralização nos seletores.** Nos quatro seletores citados,
+   substituir o `#e6ede9` fixo por um token de superfície neutra, `#f3f3f1`
+   no claro, preservando o selecionado em tinta. Ganho: Plano, Suporte e
+   AI Studio deixam de carregar um resto da casca anterior; os verdes de
+   meta, ganho, etapas e área continuam informando.
+4. **Tema escuro: recomendo migrar, mantendo a opção.** Usar chão `#0b0b0c`,
+   cartões `#141416`, fios `#232327`/`#2e2e33`, texto `#f5f5f3` e apoio
+   `#a9adaf`; retirar vidro e superfícies verde-escuras. No carregamento,
+   usar `simbolo-claro.svg` nesse tema e clarear o trecho ativo do aro,
+   preservando o ponto rosa e o movimento reduzido. Ganho: trocar o tema
+   muda a luminosidade sem mudar a identidade do produto. A migração de
+   cores é decisão pendente conhecida; o carregamento é um ajuste específico
+   da marca recém-trocada, não depende de redesenhar o tema inteiro.
+5. **Outras telas: recomendo manter sem dobra preta no topo.** A barra já
+   dá unidade; Funil precisa de colunas, Caixa de cobranças e Clientes de
+   vínculos visíveis cedo. Conservar cabeçalhos brancos compactos, título
+   em 400 e entreletra perto de -0,04em. Os 48px da régua são dos títulos
+   de seção da página comercial; não aumentaria automaticamente todos os
+   títulos da ferramenta para esse tamanho. Ganho: o Hoje continua sendo
+   a abertura do dia e as demais telas conservam espaço para executar.

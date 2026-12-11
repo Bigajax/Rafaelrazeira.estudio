@@ -13,6 +13,7 @@ import {
   JetBrains_Mono,
   Oswald,
   Playfair_Display,
+  Schibsted_Grotesk,
 } from "next/font/google";
 import s from "./crm.module.css";
 
@@ -38,13 +39,18 @@ const dmserif = DM_Serif_Display({ subsets: ["latin"], preload: false, weight: "
 const oswald = Oswald({ subsets: ["latin"], preload: false, variable: "--font-oswald" });
 const playfair = Playfair_Display({ subsets: ["latin"], preload: false, style: ["normal", "italic"], variable: "--font-playfair" });
 const bebas = Bebas_Neue({ subsets: ["latin"], preload: false, weight: "400", variable: "--font-bebas" });
+/* A letra da /vitrine-digital (11/12/2026), por enquanto só no Hoje e na barra
+   preta dele (ver "A BARRA PRETA DO HOJE" no crm.module.css). Variável própria
+   para não mexer no --font-titulo das outras telas; sem preload, então só baixa
+   onde alguém a usa. */
+const noite = Schibsted_Grotesk({ subsets: ["latin"], preload: false, variable: "--font-noite" });
 const fraunces = Fraunces({ subsets: ["latin"], preload: false, style: ["normal", "italic"], variable: "--font-fraunces" });
 const shoulders = Big_Shoulders({ subsets: ["latin"], preload: false, variable: "--font-shoulders" });
 const bodoni = Bodoni_Moda({ subsets: ["latin"], preload: false, style: ["normal", "italic"], variable: "--font-bodoni" });
 const titulos = [anton, dmserif, oswald, playfair, bebas, fraunces, shoulders, bodoni].map((f) => f.variable).join(" ");
 
 export const metadata: Metadata = {
-  title: { default: "Estúdio", template: "%s · Estúdio" },
+  title: { default: "CRM", template: "%s · CRM" },
   /* Ferramenta interna: fora do índice, e sem seguir link nenhum daqui. O
      middleware já barra quem não tem sessão, mas um robô que descobre a URL
      e a publica no resultado de busca é constrangimento sem invasão. */
@@ -57,7 +63,7 @@ export const dynamic = "force-dynamic";
 
 export default function LayoutCRM({ children }: { children: React.ReactNode }) {
   return (
-    <div className={`${s.app} ${display.variable} ${titulo.variable} ${body.variable} ${mono.variable} ${serif.variable} ${titulos}`}>
+    <div className={`${s.app} ${display.variable} ${titulo.variable} ${body.variable} ${mono.variable} ${serif.variable} ${noite.variable} ${titulos}`}>
       {/* o tema escolhido (24/11) entra ANTES da primeira pintura, senão a tela
           pisca clara e depois escurece. Só lê o localStorage e marca o <html>;
           quem troca é o BotaoTema (components/crm/TemaELuz). */}

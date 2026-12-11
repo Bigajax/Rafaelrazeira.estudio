@@ -777,28 +777,29 @@
   gap: 2px;
   flex: none;
 }
+/* o Responder na tinta desde 11/12/2026 (o CRM no desenho da /vitrine-digital): era verde */
 .painel .responder {
   position: relative;
   z-index: 2;
   padding: 4px 9px;
   min-height: 28px;
-  border: 1px solid #cfe3d6;
+  border: 1px solid #e4e4e1;
   border-radius: 999px;
   background: #fff;
-  color: #1d6a45;
+  color: #14181a;
   font: 600 11px/1.2 var(--body, Arial, sans-serif);
   cursor: pointer;
 }
 .painel .responder[data-destaque="true"] {
-  background: #14724f;
-  border-color: #14724f;
+  background: #14181a;
+  border-color: #14181a;
   color: #fff;
 }
 .painel .responder:hover {
-  background: #e7f4ec;
+  background: #f3f3f1;
 }
 .painel .responder[data-destaque="true"]:hover {
-  background: #0d6242;
+  background: #000;
 }
 /* Só com mouse de verdade: os seis pontos, o "Mover" e o "Responder" que
    não é a vez aparecem ao passar o mouse ou com o foco do teclado. No toque

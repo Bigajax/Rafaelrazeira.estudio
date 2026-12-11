@@ -161,6 +161,8 @@ export function CentralAtendimento({ painel, templates }: Props) {
   const [verFora, setVerFora] = useState(false);
   const [selecionado, setSelecionado] = useState<string | null>(null);
   const [novo, setNovo] = useState(false);
+  /* o placar inteiro no celular (11/12/2026): fechado mostra só os dois números do dia */
+  const [placarAberto, setPlacarAberto] = useState(false);
   const [registro, setRegistro] = useState<{ lead: LeadPainel; direcao: Direcao } | null>(null);
   /* O "Mandar mensagem" abre aqui mesmo (01/11): o Rafael abria a ficha só
      para chegar nele. Junto vai o próximo da fila, para onde a tela anda
@@ -182,6 +184,39 @@ export function CentralAtendimento({ painel, templates }: Props) {
   const seguinte = useRef<typeof mensagem>(null);
   const detalheRef = useRef<HTMLElement>(null);
   const filaRef = useRef<HTMLElement>(null);
+
+  /* A altura da fila acompanha o que está à vista (11/12/2026, revisão do
+     Codex). Era uma conta fixa (100dvh menos 400px): com a dobra na tela a
+     fila passava por trás da barra de baixo, e depois de rolar, com a fila
+     presa no alto, sobravam 400px vazios. Agora: a janela, menos o topo
+     visível da fila (nunca acima dos 14px em que ela gruda), menos 84px do
+     pé da fila ("Fora da fila" e as teclas) e 60px da barra de baixo e da
+     folga. Só no computador; no celular a fila rola na página. */
+  useEffect(() => {
+    const fila = filaRef.current;
+    const central = fila?.closest<HTMLElement>("[data-atendimento]");
+    if (!fila || !central) return;
+    const larga = window.matchMedia("(min-width: 861px)");
+    let quadro = 0;
+    const medir = () => {
+      quadro = 0;
+      if (!larga.matches) { central.style.removeProperty("--alto"); return; }
+      const topo = Math.max(14, fila.getBoundingClientRect().top);
+      central.style.setProperty("--alto", Math.max(320, Math.round(window.innerHeight - topo - 84 - 60)) + "px");
+    };
+    const pedir = () => { if (!quadro) quadro = requestAnimationFrame(medir); };
+    medir();
+    window.addEventListener("scroll", pedir, { passive: true });
+    window.addEventListener("resize", pedir);
+    larga.addEventListener("change", pedir);
+    return () => {
+      cancelAnimationFrame(quadro);
+      window.removeEventListener("scroll", pedir);
+      window.removeEventListener("resize", pedir);
+      larga.removeEventListener("change", pedir);
+      central.style.removeProperty("--alto");
+    };
+  }, []);
 
   const hoje = painel.hoje;
   /* O segmento da prospecção do dia fica guardado neste navegador: é
@@ -360,6 +395,10 @@ export function CentralAtendimento({ painel, templates }: Props) {
 
   return (
     <div className={c.central} data-atendimento>
+      {/* A dobra preta (11/12/2026): o título e o placar num bloco só, como o
+          hero da /vitrine-digital. Ver "O HOJE NO DESENHO DA VITRINE-DIGITAL"
+          no fim do atendimento.module.css. */}
+      <section className={c.dobra} aria-label="O dia">
       <header className={c.cabecalho}>
         <div>
           <h1>
@@ -376,7 +415,7 @@ export function CentralAtendimento({ painel, templates }: Props) {
             </button>
           </label>
           {/* O "Funil" saiu daqui em 24/11: já é uma rota do menu, a dois dedos. */}
-          <Link className={c.botao} href="/crm/visao">Visão geral</Link>
+          <Link className={`${c.botao} ${c.soComputador}`} href="/crm/visao">Visão geral</Link>
           <button className={`${c.botao} ${c.primario}`} type="button" onClick={() => setNovo(true)}>+ Novo contato</button>
         </div>
       </header>
@@ -387,7 +426,7 @@ export function CentralAtendimento({ painel, templates }: Props) {
       {/* O placar vivo (24/11, noite): os números contam ao abrir, a fila
           mostra de que grupos ela é feita, e os dois de resultado ganham o
           desenho dos últimos 14 dias (components/crm/PlacarVivo). */}
-      <dl className={c.placar}>
+      <dl className={c.placar} data-aberto={placarAberto || undefined}>
         {/* O placar que se explica (25/11): o Rafael, olhando "146 na fila de
             hoje" com uma barra colorida sem legenda: "essa parte está difícil
             de entender". Cada peça agora tem o nome em cima, o número, e uma
@@ -426,6 +465,11 @@ export function CentralAtendimento({ painel, templates }: Props) {
           </>
         )}
       </dl>
+      {/* só no celular: a legenda dos grupos e os dois resultados ficam atrás deste botão */}
+      <button type="button" className={c.verPlacar} aria-expanded={placarAberto} onClick={() => setPlacarAberto((v) => !v)}>
+        {placarAberto ? "Fechar o placar" : "Ver placar completo"}
+      </button>
+      </section>
 
       {arquivados ? (
         <div className={c.arquivo} role="status">

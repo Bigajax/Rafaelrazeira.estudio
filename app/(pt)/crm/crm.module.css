@@ -9605,3 +9605,251 @@
   display: grid;
   gap: 2px;
 }
+
+/* ============================================================
+   A BARRA PRETA (11/12/2026; no Hoje primeiro, em todas as telas no mesmo dia)
+   O par do "O HOJE NO DESENHO DA VITRINE-DIGITAL" do atendimento.module.css.
+   Pedido do Rafael, no meio do teste do Hoje: "troca a barra de controle,
+   logo... etc". A casca verde vira o preto #0b0b0c da /vitrine-digital, a
+   logo vira a marca nova (o "r." com o ponto rosa, e a razeira.studio por
+   extenso com o menu aberto, os dois em arquivo, nunca texto digitado) e a
+   barra de estado do pé vira pílula preta.
+   Nasceu presa ao Hoje por um :has(); no mesmo dia o Rafael pediu "em todas
+   as páginas, até no carregamento", e o :has saiu.
+   ============================================================ */
+.app .trilhoLogoNoite,
+.app .trilhoNomeNoite { display: none; }
+.app {
+  --casca-topo: #0b0b0c;
+  --casca-meio: #0b0b0c;
+  --casca-pe: #0b0b0c;
+  --casca: #0b0b0c;
+}
+@media (min-width: 861px) {
+  .app .trilhoLogo { display: none; }
+  .app .trilhoLogoNoite {
+    display: block; flex: none; width: 44px; height: 34px; object-fit: contain;
+  }
+  .app .trilhoMarcaTexto { display: none; }
+  .app .trilhoNomeNoite {
+    display: block; flex: none; width: 132px; height: auto;
+  }
+  .app .trilhoMarca { border-bottom-color: #232327; }
+  .app .trilho .trilhoLink,
+  .app .trilho .trilhoSair { color: #a9adaf; }
+  .app .trilho .trilhoLink b { color: #f5f5f3; }
+  .app .trilho .trilhoAtivo { background: #232327; color: #f5f5f3; }
+  .app .trilho .trilhoCont { background: #232327; color: #f5f5f3; }
+  .app .trilho .trilhoAtivo .trilhoCont { background: #3a3a40; }
+  .app .trilho .trilhoCobra,
+  .app .trilho .trilhoAtivo .trilhoCobra { background: #e31b62; color: #fff; }
+  .app .trilho .trilhoPonto { box-shadow: 0 0 0 2px #0b0b0c; }
+  .app .trilhoLista .trilhoMomento { background-image: linear-gradient(#232327, #232327); }
+  .app .trilho:focus-within .trilhoMomento { color: #a9adaf; }
+  .app .trilhoPe { border-top-color: #232327; }
+  .app .trilho .trilhoLink:focus-visible,
+  .app .trilho .trilhoSair:focus-visible,
+  .app .trilho .trilhoMarca:focus-visible { outline-color: #2fc983; }
+
+  /* a barra de estado: pílula preta, sem vidro */
+  .app .barraEstado {
+    border-color: #232327; background: #0b0b0c; color: #a9adaf;
+    -webkit-backdrop-filter: none; backdrop-filter: none; box-shadow: none;
+    font-family: var(--font-noite), var(--body);
+  }
+  .app .barraEstado b { color: #f5f5f3; font-family: var(--font-noite), var(--body); font-weight: 500; }
+  .app .barraEstado small { color: #a9adaf; font-family: var(--font-noite), var(--body); }
+  .app .barraEstado [data-vivo="sim"] i { background: #2fc983; }
+  .app .botaoTema { background: transparent; border-color: #3a3a40; color: #f5f5f3; font-family: var(--font-noite), var(--body); }
+  .app .botaoTema:hover { border-color: #f5f5f3; }
+}
+@media (min-width: 861px) and (hover: hover) and (pointer: fine) {
+  .app .trilho .trilhoLink:hover,
+  .app .trilho .trilhoSair:hover { background: #141416; color: #f5f5f3; }
+  .app .trilho .trilhoAtivo:hover { background: #232327; }
+  .app .trilho:hover .trilhoMomento { color: #a9adaf; }
+}
+/* no celular, o "você está aqui" da barra de baixo sai do verde para a tinta */
+.app .barraCelular a[aria-current="page"],
+.app .barraCelular .barraMaisAtivo { color: #14181a; }
+.app .barraCelular a[aria-current="page"]::before,
+.app .barraCelular .barraMaisAtivo::before { background: #14181a; }
+
+/* o nome por extenso vazava cortado ao lado do "r." com o menu fechado
+   (11/12/2026, print do Rafael): a faixa tem 72px e o começo do "razeira"
+   cabia nela. Agora ele some como o resto do texto do menu e só aparece
+   com o menu aberto. */
+@media (min-width: 861px) {
+  .app .trilhoNomeNoite { opacity: 0; visibility: hidden; transition: opacity 120ms ease-out, visibility 0s 120ms; }
+  .app .trilho:focus-within .trilhoNomeNoite { opacity: 1; visibility: visible; transition-delay: 0s; }
+}
+@media (min-width: 861px) and (hover: hover) and (pointer: fine) {
+  .app .trilho:hover .trilhoNomeNoite { opacity: 1; visibility: visible; transition-delay: 0s; }
+}
+.app .trilhoFixo .trilhoNomeNoite { opacity: 1; visibility: visible; }
+
+/* ============================================================
+   O CRM INTEIRO NO DESENHO DA VITRINE-DIGITAL (11/12/2026)
+   O Rafael aprovou o Hoje e pediu "em todas as páginas, até no
+   carregamento". Como no vidro de 24/11, a troca é nos TOKENS e não tela por
+   tela: quase todo cartão do CRM se pinta com --paper-alto, todo botão
+   principal com --painel-acento, todo fio com --line. Aqui eles viram:
+   - chão branco, cartão #f3f3f1, fio #e4e4e1 (a /vitrine-digital no branco);
+   - acento em tinta #14181a: na régua, preto é "seguir" e o rosa é a ação
+     que vende; no CRM o rosa segue sendo também "atrasado";
+   - Schibsted em tudo (--font-noite, carregada no layout), títulos em 400
+     com entreletra -0,04em;
+   - sem o algarismo tabular no texto todo: na Schibsted ele alarga dois-
+     pontos e vírgula. As peças de número têm o tabular nas próprias regras.
+   O que NÃO muda: a arte dos posts do Marketing (usa as --font-* diretas,
+   não --body nem --display) e o tema escuro, que tem regras próprias mais
+   fortes que estas.
+   ============================================================ */
+.app.app {
+  --font-titulo: var(--font-noite);
+  --body: var(--font-noite), Arial, sans-serif;
+  --display: var(--font-noite), Arial, sans-serif;
+  --painel-acento: #14181a;
+  --painel-acento-suave: #f3f3f1;
+  --painel-borda-ativa: #14181a;
+  --paper: #ffffff;
+  --paper-2: #ececea;
+  --line: #e4e4e1;
+  font-variant-numeric: normal;
+}
+.app .main {
+  --paper-alto: #f3f3f1;
+  --paper-alto-solido: #f3f3f1;
+  --paper-2: #ececea;
+  --line: #e4e4e1;
+  --chao-liso: #ffffff;
+  background: #fff;
+}
+.app :is(h1, h2):not([data-arte], [data-arte] *) {
+  font-weight: 400;
+  letter-spacing: -0.04em;
+  font-stretch: 100%;
+}
+.app h1:not([data-arte], [data-arte] *) { line-height: 1.02; }
+.app :is(h1, h2) em:not([data-arte], [data-arte] *) { color: var(--green); }
+@media (hover: hover) and (pointer: fine) {
+  .app .btnAcao:hover { background: #000; border-color: #000; }
+}
+.app .barraCelular a[aria-current="page"],
+.app .barraCelular .barraMaisAtivo,
+.app .menuCelularGrupo a[aria-current="page"] { color: #14181a; }
+.app .barraCelular a[aria-current="page"]::before,
+.app .barraCelular .barraMaisAtivo::before { background: #14181a; }
+
+/* ---------- o algarismo tabular sai de todo o painel (11/12/2026) ----------
+   Na Schibsted o `tnum` não mexe só nos algarismos: dá a dois-pontos, vírgula
+   e ponto a largura de um número. Saía "R$ 4 , 5 mil" no Funil, "R$ 19 , 82"
+   na barra de baixo, "Etapa : Conversa" no Hoje. São dezenas de regras com
+   tabular-nums espalhadas pelos módulos, então o corte é um só, com
+   !important de propósito. A arte dos posts fica de fora (ela tem fontes
+   próprias). E a mono da casa também vira Schibsted: na régua a mono é só o
+   "NO AR" e os 01, 02, 03 da página, nunca dado de ferramenta. */
+.app.app { --mono: var(--font-noite), Arial, sans-serif; }
+.app :not([data-arte], [data-arte] *) {
+  font-variant-numeric: normal !important;
+}
+
+/* o login no desenho novo (11/12/2026): o lado do mapa no preto da casa e a
+   razeira.studio em arquivo no lugar do nome digitado */
+.app .loginMapa { background: #0b0b0c; }
+.app .loginLogo { display: block; width: 168px; height: auto; }
+
+/* ---------- a paleta (Ctrl K) no desenho novo (11/12/2026) ----------
+   Era vidro esverdeado com ícones verdes e o escolhido com fio verde. Agora
+   é o cartão da /vitrine-digital: branco, fio cinza, ícone em tinta, o
+   escolhido no cinza do cartão com o fio de tinta à esquerda. O fundo atrás
+   escurece no preto da casa, sem o verde. Só no tema claro: o escuro tem as
+   regras dele logo acima. */
+:global(html:not([data-crm-tema="escuro"])) .app .paleta {
+  border: 1px solid #e4e4e1;
+  background: #fff;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+  box-shadow: 0 30px 80px -30px rgba(11, 11, 12, .45);
+}
+:global(html:not([data-crm-tema="escuro"])) .app .paleta::backdrop { background: rgba(11, 11, 12, .45); }
+:global(html:not([data-crm-tema="escuro"])) .app .paleta kbd { border-color: #d6d6d2; background: #fff; color: #5b6063; }
+:global(html:not([data-crm-tema="escuro"])) .app .paletaCampo,
+:global(html:not([data-crm-tema="escuro"])) .app .paletaPe { border-color: #e4e4e1; }
+:global(html:not([data-crm-tema="escuro"])) .app .paleta .paletaCampo input { font-weight: 400; letter-spacing: -.02em; }
+:global(html:not([data-crm-tema="escuro"])) .app .paleta .paletaCampo input::placeholder { color: #8a8e90; }
+:global(html:not([data-crm-tema="escuro"])) .app .paletaLista { scrollbar-color: #cfcfcb transparent; }
+:global(html:not([data-crm-tema="escuro"])) .app .paletaItem svg { color: #14181a; }
+:global(html:not([data-crm-tema="escuro"])) .app .paletaItem b { font-weight: 500; }
+:global(html:not([data-crm-tema="escuro"])) .app .paleta .paletaItem[aria-selected="true"] {
+  background: #f3f3f1;
+  box-shadow: inset 3px 0 #14181a;
+}
+:global(html:not([data-crm-tema="escuro"])) .app .paletaPe { background: #f3f3f1; }
+
+/* ---------- a ficha do lead aberta como página (11/12/2026) ----------
+   O topo (.fichaCab) foi desenhado para a janela de 720px: sangra até as
+   bordas com margem negativa. Aberta direto em /crm/lead/<id>, a sangria
+   escapava 26px para a esquerda da coluna e o topo cinza parava no meio da
+   tela. Na página ele vira cartão de cantos grandes, dentro da coluna; na
+   janela por cima (.modal) nada muda. */
+.app .wrapFicha .fichaCab {
+  margin-inline: 0;
+  border-bottom: 0;
+  border-radius: 28px;
+}
+
+/* revisão do Codex (11/12/2026): os campos dentro do cartão do próximo passo
+   tinham o mesmo cinza do cartão e sumiam; ficam brancos só ali. E a ajuda
+   da paleta escurece para passar no contraste (6,4:1). */
+.app .blocoPasso :is(input, select, textarea) { background: #fff; border: 1px solid #d6d6d2; min-height: 44px; }
+:global(html:not([data-crm-tema="escuro"])) .app .paleta .paletaCampo input::placeholder { color: #5b6063; }
+
+/* ============================================================
+   O TEMA ESCURO NO PRETO DA CASA (11/12/2026)
+   Recomendação do Codex, aprovada pelo Rafael: trocar o tema muda a
+   luminosidade, não a identidade. Sai o verde-escuro de 24/11 (chão
+   #0f1a15, vidro, acento verde) e entra o preto da /vitrine-digital: chão
+   #0b0b0c, cartão #141416, fio #232327 e #2e2e33, texto #f5f5f3, apoio
+   #a9adaf. O acento é o grafite #3a3a40 e não o branco: 15 regras pintam o
+   fundo com --painel-acento e escrevem branco por cima, e no branco elas
+   sumiriam. O verde segue só como dado (#2fc983, o verde sobre o preto).
+   ============================================================ */
+:global(html[data-crm-tema="escuro"]) .app .main {
+  --paper: #1b1b1e;
+  --paper-alto: #141416;
+  --paper-alto-solido: #141416;
+  --paper-2: #232327;
+  --ink: #f5f5f3;
+  --ink-soft: #c9cbcc;
+  --ink-fraco: #a9adaf;
+  --line: #2e2e33;
+  --green-dark: #2fc983;
+  --painel-acento: #3a3a40;
+  --painel-acento-suave: #232327;
+  --painel-borda-ativa: #5a5a62;
+  --painel-campo-fundo: #1b1b1e;
+  --chao-liso: #0b0b0c;
+  background: #0b0b0c;
+}
+:global(html[data-crm-tema="escuro"]) .app .barraEstado {
+  border-color: #232327; background: #0b0b0c; color: #a9adaf; box-shadow: none;
+  -webkit-backdrop-filter: none; backdrop-filter: none;
+}
+:global(html[data-crm-tema="escuro"]) .app .barraEstado b { color: #f5f5f3; }
+:global(html[data-crm-tema="escuro"]) .app .barraEstado small { color: #a9adaf; }
+:global(html[data-crm-tema="escuro"]) .app .botaoTema { border-color: #3a3a40; background: transparent; color: #f5f5f3; }
+:global(html[data-crm-tema="escuro"]) .app [data-luz]::after {
+  background: radial-gradient(240px circle at var(--lx, -400px) var(--ly, -400px), rgba(255, 255, 255, .55), rgba(255, 255, 255, .18) 38%, transparent 70%);
+}
+:global(html[data-crm-tema="escuro"]) .app .paleta {
+  border-color: #2e2e33; background: #141416; color: #f5f5f3;
+  -webkit-backdrop-filter: none; backdrop-filter: none; box-shadow: 0 30px 80px -30px rgba(0, 0, 0, .9);
+}
+:global(html[data-crm-tema="escuro"]) .app .paleta::backdrop { background: rgba(0, 0, 0, .65); }
+:global(html[data-crm-tema="escuro"]) .app .paletaCampo, :global(html[data-crm-tema="escuro"]) .app .paletaPe { border-color: #232327; color: #a9adaf; }
+:global(html[data-crm-tema="escuro"]) .app .paletaPe { background: #0b0b0c; }
+:global(html[data-crm-tema="escuro"]) .app .paleta .paletaCampo input::placeholder { color: #a9adaf; }
+:global(html[data-crm-tema="escuro"]) .app .paletaItem svg { color: #f5f5f3; }
+:global(html[data-crm-tema="escuro"]) .app .paleta .paletaItem[aria-selected="true"] { background: #232327; box-shadow: inset 3px 0 #f5f5f3; }
+:global(html[data-crm-tema="escuro"]) .app .paleta kbd { border-color: #3a3a40; background: transparent; color: #a9adaf; }

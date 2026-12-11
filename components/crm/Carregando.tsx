@@ -34,7 +34,11 @@ export function Carregando({
       <span className={s.marca} aria-hidden="true">
         <span className={s.aro} />
         {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src="/marca/rr.webp" alt="" width={36} height={36} />
+        <img src="/assets/marca/simbolo-escuro.svg" alt="" width={946} height={1132} className={s.noClaro} />
+        {/* o "r." claro para o tema escuro (11/12/2026, revisão do Codex): o
+            escuro sumia no chão escuro. O CSS mostra um ou outro pelo tema. */}
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img src="/assets/marca/simbolo-claro.svg" alt="" width={946} height={1132} className={s.noEscuro} />
       </span>
     </section>
   );

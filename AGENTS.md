@@ -76,7 +76,16 @@ pagantes com a foto grande, lista em `data/portfolio-clientes.ts`. A `/servicos`
 (`components/servicos/ServicosNoite.tsx`): só vitrine digital e loja online, em dois painéis e
 uma tabela lado a lado.
 
-As outras páginas (`/en`, a home, `/vitrine/iphone`, `/arquitetos`) ainda não acompanharam:
+A home (`/estudio`) virou página do Next no mesmo desenho (`components/estudio/EstudioNoite.tsx`);
+o HTML estático de `public/estudio` só serve hoje à `/landing-page`, à `/black` e à `/en/landing-page`.
+
+O CRM acompanhou em 11/12/2026 (só na máquina até o push): barra lateral e barra de estado pretas
+com o "r." de ponto rosa, chão branco, cartão `#f3f3f1`, acento em tinta, Schibsted em tudo e sem
+algarismo tabular (na Schibsted ele abre a pontuação). O verde que sobrou nas telas é dado (meta,
+ganho, etapa, cor de área), não botão. Só o Hoje tem as dobras pretas. A casca verde e o vidro de
+24/11 ficaram para trás; o tema escuro segue o desenho antigo.
+
+As outras páginas (`/en`, `/vitrine/iphone`, `/arquitetos`, os casos) ainda não acompanharam:
 têm a marca antiga e, algumas, o desenho antigo. Isso é dívida conhecida, não é para apontar
 como descoberta.
 

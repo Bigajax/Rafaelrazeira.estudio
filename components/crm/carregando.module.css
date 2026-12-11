@@ -1,4 +1,4 @@
-/* O carregamento desde 10/11/2026: o monograma no meio da área e um aro
+/* O carregamento desde 10/11/2026 (o "r." escuro com o ponto rosa no lugar do RR desde 11/12): o monograma no meio da área e um aro
    fino girando em volta. Sem esqueleto e sem texto, a pedido do Rafael. */
 .carregando {
   display: grid;
@@ -64,3 +64,10 @@
     border-color: #cfcfcb;
   }
 }
+
+/* o "r." de cada tema (11/12/2026): o escuro no claro, o claro no escuro,
+   e o trecho ativo do aro em branco no escuro */
+.marca .noEscuro { display: none; }
+:global(html[data-crm-tema="escuro"]) .marca .noClaro { display: none; }
+:global(html[data-crm-tema="escuro"]) .marca .noEscuro { display: block; }
+:global(html[data-crm-tema="escuro"]) .aro { border-color: #2e2e33; border-top-color: #f5f5f3; }

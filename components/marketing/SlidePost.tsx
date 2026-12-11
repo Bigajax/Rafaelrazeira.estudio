@@ -716,7 +716,7 @@ export const SlidePost = forwardRef<HTMLDivElement, PropsSlide>(function SlidePo
   ) : null;
 
   return (
-    <div ref={ref} className={`${s.prancha} ${s[direcao]} ${story ? s.story : ""}`} style={vars}>
+    <div ref={ref} data-arte className={`${s.prancha} ${s[direcao]} ${story ? s.story : ""}`} style={vars}>
       {livre ? <div className={s.semTexto}>{miolo}</div> : miolo}
       {blocoLivre}
       <img className={`${s.rr} ${escura(cor.bg) ? s.rrClaro : s.rrEscuro}`} src="/marketing/rr.png" alt="" />
