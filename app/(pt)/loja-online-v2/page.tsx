@@ -17,7 +17,7 @@ const body = Inter({ subsets: ["latin"], variable: "--font-body" });
 const titulo = Instrument_Sans({ subsets: ["latin"], variable: "--font-titulo" });
 
 export const metadata: Metadata = {
-  title: { absolute: "E-commerce para a sua loja vender mais | Rafael Razeira" },
+  title: { absolute: "E-commerce para a sua loja vender mais | Razeira Studio" },
   description: "E-commerce em que o cliente escolhe o tamanho, calcula o frete e paga no Pix ou no cartão, sem esperar você responder. Amostra com as suas peças em até 24h.",
   robots: { index: false, follow: false },
 };

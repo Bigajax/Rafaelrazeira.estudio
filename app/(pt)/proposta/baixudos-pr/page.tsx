@@ -8,7 +8,7 @@ const body = Inter({ subsets: ["latin"], variable: "--font-body" });
 const mono = Space_Mono({ subsets: ["latin"], weight: ["400", "700"], variable: "--font-mono" });
 
 export const metadata: Metadata = {
-  title: { absolute: "Proposta — Campanha Gol Vermelho | Rafael Razeira Estúdio" },
+  title: { absolute: "Proposta: Campanha Gol Vermelho | Rafael Razeira Estúdio" },
   description:
     "Proposta comercial da campanha Gol Vermelho integrada ao evento Baixudos.PR: escopo, prazo, investimento e condições.",
   robots: { index: false, follow: false },

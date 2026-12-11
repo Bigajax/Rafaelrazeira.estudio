@@ -148,7 +148,7 @@ export default async function PaginaRelatorio({ params }: { params: Promise<{ to
             </div>
             <p className={s.assina}>
               <b>Rafael Razeira</b>
-              <span>Rafael Razeira Estúdio · Maringá, PR</span>
+              <span>Razeira Studio · Maringá, PR</span>
             </p>
           </section>
         ) : null}
@@ -328,7 +328,7 @@ export default async function PaginaRelatorio({ params }: { params: Promise<{ to
         {/* ── o rodapé: a assinatura e a única ação da página ── */}
         <footer className={s.rodape}>
           <p className={s.rodape__texto}>
-            <Selo tamanho={14} /> Performance, por Rafael Razeira Estúdio
+            <Selo tamanho={14} /> Performance, por Razeira Studio
             <span>Maringá, PR · rafaelrazeira.com.br</span>
           </p>
           <a className={s.responder} href="https://wa.me/5544991246187" target="_blank" rel="noreferrer">

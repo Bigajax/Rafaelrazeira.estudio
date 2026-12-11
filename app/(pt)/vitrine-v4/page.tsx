@@ -19,7 +19,7 @@ const DIAS_PERFORMANCE = 30;
 
 export const metadata: Metadata = {
   // absoluto: o template do layout põe um travessão e repete o nome
-  title: { absolute: `Vitrine digital com painel: R$ ${entrada} para começar | Rafael Razeira Estúdio` },
+  title: { absolute: `Vitrine digital com painel: R$ ${entrada} para começar | Razeira Studio` },
   description: `Sua cliente chega no WhatsApp com a peça escolhida. Vitrine com a cara da sua loja, até ${PRODUTOS} produtos cadastrados e painel incluído. R$ ${entrada} para começar, R$ ${saldo} na entrega, sem mensalidade.`,
   robots: { index: false, follow: false },
   alternates: { canonical: `${SITE}/vitrine-v4` },

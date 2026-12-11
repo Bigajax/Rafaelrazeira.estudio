@@ -40,6 +40,7 @@ import { initTracking } from "@/components/vitrine/tracking";
 import { ligarAncoras } from "@/components/vitrine/ancora";
 import { linkWhatsApp } from "@/lib/contato";
 import { DEGRAUS, MENSALIDADE_ECOMMERCE } from "@/lib/oferta-performance";
+import { LogoRazeira } from "@/components/vitrine/LogoRazeira";
 
 const LOJA = DEGRAUS.loja;
 const real = (n: number) => n.toLocaleString("pt-BR", { style: "currency", currency: "BRL", minimumFractionDigits: Number.isInteger(n) ? 0 : 2 });
@@ -170,8 +171,7 @@ export function LojaOnlineV2() {
       {/* 2. o hero escuro */}
       <section className={`${t.escuro} ${t.hero}`}>
         <div className={t.heroTexto}>
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img className={t.marca} src="/assets/marca/rr-monograma.webp" width={66} height={36} alt="Rafael Razeira Estúdio" />
+          <LogoRazeira className={t.logoNova} />
           <h1 className={t.h1}>Faça a sua loja vender mais com o e-commerce.</h1>
           <p className={t.lead}>O cliente escolhe o tamanho, calcula o frete e paga no Pix ou no cartão, sem esperar você responder o direct. A venda fecha até de madrugada.</p>
           <Botao onde="hero" />
@@ -306,8 +306,7 @@ export function LojaOnlineV2() {
 
     {/* 7. o rodapé */}
     <footer className={t.rodape}>
-      {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img src="/assets/marca/rr-nome.webp" width={593} height={96} alt="Rafael Razeira Estúdio" loading="lazy" decoding="async" />
+      <LogoRazeira className={t.logoRodape} />
       <nav aria-label="Contato">
         <a href="/termos">Termos</a>
         <a href="/privacidade">Privacidade</a>

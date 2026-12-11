@@ -687,3 +687,7 @@
 }
 @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) { .heroFicha { background: none; } }
 @media (max-width: 760px) { .heroFicha { text-shadow: 0 1px 3px #000000b3, 0 0 18px #00000099; } }
+
+/* a marca nova em curvas (11/12/2026): no lugar do RR verde em imagem; as letras na cor do texto, o ponto sempre rosa */
+.logoNova { display: block; width: 128px; height: auto; color: var(--ink); }
+.logoRodape { display: block; width: 150px; height: auto; color: var(--ink); }

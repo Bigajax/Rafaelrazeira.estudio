@@ -18,7 +18,7 @@ export const metadata: Metadata = {
   title, description,
   alternates: { canonical: `${SITE}/vitrine-v3` },
   robots: { index: false, follow: false },
-  openGraph: { title, description, url: `${SITE}/vitrine-v3`, locale: "pt_BR", type: "website", images: [{ url: "/assets/og-rr.png?v=2", width: 1200, height: 630, alt: "Monograma RR do Rafael Razeira Estúdio" }] },
+  openGraph: { title, description, url: `${SITE}/vitrine-v3`, locale: "pt_BR", type: "website", images: [{ url: "/assets/og-razeira.png", width: 1200, height: 630, alt: "razeira.studio" }] },
 };
 
 export default function VitrineV3Page() {
@@ -31,7 +31,7 @@ export default function VitrineV3Page() {
   const schema = {
     "@context": "https://schema.org", "@type": "Service", name: "Vitrine digital com painel",
     description, url: `${SITE}/vitrine-v3`, serviceType: "Criação de vitrine digital",
-    provider: { "@type": "ProfessionalService", name: "Rafael Razeira Estúdio", url: SITE },
+    provider: { "@type": "ProfessionalService", name: "Razeira Studio", url: SITE },
     offers: { "@type": "Offer", price: vitrine.total, priceCurrency: "BRL", url: `${SITE}/vitrine-v3` },
   };
   return <div className={`${styles.site} ${display.variable} ${body.variable} ${mono.variable}`}>

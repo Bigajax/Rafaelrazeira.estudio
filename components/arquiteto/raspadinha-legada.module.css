@@ -42,3 +42,7 @@
 @media (hover: hover) and (pointer: fine) { .botao:hover { background: #b81250; } }
 @media (max-width: 480px) { .main { padding-top: 102px; } .cartao { padding: 28px 22px; border-radius: 24px; } .topo { top: 12px; padding-inline: 18px; } .topo span { max-width: 160px; font-size: 11px; } }
 @media (prefers-reduced-motion: reduce) { .botao { transition: none; } .botao:active { transform: none; } }
+
+/* a marca nova em curvas (11/12/2026): no lugar do RR verde em imagem; as letras na cor do texto, o ponto sempre rosa */
+.logoNova { display: block; width: 128px; height: auto; color: #fff; }
+.logoRodape { display: block; width: 150px; height: auto; color: #14181a; background: #ffffffe6; padding: 8px 12px; box-sizing: content-box; border-radius: 6px; }

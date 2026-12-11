@@ -85,7 +85,7 @@ export default async function PaginaCheckin({ params }: { params: Promise<{ toke
             Tudo o que aparece aqui já chegou para o Rafael. Pode fechar a página e voltar quando tiver mais fotos: o
             link é o mesmo.
           </p>
-          <p className={s.assinatura}>Rafael Razeira Estúdio</p>
+          <p className={s.assinatura}>Razeira Studio</p>
         </footer>
       </div>
     </main>

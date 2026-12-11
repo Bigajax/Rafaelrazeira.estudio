@@ -136,3 +136,4 @@ de formulário em cada página. Os 3 rascunhos antigos da conta 1933157070314412
   simulado fica entre 80 e 87.
 - **Pixel e Mixpanel conferidos no ar** com os pedidos barrados: o envio dispara Lead e Contact pelo
   navegador e pela API de conversões nas três; a v2 ganhou o ViewContent ("Viu a oferta").
+- **O conjunto antigo `previa-gratis · br · 13 criativos` foi DESLIGADO em 09/11** (pedido do Rafael: "não quero rodar"). A campanha segue ligada só por causa dos três novos. Verba total: R$ 75/dia, ~R$ 525 na semana.

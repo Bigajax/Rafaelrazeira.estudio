@@ -8,7 +8,7 @@ const body = Inter({ subsets: ["latin"], variable: "--font-body" });
 const mono = Space_Mono({ subsets: ["latin"], weight: ["400", "700"], variable: "--font-mono" });
 
 export const metadata: Metadata = {
-  title: { absolute: "Proposta — Pisada de Ouro | Rafael Razeira Estúdio" },
+  title: { absolute: "Proposta: Pisada de Ouro | Rafael Razeira Estúdio" },
   description:
     "Proposta comercial de e-commerce de calçados para a Pisada de Ouro: escopo, investimento, prazo e planos mensais opcionais.",
   robots: { index: false, follow: false },

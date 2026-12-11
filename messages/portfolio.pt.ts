@@ -57,7 +57,7 @@ export const pt = {
       { label: "E-COMMERCE", href: "/e-commerce" },
       { label: "CASOS", href: "/casos" },
     ],
-    copyright: "© 2026 RAFAEL RAZEIRA ESTÚDIO",
+    copyright: "© 2026 RAZEIRA STUDIO",
   },
   bar: { titulo: "VITRINE DIGITAL", sub: "No ar em 7 dias úteis", cta: "QUERO A MINHA ↓" },
 };

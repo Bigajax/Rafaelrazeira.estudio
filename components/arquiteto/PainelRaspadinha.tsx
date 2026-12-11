@@ -4,6 +4,7 @@ import { useRef, useState, useTransition } from "react";
 import { useRouter } from "next/navigation";
 import { criarRaspadinha, utilizarRaspadinha } from "@/app/(pt)/crm/acoes-raspadinha";
 import s from "./painel-raspadinha.module.css";
+import { LogoRazeira } from "@/components/vitrine/LogoRazeira";
 
 export function AcoesRaspadinha({ existe, resgatado, utilizado }: { existe: boolean; resgatado: boolean; utilizado: boolean }) {
   const router = useRouter();
@@ -43,7 +44,7 @@ export function QrRaspadinha({ imagem, link, publico = false }: { imagem: string
     <span role="status">{aviso}</span>
     <dialog ref={dialog} className={s.projecao} aria-label={publico ? "QR code para participar do sorteio" : "QR code para a pessoa sorteada"} onClick={e => { if (e.target === e.currentTarget) dialog.current?.close(); }}>
       <button className={s.fechar} onClick={() => dialog.current?.close()} aria-label="Fechar QR code">×</button>
-      {/* eslint-disable-next-line @next/next/no-img-element */}<img src="/assets/marca/rr-nome.webp" alt="Rafael Razeira Estúdio" width={240} height={40} />
+      <LogoRazeira className={s.logoNova} />
       <h2>{publico ? "Um site pode ser seu." : "Este presente é seu."}</h2>
       <p>{publico ? "Aponte a câmera, cadastre seu nome e participe do sorteio." : "Pessoa sorteada: aponte a câmera e raspe para descobrir."}</p>
       {/* eslint-disable-next-line @next/next/no-img-element */}<img className={s.qrGrande} src={imagem} width={640} height={640} alt="Escaneie para abrir a raspadinha" />

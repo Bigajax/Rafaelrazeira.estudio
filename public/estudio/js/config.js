@@ -351,7 +351,7 @@ const CONFIG_ESTUDIO = {
   },
 
   footer: {
-    name: "Rafael Razeira Estúdio",
+    name: "Razeira Studio",
     email: "rafaelrazeira.estudio@gmail.com",
     instagram: { handle:"@razeira.studio", url:"https://www.instagram.com/razeira.studio/" },
     whatsapp: { display:"(44) 99124-6187", url:`https://wa.me/${WHATSAPP_NUMBER}` },
@@ -787,7 +787,7 @@ const CONFIG_LP = {
   },
 
   footer: {
-    name: "RAFAEL RAZEIRA ESTÚDIO",
+    name: "RAZEIRA STUDIO",
     email: "rafaelrazeira.estudio@gmail.com",
     instagram: { handle:"@razeira.studio", url:"https://www.instagram.com/razeira.studio/" },
     whatsapp: { display:"(44) 99124-6187", url:`https://wa.me/${WHATSAPP_NUMBER}` },
@@ -999,7 +999,7 @@ const CONFIG_LP_EN = {
 
   footer: {
     ...CONFIG_LP.footer,
-    name: "RAFAEL RAZEIRA STUDIO",
+    name: "RAZEIRA STUDIO",
     whatsapp: null,   /* sem WhatsApp na versão gringa: e-mail e Instagram */
     location: "MARINGÁ · BRAZIL · WORKING WORLDWIDE",
     legal: [
@@ -1034,7 +1034,7 @@ const ROTULOS = {
     passo: "PASSO", tarefa: "A TAREFA", verNoAr: "VER NO AR",
     altCase: (n) => `Página de ${n} aberta no celular`,
     altVideo: (n) => `Demonstração em vídeo: ${n}`,
-    altFoto: (n) => `${n}, do Rafael Razeira Estúdio`,
+    altFoto: (n) => `${n}, do Razeira Studio`,
     contaAria: "A conta do clique perdido",
     seloAria: "Carimbo: agenda aberta",
     navAria: "Navegação principal", redesAria: "Redes e contato",
@@ -1052,7 +1052,7 @@ const ROTULOS = {
     passo: "STEP", tarefa: "THE JOB", verNoAr: "SEE IT LIVE",
     altCase: (n) => `${n} page open on a phone`,
     altVideo: (n) => `Video demo: ${n}`,
-    altFoto: (n) => `${n}, from Rafael Razeira Studio`,
+    altFoto: (n) => `${n}, from Razeira Studio`,
     contaAria: "The lost-click math",
     seloAria: "Stamp: open for new projects",
     navAria: "Main navigation", redesAria: "Social and contact",

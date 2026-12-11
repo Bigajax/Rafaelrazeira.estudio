@@ -1038,7 +1038,7 @@ export function ChamadaFinal() {
         <Link href="/termos">TERMOS</Link>
         <Link href="/privacidade">PRIVACIDADE</Link>
       </nav>
-      <small>© 2026 RAFAEL RAZEIRA ESTÚDIO</small>
+      <small>© 2026 RAZEIRA STUDIO</small>
     </footer>
   </>;
 }

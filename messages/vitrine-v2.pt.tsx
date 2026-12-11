@@ -482,7 +482,7 @@ export const v2 = {
        valor a cada parte seria inventar número. O "R$0 de mensalidade"
        saiu da lista e virou a linha de mensalidade do cupom. */
     cupom: {
-      cabecalho: ["RAFAEL RAZEIRA ESTÚDIO", "Maringá, PR"],
+      cabecalho: ["RAZEIRA STUDIO", "Maringá, PR"],
       titulo: "Cupom da sua vitrine",
       incluso: "incluso",
       bonusItem: "Painel de desempenho",

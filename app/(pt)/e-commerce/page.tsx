@@ -9,7 +9,7 @@ const display = Archivo({ subsets: ["latin"], axes: ["wdth"], variable: "--font-
 const body = Inter({ subsets: ["latin"], variable: "--font-body" });
 const mono = JetBrains_Mono({ subsets: ["latin"], variable: "--font-mono" });
 
-const TITULO = "Desenvolvimento de E-commerce Sob Medida | Rafael Razeira Estúdio";
+const TITULO = "E-commerce sob medida para a sua marca | Razeira Studio";
 const DESCRICAO =
   "E-commerces personalizados para marcas que desejam vender online, organizar produtos, receber pagamentos e administrar pedidos com uma estrutura profissional.";
 
@@ -21,13 +21,13 @@ export const metadata: Metadata = {
     title: TITULO,
     description: DESCRICAO,
     url: "/e-commerce",
-    siteName: "Rafael Razeira Estúdio",
+    siteName: "Razeira Studio",
     locale: "pt_BR",
     type: "website",
     /* Repetida de propósito: o openGraph do filho SUBSTITUI o do layout
        raiz inteiro no Next, e sem esta linha a página perderia o cartão. */
     images: [
-      { url: "/assets/og-rr.png?v=2", width: 1200, height: 630, alt: "Monograma RR do Rafael Razeira Estúdio" },
+      { url: "/assets/og-razeira.png", width: 1200, height: 630, alt: "razeira.studio" },
     ],
   },
 };
@@ -37,7 +37,7 @@ const schema = {
   "@context": "https://schema.org",
   "@type": "Service",
   serviceType: "Desenvolvimento de e-commerce sob medida",
-  provider: { "@type": "Organization", name: "Rafael Razeira Estúdio" },
+  provider: { "@type": "Organization", name: "Razeira Studio" },
   areaServed: "BR",
   description: DESCRICAO,
 };

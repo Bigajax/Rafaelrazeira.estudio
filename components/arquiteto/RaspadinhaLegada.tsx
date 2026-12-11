@@ -5,6 +5,7 @@ import { mascararWhatsapp, whatsappValido } from "@/components/telefone";
 import { linkWhatsApp } from "@/lib/contato";
 import { RASPADINHA, reaisCentavos, type EstadoRaspadinha } from "@/lib/raspadinha";
 import s from "./raspadinha-legada.module.css";
+import { LogoRazeira } from "@/components/vitrine/LogoRazeira";
 
 function AreaDeRaspar({ aoRevelar }: { aoRevelar: () => void }) {
   const canvas = useRef<HTMLCanvasElement>(null);
@@ -114,8 +115,8 @@ export function RaspadinhaLegada({ token, previa = false }: { token?: string; pr
   return <div className={s.page}>
     <div className={s.fotoFundo} aria-hidden="true" />
     <header className={s.topo}>
-      <a href="/arquitetos" aria-label="Rafael Razeira Estúdio — sites para arquitetos">
-        {/* eslint-disable-next-line @next/next/no-img-element */}<img src="/assets/marca/rr-monograma.webp" width={55} height={30} alt="" />
+      <a href="/arquitetos" aria-label="Razeira Studio, sites para arquitetos">
+        <LogoRazeira className={s.logoNova} />
       </a>
       <span>Um presente para o seu escritório</span>
     </header>
@@ -125,7 +126,7 @@ export function RaspadinhaLegada({ token, previa = false }: { token?: string; pr
         <h1 id="titulo-raspadinha">{recebido ? <>O presente <em>é seu.</em></> : estado?.estado === "indisponivel" ? <>Este presente <em>já tem dono.</em></> : <>A próxima surpresa <em>é sua.</em></>}</h1>
         {!estado && !erro && <p role="status">Preparando o seu presente…</p>}
         {estado?.estado === "disponivel" && <>
-          <p className={s.intro}>Um presente do Rafael Razeira Estúdio para quem vai dar um novo espaço aos próprios projetos.</p>
+          <p className={s.intro}>Um presente do Razeira Studio para quem vai dar um novo espaço aos próprios projetos.</p>
           <AreaDeRaspar aoRevelar={aoRevelar} />
           {revelado && <div className={s.resultado} aria-live="polite">
             <p className={s.linhaPreco}>De <s>{reaisCentavos(RASPADINHA.originalCentavos)}</s> por <strong>{reaisCentavos(RASPADINHA.finalCentavos)}</strong></p>
@@ -153,7 +154,7 @@ export function RaspadinhaLegada({ token, previa = false }: { token?: string; pr
         <a className={s.conhecer} href="/arquitetos" target="_blank" rel="noreferrer">Conheça o site para o seu escritório <span aria-hidden>↗</span></a>
       </section>
       <footer className={s.rodape}>
-        {/* eslint-disable-next-line @next/next/no-img-element */}<img src="/assets/marca/rr-nome.webp" width={150} height={25} alt="Rafael Razeira Estúdio" />
+        <LogoRazeira className={s.logoRodape} />
         <span>Sites à altura dos seus projetos.</span>
       </footer>
     </main>

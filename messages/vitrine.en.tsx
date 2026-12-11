@@ -22,7 +22,7 @@ const R = o.preco;                           // US$199
 export const en: VitrineMessages = {
   lang: "en",
   meta: {
-    title: "Your store's website, ready before you pay",
+    title: "Your online store, ready before you pay",
     description: `I design a preview of your storefront at no cost. Catalog with photo, price and size, orders arriving ready on WhatsApp, full project for ${R(v.total)}.`,
   },
   marca: { nome: "RAZEIRA", sufixo: "STUDIO" },
@@ -94,7 +94,7 @@ export const en: VitrineMessages = {
     /* "BOOKS OPEN" é como se diz "agenda aberta" no mundo da cliente; o
        rodapé do selo tem lugar para uma palavra a 7.2px, e "BRAZIL ·
        WORLDWIDE" saía do círculo */
-    selo: { aria: "Stamp: books open", arco: "RAFAEL RAZEIRA STUDIO", l1: "BOOKS", l2: "OPEN", rodape: "WORLDWIDE" },
+    selo: { aria: "Stamp: books open", arco: "RAZEIRA STUDIO", l1: "BOOKS", l2: "OPEN", rodape: "WORLDWIDE" },
     lead: <>Your store,<br />your products.</>,
     sub: "Send me your store's @. I'll build the preview from what's already on your Instagram and email it to you within 24h.",
     instaAria: "Your store on Instagram",
@@ -370,7 +370,7 @@ export const en: VitrineMessages = {
       { label: "TERMS", href: "/termos" },
       { label: "PRIVACY", href: "/privacidade" },
     ],
-    copyright: "© 2026 RAFAEL RAZEIRA STUDIO",
+    copyright: "© 2026 RAZEIRA STUDIO",
   },
 
   barra: { cta: "I want to see my store" },

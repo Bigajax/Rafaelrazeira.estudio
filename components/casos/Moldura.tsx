@@ -54,7 +54,7 @@ export function Moldura({ children, mensagem, origem }: { children: ReactNode; m
     <footer className={s.footer}>
       <div className={s.brand}><b>RAFAEL RAZEIRA</b><span>ESTÚDIO</span></div>
       <nav>{RODAPE.map(l => <Link key={l.href} href={l.href}>{l.label}</Link>)}</nav>
-      <small>© 2026 RAFAEL RAZEIRA ESTÚDIO</small>
+      <small>© 2026 RAZEIRA STUDIO</small>
     </footer>
     <a className={s.bar} href="#contato" data-cta={`${origem}_bar`} data-cta-dest="contato">
       <span className={s.barCopy}><b>VITRINE DIGITAL</b><span>No ar em 7 dias úteis</span></span>

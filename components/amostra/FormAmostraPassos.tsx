@@ -38,6 +38,7 @@ import type { LojaEncontrada } from "@/components/lead";
 import { initTracking, mpTrack } from "@/components/vitrine/tracking";
 import { linkWhatsApp } from "@/lib/contato";
 import { OFERTA } from "@/lib/oferta";
+import { LogoRazeira } from "@/components/vitrine/LogoRazeira";
 
 const PAGINA = "amostra";
 const CHAVE = "rr-amostra-v1";
@@ -200,10 +201,7 @@ export function FormAmostraPassos() {
 
   return <div className={f.palco}>
     <header className={f.topo}>
-      {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img src="/assets/marca/rr-monograma.webp" width={55} height={30} alt="" />
-      {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img src="/assets/marca/rr-nome.webp" width={150} height={25} alt="Rafael Razeira Estúdio" />
+      <LogoRazeira className={f.logo} />
     </header>
 
     <div className={f.trilho} aria-hidden><span style={{ "--p": progresso } as CSSProperties} /></div>

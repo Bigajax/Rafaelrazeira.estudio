@@ -44,7 +44,7 @@ export const en: PortfolioMessages = {
       { label: "DIGITAL STOREFRONT", href: "/en/vitrine-digital" },
       { label: "LANDING PAGES", href: "/en/landing-page" },
     ],
-    copyright: "© 2026 RAFAEL RAZEIRA STUDIO",
+    copyright: "© 2026 RAZEIRA STUDIO",
   },
   bar: { titulo: "DIGITAL STOREFRONT", sub: "Live in 7 business days", cta: "I WANT MINE ↓" },
 };

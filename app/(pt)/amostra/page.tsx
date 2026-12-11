@@ -13,7 +13,7 @@ const titulo = Instrument_Sans({ subsets: ["latin"], variable: "--font-titulo" }
 
 export const metadata: Metadata = {
   /* absolute: o modelo do layout poria travessão na aba */
-  title: { absolute: "Veja a sua loja pronta | Rafael Razeira" },
+  title: { absolute: "Veja a sua loja pronta | Razeira Studio" },
   description: "Responde seis perguntas rápidas e eu monto a amostra da sua loja com as suas peças, sem custo. Em até 24h ela chega no seu WhatsApp.",
   robots: { index: false, follow: false },
 };

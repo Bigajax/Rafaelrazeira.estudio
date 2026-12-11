@@ -7,21 +7,21 @@ import "@/app/globals.css";
    exigem. */
 export const metadata: Metadata = {
   metadataBase: new URL("https://rafaelrazeira.com.br"),
-  title: { default: "Rafael Razeira Estúdio", template: "%s · Rafael Razeira Estúdio" },
+  title: { default: "Razeira Studio", template: "%s · Razeira Studio" },
   description: "Design, estratégia e desenvolvimento para marcas que querem vender melhor.",
   /* o ícone da aba em 48px (2KB) e o do iPhone em 180px (28/10): o
      favicon.png de 512px pesava 66KB em toda abertura de página */
   icons: { icon: "/assets/favicon-48.png", apple: "/assets/apple-touch-icon.png" },
   openGraph: {
-    siteName: "Rafael Razeira Estúdio",
+    siteName: "Razeira Studio",
     type: "website",
     locale: "pt_BR",
     images: [
       {
-        url: "/assets/og-rr.png?v=2",
+        url: "/assets/og-razeira.png",
         width: 1200,
         height: 630,
-        alt: "Monograma RR do Rafael Razeira Estúdio",
+        alt: "razeira.studio",
       },
     ],
   },

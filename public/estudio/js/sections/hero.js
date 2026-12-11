@@ -73,7 +73,7 @@ export function hero(){
           <circle cx="50" cy="50" r="47" fill="none" stroke="currentColor" stroke-width="2.6" />
           <circle cx="50" cy="50" r="40.5" fill="none" stroke="currentColor" stroke-width="1" />
           <text font-size="6.6" letter-spacing=".45">
-            <textPath href="#seloArcoTopoEstudio" startOffset="50%" text-anchor="middle">RAFAEL RAZEIRA ESTÚDIO</textPath>
+            <textPath href="#seloArcoTopoEstudio" startOffset="50%" text-anchor="middle">RAZEIRA STUDIO</textPath>
           </text>
           <text x="50" y="48.5" font-size="14" letter-spacing=".4" text-anchor="middle">AGENDA</text>
           <text x="50" y="62.5" font-size="14" letter-spacing=".4" text-anchor="middle">ABERTA</text>

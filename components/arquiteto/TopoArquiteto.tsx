@@ -1,10 +1,11 @@
 import { linkWhatsApp } from "@/lib/contato";
 import s from "./arquiteto.module.css";
+import { LogoRazeira } from "@/components/vitrine/LogoRazeira";
 
 export function TopoArquiteto({ raspadinha = false }: { raspadinha?: boolean }) {
   return <header className={`${s.topo} ${!raspadinha ? s.topoComVolta : ""}`} data-header-arquiteto>
-    <a className={s.marca} href={raspadinha ? "/arquitetos" : "#topo"} aria-label={raspadinha ? "Rafael Razeira Estúdio — sites para arquitetos" : "Rafael Razeira Estúdio, voltar ao topo"}>
-      {/* eslint-disable-next-line @next/next/no-img-element */}<img src="/assets/marca/rr-monograma.webp" width={55} height={30} alt="" />
+    <a className={s.marca} href={raspadinha ? "/arquitetos" : "#topo"} aria-label={raspadinha ? "Razeira Studio, sites para arquitetos" : "Razeira Studio, voltar ao topo"}>
+      <LogoRazeira className={s.logoNova} />
     </a>
     <nav className={s.topoNav} aria-label={raspadinha ? "Bilhete e site para arquitetos" : "Seções"}>
       {raspadinha ? <><a href="#bilhete">Seu bilhete</a><a href="/arquitetos#o-que-vem">O site</a><a href="/arquitetos#como-funciona">Como funciona</a></> : <><a href="#o-que-vem">O site</a><a href="#como-funciona">Como funciona</a><a href="#oferta">Preço</a></>}

@@ -11,7 +11,7 @@ import c from "@/app/(pt)/casos/casos.module.css";
    cada; aqui ficam só as que foram contadas por dentro, e cada linha
    leva a busca que aquele caso responde. */
 export const metadata: Metadata = {
-  title: { absolute: "Casos: vitrines digitais de lojas reais | Rafael Razeira Estúdio" },
+  title: { absolute: "Casos de lojas reais no ar | Razeira Studio" },
   description: "Lojas reais contadas por dentro: como cada uma vendia antes, o que o estúdio construiu e como a vitrine ficou no ar, com pedido pelo WhatsApp.",
   alternates: { canonical: "/casos" },
 };

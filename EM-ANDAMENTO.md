@@ -14,12 +14,21 @@ nomes antigos no código. Resultado: https://claude.ai/artifact/6dM8Q96NPpjQdrjF
 - "Rafael Razeira Estúdio" virou "Razeira Studio" em ~33 arquivos (rodapés, letreiros, aria,
   dados estruturados, prompts do CRM). A /amostra ganhou o `LogoRazeira` no topo.
 - **De fora de propósito:** `lib/propostas.ts` e as propostas/cartilhas enviadas, termos,
-  privacidade, contrato, o e-mail, e as logos em imagem (RR verde) da /arquitetos, /vitrine/iphone,
-  /turbinar e /loja-online antiga.
+  privacidade, contrato e o e-mail.
+- **Rodada 2 (mesmo dia):** o RR verde em imagem (`rr-monograma`/`rr-nome.webp`) saiu do topo e
+  do rodapé da /arquitetos, /vitrine/iphone, /turbinar e /loja-online-v2, do bilhete da raspadinha,
+  da raspadinha antiga e da projeção do sorteio no CRM: todos com `LogoRazeira` e classes novas
+  (`logoNova`, `logoRodape`, `logoTopo`, `marcaBilheteNova`) no CSS de cada um. Build exit 0;
+  conferido em 1280 e 390. **Não visto:** a projeção do sorteio (precisa de login) e a raspadinha
+  antiga.
 tsc exit 0; build exit 0 (o primeiro caiu por falta do `pages-manifest.json` na pasta, sem erro
 de código). Títulos lidos no navegador em 17 rotas.
 
 ## O CRM no desenho da /vitrine-digital (Claude, 11/12/2026)
+
+**No ar desde 11/12** (commit `8f8b0c8`, push na `main`; o login de produção já serve a logo nova,
+conferido por curl). O commit levou só os arquivos do CRM; as outras mudanças da máquina (a home,
+o Performance › Criativos, as páginas do site que outra sessão está mexendo) ficaram de fora.
 
 **Só na máquina, sem commit.** O Rafael pediu "o desenho inteiro" da /vitrine-digital no CRM.
 Começou pelo Hoje, depois a barra, e por fim "em todas as páginas, até no carregamento".

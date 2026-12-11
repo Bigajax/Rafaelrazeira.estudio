@@ -10,6 +10,7 @@ import { mascararWhatsapp, whatsappValido } from "@/components/telefone";
 import { linkWhatsApp } from "@/lib/contato";
 import { type EstadoSorteio, type ResultadoBilhete } from "@/lib/sorteio-arquitetos";
 import s from "./raspadinha.module.css";
+import { LogoRazeira } from "@/components/vitrine/LogoRazeira";
 
 const ENDPOINT = "/api/arquitetos/sorteio";
 
@@ -27,7 +28,7 @@ function Bilhete({ resultado, liberado, aoRevelar, revelado, nome, previa, codig
       <span className={s.lateral}>Bloco Arquitetura</span>
       <div className={s.miolo}>
         <Estrela className={s.estrela} />
-        {/* eslint-disable-next-line @next/next/no-img-element */}<img className={s.marcaBilhete} src="/assets/marca/rr-nome.webp" width={250} height={42} alt="Rafael Razeira Estúdio" />
+        <LogoRazeira className={`${s.marcaBilhete} ${s.marcaBilheteNova}`} />
         <p className={s.fraseBilhete}>Um novo espaço para os seus projetos.</p>
         <AreaDeRaspar resultado={resultado} liberado={liberado} aoRevelar={aoRevelar} mensagemBloqueio={mensagemBloqueio}
           premioRevelado={revelado ? resultado === "site" ? <ConquistaSite nome={nome} previa={previa} codigo={codigo} entregue={entregue} /> : <CupomNoBilhete resultado={resultado} nome={nome} previa={previa} codigo={codigo} utilizado={utilizado} /> : undefined} />
@@ -41,7 +42,7 @@ function Bilhete({ resultado, liberado, aoRevelar, revelado, nome, previa, codig
 function EscopoSite({ presente = true }: { presente?: boolean }) {
   return <details className={s.escopo}>
     <summary>{presente ? "O que vem no site de presente?" : "O que vem no site?"}<span aria-hidden>+</span></summary>
-    <div><p>O site do seu escritório, criado pelo Rafael Razeira Estúdio:</p><ul>
+    <div><p>O site do seu escritório, criado pelo Razeira Studio:</p><ul>
       <li>Até oito projetos, cada um com sua página.</li><li>Apresentação do escritório e do seu jeito de trabalhar.</li>
       <li>Contato com briefing direto no seu WhatsApp.</li><li>Versão para celular, preparação para o Google e publicação.</li>
     </ul><p>As fotos e os textos são fornecidos pelo escritório. Domínio e fotografia dos projetos ficam por conta do escritório.</p></div>
@@ -177,7 +178,7 @@ export function Raspadinha({ previa = false }: { previa?: boolean }) {
         <div className={s.palco} id="bilhete">
           <Bilhete key={`${resultado}-${rodadaPrevia}`} resultado={resultado} liberado={liberado} aoRevelar={aoRevelar}
             revelado={revelado} nome={nome} previa={previa} codigo={resultadoReal?.codigo} entregue={resultadoReal?.entregue} utilizado={resultadoReal?.utilizado} mensagemBloqueio={mensagemBloqueio} />
-          {(!liberado || revelado) && <p className={s.dica}>{revelado ? "Um presente do Rafael Razeira Estúdio." : encerrado ? "Seu benefício só aparece para a participação identificada." : inscricao ? "Confirme seu cadastro para guardar o bilhete." : "O resultado será revelado neste bilhete."}</p>}
+          {(!liberado || revelado) && <p className={s.dica}>{revelado ? "Um presente do Razeira Studio." : encerrado ? "Seu benefício só aparece para a participação identificada." : inscricao ? "Confirme seu cadastro para guardar o bilhete." : "O resultado será revelado neste bilhete."}</p>}
         </div>
       </div>
       <aside className={`${s.conviteSite} ${revelado ? s.conviteRevelado : ""}`} aria-label="Conheça o site para arquitetos">

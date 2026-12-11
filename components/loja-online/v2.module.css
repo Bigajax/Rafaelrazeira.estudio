@@ -279,3 +279,7 @@
 .macbookTela { position: absolute; left: 9.42%; top: 2.86%; width: 80.81%; height: 85.33%; overflow: hidden; border-radius: 1.2% 1.2% 0 0 / 1.9% 1.9% 0 0; background: #f8f7f3; }
 .macbookTela video { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 0 0; }
 .macbookMoldura { position: absolute; inset: 0; width: 100%; height: 100%; }
+
+/* a marca nova em curvas (11/12/2026): no lugar do RR verde em imagem; as letras na cor do texto, o ponto sempre rosa */
+.logoNova { display: block; width: 150px; height: auto; margin-bottom: 26px; color: #fff; }
+.logoRodape { display: block; width: 150px; height: auto; color: var(--ink, #14181a); }

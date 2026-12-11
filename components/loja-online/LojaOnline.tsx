@@ -249,7 +249,7 @@ function FaixaNome() {
   }, []);
   return <div className={q.faixaNome} aria-hidden>
     <div ref={trilho} className={q.faixaTrilho}>
-      {[0, 1, 2, 3].map(k => <span key={k}>RAFAEL RAZEIRA ESTÚDIO.</span>)}
+      {[0, 1, 2, 3].map(k => <span key={k}>RAZEIRA STUDIO.</span>)}
     </div>
   </div>;
 }

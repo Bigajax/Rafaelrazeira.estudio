@@ -73,7 +73,7 @@ export function SalvarBilhete({ resultado, codigo, previa, utilizado, entregue }
     ocupado.current = true; setCompartilhando(true); setAviso("");
     try {
       // Sem operações assíncronas antes desta chamada: mantém o gesto do toque.
-      await navigator.share({ files: [imagem], title: previa ? "Prévia do bilhete — Rafael Razeira Estúdio" : "Meu bilhete — Rafael Razeira Estúdio" });
+      await navigator.share({ files: [imagem], title: previa ? "Prévia do bilhete, Razeira Studio" : "Meu bilhete, Razeira Studio" });
       if (montado.current) setAviso("Bilhete enviado ao compartilhamento do seu aparelho.");
     } catch (erro) {
       if (montado.current && !(erro instanceof Error && erro.name === "AbortError")) {

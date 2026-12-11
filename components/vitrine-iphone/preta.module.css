@@ -73,3 +73,7 @@
 /* a assinatura é tinta escura num PNG transparente: no preto ela sumia
    (09/11, "a assinatura tem que ser branca se não não aparece") */
 .preta :global([class*="quem-faz_assinatura__"]) img { filter: brightness(0) invert(1); }
+
+/* a marca nova em curvas (11/12/2026): no lugar do RR verde em imagem; as letras na cor do texto, o ponto sempre rosa */
+.logoTopo { display: block; width: 132px; height: auto; color: #f4f2f3; }
+.logoRodape { display: block; width: 160px; height: auto; color: #f4f2f3; }

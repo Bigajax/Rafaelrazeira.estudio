@@ -34,7 +34,7 @@ const body = Inter({ subsets: ["latin"], variable: "--font-body" });
 const mono = JetBrains_Mono({ subsets: ["latin"], variable: "--font-mono" });
 
 const R = OFERTA.pt.preco;
-const TITULO = "Site imersivo para marcas | Rafael Razeira Estúdio";
+const TITULO = "Site imersivo para marcas | Razeira Studio";
 const DESCRICAO = `A pessoa entra no site da sua marca e não rola: assiste. O cenário anda com o scroll e o seu produto real está na cena. ${R(IMERSIVO.total)}, metade na entrada.`;
 
 export const metadata: Metadata = {
@@ -45,11 +45,11 @@ export const metadata: Metadata = {
     title: TITULO,
     description: DESCRICAO,
     url: "/site-imersivo",
-    siteName: "Rafael Razeira Estúdio",
+    siteName: "Razeira Studio",
     locale: "pt_BR",
     type: "website",
     /* repetida de propósito: o openGraph do filho substitui o do layout raiz */
-    images: [{ url: "/assets/og-rr.png?v=2", width: 1200, height: 630, alt: "Monograma RR do Rafael Razeira Estúdio" }],
+    images: [{ url: "/assets/og-razeira.png", width: 1200, height: 630, alt: "razeira.studio" }],
   },
 };
 
@@ -236,7 +236,7 @@ export default function SiteImersivo() {
 
       <footer className={s.rodape}>
         <p>
-          <a href="/estudio">Rafael Razeira Estúdio</a> · <a href="/vitrine-digital">Vitrine digital para lojas</a>
+          <a href="/estudio">Razeira Studio</a> · <a href="/vitrine-digital">Vitrine digital para lojas</a>
         </p>
         <p>Vídeo de estudo, sem vínculo com a marca exibida.</p>
       </footer>

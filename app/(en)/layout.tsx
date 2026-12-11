@@ -11,22 +11,22 @@ import "@/app/globals.css";
    (nota da /e-commerce): aqui só muda o locale. */
 export const metadata: Metadata = {
   metadataBase: new URL("https://rafaelrazeira.com.br"),
-  title: { default: "Rafael Razeira Studio", template: "%s · Rafael Razeira Studio" },
+  title: { default: "Razeira Studio", template: "%s · Razeira Studio" },
   description: "Design, strategy and development for brands that want to sell better.",
   /* o ícone da aba em 48px (2KB) e o do iPhone em 180px (28/10): o
      favicon.png de 512px pesava 66KB em toda abertura de página */
   icons: { icon: "/assets/favicon-48.png", apple: "/assets/apple-touch-icon.png" },
   openGraph: {
-    siteName: "Rafael Razeira Studio",
+    siteName: "Razeira Studio",
     type: "website",
     locale: "en_US",
     alternateLocale: ["pt_BR"],
     images: [
       {
-        url: "/assets/og-rr.png?v=2",
+        url: "/assets/og-razeira.png",
         width: 1200,
         height: 630,
-        alt: "Rafael Razeira Studio monogram",
+        alt: "razeira.studio",
       },
     ],
   },

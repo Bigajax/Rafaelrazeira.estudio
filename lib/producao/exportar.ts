@@ -358,7 +358,7 @@ ${tinta ? "As cores acima foram extraídas das FOTOS REAIS da marca e conferidas
 
 ${linhasDoConceito ? `## 2.1 O conceito da marca\n\n${linhasDoConceito}\n\n` : ""}## 3. As regras de desenho da casa
 
-Esta vitrine sai do Rafael Razeira Estúdio, e o estúdio tem régua escrita. Leia \`docs/design-estudio.md\` antes de desenhar qualquer coisa. O que mais importa aqui:
+Esta vitrine sai do Razeira Studio, e o estúdio tem régua escrita. Leia \`docs/design-estudio.md\` antes de desenhar qualquer coisa. O que mais importa aqui:
 
 - **60/30/10**: 60% do fundo, 30% da estrutura e do texto, 10% de cor de ação. A cor da marca é os 10%, e ela marca AÇÃO, não decoração.
 - **Papel e tinta**: bordas de filete, sombra dura quando houver, nada de gradiente de fundo, nada de sombra suave de card genérico.

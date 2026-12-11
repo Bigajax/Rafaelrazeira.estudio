@@ -161,7 +161,7 @@ export function LandingV4({ oferta }: { oferta: OfertaV4Publica }) {
   return <>
     <a className={s.pular} href="#principal">Pular para o conteúdo</a>
     <header className={`${s.header} ${c.cabecalho}`} data-rolou={rolou || undefined}>
-      <a href="/estudio" className={s.marca} aria-label="Rafael Razeira Estúdio"><Image className={c.rr} src="/assets/rr-marca.webp" width={373} height={218} alt="" /><span>Rafael Razeira<small>Estúdio</small></span></a>
+      <a href="/estudio" className={s.marca} aria-label="Razeira Studio"><Image className={c.rr} src="/assets/rr-marca.webp" width={373} height={218} alt="" /><span>Razeira<small>Studio</small></span></a>
       <nav aria-label="Navegação da vitrine"><a href="#como-funciona">Como funciona</a><a href="#painel">O painel</a><a href="#projetos">Lojas no ar</a><a href="#oferta">Preço</a><Botao href="#oferta" lugar="header" secundario>Começar por {reais(oferta.entrada)}</Botao></nav>
     </header>
     <main id="principal" className={c.principal} tabIndex={-1}>
@@ -207,7 +207,7 @@ export function LandingV4({ oferta }: { oferta: OfertaV4Publica }) {
           <p className={c.ofertaNota}>Até 7 dias úteis depois de receber todo o material. Domínio próprio opcional, pago direto no registrador. <a href="/termos">Escopo e termos</a>.</p>
         </div>
         <div className={c.reciboSombra}><div className={c.recibo}>
-          <p className={c.reciboTopo}><b>Vitrine digital</b><span>Rafael Razeira Estúdio · Maringá</span></p>
+          <p className={c.reciboTopo}><b>Vitrine digital</b><span>Razeira Studio · Maringá</span></p>
           <dl className={c.reciboLinhas}>
             <div><dt>Hoje, no Pix</dt><dd>{reais(oferta.entrada)}</dd></div>
             <div><dt>Na entrega, depois que você aprovar</dt><dd>{reais(oferta.saldo)}</dd></div>
@@ -242,7 +242,7 @@ export function LandingV4({ oferta }: { oferta: OfertaV4Publica }) {
         <div className={c.fimConversa} aria-hidden="true"><span className={c.fimPergunta}>Valor?</span><span className={c.fimResposta}>Está na vitrine, com o preço em cada peça.<small>Link da peça na vitrine</small></span></div>
       </section>
     </main>
-    <footer className={s.footer}><span>Rafael Razeira Estúdio · Maringá, PR</span><div><a href="/portfolio">Portfólio</a><a href="/termos">Termos</a><a href="/privacidade">Privacidade</a></div></footer>
+    <footer className={s.footer}><span>Razeira Studio · Maringá, PR</span><div><a href="/portfolio">Portfólio</a><a href="/termos">Termos</a><a href="/privacidade">Privacidade</a></div></footer>
     <Barra oferta={oferta} />
   </>;
 }

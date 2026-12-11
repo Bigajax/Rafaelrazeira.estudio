@@ -32,3 +32,6 @@
 .fechar { position: absolute; right: 18px; top: 16px; border: 1px solid #ddd; background: #fff; width: 44px; height: 44px; border-radius: 999px; font-size: 24px; cursor: pointer; }
 .page :focus-visible, .projecao :focus-visible { outline: 3px solid #0c9159; outline-offset: 4px; }
 @media (max-width: 480px) { .cartao { padding: 20px; } .dados { grid-template-columns: 1fr; gap: 4px; } .dados dd { margin-bottom: 12px; } }
+
+/* a marca nova em curvas (11/12/2026): no lugar do RR verde em imagem; as letras na cor do texto, o ponto sempre rosa */
+.logoNova { display: block; width: 240px; max-width: 80%; height: auto; margin-inline: auto; color: #14181a; }

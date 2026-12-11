@@ -30,7 +30,7 @@ export const metadata: Metadata = {
   title: { absolute: titulo },
   description: descricao,
   alternates: { canonical: "/quanto-custa-site-para-loja" },
-  openGraph: { title: titulo, description: descricao, type: "article", locale: "pt_BR", images: [{ url: "/assets/og-rr.png?v=2", width: 1200, height: 630, alt: "Monograma RR do Rafael Razeira Estúdio" }] },
+  openGraph: { title: titulo, description: descricao, type: "article", locale: "pt_BR", images: [{ url: "/assets/og-razeira.png", width: 1200, height: 630, alt: "razeira.studio" }] },
 };
 
 const entra = [
@@ -69,7 +69,7 @@ export default function Page() {
       "@context": "https://schema.org",
       "@type": "Service",
       name: "Vitrine digital para lojas",
-      provider: { "@type": "ProfessionalService", name: "Rafael Razeira Estúdio", url: `${SITE}/` },
+      provider: { "@type": "ProfessionalService", name: "Razeira Studio", url: `${SITE}/` },
       areaServed: { "@type": "Country", name: "Brasil" },
       url: `${SITE}/vitrine-digital`,
       offers: { "@type": "Offer", price: v.total, priceCurrency: "BRL" },

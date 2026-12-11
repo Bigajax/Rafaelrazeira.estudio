@@ -524,3 +524,7 @@
     display: none;
   }
 }
+
+/* a marca nova em curvas (11/12/2026): no lugar do RR verde em imagem; as letras na cor do texto, o ponto sempre rosa */
+.logoNova { display: block; width: 136px; height: auto; color: #14181a; }
+.logoRodape { display: block; width: 120px; height: auto; color: #14181a; }

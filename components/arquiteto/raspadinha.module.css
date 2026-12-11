@@ -269,3 +269,6 @@
   .linkRosa { transition: none; }
   .linkRosa:active { transform: none; }
 }
+
+/* a marca nova em curvas (11/12/2026): no lugar do RR verde em imagem; as letras na cor do texto, o ponto sempre rosa */
+.marcaBilheteNova { filter: none; color: #fff; }

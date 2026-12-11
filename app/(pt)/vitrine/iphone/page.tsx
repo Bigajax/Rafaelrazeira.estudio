@@ -12,14 +12,14 @@ import { ptIphone } from "@/messages/vitrine.iphone.pt";
 const body = Inter({ subsets: ["latin"], variable: "--font-body" });
 const titulo = Instrument_Sans({ subsets: ["latin"], variable: "--font-titulo" });
 
-const title = "Vitrine digital para quem vende iPhone | Rafael Razeira";
+const title = "Vitrine digital para quem vende iPhone | Razeira Studio";
 
 export const metadata: Metadata = {
   /* absolute: o modelo do layout poria travessão na aba */
   title: { absolute: title },
   description: ptIphone.meta.description,
   alternates: { canonical: `${SITE}/vitrine/iphone` },
-  openGraph: { title, description: ptIphone.meta.description, url: `${SITE}/vitrine/iphone`, locale: "pt_BR", type: "website", images: [{ url: "/assets/og-rr.png?v=2", width: 1200, height: 630, alt: "Monograma RR do Rafael Razeira Estúdio" }] },
+  openGraph: { title, description: ptIphone.meta.description, url: `${SITE}/vitrine/iphone`, locale: "pt_BR", type: "website", images: [{ url: "/assets/og-razeira.png", width: 1200, height: 630, alt: "razeira.studio" }] },
 };
 
 export default function VitrineIphonePage() {

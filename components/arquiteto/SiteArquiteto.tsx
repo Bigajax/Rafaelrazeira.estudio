@@ -36,6 +36,7 @@ import { IconeInstagram, IconeWhatsApp, textoDe } from "@/components/vitrine/sec
 import { linkWhatsApp, WHATSAPP_EXIBIDO } from "@/lib/contato";
 import { ARQUITETO } from "@/lib/oferta";
 import { TopoArquiteto } from "./TopoArquiteto";
+import { LogoRazeira } from "@/components/vitrine/LogoRazeira";
 
 const PAGINA = "arquitetos";
 const ABERTURA = "Oi Rafael! Quero ver a amostra do site do meu escritório.";
@@ -598,8 +599,7 @@ function Rodape() {
   return <footer className={s.rodape}>
     <div className={s.wrap}>
       <div>
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src="/assets/marca/rr-nome.webp" width={150} height={25} alt="Rafael Razeira Estúdio" decoding="async" />
+        <LogoRazeira className={s.logoRodape} />
         <p>Sites para escritórios de arquitetura. Maringá, PR.</p>
       </div>
       <div className={s.rodapeLinks}>

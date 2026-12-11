@@ -45,6 +45,7 @@ import { pt } from "@/messages/vitrine.pt";
 import { ptIphone } from "@/messages/vitrine.iphone.pt";
 import { linkWhatsApp, WHATSAPP_EXIBIDO } from "@/lib/contato";
 import { OFERTA } from "@/lib/oferta";
+import { LogoRazeira } from "@/components/vitrine/LogoRazeira";
 
 const PAGINA = "vitrine-digital-iphone";
 const ABERTURA = "Oi Rafael! Vendo iPhone e quero ver a amostra da minha vitrine.";
@@ -217,10 +218,9 @@ function Titulo({ className = "", children }: { className?: string; children: Re
 /* ---------- o topo de vidro ---------- */
 function Topo() {
   return <header className={s.topo}>
-    <a className={s.marca} href="/vitrine/iphone" aria-label="Rafael Razeira Estúdio, voltar ao topo"
+    <a className={s.marca} href="/vitrine/iphone" aria-label="Razeira Studio, voltar ao topo"
        onClick={e => { e.preventDefault(); scrollTo({ top: 0, behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" }); }}>
-      {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img src="/assets/marca/rr-monograma.webp" width={66} height={36} alt="" />
+      <LogoRazeira className={p.logoTopo} />
     </a>
     <nav className={s.topoNav} aria-label="Seções">
       <a href="#como-funciona">Como funciona</a>
@@ -246,7 +246,7 @@ function FaixaNome() {
   }, []);
   return <div className={q.faixaNome} aria-hidden>
     <div ref={trilho} className={q.faixaTrilho}>
-      {[0, 1, 2, 3].map(k => <span key={k}>RAFAEL RAZEIRA ESTÚDIO.</span>)}
+      {[0, 1, 2, 3].map(k => <span key={k}>RAZEIRA STUDIO.</span>)}
     </div>
   </div>;
 }
@@ -329,11 +329,8 @@ function Rodape() {
   const r = pt.mb.rodape;
   return <footer className={s.rodapeW}>
     <div>
-      <a href="#topo" className={s.rodapeMarca} aria-label="Rafael Razeira Estúdio">
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src="/assets/marca/rr-monograma.webp" width={55} height={30} alt="" />
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src="/assets/marca/rr-nome.webp" width={150} height={25} alt="" loading="lazy" decoding="async" />
+      <a href="#topo" className={s.rodapeMarca} aria-label="Razeira Studio">
+        <LogoRazeira className={p.logoRodape} />
       </a>
       <p>{r.frase}</p>
     </div>

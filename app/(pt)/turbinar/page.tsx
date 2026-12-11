@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import { Instrument_Sans, Inter } from "next/font/google";
 import { linkWhatsApp } from "@/lib/contato";
 import { TURBINAR } from "@/lib/oferta";
 import s from "./turbinar.module.css";
+import { LogoRazeira } from "@/components/vitrine/LogoRazeira";
 
 const corpo = Inter({ subsets: ["latin"], variable: "--font-corpo" });
 const titulo = Instrument_Sans({ subsets: ["latin"], variable: "--font-titulo" });
@@ -13,7 +13,7 @@ const titulo = Instrument_Sans({ subsets: ["latin"], variable: "--font-titulo" }
    disallow do app/robots.ts. O título é absoluto porque o modelo do layout
    leva um travessão, que a casa não usa em texto visível. */
 export const metadata: Metadata = {
-  title: { absolute: "Turbinar: os anúncios da sua vitrine | Rafael Razeira Estúdio" },
+  title: { absolute: "Turbinar: os anúncios da sua vitrine | Razeira Studio" },
   description: "O estúdio roda os anúncios do Instagram e do Facebook da sua loja, todo mês, com as peças da sua vitrine. Você acompanha o número no seu painel.",
   robots: { index: false, follow: false },
 };
@@ -56,9 +56,8 @@ export default function PaginaTurbinar() {
   return (
     <div className={`${s.pagina} ${corpo.variable} ${titulo.variable}`}>
       <header className={s.topo}>
-        <a href="/estudio" className={s.marca} aria-label="Rafael Razeira Estúdio">
-          <Image src="/assets/marca/rr-monograma.webp" width={44} height={24} alt="" priority />
-          <Image src="/assets/marca/rr-nome.webp" width={132} height={22} alt="" className={s.marcaNome} priority />
+        <a href="/estudio" className={s.marca} aria-label="Razeira Studio">
+          <LogoRazeira className={s.logoNova} />
         </a>
         <a href={ZAP} className={`${s.botao} ${s.botaoPreto} ${s.botaoTopo}`} target="_blank" rel="noreferrer" aria-label="Falar no WhatsApp">
           <span>
@@ -206,8 +205,7 @@ export default function PaginaTurbinar() {
       </main>
 
       <footer className={s.rodape}>
-        <Image src="/assets/marca/rr-monograma.webp" width={44} height={24} alt="" />
-        <span>Rafael Razeira Estúdio</span>
+        <LogoRazeira className={s.logoRodape} />
       </footer>
     </div>
   );

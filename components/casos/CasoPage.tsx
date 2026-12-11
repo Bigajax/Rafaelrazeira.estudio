@@ -50,8 +50,8 @@ export function CasoPage({ caso, projeto }: { caso: Caso; projeto: Projeto }) {
       inLanguage: "pt-BR",
       mainEntityOfPage: pagina,
       image: `${SITE}${capa}`,
-      author: { "@type": "Organization", name: "Rafael Razeira Estúdio", url: SITE },
-      publisher: { "@type": "Organization", name: "Rafael Razeira Estúdio", url: SITE },
+      author: { "@type": "Organization", name: "Razeira Studio", url: SITE },
+      publisher: { "@type": "Organization", name: "Razeira Studio", url: SITE },
       about: { "@type": "Store", name: nome, url, address: { "@type": "PostalAddress", addressLocality: caso.cidade.split(",")[0], addressCountry: "BR" } },
     },
     {

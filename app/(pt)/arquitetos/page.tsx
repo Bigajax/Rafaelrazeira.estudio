@@ -16,7 +16,7 @@ const body = Inter({ subsets: ["latin"], variable: "--font-body" });
 const titulo = Instrument_Sans({ subsets: ["latin"], variable: "--font-titulo" });
 
 const reais = (n: number) => n.toLocaleString("pt-BR");
-const title = "Site para arquiteto e escritório de arquitetura | Rafael Razeira";
+const title = "Site para arquiteto e escritório de arquitetura | Razeira Studio";
 const description = `Um site com os seus projetos em tela cheia, o seu jeito de trabalhar e um contato que já chega com o tipo de obra e a metragem. R$ ${reais(ARQUITETO.total)}, sem mensalidade. Amostra com os seus projetos em até ${ARQUITETO.amostraHoras}h.`;
 
 export const metadata: Metadata = {
@@ -24,14 +24,14 @@ export const metadata: Metadata = {
   title: { absolute: title },
   description,
   alternates: { canonical: `${SITE}/arquitetos` },
-  openGraph: { title, description, url: `${SITE}/arquitetos`, locale: "pt_BR", type: "website", images: [{ url: "/assets/og-rr.png?v=2", width: 1200, height: 630, alt: "Monograma RR do Rafael Razeira Estúdio" }] },
+  openGraph: { title, description, url: `${SITE}/arquitetos`, locale: "pt_BR", type: "website", images: [{ url: "/assets/og-razeira.png", width: 1200, height: 630, alt: "razeira.studio" }] },
 };
 
 export default function ArquitetosPage() {
   const schema = {
     "@context": "https://schema.org", "@type": "Service", name: "Site para arquiteto",
     description, url: `${SITE}/arquitetos`, serviceType: "Criação de site para escritório de arquitetura",
-    provider: { "@type": "ProfessionalService", name: "Rafael Razeira Estúdio", url: SITE },
+    provider: { "@type": "ProfessionalService", name: "Razeira Studio", url: SITE },
     offers: { "@type": "Offer", price: ARQUITETO.total, priceCurrency: "BRL", url: `${SITE}/arquitetos` },
   };
   return <div className={`${titulo.variable} ${body.variable}`}>

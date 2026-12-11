@@ -34,7 +34,7 @@ export const pt = {
        entende ("isso é site?"); agora diz a promessa da página. "Vitrine
        digital" fica na descrição, para a busca. O travessão do molde do
        título saiu de app/(pt)/layout.tsx (regra da casa). */
-    title: "O site da sua loja, pronto antes de pagar",
+    title: "Sua loja online pronta antes de você pagar",
     description: `Manda o @ da sua loja e veja o site dela pronto em até 24h, sem custo. Vitrine digital com foto, preço e tamanho, pedido pronto no WhatsApp. ${R(v.total)}, sem mensalidade.`,
   },
   marca: { nome: "RAZEIRA", sufixo: "STUDIO" },
@@ -153,7 +153,7 @@ export const pt = {
   },
 
   etiqueta: {
-    selo: { aria: "Carimbo: agenda aberta", arco: "RAFAEL RAZEIRA ESTÚDIO", l1: "AGENDA", l2: "ABERTA", rodape: "MARINGÁ · PR" },
+    selo: { aria: "Carimbo: agenda aberta", arco: "RAZEIRA STUDIO", l1: "AGENDA", l2: "ABERTA", rodape: "MARINGÁ · PR" },
     /* 28/10: o cartão inteiro revisto com o Rafael. O título fala da loja
        dela, não de mim; a linha diz o que é a prévia e por onde ela chega
        (é o motivo de pedir o WhatsApp); o "loja pronta" saiu, porque o que
@@ -549,7 +549,7 @@ export const pt = {
       { label: "TERMOS", href: "/termos" },
       { label: "PRIVACIDADE", href: "/privacidade" },
     ],
-    copyright: "© 2026 RAFAEL RAZEIRA ESTÚDIO",
+    copyright: "© 2026 RAZEIRA STUDIO",
   },
 
   /* desde 28/10 a barra do celular é só a pílula: o texto ao lado saiu */
