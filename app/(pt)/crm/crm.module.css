@@ -9668,6 +9668,10 @@
   .app .trilho .trilhoSair:hover { background: #141416; color: #f5f5f3; }
   .app .trilho .trilhoAtivo:hover { background: #232327; }
   .app .trilho:hover .trilhoMomento { color: #a9adaf; }
+  /* o hover branco da antiga "placa de papel" (linha ~343) sobrevivia e,
+     com a logo clara, deixava o "r." e a razeira.studio branco no branco
+     (11/12/2026, print do Rafael). Na barra preta a marca não ganha fundo. */
+  .app .trilho .trilhoMarca:hover { background: transparent; }
 }
 /* no celular, o "você está aqui" da barra de baixo sai do verde para a tinta */
 .app .barraCelular a[aria-current="page"],
