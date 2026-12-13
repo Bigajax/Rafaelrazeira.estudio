@@ -34,8 +34,15 @@ O Rafael disse que a Prime Outlet não é qualificada e mandou o funil do Grupo 
 /vitrine-digital (canal, faturamento, peças, @, preço, WhatsApp); réplica recebe prévia se
 passar; corte em R$ 5 mil por mês e "Cabe". Plano com o quiz clicável, o roteiro e a semana:
 https://claude.ai/artifact/QDCgBLBu8VzL3xKoug2F33. Roteiro: `docs/lotes/lote-20-para-gravar.md`.
-**O quiz no código, só na máquina, sem commit** (o Rafael: "pode montar o quiz dentro da
-página"). Prints para aprovar: https://claude.ai/artifact/SMjaeTPmWkjwh3ntLuqoBG
+**O quiz NO AR desde 13/12 (commits c26d5bc e 267722c)**, aprovado pelo Rafael pelos prints:
+https://claude.ai/artifact/SMjaeTPmWkjwh3ntLuqoBG
+
+> [!warning] Para a sessão da home nova (`app/(pt)/estudio`, sem commit)
+> A remoção do `public/estudio/index.html` estava preparada (staged) e entrou no commit do quiz
+> sem querer. A home ficou em 404 por uns 2 minutos, até o 267722c devolver o arquivo ao git. Na
+> máquina ele continua apagado (` D`). Quando for publicar a home nova, a remoção vai **no mesmo
+> commit** da `app/(pt)/estudio`, de `components/estudio` e do `next.config.ts`. Sem os três
+> juntos, a rewrite `/estudio -> /estudio/index.html` dá 404.
 - `components/vitrine/quiz-entrada.tsx` (novo): as quatro perguntas e a barra.
 - `components/vitrine/sections.tsx` (HeroForm): no pt, os passos antes do @ + WhatsApp; a pergunta
   do preço de 09/12 virou o 4º passo; foco inicial no passo (`data-foco-inicial`).
@@ -49,7 +56,7 @@ página"). Prints para aprovar: https://claude.ai/artifact/SMjaeTPmWkjwh3ntLuqoB
 - Conferido: tsc 0; build saída 0 (pasta própria, desfeito o que gravou no tsconfig/next-env); a
   rota com rede falsa em 7 casos; o caminho no Chrome em 390 e 1440 com o envio interceptado.
   **Não conferido:** iPhone de verdade, envio real (gravaria no CRM de produção), pixel no navegador.
-- **Falta:** o ok do Rafael nos prints, commit e push; depois, na Meta, criar a conversão
+- **Falta:** depois, na Meta, criar a conversão
   personalizada do `QuizConcluido` e trocar a otimização do L19 (com o ok dele).
 
 ## Leitura dos anúncios (Claude, 13/12/2026, 9h50)
