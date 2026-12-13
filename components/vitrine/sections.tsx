@@ -11,7 +11,8 @@ import { ligarAncoras } from "@/components/vitrine/ancora";
 import { diagnosticoDoArroba, enviarLeadVitrine, registrarSuspeito, type DiagnosticoArroba } from "@/components/vitrine/lead-flow";
 import type { LojaEncontrada } from "@/components/lead";
 import { linkEmail, linkWhatsApp } from "@/lib/contato";
-import { focarSemContar, initTracking, mpTrack } from "@/components/vitrine/tracking";
+import { focarSemContar, initTracking, marcarToqueNoFormulario, mpTrack } from "@/components/vitrine/tracking";
+import { PERGUNTAS, PassoQuiz, BarraQuiz, situacaoDoQuiz, type RespostasQuiz } from "@/components/vitrine/quiz-entrada";
 import { projetos } from "@/data/portfolio";
 import { SeletorIdioma } from "@/components/idioma/SeletorIdioma";
 import { useLang, useT } from "@/components/i18n";
@@ -497,9 +498,31 @@ function HeroForm() {
   /* ---------- a pergunta do preço (09/12/2026) ----------
      Obrigatória no pt. "nao_cabe" grava o lead, mas ele vai para a
      Geladeira e não vira Contact (ver lead-flow.ts e pages/api/lead.js). */
-  const [preco, setPreco] = useState<"" | "cabe" | "nao_cabe">("");
-  const [precoFalta, setPrecoFalta] = useState(false);
-  const [frio, setFrio] = useState(false);
+  /* ---------- o quiz da entrada (13/12/2026) ----------
+     No pt, a pergunta do preço de 09/12 virou o último dos quatro passos do
+     quiz (components/vitrine/quiz-entrada.tsx), e o @ e o WhatsApp ficaram
+     para o fim. `passo` vai de 0 a PERGUNTAS.length; o último é o contato. */
+  const comQuiz = lang === "pt";
+  const [passo, setPasso] = useState(0);
+  const [respostas, setRespostas] = useState<RespostasQuiz>({});
+  const situacao = situacaoDoQuiz(respostas);
+  const noContato = !comQuiz || passo >= PERGUNTAS.length;
+  /* o @ escrito no campo do hero chega antes de o campo existir (ele só
+     aparece no último passo): guardado aqui e escrito quando o campo nasce */
+  const [arrobaDoHero, setArrobaDoHero] = useState("");
+  useEffect(() => {
+    const guardar = (e: Event) => { const a = (e as CustomEvent<{ arroba?: string }>).detail?.arroba; if (a) setArrobaDoHero(a); };
+    window.addEventListener("vitrine:abrir-form", guardar);
+    return () => window.removeEventListener("vitrine:abrir-form", guardar);
+  }, []);
+  function escolher(chave: keyof RespostasQuiz, valor: string) {
+    marcarToqueNoFormulario();
+    mpTrack("RespondeuQuiz", { pergunta: chave, resposta: valor, passo: passo + 1 });
+    setRespostas(r => ({ ...r, [chave]: valor }));
+    /* a resposta marcada aparece antes de a pergunta trocar */
+    setTimeout(() => setPasso(p => Math.min(p + 1, PERGUNTAS.length)), 220);
+  }
+  const [frio, setFrio] = useState<"" | "frio" | "morno">("");
   const envioSuspeito = useGuardaDeFormulario();
   async function submit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
@@ -534,10 +557,12 @@ function HeroForm() {
     const diag = diagnosticoDoArroba(String(f.get("instagram") || ""));
     if (diag) { setInstaDiag(diag); return; }
     /* sem a resposta do preço o envio para aqui, antes de ir à rota */
-    if (lang === "pt" && !preco) { setPrecoFalta(true); return; }
+    /* sem as respostas do quiz o envio não sai (não há como chegar aqui
+       sem elas, mas a tecla Enter num campo antigo em cache poderia) */
+    if (comQuiz && Object.keys(respostas).length < PERGUNTAS.length) { setPasso(0); return; }
     setEnviando(true);
-    const { salvo, linkWa: link, arrobaInvalido, loja: lojaAchada, id: leadId, frio: leadFrio } = await enviarLeadVitrine({
-      ...(lang === "pt" && preco ? { extra: { investimento: preco } } : {}),
+    const { salvo, linkWa: link, arrobaInvalido, loja: lojaAchada, id: leadId, frio: leadFrio, morno: leadMorno } = await enviarLeadVitrine({
+      ...(comQuiz ? { extra: Object.fromEntries(Object.entries(respostas).filter(([, v]) => !!v)) as Record<string, string> } : {}),
       nome: String(f.get("nome") || ""),
       whatsapp: String(f.get("whatsapp") || ""),
       email: String(f.get("email") || ""),
@@ -554,7 +579,7 @@ function HeroForm() {
     if (arrobaInvalido) { setInstaInvalido(String(f.get("instagram") || "")); setRecusas(n => n + 1); return; }
     /* o lead frio cai numa confirmação própria: sem festa, sem as perguntas
        da prévia e sem o botão do WhatsApp, porque não há prévia a caminho */
-    if (salvo && leadFrio) { setFrio(true); setEnviado(true); return; }
+    if (salvo && leadFrio) { setFrio(leadMorno ? "morno" : "frio"); setEnviado(true); return; }
     setLoja(lojaAchada);
     setLinkWa(link);
     if (salvo) {
@@ -578,7 +603,7 @@ function HeroForm() {
      pequeno ao lado (28/10): grande, ele empurrava a janela para fora da
      tela do celular */
   if (enviado && frio) return <div id="hero-form" className={`${s.tag} ${s.tagConfirm}`} role="status">
-    <p className={s.formTitle}>{t.form.frioTitulo}<br /><span>{t.form.frioSub}</span></p>
+    <p className={s.formTitle}>{t.form.frioTitulo}<br /><span>{frio === "morno" ? "Daqui a 30 dias o estúdio te chama no WhatsApp para montar a sua prévia." : t.form.frioSub}</span></p>
   </div>;
   if (enviado) return <div id="hero-form" className={`${s.tag} ${s.tagConfirm}${leadDetalhes ? ` ${s.tagConfirmCurta}` : ""}`} role="status">
     {/* o alfinete saiu em 28/10, a pedido do Rafael (a anatomia dele está no histórico do git) */}
@@ -594,7 +619,13 @@ function HeroForm() {
         Com as perguntas na janela, ele espera elas acabarem (05/11). */}
     {(!leadDetalhes || perguntasFeitas) && <ReabrirCta href={linkWa} rotulo={t.form.okCta} />}
   </div>;
+  /* os passos do quiz moram dentro do mesmo #hero-form: o "Tocou no
+     formulário" e o rastreio da página continuam valendo */
+  if (!noContato) return <div id="hero-form" className={s.tag}>
+    <PassoQuiz passo={passo} respostas={respostas} escolher={escolher} voltar={() => setPasso(p => Math.max(0, p - 1))} />
+  </div>;
   return <form id="hero-form" className={s.tag} onSubmit={submit}>
+    {comQuiz && <BarraQuiz passo={PERGUNTAS.length} total={PERGUNTAS.length + 1} />}
     {/* o alfinete saiu em 28/10, a pedido do Rafael (a anatomia dele está no histórico do git) */}
     {/* ---------- o carimbo ----------
         SEM mês e SEM contagem de vagas de propósito. "AGOSTO" apodrece
@@ -761,7 +792,7 @@ function HeroForm() {
       <label>
         {/* o @ virou o símbolo do Instagram no degradê dele (28/10) */}
         <span className={s.campoIcone} aria-hidden><IconeInstagram id="insta-degrade-campo" /></span>
-        <input name="instagram" aria-label={t.etiqueta.instaAria} autoCapitalize="off" autoCorrect="off" spellCheck={false} required placeholder={t.etiqueta.instaPh}
+        <input name="instagram" aria-label={t.etiqueta.instaAria} autoCapitalize="off" autoCorrect="off" spellCheck={false} required placeholder={t.etiqueta.instaPh} defaultValue={arrobaDoHero || undefined}
                onInput={e => { e.currentTarget.value = e.currentTarget.value.replace(/^\s*(?:https?:\/\/)?(?:www\.)?instagram\.com\//i, "").replace(/[@\s]/g, "").replace(/\/.*$/, ""); if (instaInvalido) setInstaInvalido(""); if (instaDiag) setInstaDiag(null); }} />
         {/* o "opcional" saiu em 26/08: o cartão logo acima passou a
             prometer DESENHO, e sem o @ não existe o que desenhar. O campo
@@ -778,18 +809,7 @@ function HeroForm() {
     {/* ---------- a pergunta do preço (09/12/2026) ----------
         Botões e não <label>: a regra `.tag label` desenha a caixa do campo
         de texto. `type="button"` para o toque não enviar o formulário. */}
-    {lang === "pt" && <div className={s.precoBloco} role="radiogroup" aria-labelledby="preco-pergunta">
-      <p id="preco-pergunta" className={s.precoPergunta}>{t.etiqueta.precoPergunta}</p>
-      <div className={s.precoOpcoes}>
-        {([["cabe", t.etiqueta.precoCabe], ["nao_cabe", t.etiqueta.precoNao]] as const).map(([k, rotulo]) =>
-          <button key={k} type="button" role="radio" aria-checked={preco === k} className={s.precoOpcao}
-                  onClick={() => { setPreco(k); setPrecoFalta(false); mpTrack("RespondeuPreco", { resposta: k }); }}>
-            {/* o ✓ só aparece na escolhida: a cor sozinha não confirma */}
-            {preco === k && <svg aria-hidden viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round"><path d="M5 12.5 10 17.5 19 7" /></svg>}
-            {rotulo}</button>)}
-      </div>
-      {precoFalta && <small className={s.tagErro} role="alert">{t.etiqueta.precoErro}</small>}
-    </div>}
+    {/* a pergunta do preço de 09/12 virou o 4º passo do quiz (13/12/2026) */}
     {/* O rótulo era "ME CHAMA HOJE", e ele passou a brigar com a linha
         de baixo: "eu olho sua loja ANTES de te chamar" promete estudo, o
         botão prometia agora. Duas velocidades no mesmo par de linhas, e
@@ -801,7 +821,7 @@ function HeroForm() {
         A manchete virou pergunta e perdeu o imperativo; o botão é onde
         ele volta, agora na voz de quem clica. */}
     {/* "Agora não" não recebe prévia: o botão deixa de prometer a loja (Codex, 09/12/2026) */}
-    <button className={`${s.button} ${s.acao}`} disabled={enviando}>{enviando ? t.etiqueta.enviando : preco === "nao_cabe" ? t.etiqueta.guardar : t.etiqueta.enviar}</button>
+    <button className={`${s.button} ${s.acao}`} disabled={enviando}>{enviando ? t.etiqueta.enviando : comQuiz && situacao !== "qualificado" ? t.etiqueta.guardar : t.etiqueta.enviar}</button>
     {linkWa
       ? <Pendente href={linkWa} />
       : <small className={s.tagMicro}>
@@ -827,12 +847,14 @@ function HeroForm() {
               O "resto só depois de você aprovar" saiu: virou a quarta
               condição de uma linha que já tinha três, e ela continua
               dita no passo 04 e no selo do processo. */}
-          {preco === "nao_cabe" ? t.etiqueta.microFrio : t.etiqueta.micro}
+          {comQuiz && situacao === "morno" ? "Seu contato fica guardado. Daqui a 30 dias o estúdio te chama para montar a sua prévia."
+            : comQuiz && situacao === "frio" ? t.etiqueta.microFrio : t.etiqueta.micro}
         </small>}
     {/* o canhoto: o picote separa o que você dá do que eu já provei, que são
         as duas metades da decisão. Fatos verificáveis, não adjetivos: os 9
         são o catálogo inteiro do /portfolio, e "PROJETOS" e não "LOJAS"
         porque dois dos nove não são loja. */}
+    {comQuiz && <button type="button" className={s.quizVoltar} onClick={() => setPasso(PERGUNTAS.length - 1)}>Voltar</button>}
     <p className={s.tagStub}><span><b>{NO_AR}</b> {t.etiqueta.stub.projetos}</span><span><b>{t.etiqueta.stub.prazo}</b> {t.etiqueta.stub.prazoRotulo}</span><span><b>{t.etiqueta.stub.mensal}</b> {t.etiqueta.stub.mensalRotulo}</span></p>
   </form>;
 }
@@ -1237,7 +1259,7 @@ function ModalDoFormulario() {
       const d = ref.current;
       if (!d || d.open) return;
       d.showModal();
-      focarSemContar(d.querySelector("input"));
+      focarSemContar(d.querySelector<HTMLElement>("input, [data-foco-inicial]"));
     };
     /* o campo do @ do hero (24/11): abre o modal com o @ já escrito e o
        foco no WhatsApp, que é o que falta. O campo do modal é solto (não
@@ -1249,7 +1271,7 @@ function ModalDoFormulario() {
       const arroba = (e as CustomEvent<{ arroba?: string }>).detail?.arroba;
       const campo = d.querySelector<HTMLInputElement>('input[name="instagram"]');
       if (arroba && campo && !campo.value) campo.value = arroba;
-      focarSemContar(d.querySelector("input"));
+      focarSemContar(d.querySelector<HTMLElement>("input, [data-foco-inicial]"));
     };
     document.addEventListener("click", abrir, true);
     window.addEventListener("vitrine:abrir-form", abrirComArroba);

@@ -348,6 +348,10 @@ const NOME_MP: Record<string, string> = {
   /* a pergunta do preço do formulário (09/12/2026): só Mixpanel */
   RespondeuPreco:   "Respondeu o preço",
   LeadFrio:         "Lead frio",
+  /* o quiz da entrada (13/12/2026) */
+  RespondeuQuiz:    "Respondeu o quiz",
+  QuizConcluido:    "Terminou o quiz",
+  LeadMorno:        "Lead morno",
   /* a auditoria de 10/12/2026: qual pergunta do FAQ a pessoa abriu. Só Mixpanel. */
   AbriuFAQ:         "Abriu uma pergunta do FAQ",
   PropostaSolicitada: "Solicitou proposta da vitrine",
@@ -809,6 +813,31 @@ export function initTracking(cfg?: Partial<ConfigTracking>) {
     if (!d?.open || !d.closest?.("#faq")) return;
     mpTrack("AbriuFAQ", { pergunta: (d.querySelector("summary")?.textContent || "").trim().slice(0, 80) });
   }, true);
+}
+
+/* ---------- o quiz da entrada (13/12/2026) ----------
+   As respostas do quiz são botões, e o Safari do iPhone não dá foco a botão
+   tocado: o "Tocou no formulário" do focusin não sairia. A primeira resposta
+   chama este, com a mesma chave de sessão, então nunca conta duas vezes. */
+export function marcarToqueNoFormulario() {
+  if (!podeRastrear()) return;
+  umaVezPorSessao("mp_ic_vitrine", () => {
+    conversao("InitiateCheckout",
+      { content_name: "vitrine-digital", value: CFG.valor, currency: CFG.currency },
+      { content_name: "vitrine-digital", value: CFG.valor, currency: CFG.currency });
+  });
+}
+
+/* "Terminou o quiz": o lead gravado com as respostas, qualificado ou não.
+   Pixel + CAPI com o mesmo event_id, e a Mixpanel com o mesmo $insert_id.
+   Na Meta é evento personalizado; para a campanha otimizar por ele, criar a
+   conversão personalizada no Gerenciador de Eventos. */
+export function trackQuizConcluido(props: Record<string, unknown>) {
+  if (!podeRastrear()) return;
+  const eventId = idAleatorio();
+  fbq("trackCustom", "QuizConcluido", { content_name: "vitrine-digital", ...props }, { eventID: eventId });
+  enviarCapi("QuizConcluido", eventId, { content_name: "vitrine-digital", lang: CFG.lang });
+  mpTrack("QuizConcluido", { $insert_id: eventId, ...props });
 }
 
 /* ---------- Lead: a conversão da campanha ----------

@@ -30,7 +30,8 @@ const GRAPH_URL = `https://graph.facebook.com/v21.0/${PIXEL_ID}/events`;
    Purchase NÃO entra aqui de propósito: esta rota é pública, e faturamento
    falso injetado por qualquer um destruiria a otimização da campanha. Ele
    vive em /api/venda-fechada, atrás de um segredo. */
-const EVENTOS = new Set(["Lead", "Contact", "ViewContent", "InitiateCheckout", "PageView"]);
+/* QuizConcluido (13/12/2026): o quiz da entrada da /vitrine-digital terminado */
+const EVENTOS = new Set(["Lead", "Contact", "ViewContent", "InitiateCheckout", "PageView", "QuizConcluido"]);
 
 export default async function handler(req, res) {
   if (req.method !== "POST"){

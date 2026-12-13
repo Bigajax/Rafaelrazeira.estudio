@@ -247,7 +247,33 @@ function daquiADias(n) {
   return new Intl.DateTimeFormat("en-CA", { timeZone: "America/Sao_Paulo" }).format(new Date(Date.now() + n * 86400000));
 }
 
-async function sincronizarCRM(linha, utm, { emIngles = false, faixa = "", naoConferido = false, frio = false } = {}) {
+/* ---------- o quiz da entrada da /vitrine-digital (13/12/2026) ----------
+   As perguntas antes do contato (components/vitrine/quiz-entrada.tsx). As
+   chaves são o contrato com a tela. A decisão de quem recebe prévia mora
+   AQUI e não só na tela, porque é ela que segura o Contact da campanha
+   (5 Armadilhas/trava-so-na-tela-nao-e-trava). Decidido pelo Rafael em
+   13/12: qualificado fatura R$ 5 mil ou mais por mês E responde "Cabe";
+   réplica recebe a prévia se passar nisso. O caso: o "Cabe" da Prime Outlet
+   (perfil pessoal, 51 seguidores) em 12/12. */
+const QUIZ_ROTULOS = {
+  canal_venda: { fisica: "Loja física", fisica_instagram: "Loja física e Instagram", instagram_whatsapp: "Só Instagram e WhatsApp", marketplace: "Marketplace" },
+  faturamento: { ainda_nao: "ainda não fatura", ate5: "até R$ 5 mil por mês", "5a10": "de R$ 5 a 10 mil por mês", "10a25": "de R$ 10 a 25 mil por mês", "25mais": "mais de R$ 25 mil por mês" },
+  pecas: { originais: "originais ou marca própria", replicas: "réplicas", as_duas: "originais e réplicas" },
+};
+const FATURAMENTO_QUALIFICA = new Set(["5a10", "10a25", "25mais"]);
+/* o @ com menos que isso chega marcado para o Rafael olhar antes de desenhar */
+const POUCOS_SEGUIDORES = 500;
+function resumoDoQuiz(b) {
+  const r = (campo) => QUIZ_ROTULOS[campo][String(b[campo] || "")] || "";
+  const partes = [
+    r("canal_venda") ? `Vende em: ${r("canal_venda")}` : "",
+    r("faturamento") ? `Fatura: ${r("faturamento")}` : "",
+    r("pecas") ? `Peças: ${r("pecas")}` : "",
+  ].filter(Boolean);
+  return partes.length ? `Quiz: ${partes.join(" · ")}` : "";
+}
+
+async function sincronizarCRM(linha, utm, { emIngles = false, faixa = "", naoConferido = false, frio = false, morno = false, motivoFrio = "", seguidores = null } = {}) {
   const url = process.env.SUPABASE_URL;
   /* A faixa canônica decide (é ela que o formulário manda desde 11/09, nos
      dois idiomas); a regex no texto fica só para o envio que ainda vier
@@ -291,6 +317,7 @@ async function sincronizarCRM(linha, utm, { emIngles = false, faixa = "", naoCon
     /* a resposta da pergunta do preço (09/12/2026) entra por extenso */
     linha.investimento === "cabe" ? "disse que o valor cabe"
       : linha.investimento === "nao_cabe" ? "disse que o valor não cabe agora"
+      : linha.investimento === "em_30_dias" ? "disse que o valor cabe daqui a 30 dias"
       : linha.investimento ? `investimento: ${linha.investimento}` : "",
     linha.plano ? `plano: ${linha.plano}` : "",
   ]
@@ -382,7 +409,12 @@ async function sincronizarCRM(linha, utm, { emIngles = false, faixa = "", naoCon
          leads do anúncio e nenhum passou da prévia; nos áudios, "abri a
          loja ontem" e "estou zerado". Cada um custou uma amostra montada. */
       estagio: frio ? "geladeira" : "lista",
-      ...(frio ? { proximo_passo: "Reativar: disse no formulário que o valor não cabe agora", proxima_acao_em: daquiADias(60) } : {}),
+      /* o morno do quiz (13/12/2026) volta em 30 dias, que é o que ele mesmo disse */
+      ...(frio
+        ? morno
+          ? { proximo_passo: "Voltar: fatura R$ 5 mil ou mais e disse que o valor cabe daqui a 30 dias", proxima_acao_em: daquiADias(30) }
+          : { proximo_passo: `Reativar: ${motivoFrio || "disse no formulário que o valor não cabe agora"}`, proxima_acao_em: daquiADias(60) }
+        : {}),
       /* Sem próximo passo de propósito: quem chega pelo site cai no grupo
          "sem próximo passo" do painel Hoje, que é exatamente onde ele
          precisa ser visto e decidido. Inventar um retorno automático aqui
@@ -400,7 +432,16 @@ async function sincronizarCRM(linha, utm, { emIngles = false, faixa = "", naoCon
            inglês, e combinar o pagamento por lá (sem Stripe nesta fase) */
         emIngles ? "LEAD EM INGLÊS: responder por e-mail, em inglês. Pagamento combinado por e-mail." : "",
         /* o @ que a Meta não achou (ver a exceção do @ no handler) */
-        frio ? "DISSE NO FORMULÁRIO QUE O VALOR NÃO CABE AGORA: sem amostra. Voltar na data." : "",
+        frio
+          ? morno
+            ? "DISSE NO QUIZ QUE O VALOR CABE DAQUI A 30 DIAS: sem amostra agora. Voltar na data."
+            : motivoFrio
+              ? `FORA DO PERFIL NO QUIZ (${motivoFrio}): sem amostra. Voltar na data.`
+              : "DISSE NO FORMULÁRIO QUE O VALOR NÃO CABE AGORA: sem amostra. Voltar na data."
+          : "",
+        !frio && seguidores != null && seguidores < POUCOS_SEGUIDORES
+          ? `POUCOS SEGUIDORES NO INSTAGRAM (${seguidores}): olhar o perfil antes de desenhar a prévia.`
+          : "",
         linha.investimento === "cabe" ? "Disse no formulário que o valor cabe." : "",
         naoConferido ? "@ NÃO CONFERIDO NA META (conta pessoal ou @ errado): confirmar o perfil antes de desenhar a prévia." : "",
         linha.pagina.startsWith("landing-page")
@@ -588,7 +629,8 @@ export default async function handler(req, res) {
     email: email || undefined,
     canal,
     empresa: texto(b.empresa),
-    vende: texto(b.vende),
+    /* o resumo do quiz (13/12/2026) vai no `vende`: aparece no e-mail e nas notas do card */
+    vende: texto(b.vende) || texto(resumoDoQuiz(b), LIMITE),
     produtos: texto(b.produtos),
     site: texto(b.site),
     necessidade: pedidoProposta ? "Solicitação de proposta da vitrine digital. Confirmar o perfil e o material da loja na conversa; iniciar o design após a contratação e a confirmação da entrada." : texto(b.necessidade, LIMITE),
@@ -693,7 +735,7 @@ export default async function handler(req, res) {
       /* Só o que veio preenchido sobrescreve: o envio do hero sem plano não
          apaga o plano escolhido no formulário da oferta um minuto antes. */
       const novidade = {};
-      for (const k of ["plano", "canal", "url", "utm_content", "utm_term", "referrer", "investimento"]) {
+      for (const k of ["plano", "canal", "url", "utm_content", "utm_term", "referrer", "investimento", "vende"]) {
         if (linha[k]) novidade[k] = linha[k];
       }
       r = await comTimeout(`${base}?id=eq.${repetido.id}`, {
@@ -764,11 +806,21 @@ export default async function handler(req, res) {
      disparar Lead nem Contact. A decisão mora aqui e não só na tela: o
      Contact é o que a campanha otimiza. Só a página pt exata; o envio sem a
      resposta (página em cache no deploy) segue como lead normal. */
-  const frio = pagina === "vitrine-digital" && linha.investimento === "nao_cabe" && !suspeito;
+  /* O quiz (13/12/2026) troca a regra quando as respostas vieram: frio é
+     todo mundo que não fatura R$ 5 mil ou não disse "Cabe". Sem o quiz (a
+     página em cache durante o deploy), vale a regra de 09/12. */
+  const fatQuiz = String(b.faturamento || "");
+  const comQuiz = pagina === "vitrine-digital" && Object.hasOwn(QUIZ_ROTULOS.faturamento, fatQuiz);
+  const fatura = FATURAMENTO_QUALIFICA.has(fatQuiz);
+  const frio = pagina === "vitrine-digital" && !suspeito
+    && (comQuiz ? !(fatura && linha.investimento === "cabe") : linha.investimento === "nao_cabe");
+  const morno = frio && comQuiz && fatura && linha.investimento === "em_30_dias";
+  const motivoFrio = !frio || morno || !comQuiz ? "" : !fatura ? `fatura ${QUIZ_ROTULOS.faturamento[fatQuiz]}` : "disse que o valor não cabe agora";
+  const seguidores = typeof lojaAchada?.seguidores === "number" ? lojaAchada.seguidores : null;
   const [aviso, crm, push] = frio && !repetido
     ? [
         { enviado: false, motivo: "frio" },
-        await sincronizarCRM(linha, utm, { emIngles, frio: true }),
+        await sincronizarCRM(linha, utm, { emIngles, frio: true, morno, motivoFrio }),
         { enviado: false, motivo: "frio" },
       ]
     : soCard
@@ -781,7 +833,7 @@ export default async function handler(req, res) {
     ? [{ enviado: false, motivo: suspeito ? "suspeito" : "repetido" }, { ok: false, motivo: suspeito ? "suspeito" : "repetido" }, { enviado: false, motivo: suspeito ? "suspeito" : "repetido" }]
     : await Promise.all([
       avisar(linha),
-      sincronizarCRM(linha, utm, { emIngles, faixa: texto(b.investimento_faixa, 32) }),
+      sincronizarCRM(linha, utm, { emIngles, faixa: texto(b.investimento_faixa, 32), seguidores }),
       avisarNoCelular(linha),
     ]);
 
@@ -803,6 +855,8 @@ export default async function handler(req, res) {
       /* true quando a pessoa respondeu que o valor não cabe agora: o
          navegador mostra a tela fria e não mede Lead nem Contact */
       frio,
+      /* o morno do quiz (13/12/2026): também é frio; muda só a tela */
+      morno,
       avisado: aviso.enviado,
       /* Separado do `avisado` de propósito: dá para ver no teste que o e-mail
          saiu e o push não, que é justamente o caso de variável faltando. */

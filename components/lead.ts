@@ -39,6 +39,9 @@ export type RespostaLead = {
   id?: string | null;
   /* a rota disse que a pessoa respondeu "Agora não" ao preço (09/12/2026) */
   frio?: boolean;
+  /* o quiz da entrada (13/12/2026): fatura R$ 5 mil ou mais e disse "Daqui a
+     30 dias". Também é `frio` (sem Lead e sem Contact); muda só a tela */
+  morno?: boolean;
 };
 
 export async function salvarLeadDetalhado(dados: LeadPayload): Promise<RespostaLead> {
@@ -53,7 +56,7 @@ export async function salvarLeadDetalhado(dados: LeadPayload): Promise<RespostaL
     });
     if (!r.ok) return { ok: false };
     const corpo = (await r.json().catch(() => null)) as Partial<RespostaLead> | null;
-    return { ok: true, arroba: corpo?.arroba, repetido: !!corpo?.repetido, frio: !!corpo?.frio, loja: corpo?.loja ?? null, id: corpo?.id != null ? String(corpo.id) : null };
+    return { ok: true, arroba: corpo?.arroba, repetido: !!corpo?.repetido, frio: !!corpo?.frio, morno: !!corpo?.morno, loja: corpo?.loja ?? null, id: corpo?.id != null ? String(corpo.id) : null };
   } catch {
     /* rede caída, aba fechando, timeout: tudo cai no mesmo lugar */
     return { ok: false };

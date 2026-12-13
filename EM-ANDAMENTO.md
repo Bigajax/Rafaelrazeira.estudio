@@ -3,9 +3,155 @@
 O bastão entre os agentes. Leia antes de começar; atualize ao terminar. As regras de uso
 estão no `AGENTS.md`.
 
-## A marca nova nas abas e nos textos miúdos (Claude, 11/12/2026, tarde)
+## A amostra LIVRE da Artivist (Claude, 13/12/2026): MONTADA na máquina, NÃO publicada
 
-**Só na máquina, sem commit.** Pedido do Rafael com o print das abas: o ícone, os títulos e os
+Teste pedido pelo Rafael: uma amostra com a home desenhada do zero, sem partir de nenhum dos quatro
+desenhos do molde, para comparar com as amostras do molde. Loja: @artivistinfinitewear (marca própria
+de streetwear, 25 mil seguidores). Sem checkout e sem painel. O Rafael viu o rascunho por print e
+disse "Sim gostei bastante"; só então a loja foi montada.
+- **Fora deste repo:** `~/Desktop/vitrines/artivist`, da tag `molde-2026-12-12-v2.3.4-padrao-novaire`.
+  O motor é o do molde; a home é `components/artivist/Home.tsx` + `data/artivist-home.ts` +
+  `app/av-marca.css`. 23 peças (as 8 esgotadas em tudo ficaram fora), do Shopify dela.
+- **Conferido:** tsc 0; eslint 0 erros; build saída 0; na versão de produção, 11 rotas em seis
+  larguras e três tamanhos de letra (198 medidas, nenhuma página larga); `/painel` 404; o caminho
+  do pedido no celular sem erro de página.
+- **NÃO conferido:** a conferência um para um não foi rodada (a home livre está fora do registro do
+  painel, não zeraria por desenho); celular de verdade; nada no ar.
+- **Prints da loja montada:** https://claude.ai/artifact/FnBMT6gPNZd9ULaoqC8YAy
+- **Falta, e depende do Rafael:** publicar (repositório, Vercel, `DOMINIO`, `previa_url`), e
+  confirmar com a marca se frete grátis, prazo e devolução valem no pedido pelo WhatsApp.
+- A loja JÁ TEM loja online com checkout (Shopify). A conversa de venda muda.
+- Para o Codex, se for revisar: é um TESTE fora da régua do molde de propósito. A nota é
+  `3 Clientes/vitrine-artivist.md`; a exceção está escrita no passo 5 do `fazer-uma-vitrine`.
+- Neste repo só mudou o banco (a ficha `b5465745…`, sem card no CRM) e este arquivo. A pasta
+  `catalogo-artivistinfinitewear/` é a exportação da colheita (ignorada pelo git).
+- O dev da loja ficou de pé em `http://127.0.0.1:3391` para o Rafael abrir.
+
+## O plano do lead qualificado (Claude, 13/12/2026, tarde)
+
+O Rafael disse que a Prime Outlet não é qualificada e mandou o funil do Grupo Arcus (nota
+`6 Diário/referencia-formulario-arcus-2026-12-13.md`). Decidido por ele: **quiz na entrada** da
+/vitrine-digital (canal, faturamento, peças, @, preço, WhatsApp); réplica recebe prévia se
+passar; corte em R$ 5 mil por mês e "Cabe". Plano com o quiz clicável, o roteiro e a semana:
+https://claude.ai/artifact/QDCgBLBu8VzL3xKoug2F33. Roteiro: `docs/lotes/lote-20-para-gravar.md`.
+**O quiz no código, só na máquina, sem commit** (o Rafael: "pode montar o quiz dentro da
+página"). Prints para aprovar: https://claude.ai/artifact/SMjaeTPmWkjwh3ntLuqoBG
+- `components/vitrine/quiz-entrada.tsx` (novo): as quatro perguntas e a barra.
+- `components/vitrine/sections.tsx` (HeroForm): no pt, os passos antes do @ + WhatsApp; a pergunta
+  do preço de 09/12 virou o 4º passo; foco inicial no passo (`data-foco-inicial`).
+- `pages/api/lead.js`: qualificado = faturamento 5a10/10a25/25mais E "cabe". Morno ("em_30_dias"
+  com faturamento) na geladeira em 30 dias; o resto na geladeira em 60. Resumo do quiz no `vende`;
+  nota de menos de 500 seguidores. Sem as respostas (página em cache), vale a regra de 09/12.
+- `components/vitrine/lead-flow.ts`, `tracking.ts`, `components/lead.ts`, `pages/api/meta-capi.js`:
+  evento novo `QuizConcluido` (Meta, pixel + CAPI, e Mixpanel "Terminou o quiz") para todo quiz
+  terminado; "Respondeu o quiz" por resposta; "Lead morno".
+- CSS no fim do `vitrine.module.css` (bloco "O QUIZ DA ENTRADA").
+- Conferido: tsc 0; build saída 0 (pasta própria, desfeito o que gravou no tsconfig/next-env); a
+  rota com rede falsa em 7 casos; o caminho no Chrome em 390 e 1440 com o envio interceptado.
+  **Não conferido:** iPhone de verdade, envio real (gravaria no CRM de produção), pixel no navegador.
+- **Falta:** o ok do Rafael nos prints, commit e push; depois, na Meta, criar a conversão
+  personalizada do `QuizConcluido` e trocar a otimização do L19 (com o ok dele).
+
+## Leitura dos anúncios (Claude, 13/12/2026, 9h50)
+
+O L19 parou de gastar depois das 10h de 12/12: R$ 21,41 no dia 12 (R$ 5,46 depois das 10h) e
+R$ 1,06 no dia 13 até as 9h50, com verba de R$ 50. MODA e PERF quase sem verba. Conjunto ativo e
+posicionamento certo; causa não confirmada pela API. Sobram ~R$ 174 até o limite da conta
+pré-paga (conferir o saldo no Gerenciador). Nada mudado na Meta. Detalhe:
+`6 Diário/leitura-anuncios-2026-12-13.md`. Gravado no Performance > Criativos (`ler-meta --gravar`).
+
+## Vestuário e perfumaria na Meta (Claude, 12/12/2026): LIGADOS
+
+**Atualização, 12/12 às 17h50:** conferidos direto na Meta (token de leitura). O Rafael ligou os
+dois pelo Gerenciador às 17h47. MODA ativo e aprovado; PERF em análise. Texto, título, link com a
+UTM, as duas mídias e as regras de posicionamento estão como enviados. Conjunto ativo com V2, V3,
+MODA e PERF; o V3 não gastou nada no dia (o V2 levou R$ 19,09).
+**18h05:** PERF aprovado e ativo. **V3 pausado** pela Windsor, com o ok do Rafael: sem verba e com o
+mesmo texto do MODA. Ficam V2 (o único "Cabe") contra MODA e PERF. Na leitura de 14 ou 15/12:
+gasto de cada um (se MODA e PERF não receberem verba, o teste não diz nada), "Cabe" por
+`utm_content` e o breakdown por posicionamento (feed do Instagram com 1,15% de clique e Stories
+com 0,64% em 12/12, amostra pequena).
+
+O Rafael pediu para subir os dois vídeos novos (`moda-v4` e `perfumaria-v4-PR-Grife`, ver a
+seção de 12/12 sobre os criativos térmicos, mais abaixo). Criados pela Windsor no conjunto do L19
+(120252571358890201), do mesmo jeito do V3, **pausados**:
+- `L19-VD-MODA` (120252625211870201), `utm_content=l19-vd-moda`, texto do V1.
+- `L19-VD-PERF` (120252625213380201), `utm_content=l19-vd-perf`, o texto do V1 com "do perfume" e
+  "a fragrância, o volume".
+- Os dois com o título "Seu Instagram já vende. Falta a loja online.", botão Saiba mais, a 4:5 nos
+  feeds e a 9:16 em Reels e Stories do Instagram. As 4:5 e as capas foram feitas agora e estão na
+  pasta da campanha; os vídeos do link temporário do Supabase foram apagados, as capas ficaram.
+- **Falta:** ligar (o conjunto tem R$ 50 por dia e já roda V2 e V3). A Windsor não lista anúncio
+  sem entrega: conferir os dois no Gerenciador ou depois do primeiro gasto.
+
+## A amostra da Novaire (Claude, 12/12/2026): NO AR
+
+Fora deste repo: `~/Desktop/vitrines/novaire-club`. É a **primeira loja feita no Padrão revisto**
+(tag `molde-2026-12-12-v2.3.4-padrao`). O Rafael pediu Padrão, sem painel, "profissionalismo,
+contemporaneidade e estilo". Sem checkout (não foi pedido; assumi pedido no WhatsApp).
+- 27 peças do site atual da loja (novaireclub.base44.app), em Vestuário, Calçados, Feminino e
+  Acessórios. Pedra clara, marinho, Noto Serif Display nos títulos e Hanken Grotesk no resto.
+- Conferido: tsc 0; eslint 0 erros; build saída 0; 9 páginas sem página larga nas seis larguras
+  e com a letra grande; `/painel` 404; caminho do pedido no celular sem erro de página.
+- **A conferência um para um não zerou: 13 divergências, nenhuma de texto da loja.** 6 campos do
+  pacote que dependem de oferta ou destaque, 6 textos de estrutura que a base do Padrão revisto
+  não conhece (o exemplo do molde só tem calçado) e a versão do pacote. Pendência do MOLDE.
+- Prints: https://claude.ai/artifact/8ppxYmEfhRngDmKW5CkrrD.
+- **No ar:** https://novaire-club.vercel.app (repo `Bigajax/novaire-club`, GitHub ligado: o push
+  publica). O Rafael disse "sim" mesmo com o um para um sem zerar. Ficha `e09b2648…` com
+  `previa_url` e `pronta`; não há card no CRM (`lead_id` vazio). Neste repo só mudou o banco e este arquivo.
+- O Padrão revisto mostrou defeitos que só loja real mostra (boné pedindo tamanho, "o seu
+  numeração", o "toque e vire" em cima das bolinhas de cor, o azulejo do catálogo cortando a arte).
+  Consertados na pasta da loja, **não no molde**. A lista está na nota do cofre.
+- Para o Codex, se for revisar: os prints estão no artefato citado na nota
+  `3 Clientes/vitrine-novaire-club.md`; os banners são provisórios, montados por script.
+- Atenção: as fotos de produto da loja são imagens geradas do site dela, e os preços estão bem
+  abaixo do varejo dessas marcas. A vitrine não diz "original" nem "autorizada".
+- **Os consertos estão na `main` do molde** (commit `3e56bbd`, tag
+  `molde-2026-12-12-v2.3.4-padrao-novaire`, com o "sim" do Rafael); a `_molde-oficial` foi avançada
+  para ele, com as mudanças soltas de lá intactas. Loja nova sai desta tag. Acessório sem
+  pergunta de tamanho, o artigo certo nas frases de tamanho, o "toque e vire" à esquerda e a
+  conferência um para um sem cobrar o que depende de oferta, destaque ou roupa. Conferido: tsc 0,
+  build do Padrão e da Galeria 0, ponta a ponta 0 problemas, um para um do molde 0 e 0, e da
+  Novaire de 13 para 1.
+
+## O Padrão revisto do molde (Claude, 12/12/2026): NA MAIN DO MOLDE, com tag
+
+Fora deste repo. O Rafael pediu para melhorar o desenho Padrão vendo referências; o Codex
+revisou a proposta (nota de 12/12, no fim) e o Rafael mandou fazer. Feito seguindo o veredito
+do Codex, num worktree (`~/Desktop/vitrines/_molde-padrao`, branch `padrao-novo`). **Na `main`
+do `Bigajax/molde-vitrine` desde 12/12** (o Rafael: "pode comitar e pushar na main"): commit
+`bbfc7a9`, tag `molde-2026-12-12-v2.3.4-padrao`. A pasta `_molde-oficial` foi avançada para ele;
+as mudanças soltas de `cartaz.css` e `galeria.css` que já estavam lá seguem intactas. **As lojas
+no ar não mudam:** são cópias, e só loja nova copiada desta tag nasce no Padrão revisto.
+- Entrou: o cartão sem rótulo e sem fio, com os números numa linha (o "Ver a peça" ficou); a foto
+  de cena enchendo o quadro e a de fundo liso pousando no cinza; "Qual é o seu número?" abaixo do
+  topo; as categorias em lista; só as fileiras que o painel tem; a página da peça com o botão
+  depois do número e a mensagem recolhida; a loja no pé no lugar da faixa de garantias; e o
+  `scripts/arrumar-fotos.mjs` (apara barra, marca fundo liso, guarda o original).
+- Conferido: tsc 0; eslint 0 erros; build exit 0 nos quatro desenhos; oito páginas sem página
+  larga nas seis larguras e com a fonte grande; um para um 0 e 0 com a base refeita; ponta a
+  ponta 70 passos e 0 problemas.
+- Não feito: nada no pacote do painel (controle por foto, foto da fachada, título da faixa do
+  número); os benefícios seguem abaixo do topo, porque movê-los deixa errada a ajuda do painel.
+- O worktree ficou limpo, sem os dados de teste, e o servidor de conferência foi encerrado.
+- Prints de antes e depois: https://claude.ai/artifact/66JwghRzxqZNWY8fNP913q. A proposta:
+  https://claude.ai/artifact/ULyjHPSMcLm8hcmkryyThz. No cofre: "O Padrão revisto" em
+  `tres-desenhos-do-molde`.
+- Falta: ver em celular de verdade e numa loja de roupa; a primeira loja real feita desta tag é
+  o teste de verdade. E a frente do painel (pacote `@vitrine/plataforma`), ainda não começada.
+
+## A amostra da Prime Outlet (Claude, 12/12/2026): NO AR
+
+https://prime-outletsp.vercel.app (repo `Bigajax/prime-outletsp`, GitHub ligado à Vercel).
+Padrão, sem painel nem checkout, 17 peças. Build exit 0; título, og:url e rotas conferidos no ar.
+Neste repo só mudou o banco: o @ do card `b24aca40…` corrigido, a ficha `edcea035…` com
+`previa_url` e `pronta`, e o card em `previa`. Falta mandar a prévia ao lead. Nota:
+`3 Clientes/vitrine-prime-outlet.md`.
+
+## A marca nova nas abas e nos textos miúdos (Claude, 11/12/2026, tarde): NO AR
+
+**No ar desde 11/12** (commit `c5f28ae`, push na `main`, conferido em produção por curl). Pedido do Rafael com o print das abas: o ícone, os títulos e os
 nomes antigos no código. Resultado: https://claude.ai/artifact/6dM8Q96NPpjQdrjFmfc8nG
 - `public/assets/favicon.png`, `favicon-48.png` e `apple-touch-icon.png` agora são o "r." rosa
   (do `icone-preto.svg` da pasta da marca). Imagem de compartilhamento nova `og-razeira.png`.
@@ -415,3 +561,164 @@ Não há motivo para transformar essas telas em grades decorativas.
    de seção da página comercial; não aumentaria automaticamente todos os
    títulos da ferramenta para esse tamanho. Ganho: o Hoje continua sendo
    a abertura do dia e as demais telas conservam espaço para executar.
+
+### 12/12/2026: revisão da proposta para o Padrão do molde
+
+Abri a página de decisão em 1440 px e os três rascunhos em 390 e 1440 px
+no Chrome. Conferi a home da Outlet Brasil no ar em 390 px, os prints das
+nove referências (Insider parcialmente encoberta), o cofre, o molde oficial
+e o código do painel. Home em 390 px com as fontes carregadas: 9.469 px
+no ar, 4.152 px no rascunho.
+
+1. **Foto: entra com correção por imagem.** Original guardado, derivada
+   para o cartão, prévia e opção de manter o original ou ajustar o corte.
+   O corte automático precisa detectar a divisa da barra: linha uniforme
+   também pode ser cenário. Na segunda chuteira importada
+   (`novo-home.html:134`), o preenchimento corta parte da composição.
+   `pagina/index.html:138` diz 80, mas `dados.json` e a folha têm 60,
+   com 11 aparos e 16 fundos lisos. Os dois erros precisam ser identificados.
+   Dois em 80 servem para piloto reversível, com segunda amostra de roupas
+   e cenas antes de virar padrão.
+2. **Número: entra para calçados.** Trilho colado à campanha, contagem
+   derivada da grade publicada e acesso visível à lista inteira de números.
+   As abas precisam respeitar as linhas reais: a Outlet tem chuteira nacional
+   e importada. Grade a confirmar não vira contagem de estoque.
+3. **Home: entra com até três fileiras.** Aproveitar ordem e destaques
+   do painel e mostrar menos fileiras nas lojas pequenas. Reusar `Trilho`
+   com setas na altura da foto (16/10); abas só para grupos irmãos.
+4. **Categorias: entra uma lista só.** Unir “Por onde começar” e
+   “Tem mais na loja”; linha de 56 px no mínimo, título em 16 px, seta
+   e quebra natural. Uma coluna em 390 px quando os nomes pedirem.
+5. **Cartão: entra B, com “Ver a peça”.** A ação de contorno de 08/10
+   veio do Alto Giro. Reusar a numeração clicável de 16/10 para abrir a
+   peça pré-selecionada, e as bolinhas de cor reconhecida. Tirar categoria
+   e fio repetidos. No rascunho os números são `<i>` dentro do link
+   (`novo-home.html:42–54`), e o “+5” do segundo cartão é cortado.
+   Dar 44 px aos alvos e reservar espaço para “+N”; em 156 px cabem
+   três alvos de 44 px, incluindo “+N”. A página de decisão exagera
+   sobre as referências: a Insider exibe botão de sacola no cartão.
+6. **Peça: entra sem balão aberto.** Foto ampla com galeria, compra
+   presa ao lado no desktop e CTA logo depois da escolha. Preservar uma
+   ação visível ao rolar no celular, como na Outlet atual. Em 390 px
+   o balão tem 200 px e o CTA começa em y=1.167; tocar no 36 deixa o 38
+   estático e o destino é `#` (`novo-peca.html:28–44`). Se houver
+   “Ver mensagem”, recolhido abaixo do CTA, usar a mesma mensagem-base
+   do link, com escolha e recado reais. Nome e link identificam a peça;
+   sem código da peça, conforme Hard Urban de 28/09. Distinguir preço
+   anunciado da condição do combo.
+7. **Loja no pé: entra quando houver conteúdo.** Uma foto real da
+   fachada ou operação, cidade e contato publicados, WhatsApp principal.
+   Pode substituir benefícios repetidos (decisão de 08/10, que colocava
+   entrega, pagamento e atendimento cedo), mantendo o fato que decide
+   a compra junto do CTA. Na Outlet, “até 3x sem juros” é do combo:
+   sai da linha geral ou ganha o contexto. Políticas seguem no rodapé.
+8. **Células com fio: não entra como padrão.** Só vale ensaio opcional
+   para acervo consistente. As fotos de mão da Outlet já pesam em mosaico
+   sem respiro. Começar por um teste lado a lado com roupa e calçado.
+
+A identidade mora na campanha e na foto real da loja. Em 1440 px
+o banner corta a ponta do tênis e o A/B abre cartões de 692 px, fora
+da escala real de 300 px. Corrigir a arte deitada e comparar as opções
+com quatro colunas, como na home. No banner do meio, usar uma seleção
+real com as peças logo ao lado ou abaixo, como a Artwalk. Da Guadalupe,
+aproveitar o indicador de galeria e o esgotado identificado; da On, a
+seta clara nas categorias. A Sufgang mantém a roupa inteira e a escala
+entre fotos. Roupa pede quadro vertical, tamanhos da categoria e
+“peças”. Sem preço, somem valor, condição automática e valor da mensagem.
+Com 20 peças, uma ou duas fileiras, sem repetir acervo. Em foto na mão,
+preservar enquadramento quando o corte for duvidoso.
+
+Em 390 px: faixa de avisos corta os seguintes (`novo.css:32–33`);
+mostrar um por vez. Topo tem links de 24 × 31 px e abas do número de
+33 px de altura (`novo.css:37–39, 62–67`). Ampliar a 44 px.
+“Meça o pé” e “Escrever um recado” têm 20 px de altura
+(`novo.css:148, 162`); ampliar a área de toque. Contorno da grade
+`#bcc1c7` sobre branco dá 1,81:1; usar `#858a90` ou o equivalente
+nos tokens. “Agora”, 11 px, fica em 4,29:1; remover do resumo.
+Manter a foto grande, o logo em arquivo e a hierarquia de preço.
+
+Painel: n° 1 pede controle por foto em Peças. N° 7 reutiliza contato,
+cidade, endereço e textos existentes; cidade e endereço aparecem
+no Perfil, mas estão ocultos no formulário de Configurações e
+precisariam ficar editáveis se a loja for mantê-los ali. Fachada
+pede imagem nova em Site; nota do Google só com fonte verificável.
+Nºs 2 a 6 reaproveitam grade, catálogo, Banners e Site, com atualização
+do mapa do Padrão. O n° 8 só pede configuração se virar opção da loja.
+
+Sem teste em aparelho físico, sessão autenticada do painel ou envio
+de WhatsApp. O arquivo alterado nesta revisão foi este bastão.
+
+### 12/12/2026: criativos térmicos de vestuário e perfumaria
+
+Dois MP4 para o Rafael revisar, em
+`~/Desktop/Estúdio/campanhas/Vitrine digital - moda e perfumaria/`.
+São 22 s em 9:16 (1080 × 1920, 30 fps), com texto na tela e sem áudio.
+Assinatura em arquivo da marca atual e CTA “Quero ver a minha loja”,
+da /vitrine-digital conferida no ar e no código.
+
+- Vestuário: camisetas Nike do catálogo da Japa Modas no ar, cadastro
+  no painel real em ambiente de demonstração, e grade real do painel
+  da Xavier’s Sports. Exemplo visual do pedido da Nike Sportswear M90 no M.
+- Perfumaria: catálogo e página do Versace Eros Flame 100 ml da
+  Picorelli Premium no ar. Abertura com Versace, Carolina Herrera e
+  Armani. Preço e estoque mostrados em recortes do painel real em
+  demonstração. O volume é o que consta na ficha da fragrância.
+
+O efeito térmico fica atrás da foto e baixa de intensidade para deixar
+as telas legíveis. Ambos mostram prévias de mensagem, sem envio de
+WhatsApp ou gravação em painel de produção. Conferi quadros das sete
+cenas de cada MP4 e a duração por ffprobe. A publicação não foi solicitada.
+
+#### Revisão V2 dos criativos, 12/12/2026
+
+O Rafael apontou a grade antiga da Xavier e a aparência de loja de
+tênis no painel de perfumaria. Substituí os trechos por demonstrações
+locais do editor atual do molde oficial (`@vitrine/plataforma` 2.3.4).
+No de vestuário, upload, cadastro e grade usam a mesma camiseta Nike
+Sportswear M90 da Japa Modas. No de perfumaria, preço e contagem mostram
+o Versace Eros Flame 100 ml, em unidade única. Os números de estoque
+fazem parte da demonstração, sem gravação de produção.
+
+Os dois arquivos com `-v2-` na pasta da campanha são a revisão, ambos
+com 22 s, 1080 × 1920 e 660 quadros. Conferi visualmente os trechos
+substituídos depois da exportação.
+
+#### Revisão V3 de vestuário, 12/12/2026
+
+O Rafael pediu camisetas melhores depois de ver a abertura da V2.
+A V3 usa fotos reais da Pepper Concept, com a Graphic Tee Chicago
+Bulls e a oversized da The Saint, uma por plano, com o térmico nas
+bordas. O catálogo, o exemplo no editor atual e a prévia do WhatsApp
+seguem a Chicago Bulls no G, publicado na vitrine. A Pepper é uma
+prévia pública e o editor foi gravado em demonstração local.
+
+Arquivo `Razeira-Studio-moda-v3-9x16.mp4` na pasta da campanha, 22 s,
+1080 × 1920 e 660 quadros. Abertura e demais cenas conferidas no MP4.
+
+#### Fundos térmicos em movimento, 12/12/2026
+
+O Rafael pediu fundo em movimento nos dois anúncios e uma melhora
+na perfumaria. No vestuário V4, as faixas térmicas ondulam em diagonal
+atrás dos looks da Pepper. Na perfumaria V3, o fundo sobe em plumas e
+os três frascos têm movimentos próprios, com o Versace à frente.
+A entrada no catálogo da Picorelli tem um frasco só, e a ficha isola
+a fragrância e o volume. A cor perde força nas cenas de demonstração
+e atrás das legendas e do CTA.
+
+Os novos MP4 `Razeira-Studio-moda-v4-9x16.mp4` e
+`Razeira-Studio-perfumaria-v3-9x16.mp4` estão na pasta da campanha.
+Conferidos quadros das duas montagens com fundo em movimento, 22 s
+por vídeo, 1080 × 1920, 30 fps e 660 quadros.
+
+#### Perfumaria V4 com PR Grife, 12/12/2026
+
+O Rafael aprovou o vestuário V4 e pediu outra vitrine e outros
+perfumes na capa. Na perfumaria V4, a abertura térmica usa os frascos
+oficiais do Le Male Elixir e do Scandal Pour Homme EDT, ambos Jean
+Paul Gaultier. A vitrine é a seção Alta perfumaria da PR Grife no ar,
+seguida da ficha pública do Le Male com 125 ml selecionado. O editor
+real do molde aparece em demonstração local com os volumes de 75 e
+125 ml. O WhatsApp é uma prévia, sem pedido enviado.
+
+Arquivo `Razeira-Studio-perfumaria-v4-PR-Grife-9x16.mp4` na pasta da
+campanha, conferido em quadros do MP4, 22 s e 1080 × 1920.

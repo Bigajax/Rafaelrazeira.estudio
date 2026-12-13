@@ -25,7 +25,7 @@
 
 import type { MotivoSuspeito } from "@/components/form-guarda";
 import { salvarLead, salvarLeadDetalhado, type LojaEncontrada } from "@/components/lead";
-import { contextoDaSessao, irParaWhatsapp, mpTrack, refDaVisita, trackLead } from "@/components/vitrine/tracking";
+import { contextoDaSessao, irParaWhatsapp, mpTrack, refDaVisita, trackLead, trackQuizConcluido } from "@/components/vitrine/tracking";
 import { linkEmail, linkWhatsApp } from "@/lib/contato";
 import type { Lang } from "@/lib/idiomas";
 
@@ -108,7 +108,7 @@ export async function enviarLeadVitrine(d: {
      colunas que a rota já grava (vende, site, investimento, necessidade).
      Só strings, e só as chaves que a rota conhece entram no banco. */
   extra?: Record<string, string>;
-}): Promise<{ salvo: boolean; linkWa: string; arrobaInvalido: boolean; loja: LojaEncontrada | null; id?: string | null; frio?: boolean }> {
+}): Promise<{ salvo: boolean; linkWa: string; arrobaInvalido: boolean; loja: LojaEncontrada | null; id?: string | null; frio?: boolean; morno?: boolean }> {
   /* ---------- o Lead saiu de antes para DEPOIS da gravação (10/09) ----------
      Ele era disparado aqui em cima, antes de qualquer coisa, e o motivo era
      bom: não perder o evento numa navegação. Mas a navegação só acontece no
@@ -155,10 +155,19 @@ export async function enviarLeadVitrine(d: {
        campanha otimiza, e em dezembro ela aprendeu a trazer quem preenche,
        não quem paga (32 leads, nenhum além da prévia). Quem decide é a
        rota (`frio`); aqui só se obedece. Só a Mixpanel fica sabendo. */
+    /* ---------- o quiz terminado (13/12/2026) ----------
+       Sai para todo mundo que respondeu as perguntas e teve o lead gravado,
+       qualificado ou não: é o evento frequente o bastante para a campanha
+       aprender (o Contact do qualificado é raro demais, ver
+       6 Diário/leitura-anuncios-2026-12-13.md). Quem julga o criativo é o
+       qualificado no CRM, nunca o custo deste evento. */
+    if (!resposta.repetido && d.extra?.faturamento) {
+      trackQuizConcluido({ faturamento: d.extra.faturamento, investimento: d.extra.investimento, canal_venda: d.extra.canal_venda, pecas: d.extra.pecas, qualificado: !resposta.frio });
+    }
     if (resposta.frio) {
-      mpTrack("LeadFrio", { cta_position: d.ctaPosition });
+      mpTrack(resposta.morno ? "LeadMorno" : "LeadFrio", { cta_position: d.ctaPosition });
       mpTrack("LeadSalvo", { cta_position: d.ctaPosition, plano: d.plano, repetido: !!resposta.repetido, cabe: false });
-      return { salvo: true, linkWa, arrobaInvalido: false, loja: resposta.loja ?? null, id: resposta.id ?? null, frio: true };
+      return { salvo: true, linkWa, arrobaInvalido: false, loja: resposta.loja ?? null, id: resposta.id ?? null, frio: true, morno: !!resposta.morno };
     }
     if (!resposta.repetido) {
       trackLead({ ctaPosition: d.ctaPosition, plano: d.plano, nome: d.nome, whatsapp: d.whatsapp, email: d.email, abriuWhats: false });
