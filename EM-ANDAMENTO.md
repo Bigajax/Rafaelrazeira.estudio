@@ -56,8 +56,14 @@ https://claude.ai/artifact/SMjaeTPmWkjwh3ntLuqoBG
 - Conferido: tsc 0; build saída 0 (pasta própria, desfeito o que gravou no tsconfig/next-env); a
   rota com rede falsa em 7 casos; o caminho no Chrome em 390 e 1440 com o envio interceptado.
   **Não conferido:** iPhone de verdade, envio real (gravaria no CRM de produção), pixel no navegador.
-- **Falta:** depois, na Meta, criar a conversão
-  personalizada do `QuizConcluido` e trocar a otimização do L19 (com o ok dele).
+- **Na Meta (13/12, tarde, com o ok do Rafael):** a Meta não deixa trocar o evento de conjunto
+  publicado (erro 3260011). Criado o conjunto `previa-gratis · L19 · quiz-concluido · br`
+  (120252636458790201), otimizando o evento `QuizConcluido` do pixel, com o mesmo público,
+  R$ 50/dia e os 3 criativos que estavam ativos (PERF, MODA, V2, mesmas UTMs). O conjunto antigo
+  (120252571358890201, Contact) ficou PAUSADO, não apagado. Conversão personalizada não foi criada:
+  a Windsor não tem essa ação, e o evento direto no conjunto dispensa.
+- **Falta:** o Rafael conferir o saldo pré-pago da Eco; ler o L19 novo depois de 3 dias pelo
+  qualificado no CRM, não pelo custo do QuizConcluido.
 
 ## Leitura dos anúncios (Claude, 13/12/2026, 9h50)
 
