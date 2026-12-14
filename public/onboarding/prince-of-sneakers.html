@@ -1,0 +1,975 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="robots" content="noindex, nofollow" />
+<title>Onboarding Prince of Sneakers · Razeira Studio</title>
+<meta name="theme-color" content="#E6E9EC" />
+
+<meta property="og:image" content="https://rafaelrazeira.com.br/assets/og-razeira.png" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="Razeira Studio" />
+<meta property="og:title" content="Onboarding · Prince of Sneakers" />
+<meta property="og:description" content="Os pares, a troca e a entrega: o que falta para a loja da Prince ir para o ar de verdade." />
+<meta property="og:url" content="https://rafaelrazeira.com.br/onboarding/prince-of-sneakers" />
+
+<!-- ============================================================
+     O ONBOARDING DA PRINCE OF SNEAKERS (14/12/2026)
+
+     A prévia já está no ar (prince-of-sneakers.vercel.app, 12/11): 41
+     pares das capas de reel, desenho Galeria, sem preço, sem checkout
+     e sem painel. A dúvida que é só dela: a maioria dos pares parece
+     ser a coleção do dono, à venda ou para troca. Por isso a primeira
+     pergunta é a GRADE DOS 41 PARES, um por um: à venda, só troca ou
+     fica comigo. O preço vem depois, só dos que ele marcou à venda.
+
+     As 14 perguntas foram aprovadas pelo Rafael em 14/12, em quatro
+     blocos: venda ou coleção, a troca, confiança e entrega, a marca.
+     Verba, prazo e o preço do estúdio ficam para a conversa.
+
+     Formato e motor: os do onboarding do site da MOD
+     (public/onboarding/mod-arquitetura.html, 24/11), o molde dos
+     próximos. As fotos dos pares são miniaturas em
+     public/onboarding/prince/pares/ (320x400, tiradas da vitrine).
+     As respostas vão para o bucket `material`, em
+     prince-of-sneakers/respostas.json, pela /api/material (o slug está
+     no LOJAS de pages/api/material.js). `pares` chega como
+     { slug: "venda" | "troca" | "fica" } e `precos` como { slug: "valor" }.
+     Baixar com:  node scripts/material-cliente.mjs prince-of-sneakers
+     (o RESUMO.md é o de loja: ler o respostas.json).
+
+     NUNCA testar o envio neste link sem desviar o POST: a resposta de
+     teste fica no balde e a Prince a vê ao abrir.
+     ============================================================ -->
+
+<link rel="icon" type="image/png" href="/assets/favicon.png" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Encode+Sans+Condensed:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+
+<style>
+:root{
+  --ink:#121416;
+  --texto:#474C51;
+  --suave:#6A7076;
+  --fio:#E2E5E8;
+  --cartao:#F1F3F5;
+  /* o roxo Mamba da vitrine: só em detalhe */
+  --roxo:#5A2D91;
+  --roxo-claro:#EEE7F7;
+  --rosa:#E31B62;
+  --rosa-dark:#B81250;
+  --titulo:"Encode Sans Condensed","Inter",system-ui,sans-serif;
+  --body:"Inter",system-ui,-apple-system,sans-serif;
+  --mono:ui-monospace,"SFMono-Regular",Menlo,Consolas,monospace;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{font:400 16px/1.55 var(--body);color:var(--ink);-webkit-font-smoothing:antialiased;overflow-x:clip}
+a{color:inherit}
+button,select{font:inherit}
+:focus-visible{outline:2px solid var(--roxo);outline-offset:3px}
+em{font-style:normal;color:var(--roxo)}
+h1 em{white-space:nowrap}
+[hidden]{display:none !important}
+
+/* ——— O fundo: o cinza frio da parede de caixas da loja ——— */
+html{background:#E3E6E9}
+.fundo{
+  position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none;
+  background:linear-gradient(165deg,#EDEFF1 0%,#E3E6E9 50%,#D8DCE0 100%);
+}
+/* a luz entrando na diagonal, como na MOD, mas fria */
+.fundo::before{
+  content:"";position:absolute;width:76vmax;height:58vmax;top:-6vmax;right:-12vmax;
+  background:
+    linear-gradient(90deg,transparent calc(50% - 1.1vmax),#E3E6E9 calc(50% - 1.1vmax) calc(50% + 1.1vmax),transparent calc(50% + 1.1vmax)),
+    linear-gradient(0deg,transparent calc(50% - 1.1vmax),#E3E6E9 calc(50% - 1.1vmax) calc(50% + 1.1vmax),transparent calc(50% + 1.1vmax)),
+    linear-gradient(135deg,#FBFCFD 0%,#F3F5F7 55%,#E8EBEE 100%);
+  transform:rotate(-12deg) skewX(-24deg);filter:blur(6px);
+}
+.fundo::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 55%,#D4D8DD 100%)}
+@media(max-width:700px){.fundo::before{width:115vmax;height:88vmax;top:-14vmax;right:-48vmax}}
+
+/* ——— O topo em pílula ——— */
+.topo{
+  position:sticky;top:10px;z-index:10;display:flex;align-items:center;justify-content:space-between;gap:12px;
+  width:min(1120px,calc(100% - 20px));height:60px;margin:10px auto 0;padding:0 10px 0 22px;
+  border:1px solid #ffffffb3;border-radius:999px;background:#ffffff8c;
+  -webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);
+  box-shadow:0 10px 30px #0000000f,0 1px 2px #0000000d;
+}
+.marca img{display:block;height:auto}
+.topo-rotulo{font:500 14px var(--body);color:var(--texto);padding:0 12px}
+@media(max-width:400px){.topo{width:calc(100% - 14px);margin-top:7px;top:7px;padding:0 6px 0 16px}}
+
+/* ——— A abertura, curta ——— */
+.abre{max-width:760px;margin:0 auto;padding:clamp(28px,5vw,48px) 16px 0;text-align:center}
+.selo{
+  display:inline-flex;align-items:center;gap:9px;padding:5px 14px 5px 6px;border:1px solid #ffffffb3;border-radius:999px;
+  font:500 14px/1.3 var(--body);color:var(--texto);background:#ffffff8c;-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);
+}
+.selo img{display:block;width:27px;height:32px;object-fit:contain}
+.selo b{font-weight:400;color:var(--suave);margin:0 2px}
+h1{margin-top:18px;font:700 clamp(40px,6.6vw,66px)/.98 var(--titulo);letter-spacing:-.02em;text-transform:uppercase}
+.fatos{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 0;margin-top:16px;list-style:none;font-size:15px;color:var(--texto)}
+.fatos li + li::before{content:"·";margin:0 10px;color:#A0A6AC}
+@media(max-width:480px){.fatos{font-size:13.5px;flex-wrap:nowrap;white-space:nowrap}.fatos li + li::before{margin:0 6px}}
+
+.pilula{
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:0 22px;border-radius:980px;border:0;cursor:pointer;text-decoration:none;
+  font:600 15px var(--body);transition:background .15s ease,color .15s ease,border-color .15s ease,transform .12s ease,opacity .2s ease;
+}
+.pilula:active{transform:scale(.97)}
+.pilula.rosa{background:var(--rosa);color:#fff;box-shadow:inset 0 1px 0 #ffffff47,0 1px 2px #b8125038,0 8px 18px -6px #e31b6273}
+.pilula.clara{background:#ffffffa6;color:var(--ink);border:1px solid #1214161a}
+.pilula.preta{background:var(--ink);color:#fff;border:1px solid var(--ink)}
+@media(hover:hover) and (pointer:fine){
+  .pilula.rosa:hover{background:var(--rosa-dark)}
+  .pilula.clara:hover{border-color:var(--ink)}
+  .pilula.preta:hover{background:#000}
+}
+.pilula:disabled{opacity:.4;cursor:default}
+.botoes{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:26px}
+
+/* ——— O cartão de vidro ——— */
+.quadro{max-width:760px;margin:clamp(24px,4vw,36px) auto clamp(64px,10vw,120px);padding:0 16px;scroll-margin-top:84px}
+.cartao{
+  border-radius:28px;padding:clamp(22px,5vw,40px);
+  background:#ffffff5c;border:1px solid #ffffffb3;
+  -webkit-backdrop-filter:blur(26px) saturate(160%);backdrop-filter:blur(26px) saturate(160%);
+  box-shadow:inset 0 1px 0 #ffffffe6,0 1px 2px #1214160a,0 24px 60px -24px #12141633;
+}
+.barra{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px}
+.barra i{height:3px;border-radius:3px;background:#12141617;position:relative;overflow:hidden}
+.barra i::after{content:"";position:absolute;inset:0;background:var(--roxo);transform:scaleX(var(--p,0));transform-origin:left;transition:transform .35s cubic-bezier(.2,.7,.2,1)}
+.contador{display:flex;justify-content:space-between;gap:12px;margin-top:14px;font:500 12px var(--mono);color:var(--suave)}
+
+/* ——— Uma pergunta por tela ——— */
+.tela{display:none;margin-top:26px}
+.tela.ativo{display:block}
+.tela.frente{animation:entraFrente .35s cubic-bezier(.2,.7,.2,1) both}
+.tela.tras{animation:entraTras .35s cubic-bezier(.2,.7,.2,1) both}
+@keyframes entraFrente{from{opacity:0;transform:translateX(28px)}to{opacity:1;transform:none}}
+@keyframes entraTras{from{opacity:0;transform:translateX(-28px)}to{opacity:1;transform:none}}
+.tela h2{font:600 clamp(27px,4.8vw,38px)/1.04 var(--titulo);letter-spacing:-.01em;text-wrap:balance}
+.tela .sub{margin-top:8px;color:var(--texto);font-size:15.5px}
+.tela .sub a{color:var(--ink);font-weight:500;text-underline-offset:3px}
+
+.porque{margin-top:16px;padding:2px 0 2px 14px;border-left:2px solid var(--roxo);font-size:14.5px;line-height:1.5;color:var(--texto)}
+.porque b{display:block;margin-bottom:2px;font:500 11.5px var(--mono);letter-spacing:.02em;text-transform:uppercase;color:var(--roxo)}
+
+.campo{margin-top:22px}
+.rot{display:block;font:500 14.5px/1.4 var(--body);color:var(--ink);margin-bottom:8px}
+.caixa{
+  display:block;width:100%;padding:13px 15px;border:1px solid #12141614;border-radius:14px;background:#ffffffa6;
+  font:400 16px/1.5 var(--body);color:var(--ink);resize:vertical;transition:border-color .15s ease,box-shadow .15s ease;
+}
+textarea.caixa{min-height:110px}
+.caixa::placeholder{color:#9EA4AA}
+.caixa:focus{outline:none;border-color:var(--roxo);box-shadow:0 0 0 3px #5a2d9122;background:#ffffffd9}
+
+.exemplo{margin-top:10px;font-size:13.5px;line-height:1.5;color:var(--suave)}
+.exemplo span{font:500 11px var(--mono);text-transform:uppercase;letter-spacing:.02em;color:var(--ink);margin-right:6px}
+
+.chips{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin-top:20px}
+.chip{
+  position:relative;display:flex;align-items:center;gap:10px;min-height:52px;padding:10px 16px;border:1px solid #12141614;border-radius:18px;background:#ffffffa6;cursor:pointer;
+  font:500 14.5px/1.3 var(--body);transition:background .15s ease,border-color .15s ease,color .15s ease,transform .12s ease;
+}
+.chip:active{transform:scale(.98)}
+.chip input{position:absolute;opacity:0;pointer-events:none}
+.chip small{display:block;font-weight:400;font-size:12.5px;color:var(--suave);margin-top:1px}
+.chip:has(input:checked){background:var(--ink);border-color:var(--ink);color:#fff}
+.chip:has(input:checked) small{color:#C8CCD0}
+.chip:has(input:focus-visible){outline:2px solid var(--roxo);outline-offset:2px}
+@media(hover:hover) and (pointer:fine){.chip:hover{border-color:var(--ink)}}
+.mini-rot{display:block;margin:22px 0 0;font:500 14.5px/1.4 var(--body);color:var(--ink)}
+.mini-rot + .chips{margin-top:10px}
+@media(max-width:520px){.chips{grid-template-columns:minmax(0,1fr)}}
+
+/* ——— A grade dos 41 pares ——— */
+.ferramentas{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin-top:20px}
+.conta-pares{font:500 12.5px/1.5 var(--mono);color:var(--suave)}
+.conta-pares b{color:var(--ink);font-weight:600}
+.atalho{min-height:38px;padding:0 14px;border-radius:999px;border:1px solid #12141626;background:#ffffff8f;cursor:pointer;font:500 13.5px var(--body);color:var(--ink)}
+@media(hover:hover) and (pointer:fine){.atalho:hover{border-color:var(--ink)}}
+.pares{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:14px}
+@media(max-width:620px){.pares{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}}
+.par{display:flex;flex-direction:column;background:#ffffff8c;border:1px solid #ffffffd9;border-radius:18px;padding:8px;transition:background .15s ease,border-color .15s ease}
+.par img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:12px;background:#E3E6E9}
+.par-nome{margin:9px 4px 0;font:600 13.5px/1.25 var(--body);color:var(--ink);overflow-wrap:anywhere}
+.par-num{margin:3px 4px 0;font:500 11.5px var(--mono);color:var(--suave)}
+.seg{display:grid;gap:4px;margin-top:auto;padding-top:10px}
+.seg label{position:relative;display:flex;align-items:center;justify-content:center;min-height:36px;padding:4px 8px;border:1px solid #12141614;border-radius:10px;background:#ffffffb3;cursor:pointer;
+  font:500 13px/1.2 var(--body);color:var(--texto);text-align:center;transition:background .15s ease,border-color .15s ease,color .15s ease}
+.seg input{position:absolute;opacity:0;pointer-events:none}
+.seg label:has(input:focus-visible){outline:2px solid var(--roxo);outline-offset:2px}
+.seg label:has(input[value="venda"]:checked){background:var(--ink);border-color:var(--ink);color:#fff}
+.seg label:has(input[value="troca"]:checked){background:var(--roxo);border-color:var(--roxo);color:#fff}
+.seg label:has(input[value="fica"]:checked){background:#C9CED3;border-color:#C9CED3;color:var(--ink)}
+@media(hover:hover) and (pointer:fine){.seg label:hover{border-color:var(--ink)}}
+/* o par que fica com ele apaga um pouco: a grade mostra de longe o que vai para a loja */
+.par:has(input[value="fica"]:checked) img{opacity:.45;filter:grayscale(1)}
+
+/* ——— Os preços, só dos pares à venda ——— */
+.precos{display:grid;gap:8px;margin-top:20px}
+.preco{display:grid;grid-template-columns:52px minmax(0,1fr) 150px;align-items:center;gap:12px;padding:8px 10px 8px 8px;background:#ffffff8c;border:1px solid #ffffffd9;border-radius:16px}
+.preco img{width:52px;height:65px;object-fit:cover;border-radius:9px}
+.preco b{font:600 14px/1.3 var(--body);overflow-wrap:anywhere}
+.preco small{display:block;font:500 11.5px var(--mono);color:var(--suave);margin-top:2px}
+.preco .rs{position:relative}
+.preco .rs::before{content:"R$";position:absolute;left:12px;top:50%;transform:translateY(-50%);font:500 14px var(--body);color:var(--suave)}
+.preco .caixa{padding:10px 12px 10px 38px;border-radius:12px;font-size:15px}
+@media(max-width:480px){.preco{grid-template-columns:44px minmax(0,1fr)}.preco img{width:44px;height:55px}.preco .rs{grid-column:1 / -1}}
+.vazio{margin-top:20px;padding:18px;border:1px dashed #12141633;border-radius:16px;font-size:14.5px;color:var(--texto)}
+.vazio button{margin-top:10px}
+
+/* ——— A revisão ——— */
+.resumo{list-style:none;margin-top:8px}
+.resumo .r-bloco{margin-top:22px;padding-bottom:8px;border-bottom:1px solid #1214161f;font:500 11.5px var(--mono);letter-spacing:.03em;text-transform:uppercase;color:var(--roxo)}
+.resumo .r-item{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:3px 16px;padding:13px 0;border-bottom:1px solid #12141612}
+.resumo .r-q{grid-column:1;font:500 13px/1.4 var(--body);color:var(--suave)}
+.resumo .r-a{grid-column:1;font-size:15px;line-height:1.5;color:var(--ink);white-space:pre-line;overflow-wrap:anywhere}
+.resumo .sem .r-a{color:#999FA5;font-size:14px}
+.resumo .editar{
+  grid-column:2;grid-row:1 / span 2;min-height:36px;padding:0 14px;border-radius:999px;cursor:pointer;
+  border:1px solid #1214161f;background:#ffffff8f;color:var(--ink);font:500 13px var(--body);transition:border-color .15s ease;
+}
+.resumo .sem .editar{border-color:#1214168c}
+@media(hover:hover) and (pointer:fine){.resumo .editar:hover{border-color:var(--ink)}}
+@media(max-width:480px){
+  .resumo .r-item{grid-template-columns:minmax(0,1fr)}
+  .resumo .editar{grid-column:1;grid-row:auto;justify-self:start;margin-top:6px;min-height:34px}
+}
+
+/* ——— O rodapé do cartão: o botão nunca muda de lugar ——— */
+#form{position:relative}
+.rodape{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:28px;padding-top:20px;border-top:1px solid #12141612}
+@media(max-width:600px){
+  .rodape{
+    position:sticky;bottom:10px;z-index:5;margin:24px -8px 0;padding:8px;border:1px solid #ffffffcc;border-radius:999px;
+    background:#ffffffb8;-webkit-backdrop-filter:blur(16px) saturate(160%);backdrop-filter:blur(16px) saturate(160%);
+    box-shadow:0 10px 30px -10px #12141640;
+  }
+  .rodape .volta{background:transparent}
+}
+.direita{display:flex;align-items:center;gap:14px}
+.enter{font:500 12px var(--mono);color:var(--suave)}
+@media(hover:none),(max-width:600px){.enter{display:none}}
+.volta{
+  display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:0 18px 0 14px;border-radius:999px;cursor:pointer;
+  border:1px solid #1214161a;background:#ffffff59;color:var(--texto);font:500 14.5px var(--body);
+  transition:border-color .15s ease,color .15s ease,background .15s ease,transform .12s ease;
+}
+.volta span{transition:transform .2s cubic-bezier(.2,.7,.2,1)}
+.volta:active{transform:scale(.97)}
+.volta.some{visibility:hidden}
+#seguir{min-height:48px;padding:0 20px 0 24px;gap:10px}
+#seguir::after{content:"→";display:inline-block;transition:transform .2s cubic-bezier(.2,.7,.2,1)}
+#seguir.clara{background:transparent;border:1px solid #12141633;color:var(--ink);box-shadow:none}
+#seguir.clara::after{opacity:.5}
+#seguir.preta{box-shadow:0 1px 2px #12141626,0 10px 22px -10px #12141680}
+@media(hover:hover) and (pointer:fine){
+  .volta:hover{border-color:var(--ink);color:var(--ink);background:#ffffffa6}
+  .volta:hover span{transform:translateX(-3px)}
+  #seguir:hover::after{transform:translateX(3px)}
+  #seguir.clara:hover{border-color:var(--ink);background:#ffffff73}
+}
+
+/* ——— O fim ——— */
+.feito{display:none;text-align:center;padding:10px 0 6px}
+.feito.ver{display:block;animation:sobe .4s cubic-bezier(.2,.7,.2,1) both}
+.ok{display:grid;place-items:center;width:72px;height:72px;margin:0 auto;border-radius:50%;background:#ffffffb3;box-shadow:inset 0 1px 0 #fff;color:var(--roxo)}
+.ok path{stroke-dasharray:24;stroke-dashoffset:24;animation:traco .45s cubic-bezier(.4,0,.2,1) .2s forwards}
+.feito h2{margin-top:16px;font:700 clamp(30px,5vw,40px)/1 var(--titulo);text-transform:uppercase}
+.feito p{max-width:420px;margin:10px auto 0;color:var(--texto)}
+@keyframes traco{to{stroke-dashoffset:0}}
+@keyframes sobe{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+
+.salvo{
+  position:fixed;left:50%;bottom:16px;z-index:20;transform:translate(-50%,8px);
+  padding:9px 16px;border-radius:999px;background:var(--ink);color:#fff;font:500 13px var(--body);
+  opacity:0;pointer-events:none;transition:opacity .2s ease,transform .2s ease;
+}
+.salvo.ver{opacity:1;transform:translate(-50%,0)}
+.salvo.erro{background:var(--rosa-dark)}
+
+@media(max-width:480px){
+  .quadro{padding:0 10px}
+  .cartao{padding:22px 16px;border-radius:24px}
+  .tela{margin-top:22px}
+  .porque{font-size:14px}
+  .feito .botoes{flex-direction:column;align-items:stretch}
+  .feito .botoes .pilula{width:100%}
+}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .tela.frente,.tela.tras,.feito.ver{animation:none}
+  .ok path{animation:none;stroke-dashoffset:0}
+  .salvo,.pilula,.chip,.barra i::after,.volta span,#seguir::after{transition:none}
+}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
+  .cartao{background:var(--cartao)}
+  .topo,.selo{background:#fff}
+}
+</style>
+</head>
+<body>
+
+<div class="fundo" aria-hidden="true"></div>
+
+<header class="topo">
+  <!-- a logo não é link: a página é do cliente (NEAM, 29/10) -->
+  <div class="marca"><img src="/assets/marca/razeira-studio-escura.svg" width="128" height="17" alt="Razeira Studio" /></div>
+  <span class="topo-rotulo">Onboarding</span>
+</header>
+
+<main>
+  <section class="abre">
+    <span class="selo"><img src="/onboarding/prince/emblema.webp" width="27" height="32" alt="" />Prince of Sneakers <b aria-hidden="true">×</b> Razeira Studio</span>
+    <h1>A loja da Prince <em>começa aqui.</em></h1>
+    <ul class="fatos"><li>14 perguntas</li><li>uns 10 minutos</li><li>salva sozinho</li></ul>
+  </section>
+
+  <section class="quadro" id="quadro">
+    <div class="cartao">
+      <div class="barra" id="barra" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+      <div class="contador" id="contador"><span id="contaPasso"></span><span id="contaNome"></span></div>
+
+      <form id="form" novalidate>
+
+        <!-- ============ 1. VENDA OU COLEÇÃO ============ -->
+        <section class="tela" data-bloco="Venda ou coleção" data-pares data-cresce>
+          <h2>Dos 41 pares da prévia, quais estão <em>à venda?</em></h2>
+          <p class="sub">Marque cada um. O que ficar sem marcar, eu pergunto depois.</p>
+          <p class="porque"><b>Por que eu pergunto</b>Pela numeração, parece que muita coisa é a sua coleção. A loja só mostra o que você quer vender ou trocar, e o resto sai.</p>
+          <div class="ferramentas">
+            <span class="conta-pares" id="contaPares"></span>
+            <button class="atalho" id="todosVenda" type="button">Marcar os sem marcação como à venda</button>
+          </div>
+          <div class="pares" id="pares"></div>
+        </section>
+
+        <section class="tela" data-bloco="Venda ou coleção" data-auto>
+          <h2>O preço aparece no <em>site?</em></h2>
+          <p class="sub">Escolha uma.</p>
+          <p class="porque"><b>Por que eu pergunto</b>Preço à vista filtra curioso e traz quem já está decidido. "Consulte" puxa mais conversa no WhatsApp. Os dois funcionam, mas a loja muda.</p>
+          <div class="chips">
+            <label class="chip"><input type="radio" name="precoModo" value="todos" /><span>Sim, em todos os pares<small>quem entra já vê quanto é</small></span></label>
+            <label class="chip"><input type="radio" name="precoModo" value="consulte" /><span>Não, "consulte no WhatsApp"<small>o preço sai na conversa</small></span></label>
+            <label class="chip"><input type="radio" name="precoModo" value="alguns" /><span>Só em alguns<small>os raros ficam para consulta</small></span></label>
+          </div>
+        </section>
+
+        <section class="tela" data-bloco="Venda ou coleção" data-precos data-cresce>
+          <h2>Quanto custa cada par <em>à venda?</em></h2>
+          <p class="sub" id="precosSub">O par que ficar em branco aparece como "consulte".</p>
+          <p class="porque"><b>Por que eu pergunto</b>Na loja eu nunca coloco um preço que você não escreveu. Campo vazio vira "consulte no WhatsApp".</p>
+          <div class="precos" id="precos"></div>
+        </section>
+
+        <section class="tela" data-bloco="Venda ou coleção">
+          <h2>E a <em>numeração?</em></h2>
+          <p class="sub">Pode marcar mais de um.</p>
+          <p class="porque"><b>Por que eu pergunto</b>Hoje cada par aparece com um número só. Se você tem outros números ou consegue por encomenda, a loja mostra isso e vende para mais gente.</p>
+          <div class="chips">
+            <label class="chip"><input type="checkbox" name="numeracao" value="so-da-previa" /><span>Só os números da prévia<small>um par de cada</small></span></label>
+            <label class="chip"><input type="checkbox" name="numeracao" value="outros-numeros" /><span>Tenho outros números<small>de alguns modelos</small></span></label>
+            <label class="chip"><input type="checkbox" name="numeracao" value="encomenda" /><span>Consigo por encomenda<small>o cliente pede e eu busco</small></span></label>
+          </div>
+          <div class="campo"><label class="rot" for="numeracaoObs">Quer explicar melhor?</label><input class="caixa" id="numeracaoObs" name="numeracaoObs" type="text" placeholder="Ex.: os Kobe eu consigo do 40 ao 45" /></div>
+        </section>
+
+        <!-- ============ 2. A TROCA ============ -->
+        <section class="tela" data-bloco="A troca">
+          <h2>Numa troca, o que você <em>aceita?</em></h2>
+          <p class="sub">Pode marcar mais de um.</p>
+          <p class="porque"><b>Por que eu pergunto</b>A troca está na sua bio, mas quem chega não sabe como funciona. Escrita na loja, ela chega com a proposta certa e você perde menos tempo.</p>
+          <div class="chips">
+            <label class="chip"><input type="checkbox" name="trocaAceita" value="basquete" /><span>Só tênis de basquete</span></label>
+            <label class="chip"><input type="checkbox" name="trocaAceita" value="nike-jordan" /><span>Só Nike e Jordan</span></label>
+            <label class="chip"><input type="checkbox" name="trocaAceita" value="qualquer-original" /><span>Qualquer marca, sendo original</span></label>
+            <label class="chip"><input type="checkbox" name="trocaAceita" value="volta" /><span>Troca com volta em dinheiro<small>um dos lados completa</small></span></label>
+            <label class="chip"><input type="checkbox" name="trocaAceita" value="outro" /><span>Outra coisa<small>escreva abaixo</small></span></label>
+          </div>
+          <div class="campo" data-revela="trocaAceita:outro"><input class="caixa" name="trocaAceitaOutro" type="text" aria-label="O que mais aceita na troca" placeholder="O que mais?" /></div>
+          <span class="mini-rot">Os pares à venda também entram em troca?</span>
+          <div class="chips">
+            <label class="chip"><input type="radio" name="vendaTroca" value="sim" /><span>Sim, todos</span></label>
+            <label class="chip"><input type="radio" name="vendaTroca" value="alguns" /><span>Depende do par</span></label>
+            <label class="chip"><input type="radio" name="vendaTroca" value="nao" /><span>Não, à venda é só venda</span></label>
+          </div>
+        </section>
+
+        <section class="tela" data-bloco="A troca">
+          <h2>Para propor uma troca, a pessoa precisa <em>mandar</em> o quê?</h2>
+          <p class="sub">Pode marcar mais de um.</p>
+          <p class="porque"><b>Por que eu pergunto</b>Vira um passo a passo na loja. A proposta chega no seu WhatsApp já com tudo que você olharia antes de responder.</p>
+          <div class="chips">
+            <label class="chip"><input type="checkbox" name="trocaPede" value="fotos" /><span>Fotos de todos os ângulos</span></label>
+            <label class="chip"><input type="checkbox" name="trocaPede" value="caixa" /><span>A caixa original</span></label>
+            <label class="chip"><input type="checkbox" name="trocaPede" value="nota" /><span>Nota fiscal</span></label>
+            <label class="chip"><input type="checkbox" name="trocaPede" value="legit" /><span>Legit check</span></label>
+            <label class="chip"><input type="checkbox" name="trocaPede" value="video" /><span>Vídeo do par</span></label>
+            <label class="chip"><input type="checkbox" name="trocaPede" value="estado" /><span>O estado de uso<small>novo, usado, quantas vezes</small></span></label>
+          </div>
+        </section>
+
+        <!-- ============ 3. CONFIANÇA E ENTREGA ============ -->
+        <section class="tela" data-bloco="Confiança e entrega">
+          <h2>Como você prova que o par é <em>original?</em></h2>
+          <p class="sub">Pode marcar mais de um.</p>
+          <p class="porque"><b>Por que eu pergunto</b>"100% original" todo mundo escreve. O que convence é mostrar como você garante, e isso ganha um lugar de destaque na loja.</p>
+          <div class="chips">
+            <label class="chip"><input type="checkbox" name="original" value="legit" /><span>Legit check<small>app ou serviço</small></span></label>
+            <label class="chip"><input type="checkbox" name="original" value="nota" /><span>Nota fiscal</span></label>
+            <label class="chip"><input type="checkbox" name="original" value="caixa" /><span>Caixa e etiquetas originais</span></label>
+            <label class="chip"><input type="checkbox" name="original" value="video" /><span>Vídeo do par na hora<small>quando o cliente pede</small></span></label>
+            <label class="chip"><input type="checkbox" name="original" value="instagram" /><span>O histórico no Instagram<small>cada par com review</small></span></label>
+          </div>
+          <div class="campo"><label class="rot" for="originalObs">Mais alguma coisa?</label><input class="caixa" id="originalObs" name="originalObs" type="text" /></div>
+        </section>
+
+        <section class="tela" data-bloco="Confiança e entrega">
+          <h2>Como o cliente <em>paga?</em></h2>
+          <p class="sub">Pode marcar mais de um.</p>
+          <p class="porque"><b>Por que eu pergunto</b>As formas de pagamento aparecem em cada par, perto do botão. É uma das últimas dúvidas antes de alguém chamar.</p>
+          <div class="chips">
+            <label class="chip"><input type="checkbox" name="pagamento" value="pix" /><span>Pix</span></label>
+            <label class="chip"><input type="checkbox" name="pagamento" value="cartao" /><span>Cartão de crédito</span></label>
+            <label class="chip"><input type="checkbox" name="pagamento" value="parcelado" /><span>Parcelado</span></label>
+            <label class="chip"><input type="checkbox" name="pagamento" value="dinheiro" /><span>Dinheiro, na entrega em mãos</span></label>
+          </div>
+          <div class="campo" data-revela="pagamento:parcelado"><label class="rot" for="parcelas">Em até quantas vezes? Com ou sem juros?</label><input class="caixa" id="parcelas" name="parcelas" type="text" placeholder="Ex.: até 10x, com juros da maquininha" /></div>
+        </section>
+
+        <section class="tela" data-bloco="Confiança e entrega">
+          <h2>Como o par <em>chega</em> no cliente?</h2>
+          <p class="sub">Pode marcar mais de um.</p>
+          <p class="porque"><b>Por que eu pergunto</b>A sua bio diz "para todo Brasil". Escrever como o envio funciona tira a dúvida de quem nunca comprou de você.</p>
+          <div class="chips">
+            <label class="chip"><input type="checkbox" name="envio" value="correios" /><span>Correios</span></label>
+            <label class="chip"><input type="checkbox" name="envio" value="transportadora" /><span>Transportadora</span></label>
+            <label class="chip"><input type="checkbox" name="envio" value="maos" /><span>Entrega em mãos</span></label>
+            <label class="chip"><input type="checkbox" name="envio" value="retirada" /><span>Retirada combinada</span></label>
+          </div>
+          <div class="campo"><label class="rot" for="cidade">De qual cidade você envia?</label><input class="caixa" id="cidade" name="cidade" type="text" placeholder="Ex.: São Paulo, zona leste" /></div>
+          <div class="campo"><label class="rot" for="postagem">Em quantos dias úteis você posta depois do pagamento?</label><input class="caixa" id="postagem" name="postagem" type="text" placeholder="Ex.: 1 dia útil" /></div>
+        </section>
+
+        <section class="tela" data-bloco="Confiança e entrega">
+          <h2>O que você <em>mudaria</em> na prévia?</h2>
+          <p class="sub">Ela está em <a href="https://prince-of-sneakers.vercel.app" target="_blank" rel="noopener">prince-of-sneakers.vercel.app</a>. Abra, passeie, e escreva o que vier.</p>
+          <p class="porque"><b>Por que eu pergunto</b>A prévia foi montada só com o que estava no seu Instagram. Você conhece a sua loja melhor do que eu.</p>
+          <div class="campo"><textarea class="caixa" name="previa" aria-label="O que mudaria na prévia" rows="4"></textarea></div>
+          <p class="exemplo"><span>Exemplo</span>"Gostei da abertura. Queria os Kobe primeiro e uma parte só para os raros."</p>
+        </section>
+
+        <!-- ============ 4. A MARCA ============ -->
+        <section class="tela" data-bloco="A marca" data-auto>
+          <h2>Você tem a <em>logo</em> em arquivo?</h2>
+          <p class="porque"><b>Por que eu pergunto</b>A naja da prévia saiu de uma arte pequena do Instagram. No arquivo original ela fica nítida em qualquer tela.</p>
+          <div class="chips">
+            <label class="chip"><input type="radio" name="logo" value="tenho" /><span>Tenho, mando no WhatsApp<small>PDF, SVG ou PNG grande</small></span></label>
+            <label class="chip"><input type="radio" name="logo" value="designer" /><span>Está com quem fez<small>eu peço para a pessoa</small></span></label>
+            <label class="chip"><input type="radio" name="logo" value="so-instagram" /><span>Só a do Instagram</span></label>
+            <label class="chip"><input type="radio" name="logo" value="nao-sei" /><span>Não sei</span></label>
+          </div>
+        </section>
+
+        <section class="tela" data-bloco="A marca">
+          <h2>Conta a história da <em>Prince</em></h2>
+          <p class="sub">Em poucas linhas, do seu jeito.</p>
+          <p class="porque"><b>Por que eu pergunto</b>Vira o "quem somos" da loja. Em tênis raro, quem compra quer saber de quem está comprando.</p>
+          <div class="campo"><textarea class="caixa" name="historia" aria-label="A história da Prince" rows="5"></textarea></div>
+          <p class="exemplo"><span>Exemplo</span>"Comecei colecionando Kobe em 2016. Hoje troco e vendo pares de basquete que são difíceis de achar aqui."</p>
+        </section>
+
+        <section class="tela" data-bloco="A marca" data-auto>
+          <h2>Quando chegar par novo, quem coloca na <em>loja?</em></h2>
+          <p class="porque"><b>Por que eu pergunto</b>Se for você, a loja ganha um painel no celular para cadastrar o par em um minuto. Se for o estúdio, você só manda a foto.</p>
+          <div class="chips">
+            <label class="chip"><input type="radio" name="cuida" value="eu" /><span>Eu mesmo</span></label>
+            <label class="chip"><input type="radio" name="cuida" value="outra-pessoa" /><span>Outra pessoa da loja</span></label>
+            <label class="chip"><input type="radio" name="cuida" value="estudio" /><span>Prefiro pedir ao estúdio</span></label>
+            <label class="chip"><input type="radio" name="cuida" value="nao-sei" /><span>Ainda não sei</span></label>
+          </div>
+        </section>
+
+        <section class="tela" data-bloco="A marca">
+          <h2>Para fechar: o <em>endereço</em> e o contato</h2>
+          <p class="porque"><b>Por que eu pergunto</b>O domínio fica no seu nome, não no meu. E o botão de cada par leva para este WhatsApp.</p>
+          <span class="mini-rot">Você já tem um domínio, como princeofsneakers.com.br?</span>
+          <div class="chips">
+            <label class="chip"><input type="radio" name="temDominio" value="sim" /><span>Sim, já tenho</span></label>
+            <label class="chip"><input type="radio" name="temDominio" value="nao" /><span>Ainda não</span></label>
+          </div>
+          <div class="campo" data-revela="temDominio:sim"><label class="rot" for="dominio">Qual é?</label><input class="caixa" id="dominio" name="dominio" type="text" placeholder="Ex.: princeofsneakers.com.br" /></div>
+          <span class="mini-rot">O (11) 97303-3026 é o WhatsApp da loja?</span>
+          <div class="chips">
+            <label class="chip"><input type="radio" name="zapLoja" value="sim" /><span>Sim, é esse</span></label>
+            <label class="chip"><input type="radio" name="zapLoja" value="outro" /><span>Não, é outro</span></label>
+          </div>
+          <div class="campo" data-revela="zapLoja:outro"><label class="rot" for="zapOutro">Qual é o número?</label><input class="caixa" id="zapOutro" name="zapOutro" type="tel" inputmode="tel" placeholder="Ex.: (11) 9 0000-0000" /></div>
+          <div class="campo"><label class="rot" for="nome">E o seu nome?</label><input class="caixa" id="nome" name="nome" type="text" autocomplete="name" /></div>
+        </section>
+
+        <!-- ============ A REVISÃO ============ -->
+        <section class="tela" data-resumo>
+          <h2>Confira antes de <em>enviar</em></h2>
+          <p class="sub" id="resumoConta"></p>
+          <ul class="resumo" id="resumo"></ul>
+        </section>
+
+      </form>
+
+      <div class="rodape" id="rodape">
+        <button class="volta" id="voltar" type="button"><span aria-hidden="true">←</span> Voltar</button>
+        <div class="direita">
+          <span class="enter" id="enter" aria-hidden="true">Enter ↵</span>
+          <button class="pilula preta" id="seguir" type="button">Continuar</button>
+        </div>
+      </div>
+
+      <div class="feito" id="feito" role="status">
+        <span class="ok" aria-hidden="true"><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5 10 17.5 19 7" /></svg></span>
+        <h2>Recebido.</h2>
+        <p>As respostas chegaram. Eu leio tudo e volto com o próximo passo da sua loja. Se quiser, me avise também pelo WhatsApp.</p>
+        <div class="botoes">
+          <a class="pilula rosa" id="zap" href="https://wa.me/5544991246187" target="_blank" rel="noopener">Avisar no WhatsApp</a>
+          <button class="pilula clara" id="rever" type="button">Rever as respostas</button>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<div class="salvo" id="salvo" aria-live="polite"></div>
+
+<script>
+(function () {
+  const LOJA = "prince-of-sneakers";
+  const API = "/api/material";
+  const LOCAL = "onboarding-" + LOJA + "-v1";
+  const FOTOS = "/onboarding/prince/pares/";
+  /* os 41 pares da prévia, na ordem da vitrine (data/catalogo.json, 12/11) */
+  const PARES = [
+    ["kobe-v-protro-lower-merion-aces-away","Kobe V Protro “Lower Merion Aces Away”","43"],
+    ["kobe-3-protro-pink-quartz","Kobe 3 Protro “Pink Quartz”","46"],
+    ["kobe-3-protro-christmas","Kobe 3 Protro “Christmas”",""],
+    ["kobe-6-protro-dodgers","Kobe 6 Protro “Dodgers”","44"],
+    ["kobe-9-em-protro-low-china","Kobe 9 EM Protro Low “China”","43,5"],
+    ["kobe-3-protro-halo","Kobe 3 Protro “Halo”","44"],
+    ["kobe-8-protro-what-the","Kobe 8 Protro “What The”","43"],
+    ["kobe-4-protro-x-undefeated-black-mamba","Kobe 4 Protro x Undefeated “Black Mamba”","44"],
+    ["force-1-low-protro-soft-yellow","Force 1 Low Protro “Soft Yellow”","43"],
+    ["anta-kai-2-azurie","ANTA KAI 2 “Azurie”","44"],
+    ["anta-kai-2-solar-return","ANTA KAI 2 “Solar Return”","44"],
+    ["kyrie-7-weatherman","Kyrie 7 “Weatherman”","46"],
+    ["kyrie-low-2-mr-krabs","Kyrie Low 2 “Mr. Krabs”",""],
+    ["kyrie-low-2-sandy-cheeks","Kyrie Low 2 “Sandy Cheeks”",""],
+    ["kyrie-5-lula-molusco","Kyrie 5 “Lula Molusco”",""],
+    ["kyrie-5-patrick","Kyrie 5 “Patrick”",""],
+    ["kyrie-5-bob-esponja","Kyrie 5 “Bob Esponja”",""],
+    ["sabrina-4-bright-crimson","Sabrina 4 “Bright Crimson”","43,5"],
+    ["aja-two-slept-on-pe","A’ja Two “Slept On” PE","44"],
+    ["caitlin-1-yellow-zest","Caitlin 1 “Yellow Zest”","42"],
+    ["caitlin-1-caitlin-blue","Caitlin 1 “Caitlin Blue”","43,5"],
+    ["anta-x-dragon-ball-super-super-saiyan-vegeta","ANTA x Dragon Ball Super “Super Saiyan Vegeta”","43"],
+    ["ja-4-jaws","Ja 4 “Jaws”","42"],
+    ["ja-3-zombie","Ja 3 “Zombie”","44"],
+    ["ja-3-price-of-admission","Ja 3 “Price of Admission”","44"],
+    ["lebron-xxiii-heat-wave","LeBron XXIII “Heat Wave”","44"],
+    ["lebron-xx-pink-diamond","LeBron XX “Pink Diamond”","44"],
+    ["kd-18-aunt-pearl","KD 18 “Aunt Pearl”","44"],
+    ["shai-001-blush","Shai 001 “Blush”","43"],
+    ["pg-6-x-hot-wheels","PG 6 x Hot Wheels","44"],
+    ["gt-hustle-3-victor-wembanyama-alien","GT Hustle 3 “Victor Wembanyama Alien”","44"],
+    ["jordan-xxxvii-zion-naruto-rasengan","Jordan XXXVII Zion “Naruto Rasengan”","44"],
+    ["adapt-bb-10-mag","Adapt BB 1.0 “M.A.G.”","44"],
+    ["way-of-wade-808-5-ultra-v2-veteran","Way of Wade 808 5 Ultra V2 “Veteran”","44"],
+    ["way-of-wade-808-5-ultra-v2-hot-wind","Way of Wade 808 5 Ultra V2 “Hot Wind”","44"],
+    ["way-of-wade-10-low-frost","Way of Wade 10 Low “Frost”","44"],
+    ["and1-rise-chinese-red","AND1 Rise “Chinese Red”","44"],
+    ["and1-rise-black-pearl-30th-anniversary","AND1 Rise “Black Pearl” 30th Anniversary","44"],
+    ["eqlz-247-krypto-nate","EQLZ 247 “Krypto-Nate”","44"],
+    ["apl-concept-x-navy-blue","APL Concept X “Navy Blue”","44"],
+    ["adidas-adistar-jellyfish-crystal-sand","adidas Adistar Jellyfish “Crystal Sand”",""]
+  ];
+  const NOME = Object.fromEntries(PARES.map((p) => [p[0], p[1]]));
+  const NUM = Object.fromEntries(PARES.map((p) => [p[0], p[2]]));
+  const SITUACAO = { venda: "À venda", troca: "Só troca", fica: "Fica comigo" };
+
+  const $ = (id) => document.getElementById(id);
+  const form = $("form"), barra = $("barra"), voltar = $("voltar"), seguir = $("seguir");
+  const rodape = $("rodape"), feito = $("feito"), selo = $("salvo"), contador = $("contador");
+  let precos = {};
+
+  /* ——— a grade dos pares ——— */
+  const grade = $("pares");
+  PARES.forEach(([slug, nome, num]) => {
+    const card = document.createElement("div");
+    card.className = "par";
+    card.dataset.par = slug;
+    const img = document.createElement("img");
+    img.src = FOTOS + slug + ".webp"; img.width = 320; img.height = 400; img.loading = "lazy"; img.decoding = "async"; img.alt = nome;
+    const b = document.createElement("p"); b.className = "par-nome"; b.textContent = nome;
+    const n = document.createElement("p"); n.className = "par-num"; n.textContent = num ? "Número " + num : "Número não aparece no post";
+    const seg = document.createElement("div"); seg.className = "seg"; seg.setAttribute("role", "radiogroup"); seg.setAttribute("aria-label", nome);
+    Object.entries(SITUACAO).forEach(([v, rot]) => {
+      const l = document.createElement("label");
+      const i = document.createElement("input"); i.type = "radio"; i.name = "par-" + slug; i.value = v;
+      const s = document.createElement("span"); s.textContent = rot;
+      l.append(i, s); seg.appendChild(l);
+    });
+    card.append(img, b, n, seg);
+    grade.appendChild(card);
+  });
+  const situacaoDe = (slug) => { const el = form.querySelector('input[name="par-' + slug + '"]:checked'); return el ? el.value : ""; };
+  function lerPares() { const o = {}; PARES.forEach(([s]) => { const v = situacaoDe(s); if (v) o[s] = v; }); return o; }
+  function contarPares() {
+    const c = { venda: 0, troca: 0, fica: 0 };
+    PARES.forEach(([s]) => { const v = situacaoDe(s); if (v) c[v]++; });
+    c.sem = PARES.length - c.venda - c.troca - c.fica;
+    return c;
+  }
+  function textoContagem(c) {
+    const partes = [];
+    if (c.venda) partes.push(c.venda + " à venda");
+    if (c.troca) partes.push(c.troca + " só troca");
+    if (c.fica) partes.push(c.fica + (c.fica === 1 ? " fica com você" : " ficam com você"));
+    if (c.sem) partes.push(c.sem + " sem marcar");
+    return partes.join(" · ");
+  }
+  function pintarContagem() {
+    const c = contarPares();
+    $("contaPares").innerHTML = "";
+    const b = document.createElement("b"); b.textContent = c.venda + c.troca + c.fica + " de " + PARES.length;
+    $("contaPares").append(b, document.createTextNode(" marcados" + (c.venda + c.troca + c.fica ? ": " + textoContagem({ ...c, sem: 0 }) : "")));
+    $("todosVenda").hidden = c.sem === 0;
+  }
+  $("todosVenda").addEventListener("click", () => {
+    PARES.forEach(([s]) => { if (!situacaoDe(s)) form.querySelector('input[name="par-' + s + '"][value="venda"]').checked = true; });
+    mudou();
+  });
+
+  /* ——— os preços: só dos pares à venda, montados quando a tela abre ——— */
+  function montarPrecos() {
+    const box = $("precos"), modo = (form.querySelector('input[name="precoModo"]:checked') || {}).value;
+    box.innerHTML = "";
+    const aVenda = PARES.filter(([s]) => situacaoDe(s) === "venda");
+    $("precosSub").textContent = modo === "consulte"
+      ? "Você escolheu \"consulte no WhatsApp\". Pode pular, ou deixar o preço só para a sua referência."
+      : "O par que ficar em branco aparece como \"consulte\".";
+    if (!aVenda.length) {
+      const v = document.createElement("div"); v.className = "vazio";
+      v.textContent = "Nenhum par marcado como à venda ainda.";
+      const bt = document.createElement("button"); bt.type = "button"; bt.className = "atalho"; bt.textContent = "Voltar à grade dos pares";
+      bt.addEventListener("click", () => { mostrar(0, "tras"); irAoCartao(); });
+      v.appendChild(document.createElement("br")); v.appendChild(bt);
+      box.appendChild(v);
+      return;
+    }
+    aVenda.forEach(([slug, nome, num]) => {
+      const row = document.createElement("label"); row.className = "preco";
+      const img = document.createElement("img"); img.src = FOTOS + slug + ".webp"; img.alt = ""; img.width = 52; img.height = 65; img.loading = "lazy";
+      const t = document.createElement("span");
+      const b = document.createElement("b"); b.textContent = nome;
+      const sm = document.createElement("small"); sm.textContent = num ? "Número " + num : "Número não informado";
+      t.append(b, sm);
+      const rs = document.createElement("span"); rs.className = "rs";
+      const i = document.createElement("input"); i.className = "caixa"; i.type = "text"; i.inputMode = "decimal"; i.placeholder = "Ex.: 1.200";
+      i.dataset.preco = slug; i.value = precos[slug] || ""; i.setAttribute("aria-label", "Preço do " + nome);
+      rs.appendChild(i);
+      row.append(img, t, rs);
+      box.appendChild(row);
+    });
+  }
+
+  const telas = Array.from(form.querySelectorAll(".tela"));
+  const perguntas = telas.filter((t) => !t.hasAttribute("data-resumo"));
+  const IRESUMO = telas.findIndex((t) => t.hasAttribute("data-resumo"));
+  const blocos = [...new Set(perguntas.map((t) => t.dataset.bloco))];
+  let passo = 0, timer = null, seloTimer = null, enviado = null, daRevisao = false;
+
+  /* ——— ler e preencher ——— */
+  function ler() {
+    const d = {};
+    for (const el of form.elements) {
+      if (!el.name || el.closest(".par")) continue;
+      if (el.type === "checkbox") { d[el.name] = d[el.name] || []; if (el.checked) d[el.name].push(el.value); }
+      else if (el.type === "radio") { if (el.checked) d[el.name] = el.value; else if (!(el.name in d)) d[el.name] = ""; }
+      else d[el.name] = el.value;
+    }
+    d.pares = lerPares();
+    form.querySelectorAll("[data-preco]").forEach((i) => { precos[i.dataset.preco] = i.value; });
+    d.precos = Object.fromEntries(Object.entries(precos).filter(([s, v]) => String(v).trim() && situacaoDe(s) === "venda"));
+    return d;
+  }
+
+  function preencher(d) {
+    d = d || {};
+    for (const el of form.elements) {
+      if (!el.name || el.closest(".par") || !(el.name in d)) continue;
+      const v = d[el.name];
+      if (el.type === "checkbox") el.checked = Array.isArray(v) && v.includes(el.value);
+      else if (el.type === "radio") el.checked = v === el.value;
+      else el.value = v || "";
+    }
+    const p = d.pares || {};
+    PARES.forEach(([s]) => form.querySelectorAll('input[name="par-' + s + '"]').forEach((i) => { i.checked = p[s] === i.value; }));
+    precos = Object.assign({}, d.precos || {});
+    revelar();
+    pintarContagem();
+    atualizarBotao();
+  }
+
+  /* o campo "outro" e o "qual é?" só aparecem quando fazem sentido; procura
+     pelo VALOR, porque em grupo de checkbox a primeira marcada pode ser outra (MOD, 24/11) */
+  function revelar() {
+    form.querySelectorAll("[data-revela]").forEach((el) => {
+      const [nome, valor] = el.dataset.revela.split(":");
+      el.hidden = !form.querySelector('input[name="' + nome + '"][value="' + valor + '"]:checked');
+    });
+  }
+
+  function respondida(tela) {
+    return Array.from(tela.querySelectorAll("input,textarea,select")).some((el) =>
+      el.type === "checkbox" || el.type === "radio" ? el.checked : String(el.value).trim() !== "");
+  }
+
+  /* ——— navegar ——— */
+  function atualizarBotao() {
+    const t = telas[passo];
+    if (t.hasAttribute("data-resumo")) {
+      seguir.textContent = "Enviar ao estúdio"; seguir.className = "pilula rosa";
+    } else if (daRevisao) {
+      seguir.textContent = "Voltar à revisão"; seguir.className = "pilula preta";
+    } else if (respondida(t)) {
+      seguir.textContent = passo === IRESUMO - 1 ? "Revisar respostas" : "Continuar"; seguir.className = "pilula preta";
+    } else {
+      seguir.textContent = "Pular"; seguir.className = "pilula clara";
+    }
+    const primeiro = t.querySelector("input,textarea,select");
+    $("enter").hidden = !(primeiro && primeiro.tagName === "INPUT" && primeiro.type === "text" && !t.hasAttribute("data-cresce"));
+  }
+
+  function mostrar(n, sentido) {
+    passo = Math.max(0, Math.min(telas.length - 1, n));
+    const t = telas[passo], resumo = t.hasAttribute("data-resumo"), idx = perguntas.indexOf(t);
+    if (t.hasAttribute("data-precos")) { ler(); montarPrecos(); }
+    telas.forEach((x, i) => { x.className = "tela" + (i === passo ? " ativo " + (sentido || "") : ""); });
+    if (resumo) montarResumo();
+    blocos.forEach((b, k) => {
+      const qs = perguntas.filter((p) => p.dataset.bloco === b);
+      const feitas = resumo ? qs.length : qs.filter((p) => perguntas.indexOf(p) <= idx).length;
+      barra.children[k].style.setProperty("--p", feitas / qs.length);
+    });
+    $("contaPasso").textContent = resumo ? "Revisão" : "Pergunta " + (idx + 1) + " de " + perguntas.length;
+    $("contaNome").textContent = resumo ? "Tudo certo?" : t.dataset.bloco;
+    voltar.classList.toggle("some", passo === 0);
+    atualizarBotao();
+    try { localStorage.setItem(LOCAL + "-passo", passo); } catch (e) {}
+  }
+
+  function irAoCartao() {
+    const q = $("quadro"), topo = q.getBoundingClientRect().top;
+    if (topo < 0 || topo > window.innerHeight * 0.4) q.scrollIntoView({ block: "start" });
+  }
+
+  function avancar() {
+    clearTimeout(timer);
+    salvar(true).catch(() => {});
+    if (daRevisao) { daRevisao = false; mostrar(IRESUMO, "frente"); }
+    else mostrar(passo + 1, "frente");
+    irAoCartao();
+  }
+
+  /* ——— a revisão ——— */
+  const textoChip = (el) => el.closest(".chip").querySelector("span").firstChild.textContent.trim();
+
+  function respostaDe(tela) {
+    if (tela.hasAttribute("data-pares")) {
+      const c = contarPares();
+      return c.sem === PARES.length ? "" : textoContagem(c);
+    }
+    if (tela.hasAttribute("data-precos")) {
+      const d = ler();
+      return Object.entries(d.precos).map(([s, v]) => NOME[s] + ": R$ " + String(v).trim()).join("\n");
+    }
+    const linhas = [];
+    tela.querySelectorAll("input,textarea,select").forEach((el) => {
+      if (el.closest("[hidden]")) return;
+      if (el.type === "checkbox" || el.type === "radio") { if (el.checked) linhas.push(textoChip(el)); }
+      else if (el.value.trim()) linhas.push(el.value.trim());
+    });
+    return linhas.join(", ");
+  }
+
+  function montarResumo() {
+    const ul = $("resumo");
+    ul.innerHTML = "";
+    let feitas = 0;
+    blocos.forEach((bloco) => {
+      const cab = document.createElement("li"); cab.className = "r-bloco"; cab.textContent = bloco;
+      ul.appendChild(cab);
+      perguntas.filter((p) => p.dataset.bloco === bloco).forEach((p) => {
+        const r = respostaDe(p);
+        if (r) feitas++;
+        const li = document.createElement("li"); li.className = "r-item" + (r ? "" : " sem");
+        const q = document.createElement("span"); q.className = "r-q"; q.textContent = p.querySelector("h2").textContent;
+        const a = document.createElement("span"); a.className = "r-a"; a.textContent = r || "Sem resposta";
+        const b = document.createElement("button"); b.type = "button"; b.className = "editar"; b.textContent = r ? "Editar" : "Responder";
+        b.setAttribute("aria-label", (r ? "Editar: " : "Responder: ") + q.textContent);
+        b.addEventListener("click", () => { daRevisao = true; mostrar(telas.indexOf(p), "tras"); irAoCartao(); });
+        li.append(q, a, b);
+        ul.appendChild(li);
+      });
+    });
+    const falta = perguntas.length - feitas;
+    $("resumoConta").textContent = falta === 0
+      ? "Todas as " + perguntas.length + " respondidas."
+      : feitas + " de " + perguntas.length + " respondidas. As vazias podem ficar assim, ou você responde agora.";
+  }
+
+  /* ——— salvar ——— */
+  function avisar(texto, erro) {
+    selo.textContent = texto;
+    selo.className = "salvo ver" + (erro ? " erro" : "");
+    clearTimeout(seloTimer);
+    seloTimer = setTimeout(() => { selo.className = "salvo" + (erro ? " erro" : ""); }, 2000);
+  }
+  function guardarLocal(d) { try { localStorage.setItem(LOCAL, JSON.stringify({ respostas: d, em: Date.now() })); } catch (e) {} }
+  function salvar(silencioso) {
+    const respostas = ler();
+    guardarLocal(respostas);
+    const dados = { respostas };
+    if (enviado) dados.enviado = enviado;
+    return fetch(API, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ loja: LOJA, acao: "salvar", dados })
+    }).then((r) => r.json()).then((j) => {
+      if (!j.ok) throw new Error(j.erro || "falhou");
+      if (!silencioso) avisar("Salvo");
+      return j;
+    }).catch((e) => { avisar("Salvo só neste aparelho", true); throw e; });
+  }
+  function mudou() {
+    guardarLocal(ler());
+    revelar();
+    pintarContagem();
+    atualizarBotao();
+    clearTimeout(timer);
+    timer = setTimeout(() => salvar().catch(() => {}), 1200);
+  }
+
+  /* ——— eventos ——— */
+  form.addEventListener("input", mudou);
+  form.addEventListener("change", mudou);
+  form.addEventListener("submit", (e) => e.preventDefault());
+  window.addEventListener("pagehide", () => guardarLocal(ler()));
+
+  /* escolha única numa tela só de escolha: avança sozinha */
+  form.addEventListener("change", (e) => {
+    const el = e.target, tela = el.closest(".tela");
+    if (el.type !== "radio" || !tela.hasAttribute("data-auto") || el.value === "outro") return;
+    const agora = passo;
+    setTimeout(() => { if (passo === agora) avancar(); }, 380);
+  });
+
+  form.addEventListener("keydown", (e) => {
+    const el = e.target;
+    if (e.key !== "Enter" || el.tagName !== "INPUT" || el.type === "checkbox" || el.type === "radio" || el.dataset.preco) return;
+    e.preventDefault();
+    seguir.click();
+  });
+
+  voltar.addEventListener("click", () => {
+    if (daRevisao) { daRevisao = false; mostrar(IRESUMO, "frente"); }
+    else mostrar(passo - 1, "tras");
+    irAoCartao();
+  });
+
+  seguir.addEventListener("click", () => {
+    if (passo !== IRESUMO) return avancar();
+    clearTimeout(timer);
+    seguir.disabled = true;
+    const quem = ($("nome").value || "").trim();
+    enviado = { em: new Date().toISOString(), por: quem };
+    salvar(true).then(() => {
+      const msg = "Oi Rafael, " + (quem ? "aqui é " + quem + ", da Prince of Sneakers. " : "aqui é da Prince of Sneakers. ") + "Terminei o onboarding da loja.";
+      $("zap").href = "https://wa.me/5544991246187?text=" + encodeURIComponent(msg);
+      form.hidden = true; rodape.hidden = true; contador.hidden = true;
+      Array.from(barra.children).forEach((i) => i.style.setProperty("--p", 1));
+      feito.classList.add("ver");
+      irAoCartao();
+    }).catch(() => {
+      enviado = null;
+      avisar("Não consegui enviar. Tente de novo.", true);
+    }).finally(() => { seguir.disabled = false; });
+  });
+
+  $("rever").addEventListener("click", () => {
+    feito.classList.remove("ver");
+    form.hidden = false; rodape.hidden = false; contador.hidden = false;
+    mostrar(IRESUMO, "tras");
+    irAoCartao();
+  });
+
+  /* ——— o botão no mesmo lugar: o form reserva a altura da pergunta mais
+     alta, fora a grade, os preços e a revisão, que crescem de propósito ——— */
+  function reservarAltura() {
+    form.style.minHeight = "";
+    const ocultos = Array.from(form.querySelectorAll("[data-revela]"));
+    ocultos.forEach((el) => { el.hidden = false; });
+    let max = 0;
+    telas.forEach((t) => {
+      if (t.hasAttribute("data-resumo") || t.hasAttribute("data-cresce")) return;
+      const classe = t.className, estilo = t.getAttribute("style");
+      t.className = "tela ativo";
+      t.style.cssText = "position:absolute;visibility:hidden;left:0;right:0;animation:none";
+      max = Math.max(max, t.offsetHeight + parseFloat(getComputedStyle(t).marginTop));
+      t.className = classe;
+      if (estilo === null) t.removeAttribute("style"); else t.setAttribute("style", estilo);
+    });
+    revelar();
+    form.style.minHeight = max + "px";
+  }
+  let largura = window.innerWidth, resizeTimer = null;
+  window.addEventListener("resize", () => {
+    if (window.innerWidth === largura) return;
+    largura = window.innerWidth;
+    clearTimeout(resizeTimer);
+    resizeTimer = setTimeout(reservarAltura, 150);
+  });
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(reservarAltura);
+
+  /* ——— abrir: o que está no servidor, a não ser que o aparelho tenha algo mais novo ——— */
+  let local = null, passoSalvo = 0;
+  try {
+    local = JSON.parse(localStorage.getItem(LOCAL) || "null");
+    passoSalvo = parseInt(localStorage.getItem(LOCAL + "-passo") || "0", 10) || 0;
+  } catch (e) {}
+  preencher(local && local.respostas);
+  reservarAltura();
+  mostrar(passoSalvo);
+  fetch(API + "?loja=" + LOJA, { cache: "no-store" })
+    .then((r) => r.json())
+    .then((j) => {
+      const remoto = j && j.ok && j.respostas;
+      enviado = (remoto && remoto.enviado) || null;
+      const emRemoto = remoto && remoto.atualizado ? Date.parse(remoto.atualizado) : 0;
+      if (local && local.em > emRemoto) preencher(local.respostas);
+      else if (remoto && remoto.respostas) preencher(remoto.respostas);
+      mostrar(passo);
+    })
+    .catch(() => {});
+})();
+</script>
+</body>
+</html>
