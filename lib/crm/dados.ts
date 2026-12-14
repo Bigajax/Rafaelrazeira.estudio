@@ -117,6 +117,29 @@ const ATIVOS = ESTAGIOS_ATIVOS as readonly string[];
 const NO_PIPELINE = ESTAGIOS_NO_PIPELINE as readonly string[];
 
 /* ============================================================
+   A PROSPECÇÃO (14/12/2026): só o garimpo que está no funil, com o GANCHO
+   do dossiê, que o card enxuto não traz. A tela /crm/prospeccao mostra o
+   gancho na ficha, antes da mensagem; são umas 360 linhas, lidas só ali.
+   As regras (quem entra na vez, os segmentos) moram em lib/crm/prospeccao.ts.
+   ============================================================ */
+export async function leadsDaProspeccao(banco?: Awaited<ReturnType<typeof clienteServidor>>): Promise<LeadPainel[]> {
+  /* `banco` só existe para a conferência: a função de verdade com outra
+     conexão, nunca a consulta copiada (lição da agenda, 30/11). */
+  const supabase = banco ?? (await clienteServidor());
+  const linhas = await lerTodos<CardDoBanco & { dossie_gancho: string | null }>(
+    supabase,
+    "crm_leads_painel",
+    `${CAMPOS_DO_CARD},dossie_gancho:dossie->>gancho`,
+    undefined,
+    { origem: "prospeccao", estagio: [...NO_PIPELINE] },
+  );
+  return linhas.map(({ dossie_gancho, ...card }) => {
+    const lead = comPesquisaCurta(card);
+    return lead.dossie && dossie_gancho ? { ...lead, dossie: { ...lead.dossie, gancho: dossie_gancho } } : lead;
+  });
+}
+
+/* ============================================================
    PAINEL HOJE — a fila de execução
 
    Uma consulta só, não três. Os leads ativos de um estúdio solo cabem

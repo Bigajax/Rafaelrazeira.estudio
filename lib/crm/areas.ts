@@ -64,6 +64,9 @@ export const AREAS: Area[] = [
       /* O Atendimento saiu do menu em 10/11: era a mesma tela do Hoje em
          outro endereço. O número é quem está esperando o Rafael falar. */
       { href: "/crm", rotulo: "Hoje", nota: "quem espera você", conta: "fila", icone: "hoje" },
+      /* 14/12/2026: o garimpo que nunca ouviu do Rafael ganhou tela própria,
+         por segmento e só com quem tem canal (lib/crm/prospeccao.ts). */
+      { href: "/crm/prospeccao", rotulo: "Prospecção", nota: "o garimpo", conta: null, icone: "buscar" },
       { href: "/crm/clientes", rotulo: "Clientes", nota: "os vínculos", conta: null, icone: "clientes" },
       /* "Funil" desde 06/10: pipeline é palavra de programador. A URL fica,
          por causa de links e favoritos. */

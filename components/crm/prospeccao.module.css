@@ -1,0 +1,240 @@
+/* ============================================================
+   A TELA DA PROSPECÇÃO (14/12/2026)
+   A "cor 1" que o Rafael escolheu no print: o branco do CRM de 11/12, sem
+   dobra preta no alto. Chão branco, cartão cinza, tinta, o verde só como
+   detalhe e o rosa só no botão que envia. Tudo sai dos tokens do painel
+   (--paper, --paper-alto, --ink, --line), então o tema escuro acompanha
+   sem regra própria; só o fio dos botões tem um par escuro, no fim.
+   ============================================================ */
+.tela {
+  --fio-forte: #d0d0cc;
+  --apoio: var(--ink-fraco, #5b6063);
+  display: grid;
+  /* minmax(0, 1fr): sem isso a grade cresce com a fileira de segmentos que corre de lado no celular (5 Armadilhas/grade-1fr-nao-encolhe) */
+  grid-template-columns: minmax(0, 1fr);
+  gap: 16px;
+  max-width: 1360px;
+  margin: 0 auto;
+  font-family: var(--body);
+  color: var(--ink);
+}
+.tela :is(h1, h2, p, ul, dl, dd) { margin: 0; }
+.tela ul { list-style: none; padding: 0; }
+.tela button { font: inherit; }
+
+/* ---------- o alto: o título e os três números ---------- */
+.tela .cab {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px 40px;
+  padding: 26px 32px;
+  border-radius: 28px;
+  background: var(--paper-alto);
+}
+.tela .cabTitulo { display: grid; gap: 6px; }
+.tela .cabTitulo h1 { font-size: clamp(34px, 3.4vw, 46px); line-height: 1.02; }
+.tela .cabTitulo p { color: var(--apoio); }
+.ponto { color: var(--green); }
+.tela .numeros { display: flex; flex-wrap: wrap; gap: 14px 36px; }
+.tela .numeros div { display: flex; flex-direction: column-reverse; gap: 2px; }
+.tela .numeros dd { font-size: 28px; line-height: 1.1; letter-spacing: -.02em; }
+.tela .numeros dt { font-size: 13px; color: var(--apoio); }
+
+/* ---------- os segmentos ---------- */
+.tela .segmentos {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 12px;
+  padding: 18px 24px;
+  border: 1px solid var(--line);
+  border-radius: 22px;
+  background: var(--paper);
+}
+.tela .bloco { min-width: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; }
+.tela .bloco h2 { flex: 0 0 124px; font-size: 13px; font-weight: 600; letter-spacing: 0; color: var(--apoio); }
+.tela .chips { display: flex; flex-wrap: wrap; gap: 8px; flex: 1 1 320px; min-width: 0; }
+.tela .chip {
+  min-height: 44px;
+  padding: 0 16px;
+  border: 1.5px solid var(--fio-forte);
+  border-radius: 999px;
+  background: var(--paper);
+  color: var(--ink);
+  cursor: pointer;
+  white-space: nowrap;
+}
+.tela .chip span { margin-left: 4px; color: var(--apoio); }
+.tela .chip[aria-pressed="true"] { border-color: var(--ink); background: var(--ink); color: var(--paper); font-weight: 600; }
+.tela .chip[aria-pressed="true"] span { color: inherit; opacity: .8; }
+.tela .chip:disabled { opacity: .5; cursor: default; }
+.tela .chip:focus-visible, .tela .linha:focus-visible, .tela .enviar:focus-visible, .tela .leve:focus-visible, .tela .aviso button:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 2px;
+}
+@media (hover: hover) and (pointer: fine) {
+  .tela .chip:not([aria-pressed="true"]):not(:disabled):hover { border-color: var(--ink); }
+}
+.tela .segmentosPe { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px; }
+.tela .segmentosPe p { font-size: 13px; color: var(--apoio); }
+
+/* ---------- o aviso do descarte, com o Desfazer ---------- */
+.tela .aviso {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 16px;
+  padding: 12px 20px;
+  border-radius: 16px;
+  background: var(--paper-alto);
+}
+.tela .aviso button {
+  min-height: 44px;
+  padding: 0 16px;
+  border: 1.5px solid var(--ink);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--ink);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+/* ---------- as duas colunas: a fila e a ficha ---------- */
+.tela .colunas { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: 16px; align-items: start; }
+.tela .fila {
+  display: grid;
+  gap: 4px;
+  padding: 8px;
+  border-radius: 22px;
+  background: var(--paper-alto);
+}
+.tela .filaCab { display: flex; justify-content: space-between; gap: 12px; padding: 10px 14px; font-size: 13px; color: var(--apoio); }
+.tela .fila ul { display: grid; gap: 2px; max-height: min(64vh, 620px); overflow-y: auto; scrollbar-width: thin; }
+.tela .linha {
+  display: grid;
+  gap: 2px;
+  width: 100%;
+  padding: 12px 16px;
+  border: 0;
+  border-radius: 16px;
+  background: transparent;
+  color: var(--ink);
+  text-align: left;
+  cursor: pointer;
+}
+.tela .linha[aria-current="true"] { background: var(--paper); box-shadow: inset 3px 0 0 var(--ink); }
+@media (hover: hover) and (pointer: fine) {
+  .tela .linha:not([aria-current="true"]):hover { background: var(--paper-2); }
+}
+.tela .linhaTopo { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
+.tela .linhaTopo b { min-width: 0; font-weight: 500; overflow-wrap: anywhere; }
+.tela .linha[aria-current="true"] .linhaTopo b { font-weight: 600; }
+.tela .linhaTopo i { flex: none; font-style: normal; font-size: 12px; color: var(--apoio); }
+.tela .linhaTopo i[data-estudo="quente"] {
+  padding: 2px 10px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--green) 16%, transparent);
+  color: var(--green-dark);
+  font-weight: 600;
+}
+.tela .linha small { font-size: 13px; color: var(--apoio); }
+
+.tela .ficha {
+  display: grid;
+  gap: 18px;
+  padding: 28px 32px;
+  border: 1px solid var(--line);
+  border-radius: 22px;
+  background: var(--paper);
+  scroll-margin-top: 16px;
+}
+.tela .fichaCab { display: grid; gap: 6px; }
+.tela .fichaCab h2 { font-size: clamp(26px, 2.4vw, 34px); line-height: 1.1; overflow-wrap: anywhere; }
+.tela .fichaCab p { color: var(--apoio); }
+.tela .canais { display: flex; flex-wrap: wrap; gap: 12px; }
+.tela .canais div {
+  flex: 1 1 200px;
+  display: grid;
+  gap: 2px;
+  padding: 12px 16px;
+  border: 1.5px solid var(--fio-forte);
+  border-radius: 16px;
+}
+.tela .canais small { font-size: 12px; font-weight: 600; color: var(--apoio); }
+.tela .canais :is(b, a) { font-size: 17px; font-weight: 500; color: var(--ink); overflow-wrap: anywhere; }
+.tela .canais a { text-decoration: underline; text-underline-offset: 3px; }
+
+.tela .destaque { display: grid; gap: 14px; padding: 22px 26px; border-radius: 22px; background: var(--paper-alto); }
+.tela .destaque > small:first-child { font-size: 12px; font-weight: 600; color: var(--green-dark); }
+.tela .destaque p { color: var(--ink); font-size: clamp(19px, 1.7vw, 23px); line-height: 1.25; letter-spacing: -.02em; }
+.tela .acoes { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 18px; }
+.tela .enviar {
+  min-height: 48px;
+  padding: 0 24px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--rosa);
+  color: #fff;
+  font-weight: 600;
+  cursor: pointer;
+}
+.tela .enviar:disabled { background: var(--fio-forte); color: var(--apoio); cursor: default; }
+@media (hover: hover) and (pointer: fine) {
+  .tela .enviar:not(:disabled):hover { background: var(--rosa-dark); }
+}
+.tela .leve {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--ink);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+.tela .ajuda { font-size: 13px; color: var(--apoio); }
+.tela .descarte { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.tela .descarte > span { font-size: 13px; color: var(--apoio); }
+
+.tela .vazio { padding: 18px 16px; color: var(--apoio); }
+
+/* ---------- quem não tem canal ---------- */
+.tela .semCanal { display: grid; gap: 10px; padding: 24px 28px; border: 1px solid var(--line); border-radius: 22px; background: var(--paper); }
+.tela .semCanal h2 { font-size: 22px; }
+.tela .semCanal > p { color: var(--apoio); max-width: 62ch; }
+.tela .semCanal ul { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 8px; margin-top: 6px; }
+.tela .semCanal li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 16px;
+  border-radius: 16px;
+  background: var(--paper-alto);
+}
+.tela .semCanal li div { display: grid; gap: 2px; min-width: 0; }
+.tela .semCanal b { font-weight: 500; overflow-wrap: anywhere; }
+.tela .semCanal small { font-size: 13px; color: var(--apoio); }
+.tela .semCanal a { flex: none; display: inline-flex; align-items: center; min-height: 44px; color: var(--ink); font-weight: 600; text-underline-offset: 3px; }
+
+@media (max-width: 860px) {
+  .tela .cab { padding: 22px 20px; border-radius: 22px; }
+  .tela .segmentos { padding: 16px; }
+  .tela .bloco h2 { flex-basis: 100%; }
+  /* no celular os segmentos correm de lado: empilhados, tomavam uma tela e meia antes da fila */
+  .tela .chips { flex: 1 1 100%; flex-wrap: nowrap; overflow-x: auto; padding-bottom: 4px; scrollbar-width: none; }
+  .tela .chips::-webkit-scrollbar { display: none; }
+  .tela .chip { flex: none; }
+  .tela .colunas { grid-template-columns: minmax(0, 1fr); }
+  .tela .fila ul { max-height: 46vh; }
+  .tela .ficha { padding: 22px 18px; }
+  .tela .destaque { padding: 18px; }
+}
+
+:global(html[data-crm-tema="escuro"]) .tela { --fio-forte: #3a3a40; }
+:global(html[data-crm-tema="escuro"]) .ponto { color: #46d695; }
