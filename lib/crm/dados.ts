@@ -730,6 +730,16 @@ export const leadCompleto = cache(async (id: string) => {
 
   if (!lead) return null;
 
+  /* o aceite dos valores (14/12/2026) mora só na tabela: a view lista as
+     colunas uma por uma e não o tem. Falha aqui não derruba a ficha, só
+     deixa o botão "Aceitou os valores" aparecer como se não tivesse. */
+  const { data: aceite } = await supabase
+    .from("crm_leads")
+    .select("qualificado_em")
+    .eq("id", id)
+    .maybeSingle<{ qualificado_em: string | null }>();
+  lead.qualificado_em = aceite?.qualificado_em ?? null;
+
   const { data: quemIndicou } = lead.indicado_por
     ? await conferir(
         supabase

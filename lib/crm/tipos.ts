@@ -510,6 +510,10 @@ export type Lead = {
   dossie: Dossie | null;
   created_at: string;
   updated_at: string;
+  /* Quando o lojista aceitou os valores (14/12/2026), marcado na ficha e
+     mandado à Meta como LeadQualificado. Opcional: só a ficha o lê, direto
+     da tabela (a view crm_leads_painel não o tem). */
+  qualificado_em?: string | null;
 };
 
 /* O que a view `crm_leads_painel` acrescenta: os três números que só a

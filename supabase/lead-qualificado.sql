@@ -1,0 +1,17 @@
+-- ============================================================
+-- 14/12/2026: O LEAD QUALIFICADO (o aceite dos valores)
+--
+-- O botão "Aceitou os valores" da ficha grava aqui quando o lojista disse
+-- que os valores cabem, e no mesmo gesto manda o evento `LeadQualificado`
+-- para a Meta pela API de conversões (lib/meta/qualificado.ts). É o sinal
+-- que ensina a Meta quem, entre os cliques, era dono de loja de verdade.
+--
+-- Fica vazio para todo o resto. Só se marca uma vez: a Meta não apaga
+-- evento recebido, então desmarcar aqui não desfaria nada lá.
+--
+-- A ficha lê esta coluna direto da tabela (lib/crm/dados.ts, leadCompleto),
+-- e não da view crm_leads_painel: a view lista as colunas uma por uma.
+--
+-- Aplicado em 14/12/2026 pelo conector do Supabase (apply_migration).
+-- ============================================================
+alter table public.crm_leads add column if not exists qualificado_em timestamptz;

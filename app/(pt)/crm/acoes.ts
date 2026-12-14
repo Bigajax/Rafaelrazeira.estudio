@@ -26,6 +26,7 @@ import { dataValida } from "@/lib/sistema/calendario";
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { clienteServidor, usuarioAtual } from "@/lib/crm/supabase";
+import { avisarQualificado } from "@/lib/meta/qualificado";
 import { ehToqueDeBlack, PASSO_BLACK, PASSO_BLACK_COBRAR } from "@/lib/crm/atendimento";
 import { centavos, gerarMensalidades, somar } from "@/lib/crm/financeiro";
 import {
@@ -361,6 +362,42 @@ export async function adiar(leadId: string, dias: number): Promise<Resultado> {
     .eq("id", leadId);
 
   if (error) return { ok: false, erro: traduzirErro(error) };
+  atualizarTelas();
+  return { ok: true };
+}
+
+/* ============================================================
+   ACEITOU OS VALORES (14/12/2026)
+
+   O lojista ouviu os valores e disse que cabem: é o sinal de dono de loja
+   de verdade, e a Meta fica sabendo dele pelo `LeadQualificado`
+   (lib/meta/qualificado.ts). A ordem importa: primeiro a Meta, depois a
+   data. Se a Meta recusa, nada fica marcado e o botão continua lá para
+   tentar de novo; marcar sem enviar deixaria a ficha dizendo uma coisa que
+   a campanha nunca soube. Marcado uma vez, não se desmarca: a Meta não
+   apaga evento recebido.
+   ============================================================ */
+export async function marcarQualificado(leadId: string): Promise<Resultado> {
+  await exigirSessao();
+  const supabase = await clienteServidor();
+
+  const { data: lead, error } = await supabase
+    .from("crm_leads")
+    .select("id, nome, whatsapp, origem, tipo_projeto, campanha, anuncio, qualificado_em")
+    .eq("id", leadId)
+    .maybeSingle();
+  if (error) return { ok: false, erro: traduzirErro(error) };
+  if (!lead) return { ok: false, erro: "Lead não encontrado." };
+  if (lead.qualificado_em) return { ok: true };
+
+  const envio = await avisarQualificado(lead);
+  if (!envio.ok) return { ok: false, erro: envio.erro };
+
+  const { error: erroData } = await supabase
+    .from("crm_leads")
+    .update({ qualificado_em: new Date().toISOString() })
+    .eq("id", leadId);
+  if (erroData) return { ok: false, erro: traduzirErro(erroData) };
   atualizarTelas();
   return { ok: true };
 }

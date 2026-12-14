@@ -41,7 +41,7 @@ import { ClienteConectado } from "@/components/sistema/ClienteConectado";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useState, useTransition } from "react";
-import { apagarLead, moverLead } from "@/app/(pt)/crm/acoes";
+import { apagarLead, marcarQualificado, moverLead } from "@/app/(pt)/crm/acoes";
 import { mascararWhatsapp } from "@/components/telefone";
 import {
   dataCurta,
@@ -100,6 +100,19 @@ export function Ficha({ lead, interacoes, indicados, quemIndicou, templates, con
   const [fechando, setFechando] = useState(false);
   const [erro, setErro] = useState<string | null>(null);
   const [salvando, comecar] = useTransition();
+  /* o aceite dos valores (14/12/2026): otimista, porque a ação só volta
+     ok depois de a Meta aceitar e a data gravar */
+  const [aceiteEm, setAceiteEm] = useState(lead.qualificado_em ?? null);
+  const [marcando, comecarAceite] = useTransition();
+  const podeQualificar = lead.origem !== "prospeccao";
+  function aceitou() {
+    setErro(null);
+    comecarAceite(async () => {
+      const r = await marcarQualificado(lead.id);
+      if (r.ok) setAceiteEm(new Date().toISOString());
+      else if ("erro" in r) setErro(r.erro);
+    });
+  }
 
   const zap = linkWhatsapp(lead.whatsapp);
   const insta = linkInstagram(lead.instagram);
@@ -173,6 +186,18 @@ export function Ficha({ lead, interacoes, indicados, quemIndicou, templates, con
             <a className={s.btnEscuro} href={insta} target="_blank" rel="noopener noreferrer">
               Instagram ↗
             </a>
+          ) : null}
+          {/* "Aceitou os valores" (14/12/2026): o lojista disse que os valores
+              cabem. Manda o LeadQualificado para a Meta (lib/meta/qualificado.ts)
+              e grava a data. Lead do garimpo não tem o botão: ele não deixou
+              os dados num formulário (LGPD). Marcado, vira só a data. */}
+          {podeQualificar && aceiteEm ? (
+            <span className={s.fichaCabOrigem}>Aceitou os valores em {dataCurta(aceiteEm)}</span>
+          ) : podeQualificar ? (
+            <button type="button" className={s.btnEscuro} onClick={aceitou} disabled={marcando}
+              title="Marque quando o lojista disser que os valores cabem. A Meta fica sabendo que este anúncio trouxe um lojista de verdade.">
+              {marcando ? "Avisando a Meta..." : "Aceitou os valores"}
+            </button>
           ) : null}
           <span className={s.fichaCabOrigem}>
             {NOME_ORIGEM[lead.origem]}
