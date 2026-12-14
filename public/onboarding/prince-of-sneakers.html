@@ -21,14 +21,14 @@
 
      A prévia já está no ar (prince-of-sneakers.vercel.app, 12/11): 41
      pares das capas de reel, desenho Galeria, sem preço, sem checkout
-     e sem painel. A dúvida que é só dela: a maioria dos pares parece
-     ser a coleção do dono, à venda ou para troca. Por isso a primeira
-     pergunta é a GRADE DOS 41 PARES, um por um: à venda, só troca ou
-     fica comigo. O preço vem depois, só dos que ele marcou à venda.
+     e sem painel. TODOS os pares estão à venda (o Rafael, 14/12): a
+     primeira versão abria com uma grade de "à venda / só troca / fica
+     comigo", porque a numeração sugeria a coleção do dono, e ela saiu.
+     O preço é pedido par a par, com foto, e o vazio vira "consulte".
 
-     As 14 perguntas foram aprovadas pelo Rafael em 14/12, em quatro
-     blocos: venda ou coleção, a troca, confiança e entrega, a marca.
-     Verba, prazo e o preço do estúdio ficam para a conversa.
+     13 perguntas em quatro blocos: os pares e o preço, a troca,
+     confiança e entrega, a marca. Verba, prazo e o preço do estúdio
+     ficam para a conversa.
 
      Formato e motor: os do onboarding do site da MOD
      (public/onboarding/mod-arquitetura.html, 24/11), o molde dos
@@ -36,8 +36,8 @@
      public/onboarding/prince/pares/ (320x400, tiradas da vitrine).
      As respostas vão para o bucket `material`, em
      prince-of-sneakers/respostas.json, pela /api/material (o slug está
-     no LOJAS de pages/api/material.js). `pares` chega como
-     { slug: "venda" | "troca" | "fica" } e `precos` como { slug: "valor" }.
+     no LOJAS de pages/api/material.js). `precos` chega como
+     { slug: "valor" }, só com os pares preenchidos.
      Baixar com:  node scripts/material-cliente.mjs prince-of-sneakers
      (o RESUMO.md é o de loja: ler o respostas.json).
 
@@ -191,31 +191,7 @@ textarea.caixa{min-height:110px}
 .mini-rot + .chips{margin-top:10px}
 @media(max-width:520px){.chips{grid-template-columns:minmax(0,1fr)}}
 
-/* ——— A grade dos 41 pares ——— */
-.ferramentas{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin-top:20px}
-.conta-pares{font:500 12.5px/1.5 var(--mono);color:var(--suave)}
-.conta-pares b{color:var(--ink);font-weight:600}
-.atalho{min-height:38px;padding:0 14px;border-radius:999px;border:1px solid #12141626;background:#ffffff8f;cursor:pointer;font:500 13.5px var(--body);color:var(--ink)}
-@media(hover:hover) and (pointer:fine){.atalho:hover{border-color:var(--ink)}}
-.pares{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:14px}
-@media(max-width:620px){.pares{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}}
-.par{display:flex;flex-direction:column;background:#ffffff8c;border:1px solid #ffffffd9;border-radius:18px;padding:8px;transition:background .15s ease,border-color .15s ease}
-.par img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:12px;background:#E3E6E9}
-.par-nome{margin:9px 4px 0;font:600 13.5px/1.25 var(--body);color:var(--ink);overflow-wrap:anywhere}
-.par-num{margin:3px 4px 0;font:500 11.5px var(--mono);color:var(--suave)}
-.seg{display:grid;gap:4px;margin-top:auto;padding-top:10px}
-.seg label{position:relative;display:flex;align-items:center;justify-content:center;min-height:36px;padding:4px 8px;border:1px solid #12141614;border-radius:10px;background:#ffffffb3;cursor:pointer;
-  font:500 13px/1.2 var(--body);color:var(--texto);text-align:center;transition:background .15s ease,border-color .15s ease,color .15s ease}
-.seg input{position:absolute;opacity:0;pointer-events:none}
-.seg label:has(input:focus-visible){outline:2px solid var(--roxo);outline-offset:2px}
-.seg label:has(input[value="venda"]:checked){background:var(--ink);border-color:var(--ink);color:#fff}
-.seg label:has(input[value="troca"]:checked){background:var(--roxo);border-color:var(--roxo);color:#fff}
-.seg label:has(input[value="fica"]:checked){background:#C9CED3;border-color:#C9CED3;color:var(--ink)}
-@media(hover:hover) and (pointer:fine){.seg label:hover{border-color:var(--ink)}}
-/* o par que fica com ele apaga um pouco: a grade mostra de longe o que vai para a loja */
-.par:has(input[value="fica"]:checked) img{opacity:.45;filter:grayscale(1)}
-
-/* ——— Os preços, só dos pares à venda ——— */
+/* ——— Os preços dos 41 pares ——— */
 .precos{display:grid;gap:8px;margin-top:20px}
 .preco{display:grid;grid-template-columns:52px minmax(0,1fr) 150px;align-items:center;gap:12px;padding:8px 10px 8px 8px;background:#ffffff8c;border:1px solid #ffffffd9;border-radius:16px}
 .preco img{width:52px;height:65px;object-fit:cover;border-radius:9px}
@@ -225,8 +201,6 @@ textarea.caixa{min-height:110px}
 .preco .rs::before{content:"R$";position:absolute;left:12px;top:50%;transform:translateY(-50%);font:500 14px var(--body);color:var(--suave)}
 .preco .caixa{padding:10px 12px 10px 38px;border-radius:12px;font-size:15px}
 @media(max-width:480px){.preco{grid-template-columns:44px minmax(0,1fr)}.preco img{width:44px;height:55px}.preco .rs{grid-column:1 / -1}}
-.vazio{margin-top:20px;padding:18px;border:1px dashed #12141633;border-radius:16px;font-size:14.5px;color:var(--texto)}
-.vazio button{margin-top:10px}
 
 /* ——— A revisão ——— */
 .resumo{list-style:none;margin-top:8px}
@@ -332,7 +306,7 @@ textarea.caixa{min-height:110px}
   <section class="abre">
     <span class="selo"><img src="/onboarding/prince/emblema.webp" width="27" height="32" alt="" />Prince of Sneakers <b aria-hidden="true">×</b> Razeira Studio</span>
     <h1>A loja da Prince <em>começa aqui.</em></h1>
-    <ul class="fatos"><li>14 perguntas</li><li>uns 10 minutos</li><li>salva sozinho</li></ul>
+    <ul class="fatos"><li>13 perguntas</li><li>uns 10 minutos</li><li>salva sozinho</li></ul>
   </section>
 
   <section class="quadro" id="quadro">
@@ -342,19 +316,8 @@ textarea.caixa{min-height:110px}
 
       <form id="form" novalidate>
 
-        <!-- ============ 1. VENDA OU COLEÇÃO ============ -->
-        <section class="tela" data-bloco="Venda ou coleção" data-pares data-cresce>
-          <h2>Dos 41 pares da prévia, quais estão <em>à venda?</em></h2>
-          <p class="sub">Marque cada um. O que ficar sem marcar, eu pergunto depois.</p>
-          <p class="porque"><b>Por que eu pergunto</b>Pela numeração, parece que muita coisa é a sua coleção. A loja só mostra o que você quer vender ou trocar, e o resto sai.</p>
-          <div class="ferramentas">
-            <span class="conta-pares" id="contaPares"></span>
-            <button class="atalho" id="todosVenda" type="button">Marcar os sem marcação como à venda</button>
-          </div>
-          <div class="pares" id="pares"></div>
-        </section>
-
-        <section class="tela" data-bloco="Venda ou coleção" data-auto>
+        <!-- ============ 1. OS PARES E O PREÇO ============ -->
+        <section class="tela" data-bloco="Os pares e o preço" data-auto>
           <h2>O preço aparece no <em>site?</em></h2>
           <p class="sub">Escolha uma.</p>
           <p class="porque"><b>Por que eu pergunto</b>Preço à vista filtra curioso e traz quem já está decidido. "Consulte" puxa mais conversa no WhatsApp. Os dois funcionam, mas a loja muda.</p>
@@ -365,14 +328,14 @@ textarea.caixa{min-height:110px}
           </div>
         </section>
 
-        <section class="tela" data-bloco="Venda ou coleção" data-precos data-cresce>
-          <h2>Quanto custa cada par <em>à venda?</em></h2>
+        <section class="tela" data-bloco="Os pares e o preço" data-precos data-cresce>
+          <h2>Quanto custa cada <em>par?</em></h2>
           <p class="sub" id="precosSub">O par que ficar em branco aparece como "consulte".</p>
           <p class="porque"><b>Por que eu pergunto</b>Na loja eu nunca coloco um preço que você não escreveu. Campo vazio vira "consulte no WhatsApp".</p>
           <div class="precos" id="precos"></div>
         </section>
 
-        <section class="tela" data-bloco="Venda ou coleção">
+        <section class="tela" data-bloco="Os pares e o preço">
           <h2>E a <em>numeração?</em></h2>
           <p class="sub">Pode marcar mais de um.</p>
           <p class="porque"><b>Por que eu pergunto</b>Hoje cada par aparece com um número só. Se você tem outros números ou consegue por encomenda, a loja mostra isso e vende para mais gente.</p>
@@ -397,11 +360,11 @@ textarea.caixa{min-height:110px}
             <label class="chip"><input type="checkbox" name="trocaAceita" value="outro" /><span>Outra coisa<small>escreva abaixo</small></span></label>
           </div>
           <div class="campo" data-revela="trocaAceita:outro"><input class="caixa" name="trocaAceitaOutro" type="text" aria-label="O que mais aceita na troca" placeholder="O que mais?" /></div>
-          <span class="mini-rot">Os pares à venda também entram em troca?</span>
+          <span class="mini-rot">Os pares da loja também entram em troca?</span>
           <div class="chips">
             <label class="chip"><input type="radio" name="vendaTroca" value="sim" /><span>Sim, todos</span></label>
             <label class="chip"><input type="radio" name="vendaTroca" value="alguns" /><span>Depende do par</span></label>
-            <label class="chip"><input type="radio" name="vendaTroca" value="nao" /><span>Não, à venda é só venda</span></label>
+            <label class="chip"><input type="radio" name="vendaTroca" value="nao" /><span>Não, só venda</span></label>
           </div>
         </section>
 
@@ -554,7 +517,8 @@ textarea.caixa{min-height:110px}
 (function () {
   const LOJA = "prince-of-sneakers";
   const API = "/api/material";
-  const LOCAL = "onboarding-" + LOJA + "-v1";
+  /* v2: a grade dos pares saiu (14/12); o passo guardado da v1 apontaria a tela errada */
+  const LOCAL = "onboarding-" + LOJA + "-v2";
   const FOTOS = "/onboarding/prince/pares/";
   /* os 41 pares da prévia, na ordem da vitrine (data/catalogo.json, 12/11) */
   const PARES = [
@@ -601,80 +565,22 @@ textarea.caixa{min-height:110px}
     ["adidas-adistar-jellyfish-crystal-sand","adidas Adistar Jellyfish “Crystal Sand”",""]
   ];
   const NOME = Object.fromEntries(PARES.map((p) => [p[0], p[1]]));
-  const NUM = Object.fromEntries(PARES.map((p) => [p[0], p[2]]));
-  const SITUACAO = { venda: "À venda", troca: "Só troca", fica: "Fica comigo" };
 
   const $ = (id) => document.getElementById(id);
   const form = $("form"), barra = $("barra"), voltar = $("voltar"), seguir = $("seguir");
   const rodape = $("rodape"), feito = $("feito"), selo = $("salvo"), contador = $("contador");
   let precos = {};
 
-  /* ——— a grade dos pares ——— */
-  const grade = $("pares");
-  PARES.forEach(([slug, nome, num]) => {
-    const card = document.createElement("div");
-    card.className = "par";
-    card.dataset.par = slug;
-    const img = document.createElement("img");
-    img.src = FOTOS + slug + ".webp"; img.width = 320; img.height = 400; img.loading = "lazy"; img.decoding = "async"; img.alt = nome;
-    const b = document.createElement("p"); b.className = "par-nome"; b.textContent = nome;
-    const n = document.createElement("p"); n.className = "par-num"; n.textContent = num ? "Número " + num : "Número não aparece no post";
-    const seg = document.createElement("div"); seg.className = "seg"; seg.setAttribute("role", "radiogroup"); seg.setAttribute("aria-label", nome);
-    Object.entries(SITUACAO).forEach(([v, rot]) => {
-      const l = document.createElement("label");
-      const i = document.createElement("input"); i.type = "radio"; i.name = "par-" + slug; i.value = v;
-      const s = document.createElement("span"); s.textContent = rot;
-      l.append(i, s); seg.appendChild(l);
-    });
-    card.append(img, b, n, seg);
-    grade.appendChild(card);
-  });
-  const situacaoDe = (slug) => { const el = form.querySelector('input[name="par-' + slug + '"]:checked'); return el ? el.value : ""; };
-  function lerPares() { const o = {}; PARES.forEach(([s]) => { const v = situacaoDe(s); if (v) o[s] = v; }); return o; }
-  function contarPares() {
-    const c = { venda: 0, troca: 0, fica: 0 };
-    PARES.forEach(([s]) => { const v = situacaoDe(s); if (v) c[v]++; });
-    c.sem = PARES.length - c.venda - c.troca - c.fica;
-    return c;
-  }
-  function textoContagem(c) {
-    const partes = [];
-    if (c.venda) partes.push(c.venda + " à venda");
-    if (c.troca) partes.push(c.troca + " só troca");
-    if (c.fica) partes.push(c.fica + (c.fica === 1 ? " fica com você" : " ficam com você"));
-    if (c.sem) partes.push(c.sem + " sem marcar");
-    return partes.join(" · ");
-  }
-  function pintarContagem() {
-    const c = contarPares();
-    $("contaPares").innerHTML = "";
-    const b = document.createElement("b"); b.textContent = c.venda + c.troca + c.fica + " de " + PARES.length;
-    $("contaPares").append(b, document.createTextNode(" marcados" + (c.venda + c.troca + c.fica ? ": " + textoContagem({ ...c, sem: 0 }) : "")));
-    $("todosVenda").hidden = c.sem === 0;
-  }
-  $("todosVenda").addEventListener("click", () => {
-    PARES.forEach(([s]) => { if (!situacaoDe(s)) form.querySelector('input[name="par-' + s + '"][value="venda"]').checked = true; });
-    mudou();
-  });
-
-  /* ——— os preços: só dos pares à venda, montados quando a tela abre ——— */
+  /* ——— os preços dos 41 pares, montados quando a tela abre. Todos estão
+     à venda (o Rafael, 14/12): a grade de "à venda / só troca / fica
+     comigo" da primeira versão saiu ——— */
   function montarPrecos() {
     const box = $("precos"), modo = (form.querySelector('input[name="precoModo"]:checked') || {}).value;
     box.innerHTML = "";
-    const aVenda = PARES.filter(([s]) => situacaoDe(s) === "venda");
     $("precosSub").textContent = modo === "consulte"
       ? "Você escolheu \"consulte no WhatsApp\". Pode pular, ou deixar o preço só para a sua referência."
       : "O par que ficar em branco aparece como \"consulte\".";
-    if (!aVenda.length) {
-      const v = document.createElement("div"); v.className = "vazio";
-      v.textContent = "Nenhum par marcado como à venda ainda.";
-      const bt = document.createElement("button"); bt.type = "button"; bt.className = "atalho"; bt.textContent = "Voltar à grade dos pares";
-      bt.addEventListener("click", () => { mostrar(0, "tras"); irAoCartao(); });
-      v.appendChild(document.createElement("br")); v.appendChild(bt);
-      box.appendChild(v);
-      return;
-    }
-    aVenda.forEach(([slug, nome, num]) => {
+    PARES.forEach(([slug, nome, num]) => {
       const row = document.createElement("label"); row.className = "preco";
       const img = document.createElement("img"); img.src = FOTOS + slug + ".webp"; img.alt = ""; img.width = 52; img.height = 65; img.loading = "lazy";
       const t = document.createElement("span");
@@ -700,31 +606,28 @@ textarea.caixa{min-height:110px}
   function ler() {
     const d = {};
     for (const el of form.elements) {
-      if (!el.name || el.closest(".par")) continue;
+      if (!el.name) continue;
       if (el.type === "checkbox") { d[el.name] = d[el.name] || []; if (el.checked) d[el.name].push(el.value); }
       else if (el.type === "radio") { if (el.checked) d[el.name] = el.value; else if (!(el.name in d)) d[el.name] = ""; }
       else d[el.name] = el.value;
     }
-    d.pares = lerPares();
     form.querySelectorAll("[data-preco]").forEach((i) => { precos[i.dataset.preco] = i.value; });
-    d.precos = Object.fromEntries(Object.entries(precos).filter(([s, v]) => String(v).trim() && situacaoDe(s) === "venda"));
+    d.precos = Object.fromEntries(Object.entries(precos).filter(([s, v]) => String(v).trim() && NOME[s]));
     return d;
   }
 
   function preencher(d) {
     d = d || {};
     for (const el of form.elements) {
-      if (!el.name || el.closest(".par") || !(el.name in d)) continue;
+      if (!el.name || !(el.name in d)) continue;
       const v = d[el.name];
       if (el.type === "checkbox") el.checked = Array.isArray(v) && v.includes(el.value);
       else if (el.type === "radio") el.checked = v === el.value;
       else el.value = v || "";
     }
-    const p = d.pares || {};
-    PARES.forEach(([s]) => form.querySelectorAll('input[name="par-' + s + '"]').forEach((i) => { i.checked = p[s] === i.value; }));
     precos = Object.assign({}, d.precos || {});
+    form.querySelectorAll("[data-preco]").forEach((i) => { i.value = precos[i.dataset.preco] || ""; });
     revelar();
-    pintarContagem();
     atualizarBotao();
   }
 
@@ -793,10 +696,6 @@ textarea.caixa{min-height:110px}
   const textoChip = (el) => el.closest(".chip").querySelector("span").firstChild.textContent.trim();
 
   function respostaDe(tela) {
-    if (tela.hasAttribute("data-pares")) {
-      const c = contarPares();
-      return c.sem === PARES.length ? "" : textoContagem(c);
-    }
     if (tela.hasAttribute("data-precos")) {
       const d = ler();
       return Object.entries(d.precos).map(([s, v]) => NOME[s] + ": R$ " + String(v).trim()).join("\n");
@@ -862,7 +761,6 @@ textarea.caixa{min-height:110px}
   function mudou() {
     guardarLocal(ler());
     revelar();
-    pintarContagem();
     atualizarBotao();
     clearTimeout(timer);
     timer = setTimeout(() => salvar().catch(() => {}), 1200);
