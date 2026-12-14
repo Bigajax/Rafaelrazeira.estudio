@@ -37,7 +37,10 @@ export type Segmento = { id: string; nome: string; bloco: BlocoDoSegmento; quant
 /* O `id` é o nicho principal; `nichos` são todas as grafias que caem nele,
    em minúscula, como o `nichoDe` devolve. */
 const SEGMENTOS: { id: string; nome: string; bloco: BlocoDoSegmento; nichos: string[] }[] = [
-  { id: "streetwear", nome: "Streetwear", bloco: "lojas", nichos: ["streetwear", "streetwear eua"] },
+  { id: "streetwear", nome: "Streetwear", bloco: "lojas", nichos: ["streetwear", "streetwear eua", "surfwear", "skate shop"] },
+  /* 14/12/2026: 9 dos 10 fechamentos do estúdio vieram de street, tênis e esporte, e o garimpo do dia
+     trouxe lojas de esporte e de camisa de time; sem esta linha elas caíam em Outros negócios. */
+  { id: "artigos esportivos", nome: "Esporte e futebol", bloco: "lojas", nichos: ["artigos esportivos", "camisas de futebol"] },
   { id: "roupas femininas", nome: "Roupas femininas", bloco: "lojas", nichos: ["roupas femininas", "moda feminina", "moda e vestuário"] },
   { id: "moda masculina", nome: "Moda masculina", bloco: "lojas", nichos: ["moda masculina"] },
   { id: "semijoias", nome: "Semijoias", bloco: "lojas", nichos: ["semijoias"] },

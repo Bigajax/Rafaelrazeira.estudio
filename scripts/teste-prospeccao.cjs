@@ -26,6 +26,8 @@ testar("Nomes repetidos do mesmo nicho caem num segmento só", () => {
   assert.equal(segmentoDe({ nicho: "tatuagem" }).id, "tatuagem");
   assert.equal(segmentoDe({ nicho: "streetwear eua" }).id, "streetwear");
   assert.equal(segmentoDe({ nicho: "moda e vestuário" }).id, "roupas femininas");
+  assert.equal(segmentoDe({ nicho: "surfwear" }).id, "streetwear");
+  assert.deepEqual(segmentoDe({ nicho: "Camisas de futebol" }), { id: "artigos esportivos", nome: "Esporte e futebol", bloco: "lojas" });
 });
 testar("Loja e outro negócio ficam em blocos diferentes; nicho novo vai para Outros com o próprio nome", () => {
   assert.equal(segmentoDe({ nicho: "semijoias" }).bloco, "lojas");
