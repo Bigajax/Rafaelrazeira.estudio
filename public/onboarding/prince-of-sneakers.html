@@ -21,23 +21,29 @@
 
      A prévia já está no ar (prince-of-sneakers.vercel.app, 12/11): 41
      pares das capas de reel, desenho Galeria, sem preço, sem checkout
-     e sem painel. TODOS os pares estão à venda (o Rafael, 14/12): a
-     primeira versão abria com uma grade de "à venda / só troca / fica
-     comigo", porque a numeração sugeria a coleção do dono, e ela saiu.
-     O preço é pedido par a par, com foto, e o vazio vira "consulte".
+     e sem painel. A venda é SÓ pelo WhatsApp, e todos os pares estão à
+     venda (o Rafael, 14/12).
 
-     13 perguntas em quatro blocos: os pares e o preço, a troca,
-     confiança e entrega, a marca. Verba, prazo e o preço do estúdio
-     ficam para a conversa.
+     COMO CHEGOU AQUI (14/12, mesmo dia): a primeira versão abria com uma
+     grade dos 41 pares para marcar "à venda / só troca / fica comigo";
+     saiu, porque todos estão à venda. A segunda pedia o preço par a par;
+     saiu também: "é melhor ele enviar os arquivos se precisa tamanho,
+     preço, essas coisas". Agora a primeira tela recebe FOTOS E PRINTS
+     (a lista dele, fotos dos pares), com uma caixa de texto ao lado, e
+     planilha ou PDF vão pelo WhatsApp do estúdio (o bucket só aceita
+     imagem).
+
+     12 perguntas em quatro blocos: os pares, a troca, confiança e
+     entrega, a marca. Verba, prazo e o preço do estúdio ficam para a
+     conversa.
 
      Formato e motor: os do onboarding do site da MOD
      (public/onboarding/mod-arquitetura.html, 24/11), o molde dos
-     próximos. As fotos dos pares são miniaturas em
-     public/onboarding/prince/pares/ (320x400, tiradas da vitrine).
-     As respostas vão para o bucket `material`, em
-     prince-of-sneakers/respostas.json, pela /api/material (o slug está
-     no LOJAS de pages/api/material.js). `precos` chega como
-     { slug: "valor" }, só com os pares preenchidos.
+     próximos; o envio de imagem é o do checklist de entrega
+     (public/entrega/checklist.html). As respostas vão para o bucket
+     `material`, em prince-of-sneakers/respostas.json, e as imagens em
+     prince-of-sneakers/fotos/pares/, pela /api/material (o slug está no
+     LOJAS de pages/api/material.js).
      Baixar com:  node scripts/material-cliente.mjs prince-of-sneakers
      (o RESUMO.md é o de loja: ler o respostas.json).
 
@@ -191,16 +197,26 @@ textarea.caixa{min-height:110px}
 .mini-rot + .chips{margin-top:10px}
 @media(max-width:520px){.chips{grid-template-columns:minmax(0,1fr)}}
 
-/* ——— Os preços dos 41 pares ——— */
-.precos{display:grid;gap:8px;margin-top:20px}
-.preco{display:grid;grid-template-columns:52px minmax(0,1fr) 150px;align-items:center;gap:12px;padding:8px 10px 8px 8px;background:#ffffff8c;border:1px solid #ffffffd9;border-radius:16px}
-.preco img{width:52px;height:65px;object-fit:cover;border-radius:9px}
-.preco b{font:600 14px/1.3 var(--body);overflow-wrap:anywhere}
-.preco small{display:block;font:500 11.5px var(--mono);color:var(--suave);margin-top:2px}
-.preco .rs{position:relative}
-.preco .rs::before{content:"R$";position:absolute;left:12px;top:50%;transform:translateY(-50%);font:500 14px var(--body);color:var(--suave)}
-.preco .caixa{padding:10px 12px 10px 38px;border-radius:12px;font-size:15px}
-@media(max-width:480px){.preco{grid-template-columns:44px minmax(0,1fr)}.preco img{width:44px;height:55px}.preco .rs{grid-column:1 / -1}}
+/* ——— O envio de fotos e prints (o motor é o do checklist de entrega) ——— */
+.envio{margin-top:20px}
+.miniaturas{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:8px}
+.miniaturas:empty{display:none}
+.miniaturas + .escolher{margin-top:10px}
+.foto{position:relative;aspect-ratio:1;border-radius:14px;overflow:hidden;background:#ffffff8c;border:1px solid #ffffffd9}
+.foto img{display:block;width:100%;height:100%;object-fit:cover}
+.foto.subindo img{opacity:.45}
+.foto .estado{position:absolute;left:6px;right:6px;bottom:6px;padding:3px 6px;border-radius:8px;background:#121416cc;color:#fff;font:500 11px/1.3 var(--body);text-align:center}
+.foto.erro .estado{background:var(--rosa-dark)}
+.foto .tirar{position:absolute;top:6px;right:6px;display:grid;place-items:center;width:30px;height:30px;border:0;border-radius:50%;background:#121416b3;color:#fff;font:500 18px/1 var(--body);cursor:pointer}
+.escolher{position:relative;display:flex;align-items:center;justify-content:center;min-height:96px;padding:16px;border:1px dashed #12141640;border-radius:18px;background:#ffffff59;cursor:pointer;text-align:center;transition:border-color .15s ease,background .15s ease}
+.escolher input{position:absolute;inset:0;opacity:0;cursor:pointer}
+.escolher b{display:block;font:600 15px var(--body);color:var(--ink)}
+.escolher small{display:block;margin-top:3px;font-size:13px;color:var(--suave)}
+.escolher:has(input:focus-visible){outline:2px solid var(--roxo);outline-offset:2px}
+@media(hover:hover) and (pointer:fine){.escolher:hover{border-color:var(--ink);background:#ffffff8f}}
+.envio-estado{margin-top:8px;font-size:13.5px;color:var(--suave)}
+.envio-estado:empty{display:none}
+.exemplo a{color:var(--ink);font-weight:500;text-underline-offset:3px}
 
 /* ——— A revisão ——— */
 .resumo{list-style:none;margin-top:8px}
@@ -306,7 +322,7 @@ textarea.caixa{min-height:110px}
   <section class="abre">
     <span class="selo"><img src="/onboarding/prince/emblema.webp" width="27" height="32" alt="" />Prince of Sneakers <b aria-hidden="true">×</b> Razeira Studio</span>
     <h1>A loja da Prince <em>começa aqui.</em></h1>
-    <ul class="fatos"><li>13 perguntas</li><li>uns 10 minutos</li><li>salva sozinho</li></ul>
+    <ul class="fatos"><li>12 perguntas</li><li>uns 10 minutos</li><li>salva sozinho</li></ul>
   </section>
 
   <section class="quadro" id="quadro">
@@ -316,35 +332,36 @@ textarea.caixa{min-height:110px}
 
       <form id="form" novalidate>
 
-        <!-- ============ 1. OS PARES E O PREÇO ============ -->
-        <section class="tela" data-bloco="Os pares e o preço" data-auto>
+        <!-- ============ 1. OS PARES ============
+             O Rafael (14/12): número, preço "e essas coisas" o lojista MANDA em
+             arquivo, em vez de digitar par a par; a venda é só pelo WhatsApp.
+             A página aceita foto e print (o bucket só aceita imagem); planilha
+             e PDF vão pelo WhatsApp do estúdio. -->
+        <section class="tela" data-bloco="Os pares" data-fotos data-cresce>
+          <h2>Manda o que você tem dos <em>pares</em></h2>
+          <p class="sub">Prints da sua lista, fotos novas dos pares, o que for mais fácil. Com o número e o preço de cada um.</p>
+          <p class="porque"><b>Por que eu pergunto</b>A prévia tem só o que estava no seu Instagram. Número, preço e os pares que ainda não postou só você tem, e na loja eu nunca invento nenhum deles.</p>
+          <div class="envio">
+            <div class="miniaturas" id="miniaturas"></div>
+            <label class="escolher">
+              <input type="file" id="arquivo" accept="image/*" multiple />
+              <span><b>Escolher fotos ou prints</b><small>JPG, PNG ou HEIC, quantos quiser</small></span>
+            </label>
+            <p class="envio-estado" id="envioEstado" aria-live="polite"></p>
+          </div>
+          <p class="exemplo"><span>Planilha ou PDF?</span>Mande no <a id="zapArquivo" href="https://wa.me/5544991246187" target="_blank" rel="noopener">WhatsApp do estúdio</a>, que eu junto aqui.</p>
+          <div class="campo"><label class="rot" for="listaTexto">Ou escreva aqui, um par por linha</label><textarea class="caixa" id="listaTexto" name="listaTexto" rows="4" placeholder="Ex.: Kobe 3 Protro Halo, 44, R$ 2.300"></textarea></div>
+        </section>
+
+        <section class="tela" data-bloco="Os pares" data-auto>
           <h2>O preço aparece no <em>site?</em></h2>
-          <p class="sub">Escolha uma.</p>
+          <p class="sub">A venda é sempre pelo WhatsApp. Escolha uma.</p>
           <p class="porque"><b>Por que eu pergunto</b>Preço à vista filtra curioso e traz quem já está decidido. "Consulte" puxa mais conversa no WhatsApp. Os dois funcionam, mas a loja muda.</p>
           <div class="chips">
-            <label class="chip"><input type="radio" name="precoModo" value="todos" /><span>Sim, em todos os pares<small>quem entra já vê quanto é</small></span></label>
+            <label class="chip"><input type="radio" name="precoModo" value="todos" /><span>Sim, em todos os pares<small>quem chama já sabe quanto é</small></span></label>
             <label class="chip"><input type="radio" name="precoModo" value="consulte" /><span>Não, "consulte no WhatsApp"<small>o preço sai na conversa</small></span></label>
             <label class="chip"><input type="radio" name="precoModo" value="alguns" /><span>Só em alguns<small>os raros ficam para consulta</small></span></label>
           </div>
-        </section>
-
-        <section class="tela" data-bloco="Os pares e o preço" data-precos data-cresce>
-          <h2>Quanto custa cada <em>par?</em></h2>
-          <p class="sub" id="precosSub">O par que ficar em branco aparece como "consulte".</p>
-          <p class="porque"><b>Por que eu pergunto</b>Na loja eu nunca coloco um preço que você não escreveu. Campo vazio vira "consulte no WhatsApp".</p>
-          <div class="precos" id="precos"></div>
-        </section>
-
-        <section class="tela" data-bloco="Os pares e o preço">
-          <h2>E a <em>numeração?</em></h2>
-          <p class="sub">Pode marcar mais de um.</p>
-          <p class="porque"><b>Por que eu pergunto</b>Hoje cada par aparece com um número só. Se você tem outros números ou consegue por encomenda, a loja mostra isso e vende para mais gente.</p>
-          <div class="chips">
-            <label class="chip"><input type="checkbox" name="numeracao" value="so-da-previa" /><span>Só os números da prévia<small>um par de cada</small></span></label>
-            <label class="chip"><input type="checkbox" name="numeracao" value="outros-numeros" /><span>Tenho outros números<small>de alguns modelos</small></span></label>
-            <label class="chip"><input type="checkbox" name="numeracao" value="encomenda" /><span>Consigo por encomenda<small>o cliente pede e eu busco</small></span></label>
-          </div>
-          <div class="campo"><label class="rot" for="numeracaoObs">Quer explicar melhor?</label><input class="caixa" id="numeracaoObs" name="numeracaoObs" type="text" placeholder="Ex.: os Kobe eu consigo do 40 ao 45" /></div>
         </section>
 
         <!-- ============ 2. A TROCA ============ -->
@@ -517,84 +534,104 @@ textarea.caixa{min-height:110px}
 (function () {
   const LOJA = "prince-of-sneakers";
   const API = "/api/material";
-  /* v2: a grade dos pares saiu (14/12); o passo guardado da v1 apontaria a tela errada */
-  const LOCAL = "onboarding-" + LOJA + "-v2";
-  const FOTOS = "/onboarding/prince/pares/";
-  /* os 41 pares da prévia, na ordem da vitrine (data/catalogo.json, 12/11) */
-  const PARES = [
-    ["kobe-v-protro-lower-merion-aces-away","Kobe V Protro “Lower Merion Aces Away”","43"],
-    ["kobe-3-protro-pink-quartz","Kobe 3 Protro “Pink Quartz”","46"],
-    ["kobe-3-protro-christmas","Kobe 3 Protro “Christmas”",""],
-    ["kobe-6-protro-dodgers","Kobe 6 Protro “Dodgers”","44"],
-    ["kobe-9-em-protro-low-china","Kobe 9 EM Protro Low “China”","43,5"],
-    ["kobe-3-protro-halo","Kobe 3 Protro “Halo”","44"],
-    ["kobe-8-protro-what-the","Kobe 8 Protro “What The”","43"],
-    ["kobe-4-protro-x-undefeated-black-mamba","Kobe 4 Protro x Undefeated “Black Mamba”","44"],
-    ["force-1-low-protro-soft-yellow","Force 1 Low Protro “Soft Yellow”","43"],
-    ["anta-kai-2-azurie","ANTA KAI 2 “Azurie”","44"],
-    ["anta-kai-2-solar-return","ANTA KAI 2 “Solar Return”","44"],
-    ["kyrie-7-weatherman","Kyrie 7 “Weatherman”","46"],
-    ["kyrie-low-2-mr-krabs","Kyrie Low 2 “Mr. Krabs”",""],
-    ["kyrie-low-2-sandy-cheeks","Kyrie Low 2 “Sandy Cheeks”",""],
-    ["kyrie-5-lula-molusco","Kyrie 5 “Lula Molusco”",""],
-    ["kyrie-5-patrick","Kyrie 5 “Patrick”",""],
-    ["kyrie-5-bob-esponja","Kyrie 5 “Bob Esponja”",""],
-    ["sabrina-4-bright-crimson","Sabrina 4 “Bright Crimson”","43,5"],
-    ["aja-two-slept-on-pe","A’ja Two “Slept On” PE","44"],
-    ["caitlin-1-yellow-zest","Caitlin 1 “Yellow Zest”","42"],
-    ["caitlin-1-caitlin-blue","Caitlin 1 “Caitlin Blue”","43,5"],
-    ["anta-x-dragon-ball-super-super-saiyan-vegeta","ANTA x Dragon Ball Super “Super Saiyan Vegeta”","43"],
-    ["ja-4-jaws","Ja 4 “Jaws”","42"],
-    ["ja-3-zombie","Ja 3 “Zombie”","44"],
-    ["ja-3-price-of-admission","Ja 3 “Price of Admission”","44"],
-    ["lebron-xxiii-heat-wave","LeBron XXIII “Heat Wave”","44"],
-    ["lebron-xx-pink-diamond","LeBron XX “Pink Diamond”","44"],
-    ["kd-18-aunt-pearl","KD 18 “Aunt Pearl”","44"],
-    ["shai-001-blush","Shai 001 “Blush”","43"],
-    ["pg-6-x-hot-wheels","PG 6 x Hot Wheels","44"],
-    ["gt-hustle-3-victor-wembanyama-alien","GT Hustle 3 “Victor Wembanyama Alien”","44"],
-    ["jordan-xxxvii-zion-naruto-rasengan","Jordan XXXVII Zion “Naruto Rasengan”","44"],
-    ["adapt-bb-10-mag","Adapt BB 1.0 “M.A.G.”","44"],
-    ["way-of-wade-808-5-ultra-v2-veteran","Way of Wade 808 5 Ultra V2 “Veteran”","44"],
-    ["way-of-wade-808-5-ultra-v2-hot-wind","Way of Wade 808 5 Ultra V2 “Hot Wind”","44"],
-    ["way-of-wade-10-low-frost","Way of Wade 10 Low “Frost”","44"],
-    ["and1-rise-chinese-red","AND1 Rise “Chinese Red”","44"],
-    ["and1-rise-black-pearl-30th-anniversary","AND1 Rise “Black Pearl” 30th Anniversary","44"],
-    ["eqlz-247-krypto-nate","EQLZ 247 “Krypto-Nate”","44"],
-    ["apl-concept-x-navy-blue","APL Concept X “Navy Blue”","44"],
-    ["adidas-adistar-jellyfish-crystal-sand","adidas Adistar Jellyfish “Crystal Sand”",""]
-  ];
-  const NOME = Object.fromEntries(PARES.map((p) => [p[0], p[1]]));
+  /* v3: as telas de preço saíram (14/12); o passo guardado da v2 apontaria a tela errada */
+  const LOCAL = "onboarding-" + LOJA + "-v3";
 
   const $ = (id) => document.getElementById(id);
   const form = $("form"), barra = $("barra"), voltar = $("voltar"), seguir = $("seguir");
   const rodape = $("rodape"), feito = $("feito"), selo = $("salvo"), contador = $("contador");
-  let precos = {};
 
-  /* ——— os preços dos 41 pares, montados quando a tela abre. Todos estão
-     à venda (o Rafael, 14/12): a grade de "à venda / só troca / fica
-     comigo" da primeira versão saiu ——— */
-  function montarPrecos() {
-    const box = $("precos"), modo = (form.querySelector('input[name="precoModo"]:checked') || {}).value;
-    box.innerHTML = "";
-    $("precosSub").textContent = modo === "consulte"
-      ? "Você escolheu \"consulte no WhatsApp\". Pode pular, ou deixar o preço só para a sua referência."
-      : "O par que ficar em branco aparece como \"consulte\".";
-    PARES.forEach(([slug, nome, num]) => {
-      const row = document.createElement("label"); row.className = "preco";
-      const img = document.createElement("img"); img.src = FOTOS + slug + ".webp"; img.alt = ""; img.width = 52; img.height = 65; img.loading = "lazy";
-      const t = document.createElement("span");
-      const b = document.createElement("b"); b.textContent = nome;
-      const sm = document.createElement("small"); sm.textContent = num ? "Número " + num : "Número não informado";
-      t.append(b, sm);
-      const rs = document.createElement("span"); rs.className = "rs";
-      const i = document.createElement("input"); i.className = "caixa"; i.type = "text"; i.inputMode = "decimal"; i.placeholder = "Ex.: 1.200";
-      i.dataset.preco = slug; i.value = precos[slug] || ""; i.setAttribute("aria-label", "Preço do " + nome);
-      rs.appendChild(i);
-      row.append(img, t, rs);
-      box.appendChild(row);
+  /* ——— as fotos e os prints dos pares ———
+     Número, preço "e essas coisas" chegam em arquivo (o Rafael, 14/12). O
+     envio é o do checklist de entrega: a /api/material assina um endereço
+     ("assinar") e o navegador manda a imagem direto para o bucket, em
+     prince-of-sneakers/fotos/pares/. Reduzida no aparelho para 2400 px no
+     lado maior, em JPEG 92: print de lista continua legível. */
+  let fotos = [], miniaturas = {}, subindo = 0;
+  const post = (corpo) => fetch(API, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ loja: LOJA, ...corpo }) }).then((r) => r.json());
+  const LADO = 2400;
+  function preparar(arquivo) {
+    return new Promise((ok) => {
+      if (!/^image\/(jpeg|png|webp)$/.test(arquivo.type)) return ok(arquivo);
+      const url = URL.createObjectURL(arquivo), img = new Image();
+      img.onload = () => {
+        const w = img.naturalWidth, h = img.naturalHeight, maior = Math.max(w, h);
+        if (maior <= LADO && arquivo.size < 4 * 1024 * 1024) { URL.revokeObjectURL(url); return ok(arquivo); }
+        const escala = Math.min(1, LADO / maior), c = document.createElement("canvas");
+        c.width = Math.round(w * escala); c.height = Math.round(h * escala);
+        c.getContext("2d").drawImage(img, 0, 0, c.width, c.height);
+        URL.revokeObjectURL(url);
+        c.toBlob((b) => ok(b ? new File([b], "foto.jpg", { type: "image/jpeg" }) : arquivo), "image/jpeg", 0.92);
+      };
+      img.onerror = () => { URL.revokeObjectURL(url); ok(arquivo); };
+      img.src = url;
     });
   }
+  function tipoDe(arquivo) {
+    if (arquivo.type) return arquivo.type;
+    const n = (arquivo.name || "").toLowerCase();
+    if (/\.hei[cf]$/.test(n)) return "image/heic";
+    if (/\.jpe?g$/.test(n)) return "image/jpeg";
+    if (/\.png$/.test(n)) return "image/png";
+    return "";
+  }
+  function caixaFoto(src) {
+    const box = document.createElement("div"); box.className = "foto";
+    const img = document.createElement("img"); img.alt = ""; img.loading = "lazy"; if (src) img.src = src;
+    box.appendChild(img);
+    return box;
+  }
+  function fotoPronta(caminho) {
+    const box = caixaFoto(miniaturas[caminho]);
+    const x = document.createElement("button"); x.type = "button"; x.className = "tirar"; x.textContent = "×"; x.setAttribute("aria-label", "Tirar este arquivo");
+    x.addEventListener("click", () => {
+      fotos = fotos.filter((c) => c !== caminho);
+      post({ acao: "apagar", caminho }).catch(() => {});
+      box.remove(); contarFotos(); mudou();
+    });
+    box.appendChild(x);
+    return box;
+  }
+  function desenharFotos() {
+    const alvo = $("miniaturas");
+    alvo.innerHTML = "";
+    fotos.forEach((c) => alvo.appendChild(fotoPronta(c)));
+    contarFotos();
+  }
+  function contarFotos() {
+    const n = fotos.length;
+    $("envioEstado").textContent = subindo ? "Enviando " + subindo + (subindo === 1 ? " arquivo..." : " arquivos...")
+      : n ? n + (n === 1 ? " arquivo enviado." : " arquivos enviados.") : "";
+  }
+  function subir(arquivo) {
+    const local = URL.createObjectURL(arquivo), box = caixaFoto(local);
+    box.classList.add("subindo");
+    const estado = document.createElement("span"); estado.className = "estado"; estado.textContent = "enviando";
+    box.appendChild(estado);
+    $("miniaturas").appendChild(box);
+    subindo++; contarFotos();
+    return preparar(arquivo).then((pronto) => post({ acao: "assinar", peca: "pares", tipo: tipoDe(pronto) }).then((j) => {
+      if (!j.ok) throw new Error(j.erro || "falhou");
+      const fd = new FormData();
+      fd.append("cacheControl", "3600");
+      fd.append("", pronto);
+      return fetch(j.envio, { method: "PUT", body: fd }).then((r) => { if (!r.ok) throw new Error("falhou"); return j.caminho; });
+    })).then((caminho) => {
+      fotos.push(caminho);
+      miniaturas[caminho] = local;
+      box.replaceWith(fotoPronta(caminho));
+    }).catch((e) => {
+      box.classList.remove("subindo"); box.classList.add("erro");
+      estado.textContent = e && e.message && e.message.length < 70 && e.message !== "falhou" ? e.message : "não foi, tente de novo";
+    }).finally(() => { subindo--; contarFotos(); mudou(); });
+  }
+  $("arquivo").addEventListener("change", (e) => {
+    const lista = Array.from(e.target.files || []);
+    e.target.value = "";
+    /* um de cada vez: vários juntos travavam o envio no celular (5 Armadilhas, várias fotos num pedido só) */
+    lista.reduce((p, f) => p.then(() => subir(f)), Promise.resolve());
+  });
+  $("zapArquivo").href = "https://wa.me/5544991246187?text=" + encodeURIComponent("Oi Rafael, aqui é da Prince of Sneakers. Vou mandar a lista dos pares por aqui.");
 
   const telas = Array.from(form.querySelectorAll(".tela"));
   const perguntas = telas.filter((t) => !t.hasAttribute("data-resumo"));
@@ -611,8 +648,8 @@ textarea.caixa{min-height:110px}
       else if (el.type === "radio") { if (el.checked) d[el.name] = el.value; else if (!(el.name in d)) d[el.name] = ""; }
       else d[el.name] = el.value;
     }
-    form.querySelectorAll("[data-preco]").forEach((i) => { precos[i.dataset.preco] = i.value; });
-    d.precos = Object.fromEntries(Object.entries(precos).filter(([s, v]) => String(v).trim() && NOME[s]));
+    /* em fotos.pares, como no checklist: o GET da /api/material devolve as miniaturas dele */
+    d.fotos = { pares: fotos.slice() };
     return d;
   }
 
@@ -625,8 +662,8 @@ textarea.caixa{min-height:110px}
       else if (el.type === "radio") el.checked = v === el.value;
       else el.value = v || "";
     }
-    precos = Object.assign({}, d.precos || {});
-    form.querySelectorAll("[data-preco]").forEach((i) => { i.value = precos[i.dataset.preco] || ""; });
+    fotos = ((d.fotos && d.fotos.pares) || []).slice();
+    desenharFotos();
     revelar();
     atualizarBotao();
   }
@@ -641,7 +678,8 @@ textarea.caixa{min-height:110px}
   }
 
   function respondida(tela) {
-    return Array.from(tela.querySelectorAll("input,textarea,select")).some((el) =>
+    if (tela.hasAttribute("data-fotos") && fotos.length) return true;
+    return Array.from(tela.querySelectorAll("input,textarea,select")).some((el) => el.type !== "file" &&
       el.type === "checkbox" || el.type === "radio" ? el.checked : String(el.value).trim() !== "");
   }
 
@@ -664,7 +702,6 @@ textarea.caixa{min-height:110px}
   function mostrar(n, sentido) {
     passo = Math.max(0, Math.min(telas.length - 1, n));
     const t = telas[passo], resumo = t.hasAttribute("data-resumo"), idx = perguntas.indexOf(t);
-    if (t.hasAttribute("data-precos")) { ler(); montarPrecos(); }
     telas.forEach((x, i) => { x.className = "tela" + (i === passo ? " ativo " + (sentido || "") : ""); });
     if (resumo) montarResumo();
     blocos.forEach((b, k) => {
@@ -696,17 +733,14 @@ textarea.caixa{min-height:110px}
   const textoChip = (el) => el.closest(".chip").querySelector("span").firstChild.textContent.trim();
 
   function respostaDe(tela) {
-    if (tela.hasAttribute("data-precos")) {
-      const d = ler();
-      return Object.entries(d.precos).map(([s, v]) => NOME[s] + ": R$ " + String(v).trim()).join("\n");
-    }
     const linhas = [];
+    if (tela.hasAttribute("data-fotos") && fotos.length) linhas.push(fotos.length + (fotos.length === 1 ? " arquivo enviado" : " arquivos enviados"));
     tela.querySelectorAll("input,textarea,select").forEach((el) => {
-      if (el.closest("[hidden]")) return;
+      if (el.closest("[hidden]") || el.type === "file") return;
       if (el.type === "checkbox" || el.type === "radio") { if (el.checked) linhas.push(textoChip(el)); }
       else if (el.value.trim()) linhas.push(el.value.trim());
     });
-    return linhas.join(", ");
+    return linhas.join(tela.hasAttribute("data-fotos") ? "\n" : ", ");
   }
 
   function montarResumo() {
@@ -746,7 +780,8 @@ textarea.caixa{min-height:110px}
   function salvar(silencioso) {
     const respostas = ler();
     guardarLocal(respostas);
-    const dados = { respostas };
+    /* fotos também na raiz: o GET da /api/material só assina as miniaturas de dados.fotos */
+    const dados = { respostas, fotos: respostas.fotos };
     if (enviado) dados.enviado = enviado;
     return fetch(API, {
       method: "POST",
@@ -782,7 +817,7 @@ textarea.caixa{min-height:110px}
 
   form.addEventListener("keydown", (e) => {
     const el = e.target;
-    if (e.key !== "Enter" || el.tagName !== "INPUT" || el.type === "checkbox" || el.type === "radio" || el.dataset.preco) return;
+    if (e.key !== "Enter" || el.tagName !== "INPUT" || el.type === "checkbox" || el.type === "radio" || el.type === "file") return;
     e.preventDefault();
     seguir.click();
   });
@@ -861,6 +896,7 @@ textarea.caixa{min-height:110px}
     .then((j) => {
       const remoto = j && j.ok && j.respostas;
       enviado = (remoto && remoto.enviado) || null;
+      Object.assign(miniaturas, (j && j.miniaturas) || {});
       const emRemoto = remoto && remoto.atualizado ? Date.parse(remoto.atualizado) : 0;
       if (local && local.em > emRemoto) preencher(local.respostas);
       else if (remoto && remoto.respostas) preencher(remoto.respostas);
