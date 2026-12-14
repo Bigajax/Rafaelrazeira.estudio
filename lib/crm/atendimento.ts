@@ -191,7 +191,6 @@ export function filasAtendimento(leads: LeadPainel[], hoje: string) {
 export const DIAS_NOVO = 14;
 export const DIAS_ENTRE_COBRANCAS = 3;
 export const PROSPECCAO_POR_DIA = 10;
-export const NICHO_PADRAO = "roupas femininas";
 export const DIAS_PARA_VOLTAR = 3;
 export const DIAS_PARA_ENCERRAR = 10;
 
@@ -271,7 +270,12 @@ export const GRUPOS_DA_FILA = [
   { id: "black", nome: "Black: última chamada até 30/11" },
   { id: "preco", nome: "Preço enviado, sem resposta" },
   { id: "amostra", nome: "Amostra enviada, sem resposta" },
-  { id: "prospeccao", nome: "Prospecção do dia" },
+  /* O grupo "Prospecção do dia" (11/11) saiu daqui em 14/12/2026. O Rafael:
+     "temos 3 telas, Vendas, Prospecção e Funil, que estão falando a mesma
+     coisa repetidamente". O garimpo que nunca ouviu dele tem tela própria
+     (/crm/prospeccao, lib/crm/prospeccao.ts), com a aba "Já chamei" para quem
+     recebeu a primeira mensagem. O Hoje fica só com quem espera por ele; o
+     garimpo que RESPONDE continua subindo para "Responder agora". */
   /* A COBRANÇA TEM O GRUPO DELA, NO FIM (25/11/2026). Parcela vencida entrava
      em "Responder agora" e ainda passava na frente de quem tinha escrito: o
      Rafael abriu a fila com quatro "A receber" no topo e 16 no grupo, e
@@ -343,7 +347,7 @@ export function cobrancaNaVez(l: LeadPainel, hoje: string): boolean {
   return diasDesde(l.ultimo_toque_em, hoje) >= DIAS_ENTRE_COBRANCAS;
 }
 
-export function filaDaVez(leads: LeadPainel[], hoje: string, nichoEscolhido: string | null = null) {
+export function filaDaVez(leads: LeadPainel[], hoje: string) {
   const todos = [...new Map(leads.map((l) => [l.id, l])).values()];
   const desempate = (a: LeadPainel, b: LeadPainel) => a.id.localeCompare(b.id);
   const itens: ItemDaFila[] = [];
@@ -424,18 +428,10 @@ export function filaDaVez(leads: LeadPainel[], hoje: string, nichoEscolhido: str
   aguardando += comAmostra.length - naVezDaAmostra.length;
   por("amostra", naVezDaAmostra.sort((a, b) => Number(paradoDemais(a)) - Number(paradoDemais(b)) || (b.ultimo_toque_em ?? "").localeCompare(a.ultimo_toque_em ?? "") || desempate(a, b)), paradoDemais);
 
-  /* A prospecção do dia (11/11): quem veio do garimpo e nunca ouviu de mim,
-     um segmento por vez, até PROSPECCAO_POR_DIA por dia. Quem tem WhatsApp
-     primeiro (é por onde a mensagem sai), depois o garimpo mais recente. */
-  const nuncaOuviu = todos.filter((l) => l.origem === "prospeccao" && ehNoPipeline(l.estagio) && !usados.has(l.id) && l.toques === l.toques_entrada && !adiado(l));
-  const contagem = new Map<string, number>();
-  for (const l of nuncaOuviu) contagem.set(nichoDe(l), (contagem.get(nichoDe(l)) ?? 0) + 1);
-  const nichos = [...contagem].map(([nicho, quantos]) => ({ nicho, quantos })).sort((a, b) => b.quantos - a.quantos || a.nicho.localeCompare(b.nicho));
-  const nicho = nichos.some((n) => n.nicho === nichoEscolhido) ? nichoEscolhido! : nichos.some((n) => n.nicho === NICHO_PADRAO) ? NICHO_PADRAO : (nichos[0]?.nicho ?? null);
-  const feitosHoje = todos.filter((l) => l.origem === "prospeccao" && l.toques - l.toques_entrada === 1 && Boolean(l.ultimo_toque_em) && diaEmSP(l.ultimo_toque_em!) === hoje).length;
-  const doNicho = nuncaOuviu.filter((l) => nichoDe(l) === nicho).sort((a, b) => Number(Boolean(b.whatsapp)) - Number(Boolean(a.whatsapp)) || b.created_at.localeCompare(a.created_at) || desempate(a, b));
-  por("prospeccao", doNicho.slice(0, Math.max(0, PROSPECCAO_POR_DIA - feitosHoje)));
-  const prospeccao = { nichos, nicho, feitosHoje, noNicho: doNicho.length };
+  /* O garimpo que nunca ouviu de mim não é mais grupo da fila (14/12): mora
+     na tela da Prospecção. Aqui fica só a conta, para a linha do pé que
+     leva até lá. */
+  const prospeccaoParaChamar = todos.filter((l) => l.origem === "prospeccao" && ehNoPipeline(l.estagio) && !usados.has(l.id) && l.toques === l.toques_entrada && !adiado(l)).length;
 
   /* Fora da fila: todo o resto do funil, alcançado pela busca. */
   const fora = todos.filter((l) => ehNoPipeline(l.estagio) && !usados.has(l.id)).sort((a, b) => momentoDoContato(b).localeCompare(momentoDoContato(a)) || desempate(a, b));
@@ -449,7 +445,7 @@ export function filaDaVez(leads: LeadPainel[], hoje: string, nichoEscolhido: str
      revisão em lote. Quem esfriou em "Responder agora" fica: alguém escreveu. */
   const ehParaEncerrar = (i: ItemDaFila) => i.encerrar && (i.grupo === "preco" || i.grupo === "amostra");
   const paraEncerrar = itens.filter(ehParaEncerrar);
-  return { itens: itens.filter((i) => !ehParaEncerrar(i)), paraEncerrar, fora, aguardando, prospeccao };
+  return { itens: itens.filter((i) => !ehParaEncerrar(i)), paraEncerrar, fora, aguardando, prospeccaoParaChamar };
 }
 
 export function tempoDeEspera(instante: string, agora: number): string {

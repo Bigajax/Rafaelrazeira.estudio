@@ -15,7 +15,7 @@ function carregar(arquivo) {
   }
   return ler("@/" + arquivo);
 }
-const { prospeccaoDaVez, segmentoDe, canaisDe, telefoneLegivel, notaDoMaps, estudoDe } = carregar("lib/crm/prospeccao.ts");
+const { prospeccaoDaVez, segmentoDe, canaisDe, telefoneLegivel, notaDoMaps, estudoDe, quandoChamei } = carregar("lib/crm/prospeccao.ts");
 const hoje = "2026-12-14";
 let n = 0;
 const lead = (extra = {}) => ({ id: `id-${String(++n).padStart(3, "0")}`, nome: `Loja ${n}`, origem: "prospeccao", estagio: "lista", nicho: "streetwear", cidade: "Maringá", whatsapp: "44999990000", instagram: "loja", toques: 0, toques_entrada: 0, saidas_seguidas: 0, created_at: "2026-11-11T12:00:00Z", ultimo_toque_em: null, proxima_acao_em: null, dossie: null, notas: null, ...extra });
@@ -100,6 +100,23 @@ testar("A linha do canal, o telefone e a nota do Maps saem legíveis", () => {
   assert.equal(notaDoMaps("Do Google Maps · nota 4.6 (23 avaliações) · Av. São João"), "nota 4,6 no Maps, 23 avaliações");
   assert.equal(notaDoMaps("Do Google Maps · nota 5 (1 avaliações)"), "nota 5 no Maps, 1 avaliação");
   assert.equal(notaDoMaps("sem nada"), null);
+});
+testar("Já chamei: quem recebeu a primeira mensagem e ficou em silêncio, com a hora de voltar separada do prazo", () => {
+  const hojeEnviado = lead({ estagio: "contatado", toques: 1, saidas_seguidas: 1, ultimo_toque_em: "2026-12-14T12:00:00Z", proxima_acao_em: "2026-12-17" });
+  const vencido = lead({ estagio: "contatado", toques: 1, saidas_seguidas: 1, ultimo_toque_em: "2026-11-11T12:00:00Z", proxima_acao_em: "2026-11-14" });
+  const maisVelho = lead({ estagio: "follow_up", toques: 2, saidas_seguidas: 2, ultimo_toque_em: "2026-11-05T12:00:00Z", proxima_acao_em: "2026-11-08" });
+  const semData = lead({ estagio: "contatado", toques: 1, saidas_seguidas: 1, ultimo_toque_em: "2026-12-13T12:00:00Z", proxima_acao_em: null });
+  const respondeu = lead({ estagio: "contatado", toques: 2, toques_entrada: 1, saidas_seguidas: 0, ultimo_toque_em: "2026-12-14T13:00:00Z" });
+  const emConversa = lead({ estagio: "conversa", toques: 3, toques_entrada: 1, saidas_seguidas: 1 });
+  const deAnuncio = lead({ origem: "trafego_pago", estagio: "contatado", toques: 1, saidas_seguidas: 1 });
+  const nunca = lead();
+  const r = prospeccaoDaVez([hojeEnviado, vencido, maisVelho, semData, respondeu, emConversa, deAnuncio, nunca], hoje);
+  assert.deepEqual(r.paraVoltar.map((l) => l.id), [semData.id, maisVelho.id, vencido.id]);
+  assert.deepEqual(r.noPrazo.map((l) => l.id), [hojeEnviado.id]);
+  assert.deepEqual(r.fila.map((l) => l.id), [nunca.id]);
+  assert.equal(quandoChamei(hojeEnviado, hoje), "hoje");
+  assert.equal(quandoChamei(semData, hoje), "ontem");
+  assert.equal(quandoChamei(vencido, hoje), "há 33 dias");
 });
 
 let falhas = 0;

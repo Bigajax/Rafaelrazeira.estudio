@@ -146,8 +146,9 @@ export async function leadsDaProspeccao(banco?: Awaited<ReturnType<typeof client
    folgadamente numa página, e trazer tudo de uma vez e separar em memória
    evita três idas ao banco que teriam que ser consistentes entre si.
    ============================================================ */
-export async function painelHoje() {
-  const supabase = await clienteServidor();
+export async function painelHoje(banco?: Awaited<ReturnType<typeof clienteServidor>>) {
+  /* `banco` só existe para a conferência, como em `leadsDaProspeccao` */
+  const supabase = banco ?? (await clienteServidor());
   const hoje = hojeSP();
   const segunda = inicioDaSemana(hoje);
 

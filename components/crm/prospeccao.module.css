@@ -42,6 +42,38 @@
 .tela .numeros dd { font-size: 28px; line-height: 1.1; letter-spacing: -.02em; }
 .tela .numeros dt { font-size: 13px; color: var(--apoio); }
 
+/* ---------- as duas abas: para chamar e já chamei (14/12) ---------- */
+.tela .abas { display: flex; gap: 6px; padding: 4px; border-radius: 999px; background: var(--paper-alto); width: fit-content; max-width: 100%; }
+.tela .abas button {
+  min-height: 44px;
+  padding: 0 20px;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--ink);
+  cursor: pointer;
+  white-space: nowrap;
+}
+.tela .abas button span { margin-left: 4px; color: var(--apoio); }
+.tela .abas button[aria-selected="true"] { background: var(--ink); color: var(--paper); font-weight: 600; }
+.tela .abas button[aria-selected="true"] span { color: inherit; opacity: .8; }
+.tela .abas button:focus-visible, .tela .seguir:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+.tela .filaRolagem { display: grid; gap: 4px; max-height: min(64vh, 620px); overflow-y: auto; scrollbar-width: thin; }
+.tela .filaRolagem ul { max-height: none; overflow: visible; }
+/* o botão de seguir: tinta com fio, a segunda voz depois do rosa */
+.tela .seguir {
+  min-height: 48px;
+  padding: 0 22px;
+  border: 1.5px solid var(--ink);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--ink);
+  font-weight: 600;
+  cursor: pointer;
+}
+.tela .seguir:disabled { opacity: .5; cursor: default; }
+.tela .aviso a { display: inline-flex; align-items: center; min-height: 44px; color: var(--ink); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+
 /* ---------- os segmentos ---------- */
 .tela .segmentos {
   display: grid;
@@ -232,6 +264,8 @@
   .tela .chip { flex: none; }
   .tela .colunas { grid-template-columns: minmax(0, 1fr); }
   .tela .fila ul { max-height: 46vh; }
+  .tela .filaRolagem { max-height: 46vh; }
+  .tela .filaRolagem ul { max-height: none; }
   .tela .ficha { padding: 22px 18px; }
   .tela .destaque { padding: 18px; }
 }

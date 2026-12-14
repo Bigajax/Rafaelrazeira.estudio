@@ -21,14 +21,23 @@
    - dentro do segmento, o quente primeiro; o teto do dia é o mesmo do Hoje
      (PROSPECCAO_POR_DIA, 11/11): número pessoal não aguenta leva grande.
 
-   O grupo "Prospecção do dia" do Hoje NÃO mudou nesta rodada.
+   ---------- a aba "Já chamei" (14/12/2026, à tarde) ----------
+   No primeiro dia de uso o Rafael mandou sete mensagens e disse: "mandei
+   mensagem para um e agora não sei para onde ele foi". Tinham ido para a
+   coluna Contatado do Funil, e para lugar nenhum mais: a tela só mostrava
+   quem nunca ouviu dele e o Hoje não tem grupo para garimpo em silêncio
+   (39 outros estavam assim, com o retorno vencido). Agora quem recebeu a
+   primeira mensagem e não respondeu fica na segunda aba desta tela, com o
+   dia de voltar. Respondeu, sobe para "Responder agora" no Hoje.
+   No mesmo pedido, o grupo "Prospecção do dia" saiu do Hoje: eram as mesmas
+   lojas em duas telas.
    Nunca: contar no segmento quem não dá para contatar; juntar segmento
    aqui sem mudar a lista SEGMENTOS (nicho novo aparece sozinho, em Outros
    negócios, com o próprio nome).
    ============================================================ */
 
 import { nichoDe, PROSPECCAO_POR_DIA } from "./atendimento";
-import { arrobaDe, diaEmSP, numeroWhatsapp } from "./regras";
+import { arrobaDe, diaEmSP, diasDesde, numeroWhatsapp } from "./regras";
 import { ehNoPipeline, type LeadPainel } from "./tipos";
 
 export type BlocoDoSegmento = "lojas" | "outros";
@@ -105,6 +114,19 @@ export const estudoDe = (l: Pick<LeadPainel, "dossie">) => l.dossie?.veredito ??
 const naVez = (l: LeadPainel, hoje: string) =>
   l.origem === "prospeccao" && ehNoPipeline(l.estagio) && l.toques === l.toques_entrada && !(l.proxima_acao_em && l.proxima_acao_em > hoje);
 
+/* Quem eu já chamei e ficou em silêncio: garimpo em Contatado ou Follow-up,
+   com a última palavra minha. De Conversa em diante o contato já é do Hoje
+   e do Funil. */
+const jaChamado = (l: LeadPainel) =>
+  l.origem === "prospeccao" && (l.estagio === "contatado" || l.estagio === "follow_up") && l.toques > l.toques_entrada && l.saidas_seguidas > 0;
+/** A data marcada chegou (ou não há data): é hora da volta. */
+export const horaDeVoltar = (l: Pick<LeadPainel, "proxima_acao_em">, hoje: string) => !l.proxima_acao_em || l.proxima_acao_em <= hoje;
+/** "hoje", "ontem" ou "há N dias", pela última mensagem. */
+export function quandoChamei(l: Pick<LeadPainel, "ultimo_toque_em">, hoje: string): string {
+  const dias = diasDesde(l.ultimo_toque_em, hoje);
+  return dias <= 0 ? "hoje" : dias === 1 ? "ontem" : `há ${dias} dias`;
+}
+
 export function prospeccaoDaVez(leads: LeadPainel[], hoje: string, segmentoEscolhido: string | null = null) {
   const todos = [...new Map(leads.map((l) => [l.id, l])).values()];
   const elegiveis = todos.filter((l) => naVez(l, hoje));
@@ -131,7 +153,16 @@ export function prospeccaoDaVez(leads: LeadPainel[], hoje: string, segmentoEscol
   /* A mesma conta do Hoje: primeira saída registrada hoje num garimpo. */
   const feitosHoje = todos.filter((l) => l.origem === "prospeccao" && l.toques - l.toques_entrada === 1 && Boolean(l.ultimo_toque_em) && diaEmSP(l.ultimo_toque_em!) === hoje).length;
 
+  /* Já chamei: primeiro quem está na hora da volta (a espera mais antiga no
+     alto), depois quem ainda está no prazo, pela data marcada. */
+  const chamados = todos.filter(jaChamado);
+  const pelaData = (a: LeadPainel, b: LeadPainel) => (a.proxima_acao_em ?? "").localeCompare(b.proxima_acao_em ?? "") || (a.ultimo_toque_em ?? "").localeCompare(b.ultimo_toque_em ?? "") || a.id.localeCompare(b.id);
+  const paraVoltar = chamados.filter((l) => horaDeVoltar(l, hoje)).sort(pelaData);
+  const noPrazo = chamados.filter((l) => !horaDeVoltar(l, hoje)).sort(pelaData);
+
   return {
+    paraVoltar,
+    noPrazo,
     segmentos,
     segmento,
     fila,

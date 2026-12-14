@@ -30,7 +30,6 @@ import {
   DIAS_PARADO,
   DIAS_PARA_ENCERRAR,
   GRUPOS_DA_FILA,
-  PROSPECCAO_POR_DIA,
   MARCAS,
   RESUMO_PRECO_A_MAO,
   RESUMO_QUER_NO_AR,
@@ -108,7 +107,6 @@ function motivoDe({ lead: l, grupo, encerrar, esfriou }: Linha, hoje: string, ag
     const d = diasDesde(l.ultimo_toque_em ?? l.created_at, hoje);
     return { texto: encerrar ? `Parada há ${dias(d)}: encerrar` : `Amostra há ${dias(d)}, sem reação`, alto: false };
   }
-  if (grupo === "prospeccao") return { texto: l.whatsapp ? "Primeiro contato" : "Primeiro contato, pelo Instagram", alto: false };
   /* a cobrança (25/11): o valor e há quanto tempo venceu, em voz baixa */
   if (grupo === "receber" && l.cobranca) {
     const atraso = diasEntre(l.cobranca.vence_em, hoje);
@@ -219,23 +217,9 @@ export function CentralAtendimento({ painel, templates }: Props) {
   }, []);
 
   const hoje = painel.hoje;
-  /* O segmento da prospecção do dia fica guardado neste navegador: é
-     conveniência, não dado. Sem ele, a fila escolhe o padrão. */
-  const [nicho, setNicho] = useState<string | null>(null);
-  useEffect(() => {
-    try {
-      const guardado = window.localStorage.getItem("crm_nicho_prospeccao");
-      if (guardado !== null) setNicho(guardado);
-    } catch {}
-  }, []);
-  const trocarNicho = (n: string) => {
-    setNicho(n);
-    setSelecionado(null);
-    try {
-      window.localStorage.setItem("crm_nicho_prospeccao", n);
-    } catch {}
-  };
-  const fila = useMemo(() => filaDaVez(painel.contatos, hoje, nicho), [painel.contatos, hoje, nicho]);
+  /* O grupo "Prospecção do dia" e o seletor de segmento saíram daqui em
+     14/12/2026: o garimpo tem a tela dele (/crm/prospeccao). */
+  const fila = useMemo(() => filaDaVez(painel.contatos, hoje), [painel.contatos, hoje]);
   const termo = busca.trim();
   /* A busca procura em TODOS, não só na fila: é por ela que se chega em
      quem ficou de fora. */
@@ -390,7 +374,7 @@ export function CentralAtendimento({ painel, templates }: Props) {
     );
   };
 
-  const NOME_CURTO: Record<string, string> = { novos: "novos", responder: "a responder", black: "Black", preco: "preço", amostra: "amostra", prospeccao: "prospecção", receber: "a receber" };
+  const NOME_CURTO: Record<string, string> = { novos: "novos", responder: "a responder", black: "Black", preco: "preço", amostra: "amostra", receber: "a receber" };
   const composicao = GRUPOS_DA_FILA.map((g) => ({ id: g.id, nome: g.nome, curto: NOME_CURTO[g.id] ?? g.nome, n: fila.itens.filter((i) => i.grupo === g.id).length }));
 
   return (
@@ -520,31 +504,13 @@ export function CentralAtendimento({ painel, templates }: Props) {
             {agrupada ? (
               GRUPOS_DA_FILA.map((g) => {
                 const doGrupo = linhas.filter((i) => i.grupo === g.id);
-                const p = g.id === "prospeccao" && fila.prospeccao.nichos.length ? fila.prospeccao : null;
                 const aEncerrar = fila.paraEncerrar.filter((i) => i.grupo === g.id).map((i) => i.lead);
-                return doGrupo.length || p || aEncerrar.length ? (
+                return doGrupo.length || aEncerrar.length ? (
                   <div key={g.id} className={c.grupo} data-grupo={g.id}>
                     <h2>
                       {g.nome}
                       <b>{doGrupo.length}</b>
                     </h2>
-                    {p && (
-                      <div className={c.segmento}>
-                        <label>
-                          <span>Segmento</span>
-                          <select value={p.nicho ?? ""} onChange={(e) => trocarNicho(e.target.value)}>
-                            {p.nichos.map((n) => (
-                              <option key={n.nicho} value={n.nicho}>{n.nicho || "sem segmento"} ({n.quantos})</option>
-                            ))}
-                          </select>
-                        </label>
-                        <small>
-                          {p.feitosHoje >= PROSPECCAO_POR_DIA
-                            ? `Os ${PROSPECCAO_POR_DIA} de hoje já saíram. Amanhã tem mais.`
-                            : `${p.feitosHoje} de ${PROSPECCAO_POR_DIA} hoje · ${p.noNicho} neste segmento nunca ouviram de você`}
-                        </small>
-                      </div>
-                    )}
                     {doGrupo.length > 0 && <ul>{doGrupo.map(linha)}</ul>}
                     {/* os "encerrar" numa linha só (26/11): eram 94 itens da
                         fila, um a um, cada um pedindo o mesmo clique */}
@@ -574,6 +540,12 @@ export function CentralAtendimento({ painel, templates }: Props) {
               </div>
             )}
           </div>
+          {/* o garimpo saiu da fila (14/12): uma linha só, que leva à tela dele */}
+          {agrupada && fila.prospeccaoParaChamar > 0 && (
+            <Link href="/crm/prospeccao" className={c.fora}>
+              Garimpo para chamar, na Prospecção<b>{fila.prospeccaoParaChamar}</b>
+            </Link>
+          )}
           {agrupada && fila.fora.length > 0 && (
             <button type="button" className={c.fora} onClick={() => { setVerFora(true); setSelecionado(null); }}>
               Fora da fila<b>{fila.fora.length}</b>
@@ -781,8 +753,6 @@ function Atendimento({
             ? { titulo: `Sem resposta há ${dias(d)}`, detalhe: `Pela regra da casa, depois de uns ${DIAS_PARA_ENCERRAR} dias não rolou: encerre e tire a amostra do ar.`, botao: "Enviar mensagem" }
             : blackPorMandar(lead, hoje)
               ? { titulo: "Black ainda não enviada", detalhe: "R$ 799 à vista até 30/11.", botao: "Enviar a Black" }
-              : grupo === "prospeccao"
-                ? { titulo: "Prospecção: primeiro contato", detalhe: "Uma mensagem só. Se o contato responder, sobe para Responder agora; se não, sai da fila.", botao: "Enviar primeira mensagem" }
               : grupo === "novos" || ehNovo
                 ? { titulo: "Novo contato: falta a primeira mensagem", detalhe: ultimaEntrada?.resumo ?? undefined, botao: "Enviar primeira mensagem" }
                 : grupo === "black"
@@ -875,7 +845,7 @@ function Atendimento({
             parcela fica dita aqui, com o "Dar baixa no Caixa" ao lado */}
         {cobranca && grupo === "responder" && <small>Parcela em aberto: {dinheiro(cobranca.saldo)} ({cobranca.rotulo}), {atrasoDaParcela > 0 ? `vencida há ${dias(atrasoDaParcela)}` : "vence hoje"}.</small>}
         {esfriou && <small>{esfriou === "recusou" ? "A última mensagem do contato foi uma recusa. Encerre, ou responda se ainda houver conversa." : `Escreveu há ${dias(diasDesde(momentoDoContato(lead), hoje))}: a conversa esfriou. Responda se ainda fizer sentido, ou encerre.`}</small>}
-        {(grupo === "novos" || grupo === "black" || grupo === "preco" || grupo === "amostra" || grupo === "prospeccao") && !encerrar && <small>Ao enviar, o próximo contato deste grupo abre em seguida.</small>}
+        {(grupo === "novos" || grupo === "black" || grupo === "preco" || grupo === "amostra") && !encerrar && <small>Ao enviar, o próximo contato deste grupo abre em seguida.</small>}
         {/* o próximo passo mora DENTRO do cartão desde 24/11: "o que fazer
             agora" é um bloco só. Era uma faixa solta entre as pílulas e a
             conversa, a quarta da ficha. */}

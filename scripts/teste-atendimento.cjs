@@ -97,24 +97,23 @@ testar("Cobrança feita sem data volta em 3 dias; se a pessoa responde, volta na
   assert.equal(cobrancaNaVez(l, "2026-10-18"), true);
   assert.equal(cobrancaNaVez({ ...l, saidas_seguidas: 0, toques_entrada: 1 }, hoje), true);
 });
-testar("Prospecção do dia: só quem nunca ouviu, um segmento, dez por dia", () => {
+testar("O garimpo que nunca ouviu não é grupo do Hoje: só a conta para a linha da Prospecção (14/12)", () => {
   const p = (id, extra = {}) => lead(id, { origem: "prospeccao", nicho: "Roupas femininas", whatsapp: "44999990000", ...extra });
   const dados = [...Array.from({ length: 14 }, (_, i) => p("r" + String(i).padStart(2, "0"))), p("pet", { nicho: "pet shop" }), p("falado", { toques: 1, saidas_seguidas: 1, ultimo_toque_em: "2026-10-01T12:00:00Z" })];
   const r = filaDaVez(dados, hoje);
-  assert.equal(r.itens.filter((i) => i.grupo === "prospeccao").length, 10);
-  assert.equal(r.prospeccao.nicho, "roupas femininas");
-  assert.equal(r.prospeccao.noNicho, 14);
+  assert.equal(r.itens.length, 0);
+  assert.equal(r.prospeccaoParaChamar, 15);
   assert.equal(grupoDe(r, "pet"), null);
   assert.equal(grupoDe(r, "falado"), null);
-  assert.equal(grupoDe(filaDaVez(dados, hoje, "pet shop"), "pet"), "prospeccao");
 });
-testar("Prospecção do dia desconta os que já saíram hoje e fica depois dos outros grupos", () => {
+testar("Garimpo que recebeu mensagem não entra na fila nem na conta; garimpo que RESPONDE sobe para Responder agora", () => {
   const p = (id, extra = {}) => lead(id, { origem: "prospeccao", nicho: "roupas femininas", ...extra });
   const feitos = Array.from({ length: 4 }, (_, i) => p("f" + i, { toques: 1, saidas_seguidas: 1, ultimo_toque_em: hoje + "T15:00:00Z" }));
   const r = filaDaVez([...Array.from({ length: 12 }, (_, i) => p("r" + String(i).padStart(2, "0"))), ...feitos, lead("novo", { created_at: hoje + "T12:00:00Z" })], hoje);
-  assert.equal(r.prospeccao.feitosHoje, 4);
-  assert.equal(r.itens.filter((i) => i.grupo === "prospeccao").length, 6);
-  assert.equal(r.itens[0].lead.id, "novo");
+  assert.equal(r.prospeccaoParaChamar, 12);
+  assert.deepEqual(r.itens.map((i) => i.lead.id), ["novo"]);
+  const respondeu = p("resp", { estagio: "contatado", toques: 2, toques_entrada: 1, saidas_seguidas: 0, ultimo_toque_em: hoje + "T16:00:00Z" });
+  assert.equal(grupoDe(filaDaVez([respondeu, ...feitos], hoje), "resp"), "responder");
 });
 /* 25/11/2026: a cobrança tem o grupo dela, no fim da fila. */
 testar("Quem deve e escreveu por último fica em Responder agora, não em A receber", () => {
@@ -182,7 +181,7 @@ testar("Garimpo na lista da Black sem nenhum toque é prospecção, não amostra
   const frio = lead("frio", { estagio: "previa", origem: "prospeccao", nicho: "roupas femininas", previa_url: "https://x", proximo_passo: "Black: mandar a oferta de R$ 799" });
   const falado = lead("falado", { estagio: "previa", origem: "trafego_pago", toques: 2, toques_entrada: 1, saidas_seguidas: 1, previa_url: "https://x", ultimo_toque_em: "2026-11-25T12:00:00Z", proximo_passo: "Black: mandar a oferta de R$ 799" });
   const r = filaDaVez([frio, falado], H);
-  assert.equal(grupoDe(r, "frio"), "prospeccao");
+  assert.equal(grupoDe(r, "frio"), null);
   assert.equal(grupoDe(r, "falado"), "amostra");
   assert.equal(blackPorMandar(falado, H), true);
   assert.equal(blackPorMandar(falado, "2026-12-01"), false);

@@ -20,6 +20,15 @@
    - "Não é loja", "Já tem site" e "Número errado" tiram o contato da vez
      num clique, com Desfazer (app/(pt)/crm/acoes-prospeccao.ts).
 
+   ---------- as duas abas (14/12/2026, à tarde) ----------
+   "Para chamar" é a tela de cima. "Já chamei" guarda quem recebeu a
+   primeira mensagem e ficou em silêncio: o Rafael mandou sete e não sabia
+   para onde tinham ido. Ali cada contato diz quando foi chamado e quando é
+   a volta; "Respondeu" num clique o leva para o Hoje (Responder agora), e
+   "Enviar retorno" abre o mesmo modal, que escolhe o texto pela escada do
+   silêncio. Ao enviar a primeira mensagem, o aviso diz para onde o contato
+   foi.
+
    Nunca: registrar a saída por outro caminho que não o ModalMensagem ou o
    ModalToque (são eles que marcam o toque e a data juntos, regra de 01/10).
    ============================================================ */
@@ -27,15 +36,19 @@
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useMemo, useRef, useState, useTransition } from "react";
+import { registrarToque } from "@/app/(pt)/crm/acoes";
 import { descartarDaProspeccao, desfazerDescarte, type AntesDoDescarte, type MotivoDoDescarte } from "@/app/(pt)/crm/acoes-prospeccao";
-import { canaisDe, estudoDe, notaDoMaps, prospeccaoDaVez, segmentoDe, telefoneLegivel, temInstagram, temWhatsapp, type Segmento } from "@/lib/crm/prospeccao";
-import { arrobaDe, linkInstagram } from "@/lib/crm/regras";
+import { RESUMO_RESPONDEU } from "@/lib/crm/atendimento";
+import { canaisDe, estudoDe, horaDeVoltar, notaDoMaps, prospeccaoDaVez, quandoChamei, segmentoDe, telefoneLegivel, temInstagram, temWhatsapp, type Segmento } from "@/lib/crm/prospeccao";
+import { arrobaDe, linkInstagram, linkWhatsapp } from "@/lib/crm/regras";
 import type { LeadPainel, Template } from "@/lib/crm/tipos";
 import { ModalMensagem } from "./ModalMensagem";
 import { ModalToque } from "./ModalToque";
 import p from "./prospeccao.module.css";
 
 const CHAVE_DO_SEGMENTO = "crm_segmento_prospeccao";
+/* "17/12" a partir de "2026-12-17" */
+const diaMes = (iso: string | null) => (iso ? `${iso.slice(8, 10)}/${iso.slice(5, 7)}` : "");
 const DESCARTES: { motivo: MotivoDoDescarte; rotulo: string; feito: string }[] = [
   { motivo: "nao_e_loja", rotulo: "Não é loja", feito: "saiu da prospecção: não é loja" },
   { motivo: "ja_tem_site", rotulo: "Já tem site", feito: "saiu da prospecção: já tem site" },
@@ -49,7 +62,9 @@ export function Prospeccao({ leads, templates, hoje }: { leads: LeadPainel[]; te
   const [verSemCanal, setVerSemCanal] = useState(false);
   const [mensagem, setMensagem] = useState<LeadPainel | null>(null);
   const [registro, setRegistro] = useState<LeadPainel | null>(null);
-  const [desfazer, setDesfazer] = useState<{ antes: AntesDoDescarte; texto: string } | null>(null);
+  const [aba, setAba] = useState<"chamar" | "chamei">("chamar");
+  const [chamado, setChamado] = useState<string | null>(null);
+  const [desfazer, setDesfazer] = useState<{ antes?: AntesDoDescarte; texto: string; noHoje?: boolean } | null>(null);
   const [erro, setErro] = useState<string | null>(null);
   const [salvando, comecar] = useTransition();
   /* o próximo do lote espera aqui: o modal chama aoEnviar e logo aoFechar */
@@ -71,6 +86,24 @@ export function Prospeccao({ leads, templates, hoje }: { leads: LeadPainel[]; te
   const doBloco = (bloco: Segmento["bloco"]) => vez.segmentos.filter((s) => s.bloco === bloco);
   const segmentoAtual = vez.segmentos.find((s) => s.id === vez.segmento) ?? null;
   const tetoBatido = vez.restam === 0;
+  const chamados = [...vez.noPrazo, ...vez.paraVoltar];
+  const atualChamado = chamados.find((l) => l.id === chamado) ?? chamados[0] ?? null;
+
+  const abrirChamado = (id: string) => {
+    setChamado(id);
+    if (window.matchMedia("(max-width: 860px)").matches) fichaRef.current?.scrollIntoView({ block: "start", behavior: "smooth" });
+  };
+
+  /* "Respondeu" num clique: a mesma entrada que o Hoje registra. O contato sai
+     daqui e sobe para "Responder agora". */
+  const marcarResposta = (lead: LeadPainel) => {
+    setErro(null);
+    comecar(async () => {
+      const r = await registrarToque(lead.id, { canal: temWhatsapp(lead) ? "whatsapp" : "instagram", direcao: "entrada", resumo: RESUMO_RESPONDEU });
+      if (r.ok) setDesfazer({ texto: `${lead.nome} respondeu: subiu para o Hoje, em Responder agora.`, noHoje: true });
+      else setErro("erro" in r ? r.erro : "Não foi possível marcar a resposta.");
+    });
+  };
 
   const escolherSegmento = (id: string) => {
     setEscolhido(id);
@@ -103,7 +136,7 @@ export function Prospeccao({ leads, templates, hoje }: { leads: LeadPainel[]; te
   };
 
   const voltarAtras = () => {
-    if (!desfazer) return;
+    if (!desfazer?.antes) return;
     const { antes } = desfazer;
     setErro(null);
     comecar(async () => {
@@ -142,6 +175,16 @@ export function Prospeccao({ leads, templates, hoje }: { leads: LeadPainel[]; te
         </dl>
       </header>
 
+      <div className={p.abas} role="tablist" aria-label="Prospecção">
+        <button type="button" role="tab" aria-selected={aba === "chamar"} onClick={() => setAba("chamar")}>
+          Para chamar <span>{vez.contataveis}</span>
+        </button>
+        <button type="button" role="tab" aria-selected={aba === "chamei"} onClick={() => setAba("chamei")}>
+          Já chamei <span>{chamados.length}</span>
+        </button>
+      </div>
+
+      {aba === "chamar" && (
       <section className={p.segmentos} aria-label="Segmentos">
         {(["lojas", "outros"] as const).map((bloco) =>
           doBloco(bloco).length ? (
@@ -166,19 +209,118 @@ export function Prospeccao({ leads, templates, hoje }: { leads: LeadPainel[]; te
           )}
         </div>
       </section>
+      )}
 
       {(erro || desfazer) && (
         <div className={p.aviso} role="status">
           {erro ? <span>{erro}</span> : <span>{desfazer!.texto}</span>}
-          {desfazer && !erro && (
+          {desfazer?.antes && !erro && (
             <button type="button" onClick={voltarAtras} disabled={salvando}>
               Desfazer
             </button>
           )}
+          {desfazer?.noHoje && !erro && <Link href="/crm">Abrir o Hoje</Link>}
         </div>
       )}
 
-      {verSemCanal ? (
+      {aba === "chamei" ? (
+        <div className={p.colunas}>
+          <nav className={p.fila} aria-label="Contatos já chamados">
+            {chamados.length === 0 ? (
+              <p className={p.vazio}>Ninguém aqui ainda. Quem receber a primeira mensagem aparece nesta aba.</p>
+            ) : (
+              <div className={p.filaRolagem}>
+                {[
+                  /* quem acabou de ser chamado vem primeiro: é quem o Rafael procura logo depois de enviar */
+                  { titulo: "Aguardando, no prazo", lista: vez.noPrazo },
+                  { titulo: "Hora de voltar", lista: vez.paraVoltar },
+                ].map((g) =>
+                  g.lista.length ? (
+                    <div key={g.titulo}>
+                      <div className={p.filaCab}>
+                        <span>{g.titulo}</span>
+                        <span>{g.lista.length}</span>
+                      </div>
+                      <ul>
+                        {g.lista.map((l) => (
+                          <li key={l.id}>
+                            <button type="button" className={p.linha} aria-current={l.id === atualChamado?.id ? "true" : undefined} onClick={() => abrirChamado(l.id)}>
+                              <span className={p.linhaTopo}>
+                                <b>{l.nome}</b>
+                                <i>{horaDeVoltar(l, hoje) ? "voltar" : `volta ${diaMes(l.proxima_acao_em)}`}</i>
+                              </span>
+                              <small>{[segmentoDe(l).nome, l.cidade, `chamei ${quandoChamei(l, hoje)}`].filter(Boolean).join(" · ")}</small>
+                            </button>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                  ) : null,
+                )}
+              </div>
+            )}
+          </nav>
+
+          <article className={p.ficha} ref={fichaRef} aria-live="polite">
+            {atualChamado ? (
+              <>
+                <div className={p.fichaCab}>
+                  <h2>{atualChamado.nome}</h2>
+                  <p>{[segmentoDe(atualChamado).nome, atualChamado.cidade, notaDoMaps(atualChamado.notas)].filter(Boolean).join(" · ")}</p>
+                </div>
+
+                <div className={p.canais}>
+                  <div>
+                    <small>WhatsApp</small>
+                    {temWhatsapp(atualChamado) ? (
+                      <a href={linkWhatsapp(atualChamado.whatsapp) ?? "#"} target="_blank" rel="noreferrer">
+                        {telefoneLegivel(atualChamado.whatsapp)}
+                      </a>
+                    ) : (
+                      <b>sem número</b>
+                    )}
+                  </div>
+                  <div>
+                    <small>Instagram</small>
+                    {temInstagram(atualChamado) ? (
+                      <a href={linkInstagram(atualChamado.instagram) ?? "#"} target="_blank" rel="noreferrer">
+                        @{arrobaDe(atualChamado.instagram)}
+                      </a>
+                    ) : (
+                      <b>sem @</b>
+                    )}
+                  </div>
+                </div>
+
+                <div className={p.destaque}>
+                  <small>{horaDeVoltar(atualChamado, hoje) ? "Hora de voltar" : `Aguardando: a volta está marcada para ${diaMes(atualChamado.proxima_acao_em)}`}</small>
+                  <p>
+                    Você chamou {quandoChamei(atualChamado, hoje)} e ainda não houve resposta.
+                    {atualChamado.dossie?.gancho ? ` O gancho: ${atualChamado.dossie.gancho}` : ""}
+                  </p>
+                  <div className={p.acoes}>
+                    <button type="button" className={horaDeVoltar(atualChamado, hoje) ? p.enviar : p.seguir} onClick={() => setMensagem(atualChamado)}>
+                      Enviar retorno
+                    </button>
+                    <button type="button" className={p.seguir} disabled={salvando} onClick={() => marcarResposta(atualChamado)}>
+                      Respondeu
+                    </button>
+                    <button type="button" className={p.leve} onClick={() => setRegistro(atualChamado)}>
+                      Registrar contato
+                    </button>
+                    <Link className={p.leve} href={`/crm/lead/${atualChamado.id}`}>
+                      Ver ficha completa
+                    </Link>
+                  </div>
+                  <small className={p.ajuda}>Toque no número para abrir a conversa e ver se chegou resposta. Se chegou, marque &quot;Respondeu&quot; e o contato sobe para o Hoje.</small>
+                </div>
+              </>
+            ) : (
+              <p className={p.vazio}>Escolha um contato para ver quando voltar.</p>
+            )}
+          </article>
+        </div>
+      ) : verSemCanal ? (
         <section className={p.semCanal} aria-label="Falta achar o contato">
           <h2>Sem WhatsApp nem Instagram no cadastro</h2>
           <p>Estes não entram na vez. Abra a ficha, preencha o @ ou o WhatsApp, e o contato aparece no segmento dele.</p>
@@ -297,10 +439,15 @@ export function Prospeccao({ leads, templates, hoje }: { leads: LeadPainel[]; te
             seguinte.current = null;
           }}
           aoEnviar={(registroDoToque) => {
-            const proximo = proximoDe(mensagem.id);
-            setSelecionado(proximo?.id ?? null);
-            /* o que acabou de sair ainda não conta em `restam`: precisa sobrar mais um */
-            seguinte.current = proximo && vez.restam > 1 ? proximo : null;
+            /* o retorno da aba "Já chamei" não puxa o próximo: cada volta se decide olhando a conversa */
+            if (aba === "chamar") {
+              const proximo = proximoDe(mensagem.id);
+              setSelecionado(proximo?.id ?? null);
+              /* o que acabou de sair ainda não conta em `restam`: precisa sobrar mais um */
+              seguinte.current = proximo && vez.restam > 1 ? proximo : null;
+              setErro(null);
+              setDesfazer({ texto: `${mensagem.nome} foi para a aba Já chamei.` });
+            }
             void registroDoToque.finally(() => router.refresh());
           }}
         />
