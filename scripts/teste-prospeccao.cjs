@@ -118,6 +118,15 @@ testar("Já chamei: quem recebeu a primeira mensagem e ficou em silêncio, com a
   assert.equal(quandoChamei(semData, hoje), "ontem");
   assert.equal(quandoChamei(vencido, hoje), "há 33 dias");
 });
+const { degrauDoSilencio } = carregar("lib/crm/regras.ts");
+testar("Atacado e distribuidora recebem a abertura de atacado; loja de celular e as outras seguem como antes", () => {
+  const frio = { toques: 0, toques_entrada: 0, saidas_seguidas: 0, origem: "prospeccao", notas: null, tipo_projeto: "vitrine" };
+  assert.equal(degrauDoSilencio({ ...frio, nicho: "atacado e distribuidoras" }).titulo, "Atacado:");
+  assert.equal(degrauDoSilencio({ ...frio, nicho: "Distribuidora de acessórios para celular" }).titulo, "Atacado:");
+  assert.equal(degrauDoSilencio({ ...frio, nicho: "loja de celulares" }).titulo, "Loja de celular:");
+  assert.equal(degrauDoSilencio({ ...frio, nicho: "streetwear" }).titulo, "Loja online: o que eu faço");
+  assert.equal(degrauDoSilencio({ ...frio, nicho: "atacado e distribuidoras", toques: 1, saidas_seguidas: 1 }).categoria, "follow_up");
+});
 
 let falhas = 0;
 for (const t of testes) {

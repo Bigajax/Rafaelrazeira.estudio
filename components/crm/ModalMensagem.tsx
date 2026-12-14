@@ -44,6 +44,8 @@ import {
   aplicarSaudacao,
   type DadosOficina,
   degrauDoSilencio,
+  ehAtacado,
+  ehAtacadoTitulo,
   ehLojaDeCelular,
   ehLojaDeCelularTitulo,
   hojeSP,
@@ -226,11 +228,14 @@ export function ModalMensagem({
         : (templates.find((t) => t.id === partida?.id)?.categoria ?? null);
   const jaRespondeu = lead.toques_entrada > 0;
   const celular = ehLojaDeCelular(lead);
+  const atacado = ehAtacado(lead);
   const doMomento: Item[] = [
     ...templates
       .filter((t) => categoriaDoMomento && t.categoria === categoriaDoMomento && t.id !== partida?.id)
       /* a abertura de celular só aparece agora para loja de celular */
       .filter((t) => celular || !ehLojaDeCelularTitulo(t.titulo))
+      /* e os textos de atacado só para atacado e distribuidora (14/12/2026) */
+      .filter((t) => atacado || !ehAtacadoTitulo(t.titulo))
       .map((t) => ({ id: t.id, titulo: t.titulo })),
     ...(aAbertura && !jaRespondeu && partida?.id !== ID_ABERTURA
       ? [{ id: ID_ABERTURA, titulo: "Escrita pela pesquisa para esta loja" }]

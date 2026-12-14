@@ -429,6 +429,18 @@ export const ehLojaDeCelularTitulo = (titulo: string) => titulo.startsWith(TITUL
 export const TITULO_PREVIA_NOVIDADE = "Prévia sem resposta:";
 export const ehLojaDeCelular = (lead: Pick<LeadPainel, "nicho">) =>
   /celular|iphone/i.test(lead.nicho ?? "");
+/* A abertura do atacado (14/12/2026). O garimpo do dia trouxe 23 atacados e
+   distribuidoras, e a escada sugeria a eles o texto de varejo ("a cliente
+   escolhe a peça, paga no Pix ou no cartão"). O Rafael aprovou uma abertura
+   própria, de três que leu: quem compra é o LOJISTA, que monta o pedido, e
+   ele chega pronto no WhatsApp. O produto continua se chamando loja online
+   ("loja online eu quero que fale"), nunca catálogo. Nunca prometer aqui
+   pedido mínimo, grade nem preço escondido: a vitrine não foi conferida
+   para isso. O atacado vem antes do celular: "distribuidora de acessórios
+   para celular" é atacado. */
+export const TITULO_ATACADO = "Atacado:";
+export const ehAtacado = (lead: Pick<LeadPainel, "nicho">) => /atacad|distribuid/i.test(lead.nicho ?? "");
+export const ehAtacadoTitulo = (titulo: string) => titulo.startsWith(TITULO_ATACADO);
 
 export function degrauDoSilencio(
   lead: Pick<LeadPainel, "toques" | "toques_entrada" | "saidas_seguidas" | "origem" | "notas" | "nicho" | "tipo_projeto">,
@@ -476,6 +488,14 @@ export function degrauDoSilencio(
 
   const n = lead.saidas_seguidas;
   if (n === 0) {
+    if (ehAtacado(lead)) {
+      return {
+        categoria: "abertura_fria",
+        indice: 0,
+        titulo: TITULO_ATACADO,
+        porque: "Atacado ou distribuidora que ninguém chamou ainda: a loja online para o lojista montar o pedido",
+      };
+    }
     if (ehLojaDeCelular(lead)) {
       return {
         categoria: "abertura_fria",

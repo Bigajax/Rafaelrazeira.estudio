@@ -2001,3 +2001,31 @@ select tablename, rowsecurity from pg_tables where schemaname = 'public' and tab
 -- No mesmo dia: o preço da Nuvemshop no "É mensal?" e na volta 1 passou de
 -- R$ 69/R$ 828 para R$ 79/R$ 948 (o antes em supabase/templates-antes-2026-12-07.json).
 -- ============================================================
+
+-- ============================================================
+-- 14/12/2026: A ABERTURA DO ATACADO
+-- O garimpo do dia trouxe 23 atacados e distribuidoras, segmento que o
+-- estúdio nunca tinha abordado, e a escada sugeria a eles o texto de varejo
+-- ("a cliente escolhe a peça, paga no Pix ou no cartão"). O Rafael leu três
+-- aberturas e aprovou a segunda; pediu "loja online" no lugar de "catálogo
+-- online". Quem compra é o lojista, que monta o pedido, e ele chega pronto no
+-- WhatsApp. Sem preço, sem link e sem prazo; a amostra só depois do sim. Não
+-- promete pedido mínimo, grade nem preço escondido. Os títulos começam por
+-- "Atacado:" de propósito: é por eles que a escada escolhe (TITULO_ATACADO em
+-- lib/crm/regras.ts) e que o modal os esconde de quem não é atacado. Ordem 5
+-- e 5: não mexe no índice 0 de cada categoria.
+-- ============================================================
+insert into public.crm_templates (owner_id, titulo, canal, categoria, conteudo, ordem)
+select t.owner_id, v.titulo, 'whatsapp', v.categoria, v.conteudo, v.ordem
+  from (select distinct owner_id from public.crm_templates) t
+ cross join (values
+   ('Atacado: o que eu faço, com saída', 'abertura_fria',
+    E'{Saudacao}, tudo bem? Aqui é o Rafael, de Maringá. Eu faço loja online pra atacado: o lojista vê os produtos com foto e preço, monta o pedido, e ele chega pronto no seu WhatsApp.\n\nTe mostro como ficaria com os seus produtos? Se não for a hora, tranquilo.',
+    5),
+   ('Atacado: depois do sim, a amostra', 'segundo_toque',
+    E'Fechou! Vou montar uma amostra com os seus produtos, pra você ver como fica antes de decidir.\n\nQual linha mais sai pro lojista? Começo por ela.',
+    5)
+ ) as v(titulo, categoria, conteudo, ordem)
+ where not exists (
+   select 1 from public.crm_templates x
+    where x.owner_id = t.owner_id and x.titulo = v.titulo);
