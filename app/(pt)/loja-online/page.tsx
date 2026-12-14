@@ -10,18 +10,16 @@ import { SITE } from "@/lib/idiomas";
    A página de anúncio da Loja online, no design oficial do estúdio. Ela
    substitui a /e-commerce de julho (design antigo, "a partir de R$ 3.499"
    e o WhatsApp errado), que agora redireciona para cá (next.config.ts).
-   O nome do produto é "Loja online" (cofre, entrada-199-regra, 04/11);
-   "e-commerce" só aparece aqui, no título e na descrição do Google,
-   porque é o termo que se busca. Sem tela de carregamento, pelo mesmo
-   motivo da /vitrine-digital: é tráfego pago frio. */
+   A comunicação de e-commerce para moda e calçados mantém a URL e a
+   identificação loja-online para preservar a atribuição das campanhas. */
 /* 10/12/2026: a letra da /vitrine-digital (Schibsted Grotesk) na página toda, título e corpo: a
    classe .letra aponta --font-body para a mesma família. Saíram a Instrument Sans e a Inter. */
 const titulo = Schibsted_Grotesk({ subsets: ["latin"], variable: "--font-titulo" });
 
 const loja = DEGRAUS.loja;
 const mensal = MENSALIDADE_ECOMMERCE.toLocaleString("pt-BR", { minimumFractionDigits: 2 });
-const title = "Loja online para loja de roupa e tênis | Razeira Studio";
-const description = `Aumente suas vendas com uma loja online (e-commerce) em que o cliente escolhe o tamanho, vê o frete e paga no Pix ou no cartão, sem esperar você responder. Implantação R$ ${loja.cheio.toLocaleString("pt-BR")} e R$ ${mensal} por mês depois da entrega.`;
+const title = "E-commerce para marcas de moda e calçados | Razeira Studio";
+const description = `Aumente suas vendas com seu próprio e-commerce. Montagem por R$ ${loja.cheio.toLocaleString("pt-BR")} e R$ ${mensal} por mês após a entrega. Solicite a proposta pelo WhatsApp.`;
 
 export const metadata: Metadata = {
   /* absolute: o modelo do layout acrescentaria o nome do estúdio,
@@ -34,8 +32,8 @@ export const metadata: Metadata = {
 
 export default function LojaOnlinePage() {
   const schema = {
-    "@context": "https://schema.org", "@type": "Service", name: "Loja online",
-    description, url: `${SITE}/loja-online`, serviceType: "Criação de loja online",
+    "@context": "https://schema.org", "@type": "Service", name: "E-commerce para moda e calçados",
+    description, url: `${SITE}/loja-online`, serviceType: "Criação de e-commerce",
     provider: { "@type": "ProfessionalService", name: "Razeira Studio", url: SITE },
     offers: { "@type": "Offer", price: loja.cheio, priceCurrency: "BRL", url: `${SITE}/loja-online` },
   };

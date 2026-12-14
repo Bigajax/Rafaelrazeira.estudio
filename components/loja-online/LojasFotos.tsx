@@ -41,7 +41,44 @@ const TEMPO_TOQUE = 1600;
 const dominio = (k: string) => (LOJAS_LINKS[k] ?? "").replace(/^https?:\/\/(www\.)?/, "");
 
 
-export function LojasFotos() {
+/* A landing usa escolha manual. A home conserva a montagem automática. */
+export function LojasFotos({ portfolio = false }: { portfolio?: boolean }) {
+  if (portfolio) return <Projetos />;
+  return <Montagem />;
+}
+
+function Projetos() {
+  const [vez, setVez] = useState(0);
+  const k = LOJAS[vez];
+  return <section id="projetos" className={f.projetos} aria-labelledby="lojas-titulo">
+    <div className={f.apresentacao}>
+      <h2 id="lojas-titulo">Vitrines que já estão no ar.</h2>
+      <p>Estas marcas recebem pedidos pelo WhatsApp. No seu e-commerce, o cliente também paga na loja.</p>
+    </div>
+    <figure className={f.destaque}>
+      <a className={f.foto} href={LOJAS_LINKS[k]} target="_blank" rel="noopener" data-cta={`fotos_${k}`} data-cta-dest="loja">
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img src={`/assets/lojas-no-ar/${k}-900.webp`}
+          srcSet={`/assets/lojas-no-ar/${k}-900.webp 900w, /assets/lojas-no-ar/${k}-1672.webp 1672w`}
+          sizes="(max-width: 860px) 100vw, (max-width: 1300px) 58vw, 720px"
+          width={1672} height={941} alt={`Abrir a vitrine da ${LOJAS_NOMES[k]}`} loading="lazy" />
+      </a>
+      <figcaption>
+        <span className={f.legendaNome} aria-live="polite" aria-atomic="true"><b>{LOJAS_NOMES[k]}</b><span>{dominio(k)}</span></span>
+        <a className={f.abrir} href={LOJAS_LINKS[k]} target="_blank" rel="noopener" data-cta={`fotos_abrir_${k}`} data-cta-dest="loja"
+          aria-label={`Abrir a vitrine da ${LOJAS_NOMES[k]}`}>Abrir<svg aria-hidden viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round"><path d="M7 17 17 7M9 7h8v8" /></svg></a>
+      </figcaption>
+    </figure>
+    <div className={f.miniaturas} role="group" aria-label="Escolher a vitrine em destaque">
+      {LOJAS.map((l, i) => <button key={l} type="button" aria-pressed={i === vez} aria-label={`Ver ${LOJAS_NOMES[l]}`} onClick={() => setVez(i)}>
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img src={`/assets/lojas-no-ar/${l}-900.webp`} width={900} height={506} alt="" loading="lazy" />
+      </button>)}
+    </div>
+  </section>;
+}
+
+function Montagem() {
   const palco = useRef<HTMLDivElement>(null);
   const [vez, setVez] = useState(0);
   const [rodando, setRodando] = useState(false);

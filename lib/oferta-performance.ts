@@ -81,7 +81,7 @@ const LOJA_ONLINE = {
   /* só o que o motor faz hoje. O aviso de pedido pago no WhatsApp ainda é
      e-mail (checkout-da-vitrine.md): não prometer. */
   inclui: [
-    "Sacola com várias peças, Pix e cartão sem sair do site",
+    "Sacola com várias peças e pagamento por Pix ou cartão",
     "Estoque que baixa sozinho a cada venda",
     "Frete calculado para todo o Brasil, entrega na sua região ou retirada na loja",
     "A lista de pedidos pagos no seu painel",

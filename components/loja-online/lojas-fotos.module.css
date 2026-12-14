@@ -140,3 +140,37 @@
 /* até 860px o título volta à régua de 08/11 (uma linha, a letra pela largura): a regra de 10/12
    acima, mais tardia, punha 40px e o "no ar." passava da tela em 390 */
 @media (max-width: 860px) { .titulo.titulo.titulo { font-size: calc((100vw - 2 * clamp(16px, 4vw, 64px)) / 9.7); } }
+
+/* Seleção manual da /loja-online. */
+.projetos {
+  width: min(1152px, 100% - 2 * clamp(20px, 5vw, 64px)); margin-inline: auto;
+  scroll-margin-top: 64px; border-top: 1px solid #dededb; padding-top: clamp(52px, 6vw, 92px);
+  display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, .7fr); gap: 26px clamp(32px, 5vw, 72px);
+}
+.apresentacao { align-self: end; }
+.apresentacao h2 { margin: 0; font: 400 48px/1.04 var(--font-titulo), sans-serif; letter-spacing: -.04em; text-wrap: balance; color: #14181a; }
+.apresentacao p { margin: 16px 0 0; font-size: 17px; line-height: 1.5; text-wrap: pretty; color: #5b6063; }
+.destaque { margin: 0; grid-area: 1 / 1 / 3 / 2; align-self: center; }
+.destaque figcaption { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-top: 14px; }
+.destaque .legendaNome { min-width: 0; flex: 1; overflow-wrap: anywhere; }
+.foto { display: block; border-radius: 24px; overflow: hidden; background: #f3f3f1; }
+.foto img, .miniaturas img { display: block; width: 100%; height: auto; object-fit: cover; }
+.miniaturas { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); align-self: start; gap: 10px; }
+.miniaturas button { padding: 2px; border: 2px solid transparent; border-radius: 12px; background: transparent; cursor: pointer; }
+.miniaturas img { aspect-ratio: 3 / 2; border-radius: 8px; }
+.miniaturas button:hover { border-color: #b9b9b5; }
+.miniaturas button[aria-pressed=true] { border-color: #14181a; }
+.miniaturas button:focus-visible, .foto:focus-visible { outline: 2px solid #0c9159; outline-offset: 3px; }
+@media (max-width: 860px) {
+  .projetos { grid-template-columns: minmax(0, 1fr); gap: 20px; }
+  .destaque { grid-area: auto; }
+  .foto { border-radius: 18px; }
+  .miniaturas { grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 5px; }
+  .miniaturas img { aspect-ratio: 1.15; min-height: 38px; }
+}
+@media (max-width: 560px) {
+  .apresentacao h2 { font-size: 32px; }
+  .apresentacao p { margin-top: 12px; font-size: 16px; }
+  .foto img { aspect-ratio: 3 / 2; }
+  .destaque .legendaNome span { font-size: 13px; }
+}

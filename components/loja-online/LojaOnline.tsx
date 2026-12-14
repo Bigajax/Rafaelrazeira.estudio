@@ -52,43 +52,30 @@ import { linkWhatsApp } from "@/lib/contato";
 import { DEGRAUS, MENSALIDADE_ECOMMERCE } from "@/lib/oferta-performance";
 
 const PAGINA = "loja-online";
-const ABERTURA = "Oi Rafael! Quero ver a amostra da minha loja online.";
+const ABERTURA = "Oi, Rafael! Quero receber a proposta para o e-commerce da minha marca.";
 const LOJA = DEGRAUS.loja;
 const real = (n: number) => n.toLocaleString("pt-BR", { style: "currency", currency: "BRL", minimumFractionDigits: Number.isInteger(n) ? 0 : 2 });
 const IMPLANTACAO = real(LOJA.cheio);
 const MENSAL = real(MENSALIDADE_ECOMMERCE);
-/* o convite único da página (07/11, escolhido pelo Rafael entre quatro): diz o
-   que a pessoa faz ao clicar, já que o formulário só pede o @ e o WhatsApp */
-const CTA = "Mandar o @ da minha loja";
+const CTA = "Solicitar proposta";
 
 /* o invólucro dos blocos da vitrine: as mesmas classes da página dela */
 const VITRINE = `${v.site} ${v.botoesApple} ${v.tipoTitulo} ${v.estruturaCentro} ${v.semFontesExtras}`;
 
-/* ---------- o dicionário da vitrine, com o texto desta página ----------
-   Só o que os blocos reaproveitados mostram. "Amostra" no lugar de
-   "prévia", e as lojas ditas como vitrines do estúdio, com o pedido no
-   WhatsApp: é o que elas fazem hoje. */
+/* Texto local dos dois blocos compartilhados com a vitrine. */
 const MSGS = {
   ...pt,
-  /* o rodapé fala da loja online e aponta para ela (07/11, revisão da copy) */
-  rodape: { ...pt.rodape, links: pt.rodape.links.map(l => l.href === "/e-commerce" ? { label: "LOJA ONLINE", href: "/loja-online" } : l) },
+  rodape: { ...pt.rodape, links: pt.rodape.links.map(l => l.href === "/e-commerce" ? { ...l, href: "/loja-online" } : l) },
   mb: {
     ...pt.mb,
-    rodape: { ...pt.mb.rodape, frase: "Vitrines e lojas online para quem vende pelo Instagram. Maringá, PR." },
-    placar: { ...pt.mb.placar, itens: [pt.mb.placar.itens[0], ["24h", "até a amostra"], [pt.mb.placar.itens[2][0], "para ver a sua"]] as [string, string][] },
-    lojasAr: {
-      ...pt.mb.lojasAr,
-      /* 07/11 (pedido do Rafael): a ponte entre "o estúdio entrega" e "é isto que
-         você compra". É verdade: a loja online é a vitrine do molde com o checkout */
-      /* trocado no mesmo dia pela opção 6 que o Rafael escolheu */
-      h2a: "Veja o que já está", h2b: "no ar.",
-      lead: "Vitrines de clientes do estúdio. Toque numa para abrir.",
+    quem: {
+      ...pt.mb.quem,
+      estudio: { ...pt.mb.quem.estudio, texto: "O Razeira Studio cria e-commerce para marcas de moda e calçados. Da primeira conversa à entrega, você fala direto com o designer pelo WhatsApp." },
     },
-    fim: {
-      ...pt.mb.fim,
-      lead: "Deixa o @ que eu monto a amostra da sua loja online em até 24h, sem custo.",
-      cta: CTA,
-      cta2: "Ver o preço",
+    rodape: {
+      ...pt.mb.rodape,
+      msg: "Oi, Rafael! Quero conversar sobre o e-commerce da minha marca.",
+      noite: { ...pt.mb.rodape.noite, frase: "E-commerce para marcas de moda e calçados." },
     },
   },
 };
@@ -102,12 +89,9 @@ function Analytics() {
   return null;
 }
 
-/* ---------- o formulário da amostra ----------
-   Dois campos, como no hero da vitrine: o WhatsApp (por onde a amostra
-   volta) e o @ (de onde saem as peças). O id `hero-form` é o que a
-   medição já reconhece como o formulário do hero. */
-/* `produto` (08/11): a v2 testa "e-commerce" no lugar de "loja online" no texto */
-export function FormAmostra({ produto = "loja online", semTitulo = false }: { produto?: string; semTitulo?: boolean }) {
+/* A v2 continua pedindo amostra. A página principal pede proposta.
+   Ambas mantêm o id hero-form e o mesmo fluxo de validação e medição. */
+export function FormAmostra({ produto = "loja online", semTitulo = false, proposta = false }: { produto?: string; semTitulo?: boolean; proposta?: boolean }) {
   const [enviando, setEnviando] = useState(false);
   const [enviado, setEnviado] = useState(false);
   const [linkWa, setLinkWa] = useState("");
@@ -140,7 +124,8 @@ export function FormAmostra({ produto = "loja online", semTitulo = false }: { pr
     const diag = diagnosticoDoArroba(instagram);
     if (diag) { setInstaDiag(diag); return; }
     setEnviando(true);
-    const r = await enviarLeadVitrine({ nome: "", whatsapp, instagram, plano: PAGINA, ctaPosition: "hero_form", lang: "pt", pagina: PAGINA, abertura: ABERTURA });
+    const abertura = proposta ? ABERTURA : "Oi Rafael! Quero ver a amostra da minha loja online.";
+    const r = await enviarLeadVitrine({ nome: "", whatsapp, instagram, plano: PAGINA, ctaPosition: "hero_form", lang: "pt", pagina: PAGINA, abertura });
     setEnviando(false);
     if (r.arrobaInvalido) { setInstaInvalido(instagram); setRecusas(n => n + 1); return; }
     setLinkWa(r.linkWa);
@@ -150,8 +135,9 @@ export function FormAmostra({ produto = "loja online", semTitulo = false }: { pr
   }
 
   if (enviado) return <div id="hero-form" className={`${s.form} ${s.ok}`} role="status">
-    <p className={s.okLinha}><span className={s.okIcone} aria-hidden><Check /></span>Pedido recebido.</p>
-    <p>Em até 24h eu te mando no WhatsApp a amostra {produto === "loja online" ? "da sua loja online" : `do seu ${produto}`}, montada com as suas peças.</p>
+    <p className={s.okLinha}><span className={s.okIcone} aria-hidden><Check /></span>{proposta ? "Solicitação recebida." : "Pedido recebido."}</p>
+    {proposta ? <p>O estúdio vai enviar a proposta do seu e-commerce pelo WhatsApp.</p>
+      : <p>Em até 24h eu te mando no WhatsApp a amostra {produto === "loja online" ? "da sua loja online" : `do seu ${produto}`}, montada com as suas peças.</p>}
     {loja && <p className={s.micro}>Encontrei <b>@{loja.arroba}</b> no Instagram{loja.seguidores ? `, com ${loja.seguidores.toLocaleString("pt-BR")} seguidores` : ""}. Se não for a sua loja, me avisa.</p>}
     {linkWa && <a className={`${s.botao} ${s.whats}`} href={linkWa} data-cta="reabrir_whats" data-cta-dest="whatsapp">Me chama no WhatsApp agora</a>}
   </div>;
@@ -159,7 +145,10 @@ export function FormAmostra({ produto = "loja online", semTitulo = false }: { pr
   const a = instaInvalido.replace(/^@+/, "");
   return <form id="hero-form" className={s.form} onSubmit={enviar} noValidate>
     {/* `semTitulo` (09/11): na v2 o título é o da própria seção */}
-    {!semTitulo && <><p className={s.formTitulo}>{produto === "loja online" ? "Veja a sua loja online antes de pagar" : `Veja o seu ${produto} antes de pagar`}</p>
+    {proposta ? <>
+      <p className={s.formTitulo}>Receba a proposta do seu e-commerce</p>
+      <p className={s.formSub}>O estúdio envia pelo WhatsApp o que está incluído, os prazos e as formas de pagamento.</p>
+    </> : !semTitulo && <><p className={s.formTitulo}>{produto === "loja online" ? "Veja a sua loja online antes de pagar" : `Veja o seu ${produto} antes de pagar`}</p>
     <p className={s.formSub}>Manda o @ da loja. Em até 24h eu te mando uma amostra com as suas peças.</p></>}
     <div className={s.campos}>
       <label className={s.campo}>
@@ -174,17 +163,18 @@ export function FormAmostra({ produto = "loja online", semTitulo = false }: { pr
       </label>
     </div>
     <CampoIsca />
-    {telInvalido && <small className={s.erro} role="alert">Confere o número: é por ele que eu te mando a amostra. Ex.: (44) 99999-0000.</small>}
+    {telInvalido && <small className={s.erro} role="alert">Confira o WhatsApp com DDD. Exemplo (44) 99999-0000.</small>}
     {(instaDiag || instaInvalido) && <small className={s.erro} role="alert">
-      {instaDiag === "vazio" ? "Falta o @ da loja no Instagram: as peças da amostra saem dele."
+      {instaDiag === "vazio" ? "Informe o @ da loja no Instagram."
         : instaDiag === "telefone" ? "Isso é um telefone. Aqui eu preciso do @ da loja no Instagram, o nome logo abaixo da foto do perfil."
         : instaDiag === "email" ? "Isso é um e-mail. Aqui eu preciso do @ da loja no Instagram, o nome logo abaixo da foto do perfil."
-        : recusas >= 2 ? <>A Meta não reconhece <b>@{a}</b> como conta profissional, e as peças da amostra saem do perfil. Se preferir, <a href={linkWhatsApp("Oi Rafael! Tentei mandar o @ da minha loja pela página da loja online e não deu certo. Pode me ajudar?")} target="_blank" rel="noopener" data-cta="arroba_ajuda" data-cta-dest="whatsapp">me chama no WhatsApp</a>.</>
+        : recusas >= 2 ? <>A Meta não reconhece <b>@{a}</b> como conta profissional. Se preferir, <a href={linkWhatsApp("Oi, Rafael! Não consegui enviar o @ da minha loja. Pode me ajudar?")} target="_blank" rel="noopener" data-cta="arroba_ajuda" data-cta-dest="whatsapp">fale com o estúdio pelo WhatsApp</a>.</>
         : temEspaco(a) ? ESPACO_NO_ARROBA
-        : <>Não achei <b>@{a}</b> no Instagram. Confere o @ da loja: precisa ser a conta profissional, é dela que eu tiro as fotos.</>}
+        : <>Não encontramos <b>@{a}</b> no Instagram. Confira o @ da conta profissional da loja.</>}
     </small>}
-    <button type="submit" className={`${s.botao} ${s.rosa}`} disabled={enviando}>{enviando ? "Enviando..." : CTA}</button>
-    <p className={s.micro}>A amostra é por minha conta. Se gostar, a loja sai por <b>{IMPLANTACAO}</b> e, depois da entrega, <b>{MENSAL} por mês</b>.</p>
+    {proposta && <p className={n.valores}><b>{IMPLANTACAO}</b> para montar o e-commerce.<br /><b>{MENSAL} por mês</b> só depois da entrega.</p>}
+    <button type="submit" className={`${s.botao} ${s.rosa}`} disabled={enviando}>{enviando ? "Enviando..." : proposta ? CTA : "Mandar o @ da minha loja"}</button>
+    {!proposta && <p className={s.micro}>A amostra é por minha conta. Se gostar, a loja sai por <b>{IMPLANTACAO}</b> e, depois da entrega, <b>{MENSAL} por mês</b>.</p>}
   </form>;
 }
 
@@ -192,7 +182,7 @@ export function FormAmostra({ produto = "loja online", semTitulo = false }: { pr
    Todo link para #hero-form abre o <dialog>. O clique é interceptado na
    captura e só leva preventDefault: o tracking escuta o mesmo clique.
    Abrir não conta como "começou a preencher" (focarSemContar). */
-function ModalAmostra() {
+function ModalProposta() {
   const ref = useRef<HTMLDialogElement>(null);
   useEffect(() => {
     const abrir = (e: MouseEvent) => {
@@ -207,12 +197,12 @@ function ModalAmostra() {
     document.addEventListener("click", abrir, true);
     return () => document.removeEventListener("click", abrir, true);
   }, []);
-  return <dialog ref={ref} className={s.modal} aria-label="Pedir a amostra da sua loja online"
+  return <dialog ref={ref} className={s.modal} aria-label="Solicitar proposta de e-commerce"
     onClick={e => { if (e.target === e.currentTarget) e.currentTarget.close(); }}>
     <button type="button" className={s.modalFechar} aria-label="Fechar" onClick={() => ref.current?.close()}>
       <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden><path d="M6 6l12 12M18 6L6 18" /></svg>
     </button>
-    <FormAmostra />
+    <FormAmostra proposta />
   </dialog>;
 }
 
@@ -225,10 +215,7 @@ const Check = ({ size = 18 }: { size?: number }) => <svg viewBox="0 0 24 24" wid
    vitrine REAL da Iconic rolando na moldura. A Iconic aparece como o que
    ela é: uma vitrine do estúdio no ar. Sem o balão de pedido, que aqui
    pareceria uma venda paga que não aconteceu. */
-/* a manchete escolhida pelo Rafael em 07/11, entre dez variações (a 9) */
-/* a batida verde vai numa linha só dela (quem-faz.module.css, .heroTitulo em): no celular o "com" subia sozinho para a
-   linha do "vendas" (medido em 390) */
-const H1 = <>Aumente suas vendas <em>com a loja online.</em></>;
+const H1 = <>Aumente suas vendas <em>com seu próprio e-commerce.</em></>;
 /* ---------- a faixa do nome, igual à do wolfstudio.cc (07/11) ----------
    Medido lá em 1280: Inter Tight 400, 147px (11,5vw), espaçamento normal, preto
    puro, o ponto colado no fim ("WOLF STUDIO."), andando a 200px por segundo
@@ -268,10 +255,9 @@ function Hero() {
     {/* a linha de rótulos presa aos fios saiu no mesmo dia (pedido do Rafael: "não gosto dessa parte") */}
     <h1 className={q.heroTitulo}><span className={v.soLeitor}>{textoDe(H1)}</span><span aria-hidden>{letraALetra(H1)}</span></h1>
     <div className={q.heroBase}>
-      <p className={`${q.heroLead} ${n.lead}`}>Pix, cartão e frete direto na sua loja: a venda fecha mesmo quando você não pode responder. Amostra com as suas peças em até 24h, sem custo.</p>
+      <p className={`${q.heroLead} ${n.lead}`}>Venda para todo o Brasil, 24 horas por dia. Do story da sua marca, o cliente vai direto à peça, escolhe o tamanho e paga com Pix ou cartão.</p>
+      <p className={`${q.heroLead} ${n.valores}`}><b>{IMPLANTACAO}</b> para montar o e-commerce.<br /><b>{MENSAL} por mês</b> só depois da entrega.</p>
       <div className={q.heroAcoes} data-hero-acoes>
-        {/* o texto escolhido pelo Rafael em 07/11, entre quatro: diz o que a pessoa
-            faz ao clicar (o formulário só pede o @ e o WhatsApp) */}
         <a className={`${q.heroCta} ${n.cta}`} href="#hero-form" data-cta="hero_abrir" data-cta-dest="form"><span>{CTA}</span><span className={`${q.heroCtaSeta} ${n.ctaSeta}`} aria-hidden><SetaDireita /></span></a>
         {/* o "Ver como funciona" saiu do hero em 10/12: o quadro aprovado tem um botão só, como o
             hero da vitrine; o caminho segue no menu do topo */}
@@ -290,20 +276,18 @@ function Hero() {
             no ar. Por isso o chip diz "Demonstração", e não "No ar". A medição
             da loja ficou bloqueada na gravação. O roteiro e o sim.js estão na
             nota do cofre (4 Máquina/pagina-loja-online). */}
-        {/* a legenda de cima da moldura saiu em 07/11 (pedido do Rafael). O aviso de
-            demonstração fica no chip "Demonstração" da barra do navegador e no rótulo
-            do vídeo: o chip NÃO pode sair, o checkout não está no ar em loja nenhuma. */}
+        {/* A barra identifica a simulação o tempo todo. */}
         <div className={`${v.molduraTela} ${q.molduraTelaW} ${n.janela}`}>
           <div className={v.browserBar}>
             <span className={v.dots} aria-hidden><i /><i /><i /></span>
-            <span className={v.urlChip}>iconicsneakers.com.br</span>
-            <span className={v.live}><i aria-hidden /> Demonstração</span>
+            <span className={v.urlChip}>Iconic Sneakers</span>
+            <span className={v.live}><i aria-hidden /> Compra simulada</span>
           </div>
           <div className={v.molduraCover}>
-            <VideoNaTela className={s.compraDesk} noTopo="(min-width: 721px)" largura={1280} altura={800} capa="/assets/demo/loja-online-compra-capa.webp"
+            <VideoNaTela controles className={s.compraDesk} noTopo="(min-width: 721px)" largura={1280} altura={800} capa="/assets/demo/loja-online-compra-capa.webp"
               fontes={[["/assets/demo/loja-online-compra.webm", "video/webm"], ["/assets/demo/loja-online-compra.mp4", "video/mp4"]]}
               rotulo="Demonstração de uma compra na vitrine da Iconic Sneakers: a peça, o tamanho 41, o frete pelo CEP, o Pix e o pagamento aprovado." />
-            <VideoNaTela className={s.compraCel} noTopo="(max-width: 720px)" largura={800} altura={1000} capa="/assets/demo/loja-online-compra-celular-capa.webp"
+            <VideoNaTela controles className={s.compraCel} noTopo="(max-width: 720px)" largura={800} altura={1000} capa="/assets/demo/loja-online-compra-celular-capa.webp"
               fontes={[["/assets/demo/loja-online-compra-celular.webm", "video/webm"], ["/assets/demo/loja-online-compra-celular.mp4", "video/mp4"]]}
               rotulo="Demonstração de uma compra no celular, na vitrine da Iconic Sneakers: a peça, o tamanho, o frete, o Pix e o pagamento aprovado." />
           </div>
@@ -342,18 +326,12 @@ const DEPO = pt.mb.depo.itens[0];
 const DEPO_GRANDE = "Parabéns pela agilidade e prestatividade!";
 const DEPO_FRASE = "Você se antecipou em várias coisas que não tínhamos pedido e principalmente em fazer uma entrega com rapidez.";
 function Depoimento() {
-  /* ---------- o depoimento no desenho da /vitrine-digital (10/12/2026, opção 2 do Rafael) ----------
-     Das três do canvas entrou a "só a frase, à esquerda": a frase grande ocupa a
-     largura, o resto da mensagem e quem disse numa coluna à direita, sem imagem
-     (a seção de cima já mostra a Iconic). Saíram os fios e o rótulo "(Quem já
-     contratou)". O verde só na última palavra, como o destaque da vitrine. */
-  const palavras = DEPO_GRANDE.split(" ");
   return <Secao className={n.depo} aria-label="O que diz um cliente do estúdio">
-    <figure className={n.depoGrade}>
-      <blockquote className={`${n.depoFrase} ${s.sobe}`} style={d(0)}>“{palavras.slice(0, -1).join(" ")} <em>{palavras[palavras.length - 1]}”</em></blockquote>
-      <div className={`${n.depoLado} ${s.sobe}`} style={d(1)}>
+    <figure className={`${n.wrap} ${n.depoGrade}`}>
+      <blockquote className={`${n.depoFrase} ${s.sobe}`} style={d(0)}>“{DEPO_GRANDE}”</blockquote>
+      <figcaption className={`${n.depoLado} ${s.sobe}`} style={d(1)}>
         <p className={n.depoResto}>{DEPO_FRASE}</p>
-        <figcaption className={n.depoQuem}>
+        <div className={n.depoQuem}>
           <span className={n.depoFoto}>
             {/* eslint-disable-next-line @next/next/no-img-element */}
             {DEPO.foto && <img src={DEPO.foto} width={52} height={52} alt="" loading="lazy" decoding="async" />}
@@ -361,8 +339,8 @@ function Depoimento() {
             {DEPO.k && <img className={n.depoSelo} src={`/assets/lojas/${DEPO.k}-icone.webp`} width={20} height={20} alt="" loading="lazy" decoding="async" />}
           </span>
           <span><b>{DEPO.quem}</b><small>{DEPO.loja}, cliente do estúdio</small></span>
-        </figcaption>
-      </div>
+        </div>
+      </figcaption>
     </figure>
   </Secao>;
 }
@@ -487,10 +465,7 @@ function Titulo({ className = "", children }: { className?: string; children: Re
 const SetaDiagonal = () => <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden><path d="M6 18 18 6M9 6h9v9" /></svg>;
 const SetaDireita = () => <svg viewBox="0 0 32 24" width="28" height="21" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden><path d="M3 12h25M21 5l7 7-7 7" /></svg>;
 function Topo() {
-  /* 10/12/2026: a barra em pílula preta da /vitrine-digital, com o símbolo "r." da marca nova
-     (razeira.studio) no lugar do monograma RR. O que cada coisa faz não mudou: o símbolo volta ao
-     topo, os três atalhos descem na página e a ponta direita é a conversa no WhatsApp (o convite
-     de mandar o @ fica no hero e na pílula flutuante, decisão de 08/11). */
+  /* A conversa no WhatsApp continua disponível para dúvidas antes da proposta. */
   return <header className={n.topo}>
     <a className={n.topoMarca} href="/loja-online" aria-label="Razeira Studio, voltar ao topo"
        onClick={e => { e.preventDefault(); scrollTo({ top: 0, behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" }); }}>
@@ -498,11 +473,12 @@ function Topo() {
       <img src="/assets/marca/r-ponto-clara.webp" width={133} height={156} alt="" />
     </a>
     <nav className={n.topoNav} aria-label="Seções">
+      <a href="#painel">Painel</a>
       <a href="#projetos">Lojas no ar</a>
       <a href="#como-funciona">Como funciona</a>
       <a href="#oferta">Preço</a>
     </nav>
-    <a className={n.topoCta} href={linkWhatsApp("Oi Rafael! Vim pela página da loja online e quero tirar uma dúvida.")} target="_blank" rel="noopener" data-cta="topo_whatsapp" data-cta-dest="whatsapp" aria-label="Vamos conversar no WhatsApp"><SetaDiagonal />Vamos conversar</a>
+    <a className={n.topoCta} href={linkWhatsApp("Oi, Rafael! Quero conversar sobre o e-commerce da minha marca.")} target="_blank" rel="noopener" data-cta="topo_whatsapp" data-cta-dest="whatsapp" aria-label="Vamos conversar no WhatsApp"><SetaDiagonal />Vamos conversar</a>
   </header>;
 }
 
@@ -519,13 +495,25 @@ function Topo() {
    alta (só na largura em que esse vídeo aparece, o valor de `noTopo`) e o
    vídeo só começa depois do `load` da página. Nunca tirar: sem isso a capa
    volta a disputar a banda com o vídeo no 4G. */
-export function VideoNaTela({ fontes, capa, largura, altura, rotulo, className, noTopo }: { fontes: [string, string][]; capa: string; largura: number; altura: number; rotulo: string; className?: string; noTopo?: string }) {
+export function VideoNaTela({ fontes, capa, largura, altura, rotulo, className, noTopo, controles = false }: { fontes: [string, string][]; capa: string; largura: number; altura: number; rotulo: string; className?: string; noTopo?: string; controles?: boolean }) {
   const ref = useRef<HTMLVideoElement>(null);
   useEffect(() => {
     const el = ref.current;
-    if (!el || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    if (!el) return;
+    const reduzir = matchMedia("(prefers-reduced-motion: reduce)");
+    let visivel = false;
+    let pausado = false;
+    const aoPausar = () => { if (visivel && !el.ended) pausado = true; };
+    const aoTocar = () => { pausado = false; };
+    const aoReduzir = () => { if (reduzir.matches) el.pause(); };
+    el.addEventListener("pause", aoPausar);
+    el.addEventListener("play", aoTocar);
+    reduzir.addEventListener("change", aoReduzir);
     let espera: ReturnType<typeof setTimeout> | undefined;
-    const comecar = () => { el.preload = "auto"; el.load(); };
+    const comecar = () => {
+      if (reduzir.matches || el.readyState > 0 || !el.paused) return;
+      el.preload = "auto";
+    };
     const depoisDoLoad = () => { espera = setTimeout(comecar, 200); };
     const perto = new IntersectionObserver(([x]) => {
       if (!x.isIntersecting) return;
@@ -533,34 +521,94 @@ export function VideoNaTela({ fontes, capa, largura, altura, rotulo, className, 
       if (!noTopo || document.readyState === "complete") comecar();
       else addEventListener("load", depoisDoLoad, { once: true });
     }, { rootMargin: "100% 0px" });
-    const io = new IntersectionObserver(([x]) => { if (x.isIntersecting) el.play().catch(() => {}); else el.pause(); }, { threshold: .2 });
+    const io = new IntersectionObserver(([x]) => {
+      visivel = x.isIntersecting && x.intersectionRatio >= .2;
+      if (!visivel) el.pause();
+      else if (!reduzir.matches && !pausado) el.play().catch(() => {});
+    }, { threshold: .2 });
     perto.observe(el); io.observe(el);
-    return () => { perto.disconnect(); io.disconnect(); removeEventListener("load", depoisDoLoad); clearTimeout(espera); };
+    return () => {
+      perto.disconnect(); io.disconnect();
+      removeEventListener("load", depoisDoLoad); clearTimeout(espera);
+      el.removeEventListener("pause", aoPausar);
+      el.removeEventListener("play", aoTocar);
+      reduzir.removeEventListener("change", aoReduzir);
+    };
   }, [noTopo]);
   return <>
     {/* o React 19 leva este <link> para o <head> do HTML do servidor */}
     {noTopo && <link rel="preload" as="image" href={capa} media={noTopo} fetchPriority="high" />}
-    <video ref={ref} className={className} muted loop playsInline preload="none" poster={capa} width={largura} height={altura} aria-label={rotulo}>
+    {/* a capa como FUNDO quando o vídeo só existe numa largura (14/12/2026): o
+        `poster` é baixado mesmo com o vídeo em display:none, e o celular vindo do
+        anúncio pagava 71 KB pela capa do computador, que nunca vê. Fundo de
+        elemento escondido o navegador não baixa. Com "all" (a v2) segue o poster. */}
+    <video ref={ref} className={className} controls={controles} muted loop playsInline preload="none"
+      {...(noTopo && noTopo !== "all"
+        ? { style: { backgroundImage: `url(${capa})`, backgroundSize: "cover", backgroundPosition: "top center" } }
+        : { poster: capa })}
+      width={largura} height={altura} aria-label={rotulo}>
       {fontes.map(([src, tipo]) => <source key={src} src={src} type={tipo} />)}
     </video>
   </>;
 }
 
-/* ---------- o painel: o mesmo pedido chegando pago (simulação, 07/11) ----------
-   Desenhado no painel real (as telas de Pedidos e Estoque), com a Iconic e as
-   fotos dela: o pedido 1048 chega pago, é aberto, sai com rastreio, e o 41
-   baixa de 2 para 1. O checkout não está ligado em loja nenhuma. */
-function VideoPainel() {
-  return <VideoNaTela largura={960} altura={600} capa="/assets/demo/loja-online-painel-capa.webp"
-    fontes={[["/assets/demo/loja-online-painel.mp4", "video/mp4"], ["/assets/demo/loja-online-painel.webm", "video/webm"]]}
-    rotulo="Simulação do painel da loja: o pedido chega pago, é marcado como enviado com o rastreio, e o estoque do tamanho baixa sozinho." />;
+/* Capturas da gestão v2.3.4 com dados de exemplo e a navegação própria
+   de cada largura. O checkout da campanha é uma simulação separada. */
+const TELAS_PAINEL = [
+  { id: "pedidos", nome: "Pedidos", texto: "Veja quais pedidos aguardam pagamento e quais já estão prontos para entregar.", alt: "Pedidos em atendimento, aguardando pagamento e a entregar." },
+  { id: "envio", nome: "Envio", texto: "Abra o pedido, confira a peça e o tamanho. Depois da postagem, marque o pedido como enviado.", alt: "Detalhes do pedido PD-003, com tamanho 41 e ação Marcar enviado." },
+  { id: "estoque", nome: "Estoque", texto: "Vendeu no balcão? Ajuste a quantidade daquele tamanho direto no painel.", alt: "Estoque da peça por numeração com controles de quantidade." },
+];
+
+function CapturaPainel({ tela }: { tela: typeof TELAS_PAINEL[number] }) {
+  const base = `/assets/demo/gestao-${tela.id}`;
+  return <picture>
+    <source media="(max-width: 560px)" srcSet={`${base}-celular.webp`} width={780} height={1688} />
+    {/* eslint-disable-next-line @next/next/no-img-element */}
+    <img src={`${base}-desktop.webp`} width={2160} height={1668} alt={tela.alt} />
+  </picture>;
 }
 
-/* ---------- o botão flutuante (07/11, no jeito do wolfstudio.cc) ----------
-   Era a barra larga do celular; agora é a pílula no canto, em todas as
-   larguras: a seta, um fio, o convite, no rosa claro da casa (o deles é
-   verde-limão). Entra depois do hero e sai no convite final, que tem o mesmo botão.
-   Por rolagem e getBoundingClientRect, que é testável. */
+function Painel() {
+  const janela = useRef<HTMLDialogElement>(null);
+  const [ativo, setAtivo] = useState(0);
+  const tela = TELAS_PAINEL[ativo];
+  return <Secao id="painel" className={n.secao}>
+    <div className={`${n.wrap} ${n.painel}`}>
+      <div className={n.introPainel}>
+        <Titulo className={n.h2}>O cliente pagou. <span className={n.pergunta}>E agora?</span></Titulo>
+        <p className={n.lead}>Do pedido à entrega, você acompanha cada venda pelo celular.</p>
+      </div>
+      <div className={n.capitulos} role="group" aria-label="Escolher uma tela do painel">
+        {TELAS_PAINEL.map((item, i) => <button type="button" key={item.id} aria-controls="demo-painel"
+          aria-pressed={ativo === i} onClick={() => setAtivo(i)}>
+          <span>{item.nome}<SetaDireita /></span>
+          <small>{item.texto}</small>
+        </button>)}
+      </div>
+      <figure id="demo-painel" className={n.moldura} aria-live="polite">
+        <p className={n.detalheTela}>{tela.texto}</p>
+        <button type="button" className={n.ampliar} aria-haspopup="dialog" aria-label={`Ampliar tela de ${tela.nome}`}
+          onClick={() => janela.current?.showModal()}>
+          <CapturaPainel tela={tela} />
+          <span>Ampliar <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden><path d="M14 4h6v6M4 14v6h6M4 20l6-6M20 4l-6 6"/></svg></span>
+        </button>
+        <figcaption>Painel da loja com dados de exemplo</figcaption>
+      </figure>
+      <dialog ref={janela} className={n.telaGrande} aria-label={`${tela.nome} no painel da loja`}
+        onClick={e => { if (e.target === e.currentTarget) e.currentTarget.close(); }}>
+        <div><span aria-live="polite">{tela.nome} · Dados de exemplo</span>
+          <button type="button" onClick={() => setAtivo((ativo + TELAS_PAINEL.length - 1) % TELAS_PAINEL.length)} aria-label="Tela anterior"><SetaDireita /></button>
+          <button type="button" onClick={() => setAtivo((ativo + 1) % TELAS_PAINEL.length)} aria-label="Próxima tela"><SetaDireita /></button>
+          <button type="button" onClick={() => janela.current?.close()} aria-label="Fechar painel ampliado"><Xis /></button>
+        </div>
+        <CapturaPainel tela={tela} />
+      </dialog>
+    </div>
+  </Secao>;
+}
+
+/* A ação flutuante acompanha o meio da página até a oferta. */
 function BarraCelular() {
   const [visivel, setVisivel] = useState(false);
   useEffect(() => {
@@ -568,43 +616,34 @@ function BarraCelular() {
     const medir = () => {
       agendado = false;
       const h = innerHeight;
-      const acoes = document.querySelector("[data-hero-acoes]")?.getBoundingClientRect();
-      /* some no convite final e não volta no rodapé, que vem depois dele */
-      const fim = document.getElementById("fim")?.getBoundingClientRect();
-      /* e sai do caminho enquanto a pílula do preço está na tela (08/11): as duas
-         juntas se cobriam no celular */
-      const preco = document.querySelector('[data-cta="oferta"]')?.getBoundingClientRect();
-      const precoNaTela = !!preco && preco.bottom > 0 && preco.top < h;
-      setVisivel(!!acoes && acoes.bottom < 0 && !!fim && fim.top > h && !precoNaTela);
+      const projetos = document.getElementById("projetos")?.getBoundingClientRect();
+      const oferta = document.getElementById("oferta")?.getBoundingClientRect();
+      /* Não cobrir o vídeo, a ampliação do painel nem as miniaturas. */
+      setVisivel(!!projetos && projetos.bottom < h - 96 && !!oferta && oferta.top > h);
     };
     const aoRolar = () => { if (!agendado) { agendado = true; requestAnimationFrame(medir); } };
     addEventListener("scroll", aoRolar, { passive: true });
+    addEventListener("resize", aoRolar);
     medir();
-    return () => removeEventListener("scroll", aoRolar);
+    return () => {
+      removeEventListener("scroll", aoRolar);
+      removeEventListener("resize", aoRolar);
+    };
   }, []);
   return <a className={`${s.flutua} ${visivel ? s.flutuaVisivel : ""}`} aria-hidden={!visivel} href="#hero-form" tabIndex={visivel ? 0 : -1} data-cta="barra" data-cta-dest="form">
     <span>{CTA}</span><span className={s.flutuaSeta}><SetaDireita /></span>
   </a>;
 }
 
-/* para quem é (07/11): três perfis, sugeridos e aprovados pelo Rafael */
-const PARA_QUEM: [string, string][] = [
-  ["Quem já vende pelo Instagram", "E perde venda esperando para responder o direct."],
-  ["Lojas com estoque por tamanho", "Roupa, tênis e acessório: o cliente vê a numeração que tem e escolhe sozinho."],
-  ["Quem quer receber pela loja online", "Pix e cartão caindo na conta da loja, sem fechar cada venda na conversa."],
-];
-
 const PERGUNTAS: [string, string][] = [
-  ["O dinheiro da venda cai para quem?", "Para a sua loja. O pagamento entra na conta do Mercado Pago da loja, e as taxas são as do Mercado Pago, cobradas por ele. O estúdio não passa a mão no dinheiro da venda."],
-  ["Posso continuar vendendo pelo WhatsApp?", "Pode. Dá para deixar o cliente escolher entre pagar na loja online ou chamar no WhatsApp, ou ficar só com um dos dois. Quem prefere conversar continua conversando."],
-  ["Como funciona o frete?", "O cliente digita o CEP e vê as opções do Melhor Envio com prazo e preço. Você também pode oferecer entrega na sua região e retirada na loja."],
-  ["A loja online emite nota e etiqueta?", "Não sozinha. Cada pedido pago chega com o nome, o CPF e o endereço do cliente, que é o que você usa para emitir a nota e a etiqueta. Quando você despacha, marca como enviado com o rastreio e o cliente recebe por e-mail."],
-  ["Para que serve a mensalidade?", `São ${MENSAL} por mês, só depois da entrega: para a loja ficar sempre no ar, com os relatórios de quem entrou e o que olharam, e o suporte do estúdio.`],
-  /* 07/11: a primeira dúvida prática de quem paga. Sem "eu te ajudo a abrir":
-     é promessa do Rafael, e ele não confirmou */
-  ["Preciso ter conta no Mercado Pago?", "Sim, no nome da loja: é nela que o dinheiro das vendas cai."],
-  ["Quanto tempo leva para ficar pronta?", `A loja fica pronta em ${LOJA.prazo}, com as suas peças cadastradas e o pagamento ligado na sua conta.`],
-  ["O que é a amostra?", "É a sua loja montada com peças do seu Instagram, para você ver como ficaria antes de decidir. Ela não custa nada e não obriga a nada."],
+  ["O que recebo na proposta?", "O estúdio envia pelo WhatsApp o que está incluído na montagem, o prazo, as formas de pagamento e o valor mensal."],
+  ["Quando começo a pagar a mensalidade?", `Só depois da entrega do e-commerce. Os ${MENSAL} por mês incluem a loja no ar, os relatórios de visitas e o suporte do estúdio.`],
+  ["Posso atualizar as peças pelo celular?", "Sim. No painel, você altera fotos, preços e quantidades por tamanho. A venda online dá baixa no estoque automaticamente."],
+  ["Onde recebo o dinheiro das vendas?", "Na conta do Mercado Pago em nome da sua loja. Você precisa dessa conta para receber por Pix e cartão. As taxas de pagamento são cobradas pelo Mercado Pago."],
+  ["Como funcionam o frete e a retirada?", "Com o CEP, o cliente vê prazos e preços do Melhor Envio. Você também pode oferecer entrega na sua região e retirada na loja."],
+  ["Posso continuar vendendo pelo WhatsApp?", "Sim. Seu cliente pode pagar no e-commerce ou chamar a loja pelo WhatsApp para conversar antes de comprar."],
+  ["Quem emite a nota fiscal e a etiqueta?", "A emissão fica com a sua loja. O pedido pago traz os dados do cliente para emitir a nota e a etiqueta."],
+  ["Já tenho uma vitrine do estúdio. Quanto pago?", `O valor da vitrine é descontado da montagem. Você paga ${real(LOJA.valor)} e, depois da entrega, ${MENSAL} por mês.`],
 ];
 
 export function LojaOnline() {
@@ -612,13 +651,8 @@ export function LojaOnline() {
     <Topo />
     <main>
       <div className={`${VITRINE} ${n.sobe}`}><Hero /></div>
-      {/* o placar saiu em 07/11 e, na revisão da copy do mesmo dia, a faixa de logos
-          também: o convite final já mostra as mesmas marcas girando */}
-
-      {/* sem as abas de filtro (07/11, pedido do Rafael): na página de anúncio, filtrar
-          lojas é uma decisão que não leva à amostra; a fileira roda sozinha em "Todas" */}
-      {/* o carrossel de capturas virou as fotos no jeito do Wolf (07/11, pedido do Rafael) */}
-      <LojasFotos />
+      <Painel />
+      <LojasFotos portfolio />
       <Depoimento />
 
       {/* "A mesma venda, dois caminhos" fora da página em 08/11 (pedido do Rafael: "retire isso").
@@ -639,117 +673,76 @@ export function LojaOnline() {
         </div>
       </Secao>}
 
-      {/* ---------- do "para quem é" ao fim, no desenho da /vitrine-digital (10/12/2026) ----------
-          O Rafael pediu a página inteira com a minha decisão, depois de escolher o hero,
-          as lojas e o depoimento. Saíram os fios verticais em todas as seções e o nome
-          gigante "RAFAEL RAZEIRA" (QuemFazGrande, o nome antigo). Entraram: o "para
-          quem é" com o título à esquerda e as três linhas à direita (três cartões iguais é o
-          genérico que a régua recusa); as etapas no bloco preto com a grade, como o
-          "Da prévia à loja no ar" da vitrine; o painel no branco liso; o "Um estúdio
-          de Maringá" da vitrine; o preço em dois cartões (o preto para começar, o claro
-          para o mês); o convite final no bloco preto arredondado; as perguntas em duas
-          colunas; e o rodapé preto da vitrine. A copy é a de novembro, com a voz do
-          estúdio no lugar do "eu" (regra de 09/12). O desenho antigo fica no git. */}
-      <Secao className={n.secao} id="para-quem">
-        <div className={`${n.wrap} ${n.paraQuem}`}>
-          <Titulo className={n.h2}>Para quem é a loja online.</Titulo>
-          <ul className={n.paraQuemLista}>
-            {PARA_QUEM.map(([titulo, linha], i) => <li key={titulo} className={s.sobe} style={d(i + 1)}>
-              <h3>{titulo}</h3>
-              <p>{linha}</p>
-            </li>)}
-          </ul>
-        </div>
-      </Secao>
-
       <Secao className={n.blocoNoite} id="como-funciona">
-        <div className={n.wrap}>
-          <div className={n.cabeca}>
-            <Titulo className={`${n.h2} ${n.h2Noite}`}>Da amostra à loja vendendo.</Titulo>
-            <p className={`${n.cabecaNota} ${s.sobe}`} style={d(1)}><b>Amostra sem custo.</b> Você só paga se gostar.</p>
+        <div className={`${n.wrap} ${n.processo}`}>
+          <div>
+            <Titulo className={`${n.h2} ${n.h2Noite}`}>Seu e-commerce no ar em {LOJA.prazo}.</Titulo>
+            <p className={n.cabecaNota}>Da primeira conversa ao lançamento, você acompanha o projeto pelo WhatsApp.</p>
           </div>
           <ol className={n.etapas}>
-            <li className={s.sobe} style={d(1)}><span className={n.etapaN}>01</span><h3>Manda o @ da loja</h3><p>Em até 24h você recebe a amostra com as suas peças, sem custo.</p></li>
-            <li className={s.sobe} style={d(2)}><span className={n.etapaN}>02</span><h3>Gostou? {IMPLANTACAO} para montar a sua loja</h3><p>No Pix ou no cartão em até 12x.</p></li>
-            <li className={s.sobe} style={d(3)}><span className={n.etapaN}>03</span><h3>Pronta em {LOJA.prazo}</h3><p>Com as peças cadastradas e o pagamento caindo na conta da loja.</p></li>
-            <li className={s.sobe} style={d(4)}><span className={n.etapaN}>04</span><h3>{MENSAL} por mês, só depois da entrega</h3><p>A loja sempre no ar, os relatórios e o suporte do estúdio.</p></li>
+            <li><span>01</span><div><h3>Receba a proposta</h3><p>Envie o @ da sua loja e o WhatsApp. O estúdio detalha o projeto, o prazo e as condições de pagamento.</p></div></li>
+            <li><span>02</span><div><h3>O estúdio monta a loja</h3><p>Com a proposta aprovada, o estúdio aplica a identidade da marca e cadastra as peças com fotos, preços e tamanhos.</p></div></li>
+            <li><span>03</span><div><h3>Abra a loja para pedidos</h3><p>Com frete e pagamento configurados, divulgue o link da coleção nos stories ou leve o cliente do anúncio direto à peça.</p></div></li>
           </ol>
         </div>
       </Secao>
 
-      <Secao className={n.secao} id="painel">
-        <div className={`${n.wrap} ${n.painel}`}>
-          <div>
-            <Titulo className={n.h2}>Você cuida da loja pelo celular.</Titulo>
-            <p className={`${n.lead} ${s.sobe}`} style={d(1)}>A loja vem com um painel feito para quem vende, não para programador.</p>
-            <ul className={n.checks}>
-              <li className={s.sobe} style={d(2)}>Peça com foto, preço e estoque por tamanho.</li>
-              <li className={s.sobe} style={d(3)}>Vendeu no balcão? Um toque baixa o estoque.</li>
-              <li className={s.sobe} style={d(4)}>Pedidos pagos numa lista, prontos para enviar.</li>
-              <li className={s.sobe} style={d(5)}>Relatório de quem entrou e do que olharam.</li>
-            </ul>
-          </div>
-          <div className={`${n.moldura} ${s.sobe}`} style={d(2)}><VideoPainel /></div>
-        </div>
-      </Secao>
-
-      {/* o "Um estúdio de Maringá" da vitrine, o mesmo componente; o QuemFazGrande fica no arquivo */}
       <div className={VITRINE}><QuemFazCurto /></div>
 
       <Secao className={`${n.secao} ${q.ctaZona}`} id="oferta">
         <div className={n.wrap}>
-          <Titulo className={`${n.h2} ${n.h2Centro}`}>Loja online por <em>{IMPLANTACAO}.</em></Titulo>
-          <p className={`${n.leadCentro} ${s.sobe}`} style={d(1)}>Para montar a loja, e a mensalidade só depois da entrega. A amostra é sem custo.</p>
-          <div className={`${n.precoCartoes} ${s.sobe}`} style={d(2)}>
+          <Titulo className={n.h2}>Quanto custa <em>o seu e-commerce?</em></Titulo>
+          <div className={n.precoCartoes}>
             <div className={n.precoPreto}>
-              <p className={n.precoRotulo}>Para montar a loja</p>
+              <h3>Montagem do e-commerce</h3>
               <p className={n.precoValor}>{IMPLANTACAO}</p>
-              <p className={n.precoTexto}>No Pix à vista ou no cartão em até 12x, com os juros do cartão.</p>
-              <a className={q.heroCta} href="#hero-form" data-cta="oferta" data-cta-dest="form"><span>{CTA}</span><span className={q.heroCtaSeta} aria-hidden><SetaDireita /></span></a>
+              <p className={n.precoTexto}>Pagamento único no Pix ou em até 12x no cartão, com juros.</p>
+              <ul className={n.checks}>
+                <li>Design com a identidade da marca e peças cadastradas</li>
+                <li>Sacola, Pix, cartão e estoque por tamanho</li>
+                <li>Frete por CEP, entrega local ou retirada na loja</li>
+              </ul>
             </div>
             <div className={n.precoClaro}>
-              <p className={n.precoRotulo}>Por mês, depois da entrega</p>
+              <h3>Mensalidade</h3>
               <p className={n.precoValor}>{MENSAL}</p>
-              <p className={n.precoTexto}>A loja sempre no ar, os relatórios e o suporte do estúdio.</p>
-              <p className={n.jaTem}><b>Já tem a vitrine do estúdio?</b> O que você pagou nela abate do valor, e a loja online sai por {real(LOJA.valor)}.</p>
+              <p className={n.precoTexto}>Por mês, só depois da entrega.</p>
+              <ul className={n.checks}>
+                <li>Loja no ar para receber pedidos 24 horas por dia</li>
+                <li>Relatórios de visitas e peças visualizadas</li>
+                <li>Suporte do estúdio</li>
+              </ul>
             </div>
           </div>
-          <ul className={`${n.checks} ${n.inclui}`}>
-            {LOJA.inclui.map(i => <li key={i}>{i}</li>)}
-            <li>O painel no celular, com estoque por tamanho</li>
-            <li>Pronta em {LOJA.prazo}</li>
-          </ul>
+          <div className={n.acaoProposta}>
+            <a className={q.heroCta} href="#hero-form" data-cta="oferta" data-cta-dest="form"><span>{CTA}</span><span className={q.heroCtaSeta} aria-hidden><SetaDireita /></span></a>
+            <p>As taxas de Pix e cartão são cobradas pelo Mercado Pago.</p>
+          </div>
+        </div>
+      </Secao>
+
+      <Secao className={n.secaoDuvidas} id="perguntas">
+        <div className={`${n.wrap} ${n.duvidas}`}>
+          <Titulo className={n.h2}>Antes de contratar</Titulo>
+          <div className={n.faq}>
+            {PERGUNTAS.map(([p, r]) => <details key={p}><summary>{p}</summary><p>{r}</p></details>)}
+          </div>
+          <a className={n.chipZap} href={linkWhatsApp("Oi, Rafael! Tenho uma dúvida sobre o e-commerce.")} target="_blank" rel="noopener" data-cta="faq_duvida" data-cta-dest="whatsapp"><IconeWhatsApp size={18} />Tirar dúvida pelo WhatsApp</a>
         </div>
       </Secao>
 
       <Secao className={`${n.fim} ${q.ctaZona}`} id="fim">
-        <div className={n.fimBloco}>
-          <Titulo className={`${n.h2} ${n.h2Noite} ${n.fimTitulo}`}>Sua loja pode ser <em>a próxima.</em></Titulo>
-          <div className={`${n.fimLado} ${s.sobe}`} style={d(2)}>
-            <p>Deixe o @ da sua loja. O estúdio monta a amostra da sua loja online em até 24h, sem custo.</p>
-            <div className={n.fimAcoes}>
-              <a className={q.heroCta} href="#hero-form" data-cta="final" data-cta-dest="form"><span>{CTA}</span><span className={q.heroCtaSeta} aria-hidden><SetaDireita /></span></a>
-              <a className={n.fimLink} href="#oferta" data-cta="final_reserva" data-cta-dest="oferta">Ver o preço</a>
-            </div>
-          </div>
-        </div>
-      </Secao>
-
-      <Secao className={n.secao} id="perguntas">
-        <div className={n.wrap}>
-          <div className={n.cabeca}>
-            <Titulo className={n.h2}>Perguntas antes de contratar</Titulo>
-            <a className={`${n.chipZap} ${s.sobe}`} style={d(1)} href={linkWhatsApp("Oi Rafael! Tenho uma dúvida sobre a loja online.")} target="_blank" rel="noopener" data-cta="faq_duvida" data-cta-dest="whatsapp"><IconeWhatsApp size={18} />Chamar no WhatsApp</a>
-          </div>
-          <div className={n.faq}>
-            {PERGUNTAS.map(([p, r], k) => <details key={p} className={s.sobe} style={d((k % 4) + 1)}><summary>{p}</summary><p>{r}</p></details>)}
+        <div className={`${n.wrap} ${n.fimBloco}`}>
+          <Titulo className={`${n.h2} ${n.h2Noite}`}>Sua próxima coleção já tem data?</Titulo>
+          <div className={n.fimLado}>
+            <p>Receba a proposta pelo WhatsApp e combine com o estúdio quando colocar seu e-commerce no ar.</p>
+            <a className={q.heroCta} href="#hero-form" data-cta="final" data-cta-dest="form"><span>{CTA}</span><span className={q.heroCtaSeta} aria-hidden><SetaDireita /></span></a>
           </div>
         </div>
       </Secao>
     </main>
-    {/* o rodapé preto da vitrine (10/12/2026); o RodapeLoja de novembro fica no arquivo */}
-    <div className={VITRINE}><Rodape noite /></div>
-    <ModalAmostra />
+    <div className={`${VITRINE} ${n.rodape}`}><Rodape noite /></div>
+    <ModalProposta />
     <BarraCelular />
     <Analytics />
   </div></LangProvider>;
