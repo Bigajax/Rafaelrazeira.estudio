@@ -121,7 +121,26 @@ async function consultar(arroba: string, token: string, id: string, signal: Abor
 
 export async function conferirArroba(bruto: string): Promise<Conferencia> {
   const cru = String(bruto || "").trim();
-  if (pareceSite(cru)) return { estado: "desconhecido", arroba: cru, motivo: "site" };
+  /* O @ com ponto que parece domínio (17/12/2026): "lindoso.clube", uma loja de
+     4 mil seguidores vinda do L22, passava por site e o @ ficava sem conferir.
+     Se cabe na régua do Instagram, pergunta à Meta antes; só o que ela CONFIRMAR
+     vira @. O resto segue "site", nunca "inválido": "loja.com.br" não é erro. */
+  if (pareceSite(cru)) {
+    const comoArroba = limparArroba(cru);
+    const token = process.env.IG_GRAPH_TOKEN;
+    const id = process.env.IG_GRAPH_ID;
+    if (FORMATO.test(comoArroba) && token && id) {
+      const ctrl = new AbortController();
+      const t = setTimeout(() => ctrl.abort(), TIMEOUT_MS);
+      try {
+        const r = await consultar(comoArroba, token, id, ctrl.signal);
+        if (r.estado === "ok") return r;
+      } finally {
+        clearTimeout(t);
+      }
+    }
+    return { estado: "desconhecido", arroba: cru, motivo: "site" };
+  }
 
   const arroba = limparArroba(cru);
   const tentativas = FORMATO.test(arroba) ? [arroba] : emendas(arroba);
