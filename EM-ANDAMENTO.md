@@ -23,7 +23,8 @@ O detalhe, os defeitos e o que falta: `4 Máquina/checkout-da-vitrine.md`, prime
 - **No GitHub, como cópia (branch, sem tag):** `checkout-v2` da plataforma (`de23f16`,
   `2.4.0-checkout`) e do molde (`02fa5d2`). **Responsividade (17/12, fim do dia):** as 16 telas da compra e o painel dos pedidos medidos de 320 a 1920 px e com a letra grande, zero problema; a sacola no celular virou barra de total e botão; capturas em `~/Desktop/vitrines/_revisao-checkout-2026-12-17/responsividade/`. **À tarde:** a loja SÓ DE SITE (`site.pedido: "checkout"`) não leva mais ninguém ao WhatsApp para comprar, testada no navegador; os links de contato ficaram. Estavam só no PC. Agora juntadas com a main (painel
   v2.3.6, Padrão revisto).
-- **Só na máquina:** a branch `sacola-erros` do molde (`37bd150`, no worktree `_molde-padrao`, que
+- **Decisão do Rafael (17/12): a loja online NÃO se junta à vitrine, são produtos diferentes.** A `checkout-v2` fica como a branch da loja online; nunca dar merge dela na `main`.
+- **No GitHub, esperando o print:** a branch `sacola-erros` do molde (`37bd150`, no worktree `_molde-padrao`, que
   saiu da `padrao-topo-portas`): os 4 erros da sacola da revisão do Codex de 14/12 (plural,
   acessório sem "Tamanho: a confirmar", o Guardar inteiro clicável, o total preso no celular).
   **Espera o Rafael ver o print** antes de ir para a main do molde.
