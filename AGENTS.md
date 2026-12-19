@@ -85,6 +85,15 @@ algarismo tabular (na Schibsted ele abre a pontuação). O verde que sobrou nas 
 ganho, etapa, cor de área), não botão. Só o Hoje tem as dobras pretas. A casca verde e o vidro de
 24/11 ficaram para trás; o tema escuro segue o desenho antigo.
 
+A `/vitrine-essencial` nasceu em 19/12/2026 (só na máquina até o commit): é a `/vitrine-digital`
+inteira, mesmas seções e mesmo CSS, com o dicionário `messages/vitrine.essencial.pt.tsx` por cima
+(R$ 499, a prévia vai ao ar como está). Três diferenças para revisar: o hero e a janela pedem **só o
+@**, sem quiz e sem WhatsApp; a manchete é "O cliente pergunta o preço e some? Sua loja online por
+R$499, uma vez só.", escolhida pelo Rafael entre três; e, só nesta página, a letra da manchete cai
+de 40 para 38px em tela de até 374px de largura, para "R$499, uma vez só." caber numa linha (a
+classe `essencial`, no fim do `vitrine.module.css`). Para a copy, a régua de medir quebra de linha
+passou a incluir 360 e 375 de largura, além de 390 (`1 Processos/escrever-copy.md`, passo 7).
+
 As outras páginas (`/en`, `/vitrine/iphone`, `/arquitetos`, os casos) ainda não acompanharam:
 têm a marca antiga e, algumas, o desenho antigo. Isso é dívida conhecida, não é para apontar
 como descoberta.

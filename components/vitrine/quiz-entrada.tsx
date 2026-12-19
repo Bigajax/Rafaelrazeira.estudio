@@ -72,13 +72,16 @@ export function BarraQuiz({ passo, total }: { passo: number; total: number }) {
   </div>;
 }
 
-export function PassoQuiz({ passo, respostas, escolher, voltar }: { passo: number; respostas: RespostasQuiz; escolher: (chave: Chave, valor: string) => void; voltar: () => void }) {
+export function PassoQuiz({ passo, respostas, escolher, voltar, tituloPreco }: { passo: number; respostas: RespostasQuiz; escolher: (chave: Chave, valor: string) => void; voltar: () => void; tituloPreco?: ReactNode }) {
   const p = PERGUNTAS[passo];
+  /* a pergunta do preço da página (19/12/2026): a /vitrine-essencial pergunta
+     pelos R$499 dela; sem `tituloPreco`, vale a de cima, com a de R$999 */
+  const titulo = p.chave === "investimento" && tituloPreco ? tituloPreco : p.titulo;
   /* `data-foco-inicial`: o modal põe o foco aqui ao abrir (sem campo no
      passo, ele caía no X com o anel rosa, que parecia erro) */
   return <div className={s.quizPasso} key={passo} tabIndex={-1} data-foco-inicial>
     <BarraQuiz passo={passo} total={PERGUNTAS.length + 1} />
-    <p id={`quiz-${p.chave}`} className={s.quizPergunta}>{p.titulo}</p>
+    <p id={`quiz-${p.chave}`} className={s.quizPergunta}>{titulo}</p>
     <div className={s.quizOpcoes} role="radiogroup" aria-labelledby={`quiz-${p.chave}`}>
       {p.opcoes.map(([k, rotulo]) =>
         <button key={k} type="button" role="radio" aria-checked={respostas[p.chave] === k} className={s.quizOpcao} onClick={() => escolher(p.chave, k)}>

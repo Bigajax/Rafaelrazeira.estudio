@@ -18,6 +18,7 @@
    idiomas. O tipo nasce daqui (`typeof pt`) e o inglês é obrigado a ter
    as mesmas chaves.
    ============================================================ */
+import type { ReactNode } from "react";
 import type { Lang } from "@/lib/idiomas";
 import { OFERTA } from "@/lib/oferta";
 
@@ -28,6 +29,14 @@ const centavos = (n: number) => `${R(n)},00`; // R$999,00
 
 export const pt = {
   lang: "pt" as Lang,
+  /* ---------- quem é a página (19/12/2026) ----------
+     A /vitrine-essencial usa estes mesmos componentes com outro preço. O
+     `id` vai para a rota do lead (o card do CRM e o quiz) e para a Mixpanel;
+     o `valor` é o do Lead e do Contact na Meta; o `quizPreco` troca a
+     pergunta do preço do quiz (null = a de quiz-entrada.tsx, a de R$999).
+     `soArroba` (19/12/2026): com ele, o hero e a janela pedem SÓ o @, sem
+     quiz e sem WhatsApp, e o envio grava direto (null = o fluxo de sempre). */
+  pagina: { id: "vitrine-digital", valor: v.total, quizPreco: null as ReactNode, soArroba: null as null | { okTitulo: string; okSub: string } },
   meta: {
     /* 24/11/2026 (o Rafael, com o print da aba: "melhora também essas
        frases"): o título dizia o nome do produto, que ninguém procura nem

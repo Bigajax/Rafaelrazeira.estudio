@@ -186,6 +186,8 @@ const TIPO_POR_PAGINA = {
   /* a página da Loja online (07/11/2026), que substitui a /e-commerce */
   "loja-online": "ecommerce",
   "vitrine-digital": "vitrine",
+  /* a Vitrine Essencial, R$ 499 (19/12/2026): a prévia vai ao ar como está */
+  "vitrine-digital-essencial": "vitrine",
   /* a página de quem vende iPhone (09/11/2026, lote 17) */
   "vitrine-digital-iphone": "vitrine",
   /* o formulário em passos (09/11/2026): o tipo sai do degrau que ele sugere,
@@ -294,19 +296,42 @@ async function sincronizarCRM(linha, utm, { emIngles = false, faixa = "", naoCon
   const whatsapp = soDigitos(linha.whatsapp);
   const email = linha.email ? String(linha.email).trim().toLowerCase() : null;
 
+  /* ---------- o @ como chave do card (19/12/2026) ----------
+     O lead da /vitrine-essencial chega só com o @, sem WhatsApp e sem e-mail.
+     Sem outra chave, quem já está no CRM (as amostras da oferta de 17/12, um
+     lojista do garimpo) ganhava um card novo, sem o histórico da conversa. O
+     teste de 19/12 mostrou o buraco. Os cards guardam o @ de vários jeitos
+     (com e sem arroba, com maiúscula: 52 e 41 de 686 em 19/12), então o banco
+     devolve os candidatos sem diferenciar maiúscula, e a comparação exata é
+     feita aqui: o `_`, comum em @, é curinga no ilike e casaria @ parecidos. */
+  const arrobaDaChave = (v) => String(v || "").trim().replace(/^@+/, "").toLowerCase();
+  const arroba = linha.pagina === "vitrine-digital-essencial" ? arrobaDaChave(linha.canal) : "";
+
   const procurar = async () => {
     const filtros = [];
     if (whatsapp) filtros.push(`whatsapp.eq.${whatsapp}`);
     if (email) filtros.push(`email.eq.${email}`);
-    if (!filtros.length) return null;
+    if (filtros.length) {
+      const r = await crmREST(
+        url,
+        chave,
+        `crm_leads?owner_id=eq.${dono}&or=(${filtros.join(",")})&select=id&limit=1`,
+      );
+      if (r.ok) {
+        const corpo = await r.json().catch(() => []);
+        if (Array.isArray(corpo) && corpo[0]) return corpo[0].id;
+      }
+    }
+    if (!arroba || /[",()]/.test(arroba)) return null;
     const r = await crmREST(
       url,
       chave,
-      `crm_leads?owner_id=eq.${dono}&or=(${filtros.join(",")})&select=id&limit=1`,
+      `crm_leads?owner_id=eq.${dono}&or=(instagram.ilike."${arroba}",instagram.ilike."@${arroba}")&select=id,instagram&order=created_at.desc&limit=20`,
     );
     if (!r.ok) return null;
-    const corpo = await r.json().catch(() => []);
-    return Array.isArray(corpo) && corpo[0] ? corpo[0].id : null;
+    const candidatos = await r.json().catch(() => []);
+    const igual = Array.isArray(candidatos) ? candidatos.find((c) => arrobaDaChave(c.instagram) === arroba) : null;
+    return igual ? igual.id : null;
   };
 
   /* O resumo diz de onde veio e o que a pessoa respondeu de mais decisivo.
@@ -457,6 +482,9 @@ async function sincronizarCRM(linha, utm, { emIngles = false, faixa = "", naoCon
         linha.pagina === "amostra" ? `VEIO DO /amostra (formulário em passos). Degrau sugerido: ${(linha.plano || "Vitrine").toUpperCase()}.` : "",
         /* 09/11/2026: a amostra sai com os aparelhos dela; nunca preço chutado */
         linha.pagina === "vitrine-digital-iphone" ? "VEIO DA /vitrine/iphone: vende iPhone. Amostra com os aparelhos dela (preço, memória e cor); conferir a grade sem \"Único\" nem \"Numeração\"." : "",
+        /* 19/12/2026: o preço e o escopo são outros; a escada do CRM fala da de R$ 999 */
+        linha.pagina === "vitrine-digital-essencial" ? "VEIO DA /vitrine-essencial: VITRINE ESSENCIAL, R$ 499 (Pix ou 12x sem juros no cartão). A prévia vai ao ar como está: sem rodada de ajustes, sem domínio próprio, no ar em 3 dias úteis. Não mandar os textos de R$ 999 da escada." : "",
+        linha.pagina === "vitrine-digital-essencial" && !soDigitos(linha.whatsapp) ? "SEM WHATSAPP: a página pediu só o @. A prévia vai pelo DIRECT do Instagram da loja (a página prometeu em até 24h)." : "",
         linha.vende, linha.produtos, linha.site, linha.necessidade,
       ]
         .filter(Boolean)
@@ -549,12 +577,18 @@ export default async function handler(req, res) {
      (components/telefone-intl.ts). O pt não muda nada: a régua brasileira
      continua exatamente como era. */
   const emIngles = pagina.endsWith("-en");
+  /* ---------- só o @ (19/12/2026) ----------
+     A /vitrine-essencial pede só o @ da loja (pedido do Rafael: "sem
+     formulário"). Ali o WhatsApp é opcional e, sem ele, o lead entra com o
+     @ e a coluna `whatsapp` vazia (a tabela não aceita nulo). O @ é a chave:
+     sem ele, a regra do nome-ou-canal logo abaixo recusa o envio. */
+  const soArroba = pagina === "vitrine-digital-essencial";
   const email = emIngles ? (texto(b.email, 120) || "").toLowerCase() : "";
   if (emIngles) {
     if (!email) return erro(res, 400, "email é obrigatório");
     if (!emailValido(email)) return erro(res, 400, "email inválido");
     if (whatsapp && !telefoneInternacionalValido(whatsapp)) return erro(res, 400, "telefone inválido");
-  } else {
+  } else if (!soArroba) {
     if (!whatsapp) return erro(res, 400, "whatsapp é obrigatório");
   }
   if (!nome && !/[\p{L}\p{N}]/u.test(texto(b.canal) || "")) return erro(res, 400, "nome ou site/instagram é obrigatório");
@@ -563,7 +597,7 @@ export default async function handler(req, res) {
      cliente seria decorativo, esta rota é pública e qualquer POST chega aqui.
      Quem manda número lixo recebe 400 e o site cai no fallback do WhatsApp,
      onde a pessoa se verifica sozinha ao mandar a mensagem. */
-  if (!emIngles && !whatsappValido(whatsapp)) return erro(res, 400, "whatsapp inválido");
+  if (!emIngles && !(soArroba && !whatsapp) && !whatsappValido(whatsapp)) return erro(res, 400, "whatsapp inválido");
 
   /* ---------- o envio que a guarda anti-bot acusou (01/09/2026) ----------
      A /vitrine-digital parou de descartar o envio suspeito e passou a
@@ -623,7 +657,8 @@ export default async function handler(req, res) {
   const linha = {
     pagina,
     nome,
-    whatsapp,
+    /* a coluna não aceita nulo: o lead de só o @ entra com texto vazio */
+    whatsapp: soArroba ? (whatsapp || "") : whatsapp,
     /* só as páginas em inglês mandam; exige a migração de 11/09 no fim de
        supabase/leads.sql */
     email: email || undefined,
@@ -710,6 +745,10 @@ export default async function handler(req, res) {
          PostgREST lê parêntese solto como sintaxe do próprio `or` */
       if (whatsapp) iguais.push(`whatsapp.eq."${whatsapp.replace(/"/g, "")}"`);
       if (email) iguais.push(`email.eq."${email.replace(/"/g, "")}"`);
+      /* só o @ (19/12/2026): na /vitrine-essencial o @ é a chave, para o mesmo
+         lojista mandando duas vezes em 24h (o campo do hero e o da janela, ou
+         dois aparelhos) não virar dois leads nem dois Contact na Meta */
+      if (soArroba && canal && !/[",()]/.test(canal)) iguais.push(`canal.eq."${canal}"`);
       if (!iguais.length) throw new Error("sem chave para procurar");
       const filtro = [
         `select=id,plano,canal`,
@@ -810,9 +849,11 @@ export default async function handler(req, res) {
      todo mundo que não fatura R$ 5 mil ou não disse "Cabe". Sem o quiz (a
      página em cache durante o deploy), vale a regra de 09/12. */
   const fatQuiz = String(b.faturamento || "");
-  const comQuiz = pagina === "vitrine-digital" && Object.hasOwn(QUIZ_ROTULOS.faturamento, fatQuiz);
+  /* a /vitrine-essencial (19/12/2026) tem o mesmo quiz, com a pergunta do preço nos R$ 499 dela */
+  const temQuiz = pagina === "vitrine-digital" || pagina === "vitrine-digital-essencial";
+  const comQuiz = temQuiz && Object.hasOwn(QUIZ_ROTULOS.faturamento, fatQuiz);
   const fatura = FATURAMENTO_QUALIFICA.has(fatQuiz);
-  const frio = pagina === "vitrine-digital" && !suspeito
+  const frio = temQuiz && !suspeito
     && (comQuiz ? !(fatura && linha.investimento === "cabe") : linha.investimento === "nao_cabe");
   const morno = frio && comQuiz && fatura && linha.investimento === "em_30_dias";
   const motivoFrio = !frio || morno || !comQuiz ? "" : !fatura ? `fatura ${QUIZ_ROTULOS.faturamento[fatQuiz]}` : "disse que o valor não cabe agora";

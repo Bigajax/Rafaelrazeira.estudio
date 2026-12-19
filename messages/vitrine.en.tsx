@@ -21,6 +21,8 @@ const R = o.preco;                           // US$199
 
 export const en: VitrineMessages = {
   lang: "en",
+  /* ver o `pagina` do pt (19/12/2026) */
+  pagina: { id: "vitrine-digital-en", valor: v.total, quizPreco: null, soArroba: null },
   meta: {
     title: "Your online store, ready before you pay",
     description: `I design a preview of your storefront at no cost. Catalog with photo, price and size, orders arriving ready on WhatsApp, full project for ${R(v.total)}.`,

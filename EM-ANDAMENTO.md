@@ -3,6 +3,97 @@
 O bastão entre os agentes. Leia antes de começar; atualize ao terminar. As regras de uso
 estão no `AGENTS.md`.
 
+## A /vitrine-essencial, R$ 499 (Claude, 19/12/2026): SÓ NA MÁQUINA, sem commit
+
+Decisão do Rafael: a Vitrine Essencial (a prévia vai ao ar como está, R$ 499 no Pix ou 12x sem
+juros). A página é a /vitrine-digital com outro dicionário. **Esperando o Rafael aprovar pelo
+print** (`~/Desktop/Estúdio/comercial/vitrine-essencial-2026-12-19/`) antes de commitar.
+
+- **Arquivos meus:** `app/(pt)/vitrine-essencial/page.tsx` (novo),
+  `messages/vitrine.essencial.pt.tsx` (novo), `lib/oferta.ts` (`ESSENCIAL`),
+  `messages/vitrine.pt.tsx` e `vitrine.en.tsx` (a chave `pagina`), `components/vitrine/sections.tsx`
+  (Analytics e os dois formulários leem `t.pagina`), `components/vitrine/quiz-entrada.tsx`
+  (`tituloPreco`), `pages/api/lead.js` (tipo, quiz e nota do card para `vitrine-digital-essencial`).
+- **Conferido:** tsc 0, build 0 (`.next-build`); no navegador automático em 390 e 1440 a página
+  renderiza inteira, sem rolagem lateral e sem erro de script, e o quiz pergunta pelos R$ 499.
+- **NÃO conferido:** um envio real do formulário (o lead não foi gravado nem o card criado), a
+  /vitrine-digital depois da mudança (só o build), celular de verdade.
+- **Pendente:** termos e desistência da Essencial, o item de cobrança em `lib/propostas.ts`,
+  confirmar no Mercado Pago o 12x sem juros, anúncio apontando para a página.
+- Para o Codex: página nova sem regra de design nova; a copy está no dicionário.
+- **Rodada 2 (19/12, pedido do Rafael):** hero "Quer vender mais pelo Instagram? Sua loja online
+  por R$499." e **sem formulário: só o campo do @** (`pagina.soArroba`, `FormSoArroba` em
+  `sections.tsx`), no hero e na janela dos outros botões; sem quiz e sem WhatsApp. A rota aceita
+  o lead da Essencial sem WhatsApp (coluna vazia) e o card diz "chamar pelo DIRECT". CSS novo no
+  fim de `vitrine.module.css` (`.soArroba*`). tsc 0, build 0, prints em `v2-so-arroba/`. **Envio
+  real do @ não testado** (gravaria lead).
+- **Rodada 3 (19/12, o Rafael pediu "vê se a copy do hero está forte para vender"):** veredito
+  "ainda não" (o preço sem "uma vez só", a prévia sem dizer por onde chega, a linha miúda com três
+  promessas e a pergunta genérica). Ele escolheu entre três, olhando as telas: **"O cliente
+  pergunta o preço e some? Sua loja online por R$499, uma vez só."** O apoio e a linha miúda
+  mudaram junto (texto só em `messages/vitrine.essencial.pt.tsx`); a classe `essencial` no
+  invólucro da página baixa a manchete para 38px até 374px de largura (fim do
+  `vitrine.module.css`). Conferido na página rodando em nove larguras (360 a 1920): quebra limpa,
+  sem rolagem lateral, sem erro, e a /vitrine-digital igual (letra e manchete medidas). tsc 0,
+  build 0. Telas em `~/Desktop/Estúdio/comercial/vitrine-essencial-2026-12-19/v3-hero-opcoes/`.
+  A copy e as medidas ficaram em `1 Processos/escrever-copy.md` (seções 6 e 7) e no `AGENTS.md`.
+  **Visto e não mexido (já era assim, vale para a /vitrine-digital também):** o texto do leitor de
+  tela da manchete sai sem espaço na quebra ("some?Sua", o `textoDe` devolve vazio no `<br>`), e
+  no iPhone pequeno (375 por 553 úteis) o botão termina 6px abaixo da primeira tela.
+- **Rodada 4 (19/12, "é o h27, faz o teste, faz o texto novo no anúncio"):**
+  - **O teste de verdade** (servidor local com o banco de produção, o @ do estúdio
+    `razeira.studio`, Meta e Mixpanel barrados): lead gravado, @ conferido na Meta (190
+    seguidores), card de vitrine sem WhatsApp com as duas notas da Essencial, interação
+    "Preencheu o formulário da /vitrine-digital-essencial", confirmação certa na tela. **Achado:**
+    sem WhatsApp, nada reconhecia o mesmo @ duas vezes. **Corrigido em `pages/api/lead.js`, só
+    para a Essencial:** o envio repetido em 24h casa pelo `canal`, e o card que já existe casa
+    pelo `instagram` (sem diferenciar maiúscula nem arroba; a comparação exata é no código, porque
+    o `_` é curinga no ilike). Testado: o mesmo @ pela janela voltou `repetido: true` sem card novo;
+    com o lead apagado e o card com "@Razeira.Studio", o envio novo caiu no mesmo card
+    (`novo: false`). **Apagados depois:** os leads `ca71d61f…` e `46f7487a…` e o card `549b22fb…`
+    (as interações foram em cascata); conferido que não sobrou nada. tsc 0, build 0.
+  - **NÃO testado:** o e-mail e o aviso no celular (as chaves só existem na Vercel; aqui estão
+    vazias) e os eventos da Meta e da Mixpanel (o tracking fica mudo fora da produção, de
+    propósito). Os dois só se conferem com a página no ar.
+  - **O texto do anúncio:** `docs/lotes/lote-23-essencial-h27u.md`: as três versões do h27u com
+    começo novo (21, 22, 23 de outubro), o texto, três primeiras linhas e três títulos, o conjunto
+    e a régua. **Nada criado na Meta.** O vídeo ainda tem a logo antiga "RR" no rodapé.
+- **Falta para a Essencial ir ao ar:** publicar a página (commit e push), os termos e a
+  desistência, a cobrança em `lib/propostas.ts` e o 12x sem juros no Mercado Pago, o saldo da conta
+  de anúncios, e o Rafael aprovar o texto do lote 23.
+
+## A AGS Outlet refeita à moda da Artwalk (Claude, 18/12/2026): FORA deste repo, no ar
+
+A vitrine da AGS foi refeita do zero sobre o molde v2.3.6 (base da Santa Karmem, painel desligado,
+PREVIA ligada) na pasta `~/Desktop/vitrines/ags-outlet-shoes-v2`, e publicada no lugar da de
+setembro em https://agsoutletshoes.vercel.app (commit `9a6353c` em `Bigajax/agsoutletshoes`, sem
+force push). **Neste repo:** nada, só este arquivo. **No banco:** nada mudado; o card d244adde segue
+em negociação com a oferta de R$ 499 de 17/12. **Pendente:** o Rafael mandar a mensagem ao Angelo;
+teste num celular de verdade. Detalhe: `3 Clientes/vitrine-ags-outlet-shoes.md` no cofre.
+
+## A amostra da Santa Karmem (Claude, 18/12/2026): FORA deste repo, no ar
+
+**Rodada da lojista (18/12, depois do meio-dia):** ela pediu a logo nas cores dela (não no preto)
+e mais cara de Samba, o mais vendido. Feito e no ar (commit `8d8377d` do repo da loja): logo
+colorida no cabeçalho e no cartão do link (`?v=3`), bloco do Samba depois das vantagens, com as fotos editoriais do Samba que o Rafael mandou (commit `03a62c1`).
+**Pendente:** responder a pergunta dela sobre pagar por Pix e cartão no site (o checkout não está
+no ar em loja nenhuma) e mandar o link novo.
+
+Loja online com sacola de demonstração, refeita à moda da Arezzo a pedido do Rafael (fotos e vídeo
+editoriais dele), sem painel, em https://santa-karmem.vercel.app
+(repo `Bigajax/santa-karmem`, pasta `~/Desktop/vitrines/santa-karmem`). **Neste repo:** nada, só
+este arquivo. **No banco:** `prod_lojas` e2adb5e5 em `pronta` com a `previa_url`, card 7b14655e
+em `previa`. **Pendente:** a mensagem ao lead (o WhatsApp do card é diferente do da bio), a arte
+definitiva dos banners (`banners/prompts.md` da loja) e a base do Índice na conferência um para um
+(16 textos de estrutura). Detalhe: `3 Clientes/vitrine-santa-karmem.md` no cofre.
+
+## Leitura dos anúncios (Claude, 18/12/2026): SÓ LEITURA
+
+L22 com R$ 191,62 na vida, 9 formulários, 7 lojas novas (R$ ~27 cada), 97% no R02; ninguém aceitou
+os valores ainda. A @black.store.2 (100 mil seguidores) voltou pelo formulário às 8h03 e está na
+Geladeira sem mensagem. Sobram R$ 388 no `spend_cap`. Gravado no Performance > Criativos; nada
+mudado na Meta nem no CRM. Detalhe: `6 Diário/leitura-anuncios-2026-12-18.md`.
+
 ## A oferta de R$ 499 nas amostras (Claude, 17/12/2026): só CRM e cofre, nenhum código
 
 Decisão do Rafael por caixa: R$ 499 no lugar de R$ 999, só para quem já tem amostra pronta e

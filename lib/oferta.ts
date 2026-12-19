@@ -23,6 +23,17 @@ export interface OfertaIdioma {
   landing: { total: number; entrada: number; saldo: number };
 }
 
+/* A VITRINE ESSENCIAL (/vitrine-essencial, 19/12/2026): só em português.
+   Decisão do Rafael, com o fechamento travado no preço: a prévia vai ao ar
+   do jeito que ele viu, com as peças dela e o painel, sem rodada de ajustes
+   e sem domínio próprio. O preço baixo tem motivo verdadeiro (a loja já está
+   feita), o mesmo da oferta às amostras de 17/12. À vista, sem entrada: Pix
+   ou cartão em 12x SEM JUROS, com os juros do Mercado Pago por conta do
+   estúdio (decisão dele, sabendo que sobram perto de R$ 420). `parcela` é
+   499/12 arredondado; só vale escrita enquanto o sem juros for do estúdio.
+   A de R$ 999 (`vitrine`, abaixo) continua sendo o degrau de cima. */
+export const ESSENCIAL = { total: 499, parcelas: 12, parcela: "41,58", prazoDias: 3 } as const;
+
 /* O SITE IMERSIVO PARA MARCAS (/site-imersivo, 15/10/2026): só em português.
    R$ 4.997 é o preço dos três primeiros projetos (preço de case, decidido pelo
    Rafael em 15/10); depois deles a ideia é subir. Metade na entrada porque o

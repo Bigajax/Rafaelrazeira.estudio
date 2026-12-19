@@ -90,11 +90,14 @@ export const NO_AR = projetos.filter(p => p.url).length;
    velocidade e do foco dos dez `href="#..."`; o porquê está em ancora.ts. */
 export function Analytics() {
   const lang = useLang();
+  const t = useVit();
   useEffect(() => {
-    /* a página, o valor e a moeda do funil vêm do idioma (ver tracking.ts) */
-    initTracking({ page: lang === "en" ? "vitrine-digital-en" : "vitrine-digital", valor: OFERTA[lang].vitrine.total, currency: OFERTA[lang].moeda, lang });
+    /* a página, o valor e a moeda do funil vêm do idioma (ver tracking.ts);
+       desde 19/12 a página e o valor vêm do dicionário (`pagina`), para a
+       /vitrine-essencial contar como ela mesma e com R$499 */
+    initTracking({ page: t.pagina.id, valor: t.pagina.valor, currency: OFERTA[lang].moeda, lang });
     ligarAncoras();
-  }, [lang]);
+  }, [lang, t.pagina.id, t.pagina.valor]);
   return null;
 }
 
@@ -196,6 +199,73 @@ function LojaAchada({ loja }: { loja: LojaEncontrada | null }) {
   const lang = useLang();
   if (!loja) return null;
   return <p className={s.lojaAchada}>{t.form.lojaAchada1}<b>@{loja.arroba}</b>{preencher(t.form.lojaAchada2, { n: (loja.seguidores ?? 0).toLocaleString(lang === "en" ? "en-US" : "pt-BR") })}</p>;
+}
+
+/* ---------- só o @ (19/12/2026, a /vitrine-essencial) ----------
+   Pedido do Rafael: "sem formulário". Com `pagina.soArroba` no dicionário,
+   o hero e a janela pedem só o @ da loja: sem quiz, sem nome e sem WhatsApp.
+   O envio grava direto, pelo mesmo caminho do formulário (a rota confere o @
+   na Meta e cria o card), e a prévia volta pelo direct do Instagram da loja.
+   `variante` decide a roupa: o campo em pílula do hero (`.heroEntrada`, o
+   mesmo do /en) ou o cartão da janela (`.tag`). Na janela leva o id
+   hero-form, o alvo dos outros botões da página; no hero, nenhum. */
+function FormSoArroba({ variante }: { variante: "hero" | "janela" }) {
+  const t = useVit();
+  const so = t.pagina.soArroba;
+  const [enviando, setEnviando] = useState(false);
+  const [feito, setFeito] = useState<{ loja: LojaEncontrada | null } | null>(null);
+  const [invalido, setInvalido] = useState("");
+  const [diag, setDiag] = useState<DiagnosticoArroba | null>(null);
+  const [recusas, setRecusas] = useState(0);
+  if (!so) return null;
+  async function enviar(e: FormEvent<HTMLFormElement>) {
+    e.preventDefault();
+    if (enviando) return;
+    const campo = e.currentTarget.querySelector<HTMLInputElement>('input[name="instagram"]');
+    const arroba = String(campo?.value || "").trim();
+    setInvalido(""); setDiag(null);
+    if (!arroba) { campo?.focus(); return; }
+    const d = diagnosticoDoArroba(arroba);
+    if (d) { setDiag(d); return; }
+    setEnviando(true);
+    const r = await enviarLeadVitrine({ nome: "", whatsapp: "", instagram: arroba, ctaPosition: variante === "hero" ? "hero_form" : "form", pagina: t.pagina.id, lang: "pt" });
+    setEnviando(false);
+    if (r.arrobaInvalido) { setInvalido(arroba); setRecusas(n => n + 1); return; }
+    /* sem gravar, o lead-flow já levou a pessoa ao WhatsApp com o @ escrito */
+    if (r.salvo) setFeito({ loja: r.loja });
+  }
+  const id = variante === "janela" ? "hero-form" : undefined;
+  if (feito) return <div id={id} className={variante === "janela" ? `${s.tag} ${s.tagConfirm}` : s.soArrobaOk} role="status">
+    <span className={s.okIcone} aria-hidden><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round"><path d="M5 12.5 10 17.5 19 7" /></svg></span>
+    <div>
+      <p className={s.formTitle}>{so.okTitulo}<br /><span>{so.okSub}</span></p>
+      <LojaAchada loja={feito.loja} />
+    </div>
+  </div>;
+  const campo = <input name="instagram" aria-label={t.etiqueta.instaAria} placeholder={t.etiqueta.instaPh} autoCapitalize="off" autoCorrect="off" spellCheck={false} enterKeyHint="send"
+    onInput={e => { e.currentTarget.value = e.currentTarget.value.replace(/^\s*(?:https?:\/\/)?(?:www\.)?instagram\.com\//i, "").replace(/[@\s]/g, "").replace(/\/.*$/, ""); }} />;
+  const botao = enviando ? t.etiqueta.enviando : t.hero.cta;
+  if (variante === "hero") return <>
+    <form className={s.heroEntrada} onSubmit={enviar} noValidate>
+      <label>
+        <span aria-hidden><IconeInstagram id="insta-degrade-so-hero" size={20} /></span>
+        {campo}
+      </label>
+      <button className={`${s.button} ${s.acao}`} disabled={enviando} data-cta="hero_abrir" data-cta-dest="form">{botao}</button>
+    </form>
+    <div className={s.soArrobaAviso}><ErroArroba arroba={invalido} diag={diag} recusas={recusas} /></div>
+  </>;
+  return <form id={id} className={`${s.tag} ${s.soArrobaJanela}`} onSubmit={enviar} noValidate>
+    <p className={s.tagLead}>{t.etiqueta.lead}</p>
+    <p className={s.tagSub}>{t.etiqueta.sub}</p>
+    <hr className={s.tagRule} />
+    <label className={s.soArrobaCampo}>
+      <span aria-hidden><IconeInstagram id="insta-degrade-so-janela" size={20} /></span>
+      {campo}
+    </label>
+    <ErroArroba arroba={invalido} diag={diag} recusas={recusas} />
+    <button className={`${s.button} ${s.acao}`} disabled={enviando}>{botao}</button>
+  </form>;
 }
 
 const ChatStrip = ({ label, note, children }: { label: string; note?: string; children: React.ReactNode }) =>
@@ -571,6 +641,8 @@ function HeroForm() {
          WhatsApp e a coluna `canal` no banco. Só o hero não mandava. */
       instagram: String(f.get("instagram") || ""),
       ctaPosition: "hero_form",
+      /* a página que o card do CRM e o quiz da rota leem (19/12/2026) */
+      pagina: t.pagina.id,
       lang,
     });
     setEnviando(false);
@@ -622,7 +694,7 @@ function HeroForm() {
   /* os passos do quiz moram dentro do mesmo #hero-form: o "Tocou no
      formulário" e o rastreio da página continuam valendo */
   if (!noContato) return <div id="hero-form" className={s.tag}>
-    <PassoQuiz passo={passo} respostas={respostas} escolher={escolher} voltar={() => setPasso(p => Math.max(0, p - 1))} />
+    <PassoQuiz passo={passo} respostas={respostas} escolher={escolher} voltar={() => setPasso(p => Math.max(0, p - 1))} tituloPreco={t.pagina.quizPreco} />
   </div>;
   return <form id="hero-form" className={s.tag} onSubmit={submit}>
     {comQuiz && <BarraQuiz passo={PERGUNTAS.length} total={PERGUNTAS.length + 1} />}
@@ -960,7 +1032,13 @@ function EntradaDoHero() {
      esse clique). Guarda o data-cta="hero_abrir": a pílula do topo e a barra
      do celular medem a visibilidade dele. O campo do @ continua abaixo, no
      código, para o /en, que não mudou. */
-  if (useLang() === "pt") return <>
+  const lang = useLang();
+  /* a /vitrine-essencial (19/12/2026): o campo do @ no próprio hero, que já envia */
+  if (t.pagina.soArroba) return <>
+    <FormSoArroba variante="hero" />
+    <p className={s.heroMicro}>{t.hero.micro}</p>
+  </>;
+  if (lang === "pt") return <>
     <a className={`${s.button} ${s.acao} ${s.heroBotaoUnico}`} href="#hero-form" data-cta="hero_abrir" data-cta-dest="form">
       {t.hero.cta}
       <span aria-hidden><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round"><path d="M5 12h14M13 6l6 6-6 6" /></svg></span>
@@ -1282,7 +1360,8 @@ function ModalDoFormulario() {
     <button type="button" className={s.modalFechar} aria-label={t.hero.modalFechar} onClick={() => ref.current?.close()}>
       <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden><path d="M6 6l12 12M18 6L6 18" /></svg>
     </button>
-    <HeroForm />
+    {/* a /vitrine-essencial (19/12/2026): a janela pede só o @ */}
+    {t.pagina.soArroba ? <FormSoArroba variante="janela" /> : <HeroForm />}
   </dialog>;
 }
 
@@ -1997,6 +2076,7 @@ export function Offer() {
       instagram: String(f.get("instagram") || ""),
       plano: plan,
       ctaPosition: "form",
+      pagina: t.pagina.id,
       lang,
     });
     setEnviando(false);
