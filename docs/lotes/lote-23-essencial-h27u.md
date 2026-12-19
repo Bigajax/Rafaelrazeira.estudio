@@ -54,8 +54,14 @@ O original (`15 · pip-h27u-loja-fisica`, 120251261821900201) fica de fora: é o
 > Manda o @ da sua loja: em até 24h a prévia chega no seu direct, montada com as suas peças. Sem
 > custo.
 >
-> Gostou? Por R$ 499 ela vai pro ar em 3 dias úteis, do jeito que você viu. No Pix ou em 12x de
-> R$ 41,58 sem juros. Uma vez só, sem mensalidade.
+> Gostou? Por R$ 499 ela vai pro ar em 3 dias úteis, do jeito que você viu. No Pix ou em até 12x
+> no cartão. Uma vez só, sem mensalidade.
+
+> [!warning] A parcela só entra com o sem juros ligado (19/12/2026)
+> Consultado na API de parcelas do Mercado Pago no dia: hoje o 12x sai a R$ 50,78 (R$ 609,33, juros
+> do comprador). Enquanto for assim, o texto é "em até 12x no cartão". Depois de ligar o sem juros na
+> conta e virar `semJuros` em `lib/oferta.ts`, a frase volta a ser "No Pix ou em 12x de R$ 41,58 sem
+> juros".
 
 **A primeira linha, três opções** (o resto não muda):
 
@@ -104,8 +110,8 @@ conjunto próprio (regra de 11/08). Igual ao L22 no que deu certo:
 ## Antes de ligar
 
 1. **A /vitrine-essencial no ar** (commit, push, a página conferida em `rafaelrazeira.com.br`).
-2. **A cobrança de R$ 499 existe**: o item em `lib/propostas.ts` e o 12x **sem juros** configurado
-   no Mercado Pago. Sem isso, o texto promete uma parcela que o checkout não cobra.
+2. **A cobrança de R$ 499 existe** desde 19/12 (`vitrine-essencial` em `lib/propostas.ts`, a página
+   `/proposta/vitrine-essencial`). O sem juros é a conta do Mercado Pago: até ligar, o texto não escreve parcela.
 3. **Os termos e a desistência** da Essencial: a página não promete nada sobre isso ainda.
 
 ## Como ler (proposta, o Rafael decide os números)
