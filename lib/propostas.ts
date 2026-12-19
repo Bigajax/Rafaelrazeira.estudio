@@ -30,6 +30,8 @@
    botões no HTML (ver proposta/CHECKOUT.md).
    ============================================================ */
 
+import { ESSENCIAL } from "./oferta";
+
 export type ItemProposta = {
   label: string;
   valor: number;
@@ -485,6 +487,22 @@ export const PROPOSTAS: Record<string, Proposta> = {
     whatsapp: "5544991246187",
     itens: {
       entrada_pix: { label: "Vitrine digital: entrada para início do projeto", valor: 199, metodo: "pix" },
+    },
+  },
+  /* A Vitrine Essencial (19/12/2026), decisão do Rafael: R$ 499 inteiros, no
+     Pix ou no cartão em até 12x. O link vai para quem gostou da prévia:
+     /proposta/vitrine-essencial (public/proposta/vitrine-essencial.html).
+     O "sem juros" que a página e o anúncio prometem NÃO mora aqui: é a
+     configuração de parcelamento da conta do Mercado Pago (o Brick só mostra
+     o que a conta oferece). Sem ela, o cartão sai com os juros do comprador e
+     o "12x de R$ 41,58 sem juros" vira promessa falsa. O webhook avisa a Meta
+     da compra (lib/meta/compra.js). Os números vêm de ESSENCIAL. */
+  "vitrine-essencial": {
+    titulo: "Razeira Studio, Vitrine Essencial",
+    whatsapp: "5544991246187",
+    itens: {
+      avista_pix: { label: "Vitrine Essencial, pagamento único no Pix", valor: ESSENCIAL.total, metodo: "pix" },
+      avista_card: { label: `Vitrine Essencial, no cartão em até ${ESSENCIAL.parcelas}x`, valor: ESSENCIAL.total, metodo: "card", maxParcelas: ESSENCIAL.parcelas },
     },
   },
   /* A Black (04/11/2026), decisão do Rafael: a página /black

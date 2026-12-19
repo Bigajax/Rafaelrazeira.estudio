@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<!-- Página por link, como toda proposta: fora do Google (app/robots.ts já barra /proposta). -->
+<meta name="robots" content="noindex, nofollow" />
+<meta name="theme-color" content="#0b0b0c" />
+<title>Vitrine Essencial · Razeira Studio</title>
+<meta name="description" content="A loja online da sua marca no ar em 3 dias úteis, do jeito que você viu na prévia. R$ 499, uma vez só, sem mensalidade." />
+<meta property="og:image" content="https://rafaelrazeira.com.br/assets/og-razeira.png" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="Razeira Studio" />
+<meta property="og:title" content="Vitrine Essencial: a sua loja no ar por R$ 499" />
+<meta property="og:description" content="Do jeito que você viu na prévia, em 3 dias úteis. Uma vez só, sem mensalidade." />
+<meta property="og:url" content="https://rafaelrazeira.com.br/proposta/vitrine-essencial" />
+
+<!-- ============================================================
+     O PAGAMENTO DA VITRINE ESSENCIAL (19/12/2026)
+
+     O link que vai para quem gostou da prévia ("vitrine-essencial" em
+     lib/propostas.ts; aqui só exibe). R$ 499 inteiros, no Pix ou no cartão
+     em até 12x. A nota do cartão NÃO diz "sem juros": isso depende do
+     parcelamento configurado na conta do Mercado Pago, e o Brick mostra o
+     que a conta oferece. Quando a conta estiver sem juros, a nota pode
+     dizer, e só então.
+     O webhook dá baixa no Caixa e avisa a Meta da compra
+     (lib/meta/compra.js). O desenho é o da /vitrine-essencial: preto, letra
+     Schibsted, o verde numa palavra e o rosa só no botão que paga.
+     ============================================================ -->
+
+<link rel="icon" type="image/png" href="/assets/favicon.png" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="/css/proposta-checkout.css" />
+<script src="/js/proposta-checkout.js" defer></script>
+
+<style>
+:root{
+  --preto:#0b0b0c; --cartao:#141416; --fio:#2e2e33;
+  --texto:#f5f5f3; --apoio:#a9adaf; --verde:#2fc983; --rosa:#e31b62; --rosa-escuro:#b81250;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+html,body{margin:0;background:var(--preto);color:var(--texto);overflow-x:clip}
+body{font-family:"Schibsted Grotesk",system-ui,sans-serif;line-height:1.45;-webkit-font-smoothing:antialiased;min-height:100svh}
+main{max-width:480px;margin:0 auto;padding:28px 18px 48px;display:grid;gap:22px}
+.logo{display:block;width:150px;height:auto;margin:0 0 6px}
+.selo{justify-self:start;margin:0;padding:6px 12px;border:1px solid var(--fio);border-radius:999px;color:var(--apoio);font-size:13px;font-weight:500}
+h1{margin:0;font-weight:400;font-size:clamp(32px,8.6vw,42px);line-height:1.04;letter-spacing:-.035em;text-wrap:balance}
+h1 em{font-style:normal;color:var(--verde)}
+.linha{margin:0;color:var(--apoio);font-size:17px}
+.linha b{color:var(--texto);font-weight:600}
+.pagar{display:grid;gap:10px}
+.btn{-webkit-appearance:none;appearance:none;cursor:pointer;width:100%;min-height:56px;border-radius:999px;padding:14px 22px;font:600 17px/1.15 "Schibsted Grotesk",system-ui,sans-serif;transition:background-color .15s ease,transform .15s ease}
+.btn:active{transform:scale(.98)}
+.btn:focus-visible,.duvida:focus-visible{outline:3px solid var(--texto);outline-offset:3px}
+.btn--pix{background:var(--rosa);color:#fff;border:0}
+.btn--pix:hover{background:var(--rosa-escuro)}
+.btn--card{background:transparent;color:var(--texto);border:1px solid var(--fio)}
+.btn--card:hover{background:var(--cartao)}
+.nota{margin:2px 0 0;color:var(--apoio);font-size:13px;text-align:center}
+.vem{margin:0;padding:20px;border-radius:24px;background:var(--cartao);display:grid;gap:10px}
+.vem h2{margin:0;font-size:15px;font-weight:600}
+.vem ul{margin:0;padding:0;list-style:none;display:grid;gap:8px;color:var(--apoio);font-size:15px}
+.vem li{display:flex;gap:10px;align-items:flex-start}
+.vem li::before{content:"";flex:none;width:7px;height:7px;margin-top:8px;border-radius:50%;background:var(--verde)}
+.duvida{display:block;color:var(--apoio);font-size:14px;text-align:center;text-decoration:none}
+.duvida strong{color:var(--texto);font-weight:500;text-decoration:underline;text-underline-offset:3px}
+@media (prefers-reduced-motion:reduce){.btn{transition:none}.btn:active{transform:none}}
+</style>
+</head>
+<body data-proposta="vitrine-essencial">
+<main>
+  <img class="logo" src="/assets/marca/razeira-studio-clara.svg" width="150" height="20" alt="razeira.studio" />
+  <p class="selo">Vitrine Essencial</p>
+  <h1>A sua loja online no ar em 3 dias úteis, <em>do jeito que você viu.</em></h1>
+  <p class="linha"><b>R$ 499</b>, uma vez só. Sem mensalidade.</p>
+
+  <div class="pagar">
+    <button class="btn btn--pix" type="button" data-checkout-item="avista_pix">Pagar R$ 499 no Pix</button>
+    <button class="btn btn--card" type="button" data-checkout-item="avista_card">R$ 499 no cartão, em até 12x</button>
+    <p class="nota">No cartão, as parcelas aparecem antes de você confirmar.</p>
+  </div>
+
+  <section class="vem" aria-labelledby="vem-titulo">
+    <h2 id="vem-titulo">O que vai para o ar</h2>
+    <ul>
+      <li>A loja da prévia, como você viu</li>
+      <li>As peças da prévia cadastradas, com foto, preço e tamanho</li>
+      <li>O pedido chegando pronto no seu WhatsApp</li>
+      <li>O painel no celular, para você trocar preço, foto e estoque e cadastrar peça nova</li>
+      <li>Num endereço sualoja.vercel.app</li>
+    </ul>
+  </section>
+
+  <a class="duvida" href="https://wa.me/5544991246187?text=Oi%2C%20Rafael!%20Tenho%20uma%20d%C3%BAvida%20sobre%20a%20Vitrine%20Essencial." target="_blank" rel="noopener">Ficou alguma dúvida? <strong>Fala com o estúdio no WhatsApp</strong></a>
+</main>
+</body>
+</html>
