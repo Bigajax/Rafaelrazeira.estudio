@@ -29,7 +29,7 @@ o webhook avisa a Meta da compra, `lib/meta/compra.js`).
   (120252739983370201), cópia do L22 pela Windsor (só Reels e Stories, os 8 estados, Advantage+,
   exclusões, Contact, 7 dias de clique), R$ 50/dia, ATIVO. Três anúncios com o texto aprovado do lote
   23 e os vídeos de outubro: A dividido (120252739995280201), B tela cheia (120252740005520201), C
-  polaroides (120252740006110201), UTM `l23-h27-a|b|c`, os 83 aprimoramentos desligados; em revisão
+  polaroides (120252740006110201) e, a pedido do Rafael, o ORIGINAL do h27u (L23-H27-O, 120252740203380201, vídeo do anúncio 15, com o "cód. SP-AD-0002" no balão e a logo RR antiga), UTM `l23-h27-a|b|c|o`, os 83 aprimoramentos desligados; em revisão
   da Meta às 14h. **O L22 foi PAUSADO** (120252652851550201). Saldo no limite: R$ 326,98, uns 6 dias.
   Régua: parar e ler com R$ 300 sem nenhuma venda.
 
