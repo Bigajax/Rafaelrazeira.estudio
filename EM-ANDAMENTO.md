@@ -25,6 +25,14 @@ o webhook avisa a Meta da compra, `lib/meta/compra.js`).
 - E-mail e aviso no celular seguem sem configurar na produção (desde 01/09, nota
   `avisos-de-lead-em-producao`): o lead se vê pelo CRM.
 
+- **O L23 LIGADO (19/12, tarde, decisão do Rafael):** conjunto `essencial · L23 · reels · br`
+  (120252739983370201), cópia do L22 pela Windsor (só Reels e Stories, os 8 estados, Advantage+,
+  exclusões, Contact, 7 dias de clique), R$ 50/dia, ATIVO. Três anúncios com o texto aprovado do lote
+  23 e os vídeos de outubro: A dividido (120252739995280201), B tela cheia (120252740005520201), C
+  polaroides (120252740006110201), UTM `l23-h27-a|b|c`, os 83 aprimoramentos desligados; em revisão
+  da Meta às 14h. **O L22 foi PAUSADO** (120252652851550201). Saldo no limite: R$ 326,98, uns 6 dias.
+  Régua: parar e ler com R$ 300 sem nenhuma venda.
+
 ### Antes (19/12, manhã): a construção
 
 Decisão do Rafael: a Vitrine Essencial (a prévia vai ao ar como está, R$ 499 no Pix ou 12x sem
