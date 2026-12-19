@@ -17,7 +17,7 @@ o webhook avisa a Meta da compra, `lib/meta/compra.js`).
 - **Achado 1, corrigido:** a conta do Mercado Pago cobra juros do comprador (12x de R$ 50,78,
   R$ 609,33, consultado na API de parcelas). A página dizia "12x de R$ 41,58 sem juros" de 12h43
   até a correção (`e9aa3c2`): agora `ESSENCIAL.semJuros = false` e tudo diz "em até 12x no cartão".
-  **Com o Rafael:** ligar o sem juros na conta; depois conferir na mesma API e virar o `semJuros`.
+  **Decidido pelo Rafael na mesma tarde: fica com juros do comprador.** O `semJuros` fica falso.
 - **Achado 2, corrigido (todas as páginas, o L22 incluso):** o `IG_GRAPH_TOKEN` da produção foi
   invalidado pela Meta (log: "The session has been invalidated because the user changed their
   password"). **Trocado em 19/12 com o ok dele** (o do `.env.local`, redeploy do deploy no ar) e

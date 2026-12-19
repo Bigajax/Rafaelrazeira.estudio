@@ -28,9 +28,10 @@ export interface OfertaIdioma {
    do jeito que ele viu, com as peças dela e o painel, sem rodada de ajustes
    e sem domínio próprio. O preço baixo tem motivo verdadeiro (a loja já está
    feita), o mesmo da oferta às amostras de 17/12. À vista, sem entrada: Pix
-   ou cartão em 12x SEM JUROS, com os juros do Mercado Pago por conta do
-   estúdio (decisão dele, sabendo que sobram perto de R$ 420). `parcela` é
-   499/12 arredondado; só vale escrita enquanto o sem juros for do estúdio.
+   ou cartão em até 12x COM os juros do comprador (decisão do Rafael em
+   19/12, à tarde: "deixa com juros"; de manhã tinha sido sem juros por conta
+   do estúdio). O estúdio recebe os R$ 499 menos a taxa do Mercado Pago.
+   `parcela` (499/12) só serve se um dia o sem juros voltar.
    A de R$ 999 (`vitrine`, abaixo) continua sendo o degrau de cima.
 
    ---------- `semJuros`: o que a conta do Mercado Pago faz HOJE ----------
@@ -38,9 +39,10 @@ export interface OfertaIdioma {
    pública do site: 12x de R$ 50,78 (R$ 609,33, 22% de juros do comprador). A
    conta ainda não está sem juros, e a página dizia "12x de R$ 41,58 sem juros"
    (publicada às 12h43, corrigida na mesma tarde). Enquanto for `false`, a
-   página e o quiz dizem "em até 12x no cartão", sem parcela escrita. Virar
-   `true` SÓ depois de ligar o parcelamento sem juros na conta e conferir de
-   novo na mesma API (amount=499): o 12x tem de sair com installment_rate 0. */
+   página e o quiz dizem "em até 12x no cartão", sem parcela escrita. Na mesma
+   tarde o Rafael decidiu ficar com os juros do comprador: fica `false`. Virar
+   `true` SÓ se ele mudar de ideia, depois de ligar o sem juros na conta e
+   conferir de novo na mesma API (amount=499): installment_rate 0 no 12x. */
 export const ESSENCIAL = { total: 499, parcelas: 12, parcela: "41,58", prazoDias: 3, semJuros: false } as const;
 
 /* O SITE IMERSIVO PARA MARCAS (/site-imersivo, 15/10/2026): só em português.

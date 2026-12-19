@@ -57,7 +57,8 @@ O original (`15 · pip-h27u-loja-fisica`, 120251261821900201) fica de fora: é o
 > Gostou? Por R$ 499 ela vai pro ar em 3 dias úteis, do jeito que você viu. No Pix ou em até 12x
 > no cartão. Uma vez só, sem mensalidade.
 
-> [!warning] A parcela só entra com o sem juros ligado (19/12/2026)
+> [!warning] Com juros do comprador, decisão do Rafael (19/12/2026)
+> "Deixa com juros": o texto fica "em até 12x no cartão", sem parcela.
 > Consultado na API de parcelas do Mercado Pago no dia: hoje o 12x sai a R$ 50,78 (R$ 609,33, juros
 > do comprador). Enquanto for assim, o texto é "em até 12x no cartão". Depois de ligar o sem juros na
 > conta e virar `semJuros` em `lib/oferta.ts`, a frase volta a ser "No Pix ou em 12x de R$ 41,58 sem
