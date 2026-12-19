@@ -3,7 +3,29 @@
 O bastão entre os agentes. Leia antes de começar; atualize ao terminar. As regras de uso
 estão no `AGENTS.md`.
 
-## A /vitrine-essencial, R$ 499 (Claude, 19/12/2026): SÓ NA MÁQUINA, sem commit
+## A /vitrine-essencial, R$ 499 (Claude, 19/12/2026): NO AR
+
+**No ar desde 19/12** (commits `69c628c`, `fd13dda`, `e9aa3c2`, Vercel Ready, conferido por curl):
+https://rafaelrazeira.com.br/vitrine-essencial e o pagamento em
+https://rafaelrazeira.com.br/proposta/vitrine-essencial (`vitrine-essencial` em `lib/propostas.ts`;
+o webhook avisa a Meta da compra, `lib/meta/compra.js`).
+
+- **Testado no ar** (o @ do estúdio, Meta e Mixpanel interceptados e barrados, lead e card
+  apagados depois): lead e card certos; o pixel e a CAPI sairiam com Lead e Contact de valor 499;
+  a Mixpanel com `page=vitrine-digital-essencial`. O pagamento abriu sem cobrar: a config devolve os
+  dois itens de R$ 499, a janela do Pix e o Brick do cartão carregam.
+- **Achado 1, corrigido:** a conta do Mercado Pago cobra juros do comprador (12x de R$ 50,78,
+  R$ 609,33, consultado na API de parcelas). A página dizia "12x de R$ 41,58 sem juros" de 12h43
+  até a correção (`e9aa3c2`): agora `ESSENCIAL.semJuros = false` e tudo diz "em até 12x no cartão".
+  **Com o Rafael:** ligar o sem juros na conta; depois conferir na mesma API e virar o `semJuros`.
+- **Achado 2, NÃO corrigido (todas as páginas, o L22 incluso):** o `IG_GRAPH_TOKEN` da produção foi
+  invalidado pela Meta (log: "The session has been invalidated because the user changed their
+  password"). Todo @ entra "desconhecido": @ falso e conta pessoal passam e viram Contact. O token
+  do `.env.local` funciona. **Precisa do ok do Rafael** para trocar o da Vercel e republicar.
+- E-mail e aviso no celular seguem sem configurar na produção (desde 01/09, nota
+  `avisos-de-lead-em-producao`): o lead se vê pelo CRM.
+
+### Antes (19/12, manhã): a construção
 
 Decisão do Rafael: a Vitrine Essencial (a prévia vai ao ar como está, R$ 499 no Pix ou 12x sem
 juros). A página é a /vitrine-digital com outro dicionário. **Esperando o Rafael aprovar pelo
