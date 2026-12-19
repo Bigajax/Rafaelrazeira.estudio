@@ -18,10 +18,10 @@ o webhook avisa a Meta da compra, `lib/meta/compra.js`).
   R$ 609,33, consultado na API de parcelas). A página dizia "12x de R$ 41,58 sem juros" de 12h43
   até a correção (`e9aa3c2`): agora `ESSENCIAL.semJuros = false` e tudo diz "em até 12x no cartão".
   **Com o Rafael:** ligar o sem juros na conta; depois conferir na mesma API e virar o `semJuros`.
-- **Achado 2, NÃO corrigido (todas as páginas, o L22 incluso):** o `IG_GRAPH_TOKEN` da produção foi
+- **Achado 2, corrigido (todas as páginas, o L22 incluso):** o `IG_GRAPH_TOKEN` da produção foi
   invalidado pela Meta (log: "The session has been invalidated because the user changed their
-  password"). Todo @ entra "desconhecido": @ falso e conta pessoal passam e viram Contact. O token
-  do `.env.local` funciona. **Precisa do ok do Rafael** para trocar o da Vercel e republicar.
+  password"). **Trocado em 19/12 com o ok dele** (o do `.env.local`, redeploy do deploy no ar) e
+  conferido no ar: o @ volta "ok". **Vence em 28/12/2026, 9h13**: renovar com login do Rafael antes disso.
 - E-mail e aviso no celular seguem sem configurar na produção (desde 01/09, nota
   `avisos-de-lead-em-producao`): o lead se vê pelo CRM.
 
