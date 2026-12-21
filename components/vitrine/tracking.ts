@@ -474,7 +474,9 @@ const DESTINO_WHATSAPP = "whatsapp";
    teve o @ recusado duas vezes: é socorro, não intenção de compra, e a
    campanha não pode aprender com ele. */
 /* `faq_duvida` (28/10): o "Me chama no WhatsApp" do FAQ é dúvida, não contratação */
-const FORA_DO_LEAD = new Set(["reabrir_whats", "arroba_ajuda", "faq_duvida", "rodape_contato"]);
+/* `home_header` e `home_final_whats` (21/12): a home só conta visita e clique; o
+   "Vamos conversar" dela não é pedido de vitrine e não manda Lead com valor */
+const FORA_DO_LEAD = new Set(["reabrir_whats", "arroba_ajuda", "faq_duvida", "rodape_contato", "home_header", "home_final_whats"]);
 
 /* os únicos caminhos que são contratação de verdade, e não intenção: o
    formulário da oferta e, desde 07/08, o mini-formulário do hero */
@@ -578,7 +580,23 @@ export const cliqueModificado = (e: MouseEvent) =>
 
    `Saida` é o mais útil dos dois, porque também conta a história de quem não
    rolou nada: sai com o tempo de permanência e a profundidade máxima. */
-function medirLeitura() {
+/* ---------- uma leitura por página (21/12/2026) ----------
+   Os links entre páginas do site trocam a tela sem recarregar, e esta função
+   rodava uma vez por carregamento: a rolagem feita na segunda página entrava
+   na conta da primeira. Agora cada página abre a sua leitura e devolve a função
+   que a fecha: grava a saída com a página e o endereço DELA (o CFG e o
+   location já podem ser os da próxima) e solta os ouvintes. */
+function medirLeitura(): () => void {
+  const caminho = location.pathname;
+  const daqui = { page: CFG.page, $current_url: location.href };
+  const ouvintes = new AbortController();
+  const { signal } = ouvintes;
+  let fechada = false;
+  /* foi para uma página do site que não tem medidor (portfólio, serviços) */
+  const mudouDePagina = () => {
+    if (!fechada && location.pathname !== caminho) fechar();
+    return fechada;
+  };
   const inicio = Date.now();
   const marcos = [25, 50, 75, 100];
   let maior = 0;
@@ -593,6 +611,7 @@ function medirLeitura() {
 
   const medir = () => {
     agendado = false;
+    if (mudouDePagina()) return;
     const rolavel = document.documentElement.scrollHeight - window.innerHeight;
     /* página menor que a tela: não há o que rolar, e dividir por zero daria
        Infinity. Conta como 100% porque a pessoa já viu tudo. */
@@ -601,7 +620,7 @@ function medirLeitura() {
     for (const m of marcos) {
       if (pct >= m && maior < m) {
         maior = m;
-        mpTrack("Scroll", { profundidade: m, segundos: segundos() });
+        mpTrack("Scroll", { ...daqui, profundidade: m, segundos: segundos() });
       }
     }
   };
@@ -612,7 +631,7 @@ function medirLeitura() {
     if (agendado) return;
     agendado = true;
     requestAnimationFrame(medir);
-  }, { passive: true });
+  }, { passive: true, signal });
   medir();
 
   /* qual campo do formulário a pessoa tocou por último. No primeiro fim de
@@ -627,7 +646,7 @@ function medirLeitura() {
     /* o prefixo diz QUAL formulário: os dois têm campo `nome`, e um
        "form_ultimo_campo: nome" ambíguo não diagnostica nada */
     ultimoCampo = alvo.closest("#hero-form") ? `hero_${alvo.name}` : alvo.name;
-  });
+  }, { signal });
 
   /* ---------- a primeira interação (22/09/2026) ----------
      Na semana de 15 a 21/09, 40 dos 79 visitantes de iPhone do anúncio
@@ -640,13 +659,14 @@ function medirLeitura() {
      tipo e o tempo até ele, só para a Mixpanel. */
   let interagiu = false;
   const aoInteragir = (tipo: string) => {
-    if (interagiu) return;
+    if (mudouDePagina() || interagiu) return;
     interagiu = true;
-    mpTrack("Interagiu", { tipo, segundos: segundos() });
+    mpTrack("Interagiu", { ...daqui, tipo, segundos: segundos() });
   };
-  addEventListener("pointerdown", () => aoInteragir("toque"), { passive: true, once: true });
-  addEventListener("scroll", () => aoInteragir("rolagem"), { passive: true, once: true });
-  addEventListener("keydown", () => aoInteragir("tecla"), { once: true });
+  addEventListener("pointerdown", () => aoInteragir("toque"), { passive: true, signal });
+  /* a troca de página devolve a rolagem ao topo sozinha: chegar em 0 não é gente rolando */
+  addEventListener("scroll", () => { if (window.scrollY > 0 || location.pathname !== caminho) aoInteragir("rolagem"); }, { passive: true, signal });
+  addEventListener("keydown", () => aoInteragir("tecla"), { signal });
 
   let saiu = false;
   /* ---------- a saída que se atualiza (10/12/2026) ----------
@@ -660,6 +680,7 @@ function medirLeitura() {
     if (saiu) return;
     saiu = true;
     mpTrack("Saida", {
+      ...daqui,
       ...(voltas ? { retorno: voltas } : {}),
       segundos: segundos(),
       profundidade_max: maior,
@@ -673,28 +694,61 @@ function medirLeitura() {
      vezes não roda quando a pessoa troca de app ou fecha a aba. O mpTrack usa
      fetch com keepalive, que sobrevive à página morrendo. */
   addEventListener("visibilitychange", () => {
+    if (mudouDePagina()) return;
     if (document.visibilityState === "hidden") aoSair();
     else if (saiu) { saiu = false; voltas++; }
-  });
-  addEventListener("pagehide", aoSair);
+  }, { signal });
+  addEventListener("pagehide", () => { if (!mudouDePagina()) aoSair(); }, { signal });
+
+  function fechar() {
+    if (fechada) return;
+    fechada = true;
+    aoSair();
+    ouvintes.abort();
+    /* voltar para cá depois é outra visita a esta página */
+    if (paginaContada === caminho) paginaContada = "";
+  }
+  return fechar;
 }
 
-let iniciado = false;
+/* ---------- uma visita por PÁGINA (21/12/2026) ----------
+   Era uma trava só, `iniciado`, por carregamento: quem ia da /loja-online para
+   a home e de lá para a /vitrine-digital não contava na vitrine. Agora o que é
+   do carregamento (pixel e ouvintes do documento) liga uma vez, e a visita, a
+   leitura e a oferta são de cada página. */
+let ligado = false;
+let paginaContada = "";
+let fecharPagina: (() => void) | null = null;
 
 /* Chamado no mount da página (componente <Analytics />). */
 export function initTracking(cfg?: Partial<ConfigTracking>) {
   /* antes da guarda: a página, o valor e a moeda valem mesmo sem consentimento */
   if (cfg) Object.assign(CFG, cfg);
-  if (iniciado || !podeRastrear()) return;   // guarda contra StrictMode/remontagem
-  iniciado = true;
+  if (!podeRastrear()) return;
+  if (paginaContada === location.pathname) return;   // guarda contra StrictMode/remontagem
+  fecharPagina?.();
+  paginaContada = location.pathname;
+  const primeira = !ligado;
+  ligado = true;
+  if (primeira) ligarPixel();
+  contarPagina();
+  if (primeira) ouvirDocumento();
+}
 
+function ligarPixel() {
   salvarFbclid();
   carregarPixel();
+  /* o fbevents manda um PageView próprio a cada troca de endereço, sem o
+     event_id: somado ao de contarPagina, a Meta contaria a página duas vezes */
+  if (window.fbq) (window.fbq as FbqStub & { disablePushState?: boolean }).disablePushState = true;
   /* external_id no init: o pixel passa a mandar essa chave em todo evento do
      browser e hasheia sozinho. É o que segura o casamento de um formulário
      sem e-mail e sem telefone, e é o mesmo código que vai na mensagem do
      WhatsApp, para a venda registrada depois amarrar nesta visita. */
   fbq("init", PIXEL_ID, { external_id: externalId() });
+}
+
+function contarPagina() {
   /* PageView pelos DOIS caminhos, deduplicado pelo mesmo event_id, desde
      06/08. Antes saía só do navegador, e no navegador interno do Instagram o
      fbevents.js falha com frequência: o PageView se perdia enquanto o Lead
@@ -707,15 +761,17 @@ export function initTracking(cfg?: Partial<ConfigTracking>) {
      prerender), é o navegador pré-carregando e não uma pessoa olhando.
      É a outra metade da prova do "Interagiu" em medirLeitura. */
   mpTrack("PageView", { visivel: document.visibilityState === "visible" });
-  medirLeitura();
+  const fecharLeitura = medirLeitura();
+  let obs: IntersectionObserver | null = null;
+  fecharPagina = () => { fecharLeitura(); obs?.disconnect(); };
 
   // ViewContent — visitante viu a oferta (1x por sessão)
   const oferta = document.getElementById("oferta");
   if (oferta) {
-    const obs = new IntersectionObserver((entradas) => {
+    obs = new IntersectionObserver((entradas) => {
       entradas.forEach(en => {
         if (!en.isIntersecting) return;
-        obs.disconnect();
+        obs?.disconnect();
         umaVezPorSessao("mp_vc_oferta", () => {
           conversao("ViewContent",
             { content_name: "oferta-vitrine", content_category: "vitrine-digital", value: CFG.valor, currency: CFG.currency },
@@ -726,7 +782,10 @@ export function initTracking(cfg?: Partial<ConfigTracking>) {
     }, { threshold: 0.3 });
     obs.observe(oferta);
   }
+}
 
+/* os ouvintes do documento valem para todas as páginas: ligam uma vez só */
+function ouvirDocumento() {
   // ClickCTA — 1 evento por clique em [data-cta], com location/destination.
   // Evento custom: serve para ler a página, não para a Meta otimizar.
   document.addEventListener("click", (e) => {

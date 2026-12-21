@@ -15,14 +15,15 @@
    não recebeu nenhum contato da home de setembro a dezembro de 2026
    (conferido no banco em 10/12).
 
-   SEM o medidor da vitrine (initTracking) de propósito: ele tem uma trava de
-   "já iniciei" que vale para a sessão inteira, e quem viesse daqui para a
-   /vitrine-digital por um Link ficaria sem o PageView de lá.
+   Com o medidor da vitrine desde 21/12/2026 (page "home"), quando ele passou a
+   contar uma visita por página. Só visita e clique: os botões de WhatsApp
+   daqui não mandam Lead (FORA_DO_LEAD, em components/vitrine/tracking.ts).
 
    public/estudio continua existindo: a /landing-page, a /black e a
    /en/landing-page usam o CSS e os módulos de lá. Só o index.html saiu.
    ============================================================ */
 import Link from "next/link";
+import { useEffect } from "react";
 import v from "@/app/(pt)/vitrine-digital/vitrine.module.css";
 import { LangProvider } from "@/components/i18n";
 import { LojasFotos } from "@/components/loja-online/LojasFotos";
@@ -32,6 +33,7 @@ import { QuemFazCurto, Rodape } from "@/components/vitrine/mobbin";
 import { IconeWhatsApp, LOJAS_DA_FAIXA, LOJAS_NOMES } from "@/components/vitrine/sections";
 import { casos } from "@/data/casos";
 import { projetos } from "@/data/portfolio";
+import { initTracking } from "@/components/vitrine/tracking";
 import { linkWhatsApp } from "@/lib/contato";
 import { OFERTA } from "@/lib/oferta";
 import { DEGRAUS, MENSALIDADE_ECOMMERCE } from "@/lib/oferta-performance";
@@ -58,6 +60,7 @@ const Seta = () => <svg viewBox="0 0 24 24" width="14" height="14" fill="none" s
 const SetaDireita = () => <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden><path d="M5 12h14M13 6l6 6-6 6" /></svg>;
 
 export function EstudioNoite() {
+  useEffect(() => { initTracking({ page: "home", valor: OFERTA.pt.vitrine.total, currency: "BRL", lang: "pt" }); }, []);
   const palavras = (DEPO.destaque ?? "").split(" ");
   const verdeDesde = DEPO.destaqueFim && DEPO.destaque?.endsWith(DEPO.destaqueFim) ? palavras.length - DEPO.destaqueFim.split(" ").length : palavras.length;
   return <LangProvider lang="pt" messages={MSGS}><div className={`${p.page} ${s.page}`}>
