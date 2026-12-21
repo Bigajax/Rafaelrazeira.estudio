@@ -114,19 +114,35 @@ img{display:block;max-width:100%}
 .cartao li{padding:14px 0;border-top:1px solid #dcdcd9;font-size:16px;color:var(--suave);text-wrap:pretty}
 .cartao--loja li{color:var(--ink);border-color:var(--fio)}
 
-/* o painel: três telas de exemplo */
-.telas{margin-top:40px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
-@media(max-width:860px){.telas{grid-template-columns:1fr}}
-.telas figure{padding:12px 12px 22px;border-radius:30px;background:var(--cinza)}
-.telas img{width:100%;height:auto;border-radius:20px;box-shadow:0 0 0 1px var(--fio)}
-.telas figcaption{margin:18px 10px 0;font-size:16px;color:var(--suave);text-wrap:pretty}
-.telas figcaption b{color:var(--ink);font-weight:500}
-.telas-nota{margin-top:16px;font-size:14px;color:var(--suave)}
-@media(max-width:560px){
-  .telas{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;margin-inline:-20px;padding:0 20px 6px;scroll-padding-inline:20px;scrollbar-width:none}
-  .telas::-webkit-scrollbar{display:none}
-  .telas figure{flex:0 0 76%;scroll-snap-align:start}
-}
+/* a versão didática (21/12/2026): três partes numeradas, frases curtas */
+.passo-de{font:500 14px/1 var(--font);color:var(--verde);margin-bottom:14px}
+.passos{list-style:none;margin-top:40px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+@media(max-width:860px){.passos{grid-template-columns:1fr}}
+.passos li{padding:clamp(26px,3vw,36px);border-radius:30px;background:var(--cinza)}
+.passos span{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:var(--noite);color:var(--tinta);font:500 18px/1 var(--font)}
+.passos h3{margin-top:22px;font:400 clamp(24px,2.4vw,30px)/1.1 var(--font);letter-spacing:-.035em}
+.passos p{margin-top:10px;font-size:16px;color:var(--suave);text-wrap:pretty}
+.sec--cinza{background:var(--cinza)}
+.sec--cinza .duas{align-items:center}
+.faz{list-style:none;margin-top:28px}
+.faz li{padding:16px 0;border-top:1px solid #dcdcd9;font-size:17px;color:var(--suave);text-wrap:pretty}
+.faz li b{display:block;color:var(--ink);font-weight:500;margin-bottom:2px}
+.nota--pq{font-size:15px;margin-top:12px}
+.tela-painel{padding:12px;border-radius:30px;background:#fff}
+.tela-painel img{width:100%;height:auto;border-radius:20px;box-shadow:0 0 0 1px var(--fio)}
+.tela-painel figcaption{margin:14px 8px 4px;font-size:14px;color:var(--suave)}
+@media(max-width:560px){.tela-painel{max-width:300px;margin:0 auto}}
+.conta{margin-top:36px;border-radius:30px;background:var(--noite);color:var(--tinta);padding:8px clamp(24px,3vw,42px)}
+.conta-linha{display:flex;align-items:center;justify-content:space-between;gap:16px 32px;padding:clamp(22px,2.6vw,32px) 0}
+.conta-linha+.conta-linha{border-top:1px solid #323236}
+.conta-linha h3{font:500 18px/1.25 var(--font);letter-spacing:-.02em}
+.conta-linha p{margin-top:6px;font-size:15px;color:#c9ccce;max-width:30em;text-wrap:pretty}
+.conta-valor{flex:none;margin:0!important;font:400 clamp(38px,5vw,64px)/1 var(--font)!important;letter-spacing:-.05em;color:var(--tinta)!important;white-space:nowrap}
+@media(max-width:600px){.conta-linha{flex-direction:column;align-items:flex-start}}
+.fora{list-style:none}
+.fora li{padding:16px 0;border-top:1px solid var(--fio);font-size:16px;color:var(--suave);text-wrap:pretty}
+.fora li:first-child{border-top:0;padding-top:0}
+.fora b{color:var(--ink);font-weight:500}
 
 /* as etapas no bloco preto */
 .bloco{width:min(1200px,calc(100% - 20px));margin:0 auto;padding:clamp(48px,6vw,88px) 0;border-radius:clamp(28px,4vw,46px);
@@ -190,18 +206,17 @@ img{display:block;max-width:100%}
 
 <header class="topo">
   <img src="/assets/marca/razeira-studio-clara.svg" width="135" height="18" alt="razeira.studio" />
-  <a href="#preco">Ver o investimento <span aria-hidden="true">↗</span></a>
+  <a href="#preco">Ver o valor <span aria-hidden="true">↗</span></a>
 </header>
 
-<!-- HERO -->
+<!-- 1. O QUE É -->
 <section class="hero">
   <div class="wrap">
     <p class="hero-para">Proposta para a Mary Shoes</p>
-    <h1>A loja que vocês viram, <em>agora vendendo de verdade.</em></h1>
+    <h1>A loja que vocês viram, <em>vendendo de verdade.</em></h1>
     <div class="hero-lado">
-      <p>A cliente escolhe a numeração, põe na sacola e paga com Pix ou cartão no próprio site. O pedido chega pago no painel da loja, com o estoque já baixado.</p>
-      <p class="valores"><b>R$ 1.990</b> para montar a loja online.<br /><b>R$ 249,90 por mês</b> só depois da entrega.</p>
-      <a class="btn btn--rosa" href="#preco">Pagar e começar <i aria-hidden="true">→</i></a>
+      <p>Hoje a amostra só mostra as peças. Na loja online, a cliente compra e paga pelo site, a qualquer hora, sem precisar chamar no WhatsApp.</p>
+      <a class="btn btn--rosa" href="#como">Entender como funciona <i aria-hidden="true">↓</i></a>
     </div>
 
     <div class="janela">
@@ -214,105 +229,61 @@ img{display:block;max-width:100%}
         <iframe src="https://maryshoesbag.vercel.app" title="A amostra da Mary Shoes" loading="lazy"></iframe>
       </div>
     </div>
-    <p class="janela-nota"><span class="so-mouse">É a amostra de vocês de verdade: role aí dentro, ou <a href="https://maryshoesbag.vercel.app" target="_blank" rel="noopener">abra numa aba nova</a>.</span><span class="so-toque">É a amostra de vocês de verdade. <a href="https://maryshoesbag.vercel.app" target="_blank" rel="noopener">Abrir a amostra</a>.</span></p>
+    <p class="janela-nota"><span class="so-mouse">É a amostra de vocês: role aí dentro, ou <a href="https://maryshoesbag.vercel.app" target="_blank" rel="noopener">abra numa aba nova</a>.</span><span class="so-toque">É a amostra de vocês. <a href="https://maryshoesbag.vercel.app" target="_blank" rel="noopener">Abrir a amostra</a>.</span></p>
   </div>
 </section>
 
-<!-- O QUE MUDA -->
-<section class="sec">
+<!-- 2. COMO A CLIENTE COMPRA -->
+<section class="sec" id="como">
   <div class="wrap">
-    <h2 class="h2">A mesma loja, <em>com o caixa ligado.</em></h2>
-    <p class="nota">A cara, as marcas e a Santa Lolla abrindo ficam como vocês viram, com os ajustes que vocês pedirem. Muda o que acontece quando a cliente decide comprar.</p>
-    <div class="muda">
-      <div class="cartao">
-        <h3>Hoje, na amostra</h3>
-        <ul>
-          <li>A sacola e o pagamento são de demonstração: nada é cobrado</li>
-          <li>13 das 20 peças ainda estão sem preço</li>
-          <li>O botão de WhatsApp é o único caminho para vender</li>
-          <li>O estoque vocês conferem de cabeça</li>
-        </ul>
-      </div>
-      <div class="cartao cartao--loja">
-        <h3>Na loja online</h3>
-        <ul>
-          <li>A cliente junta sandália, bolsa e tênis na sacola e paga no Pix ou no cartão</li>
-          <li>O dinheiro cai na conta do Mercado Pago da loja</li>
-          <li>O frete sai pelo CEP, para o Brasil inteiro, com entrega na região ou retirada no Gama Shopping</li>
-          <li>O estoque baixa sozinho por numeração, e o pedido pago aparece no painel</li>
-        </ul>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- O PAINEL: as mesmas telas e textos da seção do painel da /loja-online
-     (components/loja-online/LojaOnline.tsx, TELAS_PAINEL), com dados de exemplo. -->
-<section class="sec" id="painel" style="padding-top:0">
-  <div class="wrap">
-    <h2 class="h2">A cliente pagou. <em>E agora?</em></h2>
-    <p class="nota">Tudo passa pelo painel da loja, um endereço com senha que abre no celular. Do pedido à entrega, vocês acompanham cada venda por ali, e cadastram peça nova com foto, preço e numeração sem depender de mim.</p>
-    <div class="telas">
-      <figure>
-        <picture><source media="(max-width:560px)" srcset="/assets/demo/gestao-pedidos-celular.webp" width="780" height="1688" /><img src="/assets/demo/gestao-pedidos-desktop.webp" width="2160" height="1668" loading="lazy" alt="Pedidos em atendimento, aguardando pagamento e a entregar." /></picture>
-        <figcaption><b>Pedidos.</b> Quais aguardam pagamento e quais já estão prontos para entregar.</figcaption>
-      </figure>
-      <figure>
-        <picture><source media="(max-width:560px)" srcset="/assets/demo/gestao-envio-celular.webp" width="780" height="1688" /><img src="/assets/demo/gestao-envio-desktop.webp" width="2160" height="1668" loading="lazy" alt="Detalhes de um pedido, com a numeração e a ação Marcar enviado." /></picture>
-        <figcaption><b>Envio.</b> Abre o pedido, confere a peça e a numeração e, depois da postagem, marca como enviado.</figcaption>
-      </figure>
-      <figure>
-        <picture><source media="(max-width:560px)" srcset="/assets/demo/gestao-estoque-celular.webp" width="780" height="1688" /><img src="/assets/demo/gestao-estoque-desktop.webp" width="2160" height="1668" loading="lazy" alt="Estoque da peça por numeração com controles de quantidade." /></picture>
-        <figcaption><b>Estoque.</b> Vendeu no balcão do Gama Shopping? Ajusta a quantidade daquela numeração e o site acompanha.</figcaption>
-      </figure>
-    </div>
-    <p class="telas-nota">Telas do painel com dados de exemplo. O treinamento é com vocês, na entrega.</p>
-  </div>
-</section>
-
-<!-- AS ETAPAS -->
-<section class="bloco">
-  <div class="wrap duas">
-    <div>
-      <h2 class="h2">A loja no ar em até 15 dias úteis.</h2>
-      <p class="nota">Do pagamento ao primeiro pedido, vocês acompanham tudo pelo WhatsApp.</p>
-    </div>
-    <ol class="etapas">
-      <li><span>01</span><div><h3>Vocês pagam e mandam o que falta</h3><p>Os ajustes que querem na loja, o preço das peças que estão sem valor, a conta do Mercado Pago, os dados da loja (nome, CNPJ, endereço) e o WhatsApp que recebe as dúvidas das clientes.</p></div></li>
-      <li><span>02</span><div><h3>O estúdio liga a loja</h3><p>Os ajustes, a sacola, o Pix, o cartão, o frete e o estoque por numeração na loja que vocês já viram, e o treinamento do painel.</p></div></li>
-      <li><span>03</span><div><h3>Vocês testam uma compra</h3><p>Fazem um pedido de verdade, veem ele chegar pago no painel e só então aprovam.</p></div></li>
-      <li><span>04</span><div><h3>A loja abre para pedidos</h3><p>Com o link na bio e nos stories, a cliente compra direto. A mensalidade começa aqui.</p></div></li>
+    <p class="passo-de">Parte 1 de 3</p>
+    <h2 class="h2">Como a cliente compra</h2>
+    <ol class="passos">
+      <li><span>1</span><h3>Escolhe</h3><p>Abre o link na bio, escolhe a sandália e a numeração e põe na sacola.</p></li>
+      <li><span>2</span><h3>Paga</h3><p>Paga no Pix ou no cartão, ali mesmo. O frete aparece pelo CEP, ou ela escolhe retirar no Gama Shopping.</p></li>
+      <li><span>3</span><h3>Pronto</h3><p>O dinheiro cai na conta da loja e o pedido chega para vocês já pago.</p></li>
     </ol>
   </div>
 </section>
 
-<!-- O PREÇO -->
+<!-- 3. COMO VOCÊS CUIDAM -->
+<section class="sec sec--cinza">
+  <div class="wrap duas">
+    <div>
+      <p class="passo-de">Parte 2 de 3</p>
+      <h2 class="h2">Como vocês cuidam da loja</h2>
+      <p class="nota">Pelo painel: uma página com senha, só de vocês, que abre no celular.</p>
+      <ul class="faz">
+        <li><b>Chegou pedido?</b> Aparece no painel, com a peça, a numeração e os dados da cliente.</li>
+        <li><b>Enviou?</b> Um toque em "Marcar enviado".</li>
+        <li><b>Vendeu no balcão?</b> Tira 1 daquela numeração e o site acompanha.</li>
+        <li><b>Chegou peça nova?</b> Cadastra com foto, preço e numeração, sem depender de mim.</li>
+      </ul>
+      <p class="nota nota--pq">Na entrega eu ensino tudo isso com vocês, pelo celular.</p>
+    </div>
+    <figure class="tela-painel">
+      <picture><source media="(max-width:560px)" srcset="/assets/demo/gestao-pedidos-celular.webp" width="780" height="1688" /><img src="/assets/demo/gestao-pedidos-desktop.webp" width="2160" height="1668" loading="lazy" alt="A tela de pedidos do painel, com pedidos aguardando pagamento e a entregar." /></picture>
+      <figcaption>A tela de pedidos do painel, com dados de exemplo.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- 4. QUANTO CUSTA -->
 <section class="sec" id="preco">
   <div class="wrap">
-    <h2 class="h2">Quanto custa <em>a loja online da Mary Shoes?</em></h2>
-    <div class="precos">
-      <div class="preco preco--preto">
-        <h3>Montagem da loja online</h3>
-        <p class="preco-valor">R$ 1.990</p>
-        <p class="preco-texto">Pagamento único no Pix ou em até 12x no cartão, com juros.</p>
-        <ul class="checks">
-          <li>A loja que vocês viram, com as peças de vocês e os ajustes pedidos</li>
-          <li>Sacola, Pix, cartão e estoque por numeração</li>
-          <li>Frete por CEP, entrega local ou retirada na loja</li>
-          <li>Compra de teste com vocês e treinamento do painel</li>
-        </ul>
+    <p class="passo-de">Parte 3 de 3</p>
+    <h2 class="h2">Quanto custa</h2>
+    <div class="conta">
+      <div class="conta-linha">
+        <div><h3>Para montar a loja</h3><p>Uma vez só. No Pix ou em até 12x no cartão, com os juros do cartão.</p></div>
+        <p class="conta-valor">R$ 1.990</p>
       </div>
-      <div class="preco preco--claro">
-        <h3>Mensalidade</h3>
-        <p class="preco-valor">R$ 249,90</p>
-        <p class="preco-texto">Por mês, só depois da entrega.</p>
-        <ul class="checks">
-          <li>Loja no ar para receber pedidos 24 horas por dia</li>
-          <li>Relatório de visitas e peças mais vistas</li>
-          <li>Suporte do estúdio</li>
-        </ul>
+      <div class="conta-linha">
+        <div><h3>Por mês, depois que a loja estiver pronta</h3><p>Mantém a loja no ar, traz o relatório de visitas e o meu suporte.</p></div>
+        <p class="conta-valor">R$ 249,90</p>
       </div>
     </div>
+    <p class="nota">Os ajustes que vocês comentaram entram na montagem. A mensalidade só começa depois que vocês testarem uma compra e aprovarem.</p>
     <div class="pagar">
       <button class="btn btn--rosa" type="button" data-checkout-item="avista_pix">Pagar R$ 1.990 no Pix <i aria-hidden="true">→</i></button>
       <button class="btn btn--linha" type="button" data-checkout-item="avista_card">R$ 1.990 no cartão, em até 12x</button>
@@ -321,22 +292,35 @@ img{display:block;max-width:100%}
   </div>
 </section>
 
-<!-- AS DÚVIDAS -->
-<section class="sec" style="padding-top:0">
-  <div class="wrap duas duvidas">
+<!-- DEPOIS DO SIM -->
+<section class="bloco">
+  <div class="wrap duas">
     <div>
-      <h2 class="h2">Antes de contratar</h2>
+      <h2 class="h2">Depois do sim, até 15 dias úteis.</h2>
+      <p class="nota">Tudo combinado pelo WhatsApp.</p>
+    </div>
+    <ol class="etapas">
+      <li><span>01</span><div><h3>Vocês me mandam</h3><p>Os ajustes, o preço das 13 peças que estão sem valor, a conta do Mercado Pago e os dados da loja.</p></div></li>
+      <li><span>02</span><div><h3>Eu monto</h3><p>Faço os ajustes e ligo o pagamento, o frete e o estoque.</p></div></li>
+      <li><span>03</span><div><h3>Vocês testam</h3><p>Fazem uma compra de verdade e só aprovam se estiver tudo certo.</p></div></li>
+      <li><span>04</span><div><h3>A loja abre</h3><p>O link vai para a bio e a cliente já compra sozinha.</p></div></li>
+    </ol>
+  </div>
+</section>
+
+<!-- O QUE FICA DE FORA -->
+<section class="sec">
+  <div class="wrap duas">
+    <div>
+      <h2 class="h2">O que fica de fora</h2>
       <a class="chip-zap" href="https://wa.me/5544991246187?text=Ol%C3%A1%20Rafael%2C%20tenho%20uma%20d%C3%BAvida%20sobre%20a%20proposta%20da%20Mary%20Shoes." target="_blank" rel="noopener"><b aria-hidden="true"></b>Tirar dúvida pelo WhatsApp</a>
     </div>
-    <div class="faq">
-      <details><summary>E os ajustes que vocês comentaram?</summary><p>Me contem quais são pelo WhatsApp. Eles entram na montagem, antes da compra de teste, e vocês só aprovam a loja quando ela estiver do jeito que querem.</p></details>
-      <details><summary>Quando começa a mensalidade?</summary><p>Só depois da entrega, quando vocês já testaram uma compra e aprovaram. Os R$ 249,90 por mês incluem a loja no ar, o relatório de visitas e o suporte do estúdio.</p></details>
-      <details><summary>Onde cai o dinheiro das vendas?</summary><p>Na conta do Mercado Pago em nome da loja. Ela é necessária para receber por Pix e cartão. As taxas de pagamento são cobradas pelo Mercado Pago.</p></details>
-      <details><summary>E as peças sem preço?</summary><p>Vocês me passam o valor de cada uma e elas entram na sacola como as outras. Peça nova entra pelo painel, com foto, preço e numeração.</p></details>
-      <details><summary>A loja física e o WhatsApp continuam?</summary><p>Sim. A cliente pode pagar na loja online, retirar no Gama Shopping ou chamar a loja pelo WhatsApp para conversar antes de comprar.</p></details>
-      <details><summary>Quem emite a nota fiscal e a etiqueta?</summary><p>A emissão fica com a loja. O pedido pago traz os dados da cliente para emitir a nota e a etiqueta.</p></details>
-      <details><summary>O que não está incluso?</summary><p>O domínio próprio (cerca de R$ 40 por ano no Registro.br, no nome da loja; eu faço a configuração), fotos novas e o sistema de nota fiscal.</p></details>
-    </div>
+    <ul class="fora">
+      <li><b>As taxas do Mercado Pago</b> em cada venda, cobradas por ele.</li>
+      <li><b>O domínio próprio</b>, o endereço com o nome da loja no lugar do vercel.app: cerca de R$ 40 por ano no Registro.br, no nome da loja. Eu faço a configuração.</li>
+      <li><b>A nota fiscal e a etiqueta</b> ficam com a loja. O pedido traz os dados da cliente.</li>
+      <li><b>Fotos novas.</b> A loja usa as fotos que vocês já têm.</li>
+    </ul>
   </div>
 </section>
 
