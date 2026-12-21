@@ -505,6 +505,20 @@ export const PROPOSTAS: Record<string, Proposta> = {
       avista_card: { label: `Vitrine Essencial, no cartão em até ${ESSENCIAL.parcelas}x`, valor: ESSENCIAL.total, metodo: "card", maxParcelas: ESSENCIAL.parcelas },
     },
   },
+  /* A Mari Make (21/12/2026): a Loja online para uma amostra que ainda não
+     pagou a vitrine, então o valor cheio de DEGRAUS.loja (R$ 1.990), não a
+     diferença de R$ 991. Inteiros, no Pix ou no cartão em até 12x COM os
+     juros do Mercado Pago (o Brick calcula; nada somado aqui). Os R$ 249,90
+     por mês começam depois da entrega e NÃO são cobrados por esta página.
+     O HTML é public/proposta/mari-make.html. */
+  "mari-make": {
+    titulo: "Razeira Studio, Loja online Mari Make",
+    whatsapp: "5544991246187",
+    itens: {
+      avista_pix: { label: "Loja online Mari Make, pagamento único no Pix", valor: 1990, metodo: "pix" },
+      avista_card: { label: "Loja online Mari Make, no cartão em até 12x", valor: 1990, metodo: "card", maxParcelas: 12 },
+    },
+  },
   /* A Black (04/11/2026), decisão do Rafael: a página /black
      (public/black/index.html), o link da transmissão comercial do WhatsApp
      para as amostras. R$ 799 inteiros na frente, no Pix ou no cartão em até
