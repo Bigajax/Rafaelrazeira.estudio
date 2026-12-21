@@ -1,0 +1,72 @@
+/* A home (/estudio) no desenho da /vitrine-digital (10/12/2026). Ver EstudioNoite.tsx.
+   A pílula, o hero e o convite final vêm de portfolio-noite.module.css; aqui só o que é da home.
+   Classe repetida onde a regra daqui precisa vencer a de lá: a ordem entre módulos não é garantida. */
+
+/* as variáveis que o LojasFotos (da /loja-online) espera da página */
+.page { --branco: #fff; --fio: #e6e6e3; --ink: #14181a; --texto: #4a4f52; --suave: #6b7072; --verde: #0c9159; }
+
+/* o hero: a manchete, os dois caminhos e as logos dos clientes no pé */
+.hero.hero { padding-bottom: clamp(36px, 4vw, 56px); }
+.hero.hero h1 { max-width: 11em; font-size: clamp(42px, 6.6vw, 96px); }
+.hero.hero h1 em { display: inline; }
+.hero.hero p { max-width: 33em; text-wrap: pretty; }
+.heroAcoes { display: flex; align-items: center; flex-wrap: wrap; gap: 14px 24px; margin-top: clamp(26px, 3vw, 38px); }
+.logos { margin-top: clamp(48px, 6.4vw, 96px); padding-top: 22px; box-shadow: inset 0 1px 0 #2e2e33; }
+.logos.logos p { margin: 0 0 18px; max-width: none; font: 400 14px/1 var(--font-titulo), sans-serif; color: #7d8285; }
+.logos ul { margin: 0; padding: 0; list-style: none; display: flex; align-items: center; flex-wrap: wrap; gap: 20px clamp(24px, 3.6vw, 52px); }
+.logos img { display: block; height: 26px; width: auto; opacity: .72; }
+
+.fotos > section { max-width: calc(1152px + 2 * clamp(16px, 4vw, 64px)); margin-inline: auto; }
+
+.secao { padding: clamp(56px, 7vw, 104px) 0; background: #fff; }
+.h2 { margin: 0; font: 400 clamp(34px, 4.2vw, 56px)/1.04 var(--font-titulo), sans-serif; letter-spacing: -.04em; color: #14181a; text-wrap: balance; }
+.cabeca { display: flex; align-items: flex-end; justify-content: space-between; gap: 20px 40px; flex-wrap: wrap; }
+.chip { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 18px; border-radius: 999px; box-shadow: inset 0 0 0 1px #d4d4d1; font: 500 15px/1 var(--font-titulo), sans-serif; color: #14181a; text-decoration: none; }
+.chip:hover { box-shadow: inset 0 0 0 1px #14181a; }
+.chip:focus-visible, .servicos a:focus-visible { outline: 2px solid #14181a; outline-offset: 4px; }
+
+/* os dois serviços: duas linhas largas, cada uma um link */
+.servicos { margin: clamp(28px, 3.4vw, 44px) 0 0; padding: 0; list-style: none; box-shadow: inset 0 1px 0 #e2e2df; }
+.servicos li { box-shadow: inset 0 -1px 0 #e2e2df; }
+.servicos a { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr) auto 56px; align-items: center; gap: 16px 32px; padding: clamp(24px, 3vw, 40px) 0; text-decoration: none; color: #4a4f52; }
+.servNome { font: 400 clamp(34px, 4.6vw, 64px)/1 var(--font-titulo), sans-serif; letter-spacing: -.045em; color: #14181a; }
+.servLinha { max-width: 22em; font: 400 clamp(16px, 1.4vw, 18px)/1.45 var(--font-titulo), sans-serif; }
+.servPreco { display: grid; gap: 4px; justify-items: end; text-align: right; }
+.servPreco b { font: 400 clamp(24px, 2.4vw, 32px)/1 var(--font-titulo), sans-serif; letter-spacing: -.03em; color: #14181a; white-space: nowrap; }
+.servPreco small { font: 400 14px/1.3 var(--font-titulo), sans-serif; color: #6b7072; }
+.servSeta { display: grid; place-items: center; width: 56px; height: 56px; border-radius: 50%; background: #f3f3f1; color: #14181a; transition: background-color .2s, color .2s, transform .25s cubic-bezier(.2, .7, .2, 1); }
+@media (hover: hover) and (pointer: fine) {
+  .servicos a:hover .servSeta { background: #14181a; color: #fff; transform: translateX(4px); }
+}
+
+/* o depoimento: a frase grande, quem disse embaixo */
+.depo { padding: clamp(24px, 3vw, 48px) 0 clamp(56px, 7vw, 104px); background: #fff; }
+.depoGrade { display: grid; gap: clamp(24px, 3vw, 36px); margin-block: 0; }
+.depoGrade blockquote { margin: 0; max-width: 16em; font: 400 clamp(34px, 5.2vw, 72px)/1.02 var(--font-titulo), sans-serif; letter-spacing: -.045em; color: #14181a; text-wrap: balance; }
+.depoGrade em { font-style: normal; color: #0c9159; }
+.depoGrade figcaption { display: flex; align-items: center; gap: 14px; }
+.depoFoto { position: relative; flex: none; width: 52px; height: 52px; }
+.depoFoto img:first-child { display: block; width: 52px; height: 52px; border-radius: 50%; object-fit: cover; }
+.depoSelo { position: absolute; right: -4px; bottom: -4px; width: 20px; height: 20px; border-radius: 6px; box-shadow: 0 0 0 2px #fff; }
+.depoGrade figcaption > span:last-child { display: flex; flex-direction: column; gap: 2px; }
+.depoGrade b { font: 600 16px/1.2 var(--font-titulo), sans-serif; color: #14181a; }
+.depoGrade small { font: 400 14.5px/1.2 var(--font-titulo), sans-serif; color: #5b6063; }
+
+/* os casos: a mesma fileira de nomes do portfólio, sem o respiro de cima */
+.casos { padding-bottom: clamp(56px, 7vw, 96px); background: #fff; }
+.casos.casos p { margin-top: 0; }
+
+.zap { display: inline-flex; align-items: center; gap: 8px; }
+
+@media (max-width: 860px) {
+  .servicos a { grid-template-columns: minmax(0, 1fr) 48px; gap: 8px 16px; }
+  .servNome { grid-column: 1; }
+  .servLinha { grid-column: 1; }
+  .servPreco { grid-column: 1; justify-items: start; text-align: left; grid-auto-flow: column; align-items: baseline; gap: 10px; justify-content: start; margin-top: 6px; }
+  .servSeta { grid-column: 2; grid-row: 1 / span 3; width: 48px; height: 48px; }
+}
+@media (max-width: 560px) {
+  .logos img { height: 20px; }
+  .logos ul { gap: 16px 24px; }
+}
+@media (prefers-reduced-motion: reduce) { .servSeta { transition: none; } }

@@ -54,15 +54,16 @@ const nextConfig: NextConfig = {
       { source: "/crm/atendimento", destination: "/crm", permanent: false },
     ];
   },
-  // /estudio é um site estático em public/estudio; o Next não resolve
-  // index.html de subpasta sozinho (a Vercel resolve, o next dev não).
-  // Como a página é servida em /estudio (sem barra final), os caminhos
-  // relativos dela (css/…, js/…) resolvem na raiz — daí os dois mapas.
+  // A home (/estudio) é página do Next desde 10/12/2026 (app/(pt)/estudio). O
+  // index.html estático de public/estudio saiu junto: a Vercel resolve
+  // index.html de subpasta sozinha, e os dois disputariam o mesmo endereço.
+  // A pasta public/estudio continua: as páginas estáticas abaixo usam o CSS e
+  // os módulos dela, e os caminhos relativos (css/…, js/…) resolvem na raiz,
+  // daí os dois mapas.
   // Briefing e propostas viviam com URLs sem .html (cleanUrls do deploy
   // estático antigo); os rewrites mantêm esses links compartilhados vivos.
   async rewrites() {
     return [
-      { source: "/estudio", destination: "/estudio/index.html" },
       /* /landing-page é a segunda página estática: o destino do tráfego
          pago da Meta. Ela mora em public/landing-page/index.html mas usa
          o CSS e os módulos da /estudio pelos dois mapas abaixo, então a
