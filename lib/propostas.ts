@@ -505,6 +505,19 @@ export const PROPOSTAS: Record<string, Proposta> = {
       avista_card: { label: `Vitrine Essencial, no cartão em até ${ESSENCIAL.parcelas}x`, valor: ESSENCIAL.total, metodo: "card", maxParcelas: ESSENCIAL.parcelas },
     },
   },
+  /* A AGS Outlet Shoes (21/12/2026): a vitrine de R$ 999 por R$ 499, a
+     condição da oferta às amostras prontas de 17/12 (a vitrine já está
+     feita). O Angelo pediu 6x no cartão: maxParcelas 6, COM os juros do
+     Mercado Pago (o Brick calcula; nada somado aqui). O Pix fica ao lado.
+     O HTML é public/proposta/ags-outlet-shoes.html. */
+  "ags-outlet-shoes": {
+    titulo: "Razeira Studio, Vitrine AGS Outlet Shoes",
+    whatsapp: "5544991246187",
+    itens: {
+      avista_card: { label: "Vitrine AGS Outlet Shoes, no cartão em até 6x", valor: 499, metodo: "card", maxParcelas: 6 },
+      avista_pix: { label: "Vitrine AGS Outlet Shoes, pagamento único no Pix", valor: 499, metodo: "pix" },
+    },
+  },
   /* A Mari Make (21/12/2026): a Loja online para uma amostra que ainda não
      pagou a vitrine, então o valor cheio de DEGRAUS.loja (R$ 1.990), não a
      diferença de R$ 991. Inteiros, no Pix ou no cartão em até 12x COM os
