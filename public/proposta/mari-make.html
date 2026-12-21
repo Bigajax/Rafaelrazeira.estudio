@@ -4,9 +4,9 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <meta name="robots" content="noindex, nofollow" />
+<meta name="theme-color" content="#0b0b0c" />
 <title>Proposta Mari Make · Razeira Studio</title>
 
-<!-- O cartao do link: a logo RR no preview do WhatsApp (URL absoluta de proposito) -->
 <meta property="og:image" content="https://rafaelrazeira.com.br/assets/og-razeira.png" />
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="630" />
@@ -18,321 +18,324 @@
 <meta property="og:url" content="https://rafaelrazeira.com.br/proposta/mari-make.html" />
 
 <!-- ============================================================
-     A PROPOSTA DA MARI MAKE (21/12/2026): a Loja online, R$ 1.990 inteiros
-     (Pix ou cartão em até 12x, juros do Mercado Pago) + R$ 249,90/mês depois
-     da entrega, os números de DEGRAUS.loja em lib/oferta-performance.ts.
-     Desenho "Da amostra à loja", escolhido pelo Rafael entre dois: a capa
-     com a amostra ao vivo e a comparação hoje x na loja, sem pranchas.
-     O valor cobrado vem de "mari-make" em lib/propostas.ts; aqui só exibe.
+     A PROPOSTA DA MARI MAKE (21/12/2026), no desenho da /loja-online
+     A Loja online: R$ 1.990 inteiros (Pix ou cartão em até 12x, juros do
+     Mercado Pago) + R$ 249,90/mês depois da entrega, os números de
+     DEGRAUS.loja em lib/oferta-performance.ts. O valor cobrado vem de
+     "mari-make" em lib/propostas.ts; aqui só exibe.
+     O Rafael escolheu primeiro o conteúdo "Da amostra à loja" (no molde
+     antigo das propostas) e, no mesmo dia, pediu "o mesmo conceito da
+     nossa landing page /loja-online": o hero preto com a grade de 56px,
+     a Schibsted Grotesk, a segunda linha em verde, o rosa só no botão que
+     paga, as etapas no bloco preto, os dois cartões de preço e as dúvidas.
+     As cores e medidas são as de components/loja-online/noite.module.css.
      ============================================================ -->
 
 <link rel="icon" type="image/png" href="/assets/favicon.png" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@800;900&family=Inter:wght@400;500;600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600&display=swap" rel="stylesheet" />
 
 <link rel="stylesheet" href="/css/proposta-checkout.css" />
 <script src="/js/proposta-checkout.js" defer></script>
 
 <style>
 :root{
-  --emerald:#10B981;
-  --emerald-dark:#065F46;
-  --emerald-light:#D1FAE5;
-  --off-white:#FAFAF7;
-  --black:#0A0A0A;
-  --ink-70:rgba(10,10,10,.70);
-  --ink-55:rgba(10,10,10,.55);
-  --line:rgba(10,10,10,.12);
-  --maxw:1160px;
-  --pad:clamp(16px,5vw,64px);
-  --font-display:"Archivo","Arial Narrow",system-ui,sans-serif;
-  --font-body:"Inter",system-ui,-apple-system,sans-serif;
-  --font-mono:"Space Mono",ui-monospace,monospace;
+  --noite:#0b0b0c; --tinta:#f5f5f3; --ink:#14181a; --suave:#5b6063; --noite-texto:#bfc2c4;
+  --verde:#0c9159; --verde-noite:#2fc983; --rosa:#e31b62; --rosa-dark:#b81250;
+  --cinza:#f3f3f1; --fio:#e2e2df;
+  --grade:linear-gradient(90deg,#ffffff12 1px,transparent 1px),linear-gradient(#ffffff12 1px,transparent 1px);
+  --font:"Schibsted Grotesk",system-ui,-apple-system,sans-serif;
+  --maxw:1120px;
 }
-*{margin:0;padding:0;box-sizing:border-box}
-html{-webkit-text-size-adjust:100%}
-body{font-family:var(--font-body);background:var(--off-white);color:var(--black);line-height:1.55;-webkit-font-smoothing:antialiased;overflow-x:hidden}
-b{font-weight:600;color:var(--black)}
+*{margin:0;padding:0;box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;scroll-padding-top:24px}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{font-family:var(--font);background:#fff;color:var(--ink);line-height:1.5;-webkit-font-smoothing:antialiased;overflow-x:clip}
 a{color:inherit}
-:focus-visible{outline:2px solid var(--emerald-dark);outline-offset:3px}
 img{display:block;max-width:100%}
-.wrap{max-width:var(--maxw);margin:0 auto;padding:0 var(--pad)}
+.wrap{width:min(var(--maxw),calc(100% - 40px));margin:0 auto}
+:focus-visible{outline:2px solid var(--rosa);outline-offset:3px}
 
-/* ——— Cabeçalho ——— */
-.topo{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding-block:24px;border-bottom:1px solid var(--line)}
-.marca{font-family:var(--font-display);font-weight:900;text-transform:uppercase;font-size:clamp(15px,4vw,19px);letter-spacing:-.01em;white-space:nowrap}
-.marca small{font-size:1em;font-weight:800;color:var(--ink-55)}
-.topo time{font-family:var(--font-mono);font-size:13px;color:var(--ink-55)}
+/* ——— a pílula do topo ——— */
+.topo{position:sticky;top:10px;z-index:30;display:flex;align-items:center;justify-content:space-between;gap:16px;
+  width:min(var(--maxw),calc(100% - 20px));height:52px;margin:10px auto 0;padding:0 20px 0 18px;border-radius:999px;background:var(--noite);
+  box-shadow:inset 0 0 0 1px #2e2e33,0 12px 32px -14px #000c}
+.topo img{height:18px;width:auto}
+.topo a{display:inline-flex;align-items:center;gap:8px;min-height:44px;font:600 14px/1 var(--font);color:var(--tinta);text-decoration:none;white-space:nowrap}
 
-/* ——— Hero: capa de documento + a vitrine ao vivo ——— */
-.capa{display:grid;gap:clamp(40px,6vw,72px);padding-block:clamp(40px,8vw,88px) clamp(56px,8vw,96px);align-items:center}
-@media(min-width:900px){.capa{grid-template-columns:minmax(0,1.15fr) auto}}
-.capa-para{font-family:var(--font-mono);font-size:14px;color:var(--ink-70)}
-.capa h1{
-  margin-top:20px;font-family:var(--font-display);font-weight:900;text-transform:uppercase;
-  font-size:clamp(2.6rem,9vw,6.4rem);line-height:.96;letter-spacing:-.04em;max-width:10ch;
-}
-.ficha{margin-top:clamp(32px,5vw,48px);border-top:2px solid var(--black);max-width:520px}
-.ficha div{display:grid;grid-template-columns:130px 1fr;gap:16px;padding-block:13px;border-bottom:1px solid var(--line)}
-.ficha dt{font-family:var(--font-mono);font-size:13px;color:var(--ink-55);padding-top:2px}
-.ficha dd{font-size:clamp(1rem,3.8vw,1.08rem);line-height:1.45}
-.ficha dd a{text-decoration:underline;text-decoration-color:var(--emerald);text-underline-offset:3px;text-decoration-thickness:2px}
-@media(max-width:420px){.ficha div{grid-template-columns:1fr;gap:2px}}
+/* ——— os botões ——— */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:12px;min-height:52px;padding:0 8px 0 24px;border:0;border-radius:999px;
+  font:600 15px/1 var(--font);text-decoration:none;cursor:pointer;transition:background-color .2s,box-shadow .2s}
+.btn i{display:grid;place-items:center;width:38px;height:38px;border-radius:50%;font-style:normal;font-size:17px}
+.btn--rosa{background:var(--rosa);color:#fff;box-shadow:0 14px 30px -14px #e31b62cc}
+.btn--rosa i{background:#fff;color:var(--rosa)}
+.btn--rosa:hover{background:var(--rosa-dark)}
+.btn--linha{padding:0 24px;background:#fff;color:var(--ink);box-shadow:inset 0 0 0 1px #d4d4d1}
+.btn--linha:hover{box-shadow:inset 0 0 0 1px var(--ink)}
 
-/* O celular: 390x844 escalado. Desktop 0.8, celular 0.66. */
-.aparelho{position:relative;justify-self:center}
-.celular{
-  width:calc(390px * .8 + 20px);height:calc(844px * .8 + 20px);
-  border:10px solid var(--black);border-radius:48px;overflow:hidden;background:var(--black);
-  box-shadow:0 40px 80px -40px rgba(10,10,10,.45);
-}
-.celular iframe{width:390px;height:844px;border:0;transform:scale(.8);transform-origin:0 0;background:#fff;display:block}
-.aparelho-nota{display:flex;gap:10px;align-items:flex-start;margin-top:18px;max-width:330px;font-size:.95rem;color:var(--ink-70);line-height:1.45}
-.aparelho-nota a{font-weight:600;color:var(--black);text-decoration:underline;text-decoration-color:var(--emerald);text-decoration-thickness:2px;text-underline-offset:3px}
-@media(max-width:899px){
-  .celular{width:calc(390px * .66 + 16px);height:calc(844px * .66 + 16px);border-width:8px;border-radius:38px}
-  .celular iframe{transform:scale(.66)}
-}
-/* No toque, rolar dentro do iframe prende a página: fica só o link. */
+/* ——— o hero preto com a grade ——— */
+.hero{margin-top:-62px;padding:calc(clamp(40px,4.4vw,68px) + 62px) 0 clamp(40px,5vw,72px);background-color:var(--noite);background-image:var(--grade);background-size:56px 56px;
+  border-radius:0 0 clamp(22px,2.6vw,36px) clamp(22px,2.6vw,36px);color:var(--tinta)}
+.hero-para{font-size:15px;color:#a9adaf}
+.hero h1{margin-top:14px;font:400 clamp(40px,7.4vw,96px)/.98 var(--font);letter-spacing:-.055em}
+.hero h1 em{display:block;font-style:normal;color:var(--verde-noite)}
+.hero-lado{margin:clamp(24px,3vw,36px) 0 0 auto;max-width:430px}
+.hero-lado p{font-size:clamp(16px,1.25vw,17px);color:var(--noite-texto)}
+.hero-lado .valores{margin:16px 0 26px;color:var(--tinta)}
+.hero-lado b{font-weight:600}
+@media(max-width:760px){.hero-lado{margin-left:0}}
+
+/* a janela com a amostra ao vivo */
+.janela{margin-top:clamp(32px,4vw,52px);border-radius:16px;background:#1c1c1f;padding:0 8px 8px;box-shadow:inset 0 0 0 1px #2e2e33,0 40px 80px -40px #000}
+.janela-barra{display:flex;align-items:center;gap:12px;height:40px;padding:0 8px}
+.janela-barra .pontos{display:flex;gap:6px}
+.janela-barra .pontos b{width:10px;height:10px;border-radius:50%;background:#3a3a3f}
+.janela-barra .end{flex:1;max-width:340px;padding:5px 12px;border-radius:999px;background:#0b0b0c;font-size:12px;color:#a9adaf;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.janela-barra .chip{margin-left:auto;padding:4px 10px;border-radius:999px;background:#2fc98322;color:var(--verde-noite);font-size:12px;font-weight:600;white-space:nowrap}
+.janela-tela{position:relative;overflow:hidden;border-radius:10px;background:#fff;aspect-ratio:16/10}
+.janela-tela iframe{position:absolute;left:0;top:0;width:1280px;height:800px;border:0;transform-origin:0 0;transform:scale(var(--s,.5))}
+@media(max-width:760px){.janela-tela{aspect-ratio:390/600}.janela-tela iframe{width:390px;height:600px}}
+.janela-nota{margin-top:14px;font-size:14px;color:#a9adaf;text-align:center}
+.janela-nota a{color:var(--tinta);text-underline-offset:3px}
 .so-toque{display:none}
-@media(hover:none){.celular iframe{pointer-events:none}.so-mouse{display:none}.so-toque{display:inline}}
+@media(hover:none){.janela-tela iframe{pointer-events:none}.so-mouse{display:none}.so-toque{display:inline}}
 
-/* ——— O marcador: a anotação do estúdio ——— */
-.pin{
-  display:inline-grid;place-items:center;flex:none;
-  width:28px;height:28px;border-radius:50%;
-  background:var(--emerald);color:var(--black);
-  font-family:var(--font-mono);font-weight:700;font-size:13px;line-height:1;
-  box-shadow:0 0 0 3px var(--off-white);
-  transition:transform .2s ease-out,background-color .2s;
-}
-.pin.acende{transform:scale(1.3);background:var(--black);color:var(--off-white)}
-@media(prefers-reduced-motion:reduce){.pin{transition:none}}
+/* ——— seções ——— */
+.sec{padding:clamp(64px,8vw,120px) 0}
+.h2{font:400 clamp(32px,4.2vw,54px)/1.04 var(--font);letter-spacing:-.045em;max-width:14em}
+.h2 em{font-style:normal;color:var(--verde)}
+.nota{margin-top:18px;font-size:17px;color:var(--suave);max-width:34em;text-wrap:pretty}
 
-/* ——— Seções ——— */
-.sec{padding-block:clamp(56px,9vw,112px);border-top:1px solid var(--line)}
-.sec h2{font-family:var(--font-display);font-weight:900;text-transform:uppercase;font-size:clamp(1.9rem,6.5vw,3.4rem);line-height:.95;letter-spacing:-.03em;max-width:16ch}
-.sec-intro{margin-top:18px;max-width:58ch;font-size:clamp(1rem,3.9vw,1.15rem);color:var(--ink-70)}
+/* o que muda: dois cartões */
+.muda{margin-top:40px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:16px}
+.cartao{padding:clamp(26px,3vw,40px);border-radius:30px;background:var(--cinza)}
+.cartao--loja{background:#fff;box-shadow:inset 0 0 0 2px var(--verde)}
+.cartao h3{font:500 18px/1.2 var(--font);letter-spacing:-.02em}
+.cartao--loja h3{color:var(--verde)}
+.cartao ul{list-style:none;margin-top:18px}
+.cartao li{padding:14px 0;border-top:1px solid #dcdcd9;font-size:16px;color:var(--suave);text-wrap:pretty}
+.cartao--loja li{color:var(--ink);border-color:var(--fio)}
 
-/* ——— As pranchas ——— */
-.prancha{margin-top:clamp(48px,7vw,80px);display:grid;gap:clamp(20px,3vw,40px);align-items:start}
-@media(min-width:900px){.prancha{grid-template-columns:minmax(0,1.7fr) minmax(0,1fr)}}
-.prancha figure{position:relative;border:1px solid var(--line);border-radius:6px;overflow:hidden;background:#fff}
-.prancha figure img{width:100%;height:auto}
-.prancha figure .pin{position:absolute;transform:translate(-50%,-50%)}
-.prancha figure .pin.acende{transform:translate(-50%,-50%) scale(1.3)}
-.prancha-titulo{font-family:var(--font-mono);font-size:13px;color:var(--ink-55)}
-.prancha-titulo b{font-family:var(--font-display);font-weight:900;font-size:1.35rem;text-transform:uppercase;letter-spacing:-.02em;display:block;color:var(--black);margin-top:4px}
-.notas{list-style:none;margin-top:18px;border-top:2px solid var(--black)}
-.notas li{display:flex;gap:14px;align-items:flex-start;padding-block:14px;border-bottom:1px solid var(--line);font-size:clamp(.98rem,3.8vw,1.04rem);color:var(--ink-70);line-height:1.5;cursor:default}
-@media(min-width:900px){
-  .prancha--inv{grid-template-columns:minmax(0,1fr) minmax(0,1.7fr)}
-  .prancha--inv figure{order:2}
-}
+/* as etapas no bloco preto */
+.bloco{width:min(1200px,calc(100% - 20px));margin:0 auto;padding:clamp(48px,6vw,88px) 0;border-radius:clamp(28px,4vw,46px);
+  background-color:var(--noite);background-image:var(--grade);background-size:56px 56px;color:var(--tinta)}
+.duas{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:28px clamp(40px,6vw,92px);align-items:start}
+@media(max-width:860px){.duas{grid-template-columns:1fr}}
+.bloco .nota{color:var(--noite-texto)}
+.etapas{list-style:none}
+.etapas li{display:flex;align-items:baseline;gap:24px}
+.etapas li+li{border-top:1px solid #2e2e33;margin-top:24px;padding-top:24px}
+.etapas span{font:500 14px/1 ui-monospace,monospace;color:var(--verde-noite)}
+.etapas h3{font:400 clamp(22px,2.2vw,26px)/1.2 var(--font);letter-spacing:-.03em}
+.etapas p{margin-top:8px;font-size:16px;color:var(--noite-texto);text-wrap:pretty}
 
-/* O que não aparece na tela: lista corrida em duas colunas, sem cartão */
-.fora-da-tela{margin-top:clamp(56px,8vw,88px);display:grid;gap:clamp(20px,4vw,48px)}
-@media(min-width:900px){.fora-da-tela{grid-template-columns:minmax(0,1fr) minmax(0,1.7fr)}}
-.fora-da-tela h3{font-family:var(--font-display);font-weight:900;text-transform:uppercase;font-size:clamp(1.3rem,4.6vw,1.7rem);line-height:1;letter-spacing:-.02em}
-.fora-da-tela ul{list-style:none;columns:2 280px;column-gap:40px;border-top:2px solid var(--black)}
-.fora-da-tela li{break-inside:avoid;padding-block:12px;border-bottom:1px solid var(--line);color:var(--ink-70)}
+/* o preço */
+.precos{margin-top:36px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+@media(max-width:760px){.precos{grid-template-columns:1fr}}
+.preco{padding:clamp(26px,3vw,42px);border-radius:30px}
+.preco--preto{background:var(--noite);color:var(--tinta)}
+.preco--claro{background:var(--cinza)}
+.preco h3{font:500 18px/1.2 var(--font);letter-spacing:-.02em}
+.preco-valor{margin-top:18px;font:400 clamp(50px,5.8vw,76px)/1 var(--font);letter-spacing:-.055em;white-space:nowrap}
+.preco-texto{margin-top:14px;font-size:16px;color:var(--suave)}
+.preco--preto .preco-texto{color:#c9ccce}
+.checks{margin-top:26px;padding-top:24px;border-top:1px solid #d8d9d7;list-style:none;display:grid;gap:12px}
+.preco--preto .checks{border-color:#323236}
+.checks li{position:relative;padding-left:27px;font-size:16px;line-height:1.4;text-wrap:pretty}
+.checks li::before{content:"";position:absolute;left:0;top:3px;width:18px;height:18px;background:var(--verde);
+  -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E") center/contain no-repeat;
+  mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E") center/contain no-repeat}
+.preco--preto .checks li::before{background:var(--verde-noite)}
+.pagar{display:flex;flex-wrap:wrap;align-items:center;gap:12px 14px;margin-top:26px}
+.pagar-nota{flex-basis:100%;font-size:15px;color:var(--suave);text-wrap:pretty}
 
-/* ——— Investimento: uma tela, com a linha de cota ——— */
-.valor{padding-block:clamp(72px,12vw,140px)}
-.valor-numero{font-family:var(--font-display);font-weight:900;letter-spacing:-.05em;line-height:.85;font-size:clamp(5rem,24vw,15rem);margin-top:clamp(24px,4vw,40px);white-space:nowrap}
-.valor-numero small{font-size:.28em;letter-spacing:-.02em;vertical-align:.95em;margin-right:.08em}
-.cota{position:relative;margin-top:22px;height:14px;border-bottom:2px solid var(--emerald)}
-.cota::before,.cota::after{content:"";position:absolute;bottom:-8px;width:2px;height:16px;background:var(--emerald)}
-.cota::before{left:0}.cota::after{right:0}
-.cota-legenda{margin-top:14px;font-family:var(--font-mono);font-size:clamp(12px,3.4vw,14px);color:var(--emerald-dark)}
-.valor-grade{margin-top:clamp(40px,6vw,64px);display:grid;gap:clamp(28px,4vw,56px)}
-@media(min-width:900px){.valor-grade{grid-template-columns:minmax(0,1.2fr) minmax(0,1fr)}}
-.valor-grade p{font-size:clamp(1rem,3.9vw,1.12rem);color:var(--ink-70);max-width:52ch}
-.valor-grade p + p{margin-top:14px}
-.garantia{margin-top:24px;padding:20px 22px;border-left:3px solid var(--emerald);background:var(--emerald-light)}
-.garantia p{color:rgba(10,10,10,.78)}
-.pagar{border:2px solid var(--black);border-radius:6px;padding:clamp(20px,4vw,28px);background:#fff;align-self:start}
-.pagar-titulo{font-family:var(--font-display);font-weight:900;text-transform:uppercase;font-size:1.25rem;letter-spacing:-.01em}
-.pagar ul{list-style:none;margin:14px 0 20px}
-.pagar li{padding-block:9px;border-top:1px solid var(--line);font-size:.96rem;color:var(--ink-70)}
-.btn-pay{
-  width:100%;border:none;border-radius:999px;background:var(--emerald);color:var(--black);
-  padding:15px 20px;cursor:pointer;font-family:var(--font-display);font-weight:900;font-size:15px;
-  letter-spacing:.02em;text-transform:uppercase;transition:background-color .2s;
-}
-.btn-pay:hover{background:#0ea371}
-.pagar-rodape{margin-top:12px;font-family:var(--font-mono);font-size:12px;color:var(--ink-55)}
+/* as dúvidas */
+.duvidas{border-top:1px solid #dededb;padding-top:clamp(48px,6vw,88px)}
+.chip-zap{display:inline-flex;align-items:center;gap:10px;min-height:48px;margin-top:24px;padding:0 20px;border-radius:999px;box-shadow:inset 0 0 0 1px #d4d4d1;font:500 15.5px/1 var(--font);text-decoration:none}
+.chip-zap:hover{box-shadow:inset 0 0 0 1px var(--ink)}
+.chip-zap b{width:10px;height:10px;border-radius:50%;background:#25d366}
+.faq details{box-shadow:inset 0 -1px 0 var(--fio)}
+.faq details:first-child summary{padding-top:0}
+.faq summary{display:flex;align-items:center;justify-content:space-between;gap:20px;min-height:64px;padding:14px 0;cursor:pointer;list-style:none;font:500 17px/1.35 var(--font)}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";flex:none;width:30px;height:30px;display:grid;place-items:center;border-radius:50%;background:var(--cinza);font-size:18px;line-height:1;transition:transform .25s cubic-bezier(.2,.7,.2,1)}
+.faq details[open] summary::after{transform:rotate(45deg)}
+.faq details p{margin:0 0 20px;max-width:36em;font-size:16px;line-height:1.55;color:#4a4f52}
+@media(prefers-reduced-motion:reduce){.faq summary::after,.btn{transition:none}}
 
-/* ——— Depois da publicação ——— */
-.opcoes{margin-top:clamp(32px,5vw,48px);display:grid;gap:0;border-top:2px solid var(--black)}
-@media(min-width:760px){.opcoes{grid-template-columns:1fr 1fr}.opcao + .opcao{border-left:1px solid var(--line);padding-left:clamp(20px,4vw,40px)}}
-.opcao{padding-block:24px;padding-right:clamp(0px,3vw,32px);border-bottom:1px solid var(--line)}
-.opcao h3{font-family:var(--font-display);font-weight:900;text-transform:uppercase;font-size:clamp(1.2rem,4.4vw,1.5rem);letter-spacing:-.02em;line-height:1}
-.opcao-preco{margin-top:10px;font-family:var(--font-display);font-weight:900;font-size:clamp(1.8rem,6vw,2.4rem);letter-spacing:-.03em;line-height:1}
-.opcao-preco small{font-size:.45em;color:var(--ink-55)}
-.opcao p{margin-top:12px;color:var(--ink-70);max-width:44ch}
-.opcao ul{list-style:none;margin-top:14px}
-.opcao li{padding-block:8px;border-top:1px solid var(--line);font-size:.96rem;color:var(--ink-70)}
-
-/* ——— Prazo e passos ——— */
-.prazo{font-family:var(--font-display);font-weight:900;text-transform:uppercase;font-size:clamp(1.6rem,6vw,2.6rem);letter-spacing:-.025em;line-height:1;margin-top:clamp(24px,4vw,36px)}
-.passos{list-style:none;counter-reset:p;margin-top:clamp(28px,4vw,40px);border-top:2px solid var(--black);max-width:760px}
-.passos li{counter-increment:p;display:flex;gap:16px;padding-block:16px;border-bottom:1px solid var(--line);color:var(--ink-70);font-size:clamp(1rem,3.9vw,1.1rem)}
-.passos li::before{content:counter(p);font-family:var(--font-display);font-weight:900;font-size:1.4rem;line-height:1.1;color:var(--black);min-width:1.2em}
-
-/* ——— Não incluso: nota de rodapé ——— */
-.rodape-nota{padding-block:clamp(40px,6vw,64px);border-top:1px solid var(--line);display:grid;gap:16px}
-@media(min-width:900px){.rodape-nota{grid-template-columns:minmax(0,1fr) minmax(0,1.7fr)}}
-.rodape-nota h2{font-family:var(--font-mono);font-weight:700;font-size:14px;color:var(--ink-55)}
-.rodape-nota ul{list-style:none}
-.rodape-nota li{padding-block:8px;border-bottom:1px solid var(--line);font-size:.95rem;color:var(--ink-70)}
-
-/* ——— Fecho ——— */
-.fecho{padding-block:clamp(64px,10vw,120px);border-top:1px solid var(--line)}
-.fecho h2{font-family:var(--font-display);font-weight:900;text-transform:uppercase;font-size:clamp(2.2rem,8vw,4.6rem);line-height:.92;letter-spacing:-.04em;max-width:12ch}
-.fecho a{display:inline-block;margin-top:28px;font-weight:600;font-size:1.1rem;text-decoration:underline;text-decoration-color:var(--emerald);text-decoration-thickness:2px;text-underline-offset:4px}
-.assinatura{padding-block:28px;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;gap:8px 28px;font-family:var(--font-mono);font-size:12px;color:var(--ink-55)}
-
-@page{size:A4;margin:14mm}
-@media print{
-  .aparelho,.btn-pay,.fecho a{display:none}
-  .capa{grid-template-columns:1fr}
-  .sec,.valor{padding-block:28px}
-  .prancha{break-inside:avoid}
-  .pin,.garantia{-webkit-print-color-adjust:exact;print-color-adjust:exact}
-}
-
-/* ——— Marca nova (09/12) e o que só esta proposta usa ——— */
-.logo{height:20px;width:auto}
-.muda{margin-top:clamp(32px,5vw,48px);display:grid;gap:0;border-top:2px solid var(--black)}
-@media(min-width:760px){.muda{grid-template-columns:1fr 1fr}.muda-col + .muda-col{border-left:1px solid var(--line);padding-left:clamp(20px,4vw,40px)}}
-.muda-col{padding-block:24px;padding-right:clamp(0px,3vw,32px)}
-.muda-rot{font-family:var(--font-mono);font-size:13px;color:var(--ink-55)}
-.muda-col--loja .muda-rot{color:var(--emerald-dark);font-weight:700}
-.muda ul{list-style:none;margin-top:12px}
-.muda li{padding-block:12px;border-top:1px solid var(--line);color:var(--ink-70);font-size:clamp(1rem,3.9vw,1.08rem)}
-.muda-col--loja li{color:var(--black)}
-.btn-pay--linha{margin-top:10px;background:#fff;border:2px solid var(--black)}
-.btn-pay--linha:hover{background:var(--emerald-light)}
+/* o convite e o rodapé */
+.fim{margin-top:clamp(24px,4vw,48px);padding:clamp(56px,7vw,104px) 0 28px;border-radius:clamp(28px,4vw,46px) clamp(28px,4vw,46px) 0 0;
+  background-color:var(--noite);background-image:var(--grade);background-size:56px 56px;color:var(--tinta)}
+.fim .h2{max-width:11em}
+.fim-lado p{font-size:17px;color:var(--noite-texto);max-width:26em;margin-bottom:24px}
+.assina{margin-top:clamp(64px,9vw,120px);display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:20px}
+.assina img{width:min(520px,80%);height:auto}
+.assina ul{list-style:none;font-size:14px;color:#a9adaf;display:grid;gap:6px;text-align:right}
+@media(max-width:600px){.assina ul{text-align:left}}
 </style>
 </head>
 <body data-proposta="mari-make">
-<div class="wrap">
 
-  <header class="topo">
-    <img class="logo" src="/assets/marca/razeira-studio-escura.svg" width="150" height="20" alt="razeira.studio" />
-    <time datetime="2026-12-21">21 dez 2026</time>
-  </header>
+<header class="topo">
+  <img src="/assets/marca/razeira-studio-clara.svg" width="135" height="18" alt="razeira.studio" />
+  <a href="#preco">Ver o investimento <span aria-hidden="true">↗</span></a>
+</header>
 
-  <!-- CAPA: a manchete, a ficha e a amostra ao vivo -->
-  <section class="capa">
-    <div>
-      <p class="capa-para">Proposta para a Mari Make</p>
-      <h1>A loja você já viu. Falta ela receber.</h1>
-      <dl class="ficha">
-        <div><dt>O projeto</dt><dd>A loja online da Mari Make, com pagamento e frete no próprio site</dd></div>
-        <div><dt>A base</dt><dd><a href="https://mari-make-gules.vercel.app" target="_blank" rel="noopener">A amostra que você viu</a>, com os seus produtos</dd></div>
-        <div><dt>Investimento</dt><dd>R$ 1.990, uma vez, e R$ 249,90 por mês depois da entrega</dd></div>
-        <div><dt>Prazo</dt><dd>No ar em até 15 dias úteis</dd></div>
-      </dl>
+<!-- HERO -->
+<section class="hero">
+  <div class="wrap">
+    <p class="hero-para">Proposta para a Mari Make</p>
+    <h1>A loja que você viu, <em>agora com pagamento.</em></h1>
+    <div class="hero-lado">
+      <p>A cliente escolhe, põe na sacola e paga com Pix ou cartão no próprio site, com o frete calculado pelo CEP. O pedido chega pago no seu painel.</p>
+      <p class="valores"><b>R$ 1.990</b> para montar a loja online.<br /><b>R$ 249,90 por mês</b> só depois da entrega.</p>
+      <a class="btn btn--rosa" href="#preco">Pagar e começar <i aria-hidden="true">→</i></a>
     </div>
-    <div class="aparelho">
-      <div class="celular">
+
+    <div class="janela">
+      <div class="janela-barra">
+        <span class="pontos" aria-hidden="true"><b></b><b></b><b></b></span>
+        <span class="end">mari-make-gules.vercel.app</span>
+        <span class="chip">Sua amostra</span>
+      </div>
+      <div class="janela-tela" id="tela">
         <iframe src="https://mari-make-gules.vercel.app" title="A amostra da Mari Make" loading="lazy"></iframe>
       </div>
-      <p class="aparelho-nota"><span class="pin" aria-hidden="true">↕</span><span class="so-mouse">Essa é a sua amostra de verdade: role aí dentro. Ou <a href="https://mari-make-gules.vercel.app" target="_blank" rel="noopener">abra numa aba nova</a>.</span><span class="so-toque">Essa é a sua amostra de verdade, ao vivo. <a href="https://mari-make-gules.vercel.app" target="_blank" rel="noopener">Abrir a amostra</a>.</span></p>
     </div>
-  </section>
+    <p class="janela-nota"><span class="so-mouse">É a sua amostra de verdade: role aí dentro, ou <a href="https://mari-make-gules.vercel.app" target="_blank" rel="noopener">abra numa aba nova</a>.</span><span class="so-toque">É a sua amostra de verdade. <a href="https://mari-make-gules.vercel.app" target="_blank" rel="noopener">Abrir a amostra</a>.</span></p>
+  </div>
+</section>
 
-  <!-- O QUE MUDA: hoje x na loja online -->
-  <section class="sec">
-    <h2>O que muda da amostra para a loja</h2>
-    <p class="sec-intro">A cara, os produtos e os preços ficam como você viu. Muda o que acontece quando a cliente decide comprar.</p>
+<!-- O QUE MUDA -->
+<section class="sec">
+  <div class="wrap">
+    <h2 class="h2">A mesma loja, <em>outro fim de pedido.</em></h2>
+    <p class="nota">A cara, os produtos e os preços ficam como você viu. Muda o que acontece quando a cliente decide comprar.</p>
     <div class="muda">
-      <div class="muda-col">
-        <p class="muda-rot">Hoje, na amostra</p>
+      <div class="cartao">
+        <h3>Hoje, na amostra</h3>
         <ul>
-          <li>A cliente escolhe um produto e o pedido vai para o seu WhatsApp</li>
+          <li>O pedido vai para o seu WhatsApp</li>
           <li>Você responde, combina o pagamento e espera o Pix</li>
-          <li>O frete se combina na conversa</li>
+          <li>O frete se acerta na conversa</li>
           <li>O estoque você confere de cabeça</li>
         </ul>
       </div>
-      <div class="muda-col muda-col--loja">
-        <p class="muda-rot">Na loja online</p>
+      <div class="cartao cartao--loja">
+        <h3>Na loja online</h3>
         <ul>
-          <li>A cliente põe vários produtos na sacola e paga no Pix ou no cartão, sem sair do site</li>
-          <li>O dinheiro cai na sua conta do Mercado Pago</li>
-          <li>O frete sai calculado pelo CEP, para o Brasil inteiro, com entrega na sua região ou retirada na loja</li>
-          <li>O estoque baixa sozinho a cada venda, e o pedido pago aparece no seu painel</li>
+          <li>A cliente junta vários produtos na sacola e paga no Pix ou no cartão</li>
+          <li>O dinheiro cai na conta do Mercado Pago da loja</li>
+          <li>O frete sai pelo CEP, para o Brasil inteiro, com entrega na sua região ou retirada</li>
+          <li>O estoque baixa sozinho, e o pedido pago aparece no seu painel</li>
         </ul>
       </div>
     </div>
-  </section>
+  </div>
+</section>
 
-  <!-- INVESTIMENTO -->
-  <section class="sec valor">
-    <h2>O investimento</h2>
-    <p class="valor-numero"><small>R$</small>1.990</p>
-    <div class="cota" aria-hidden="true"></div>
-    <p class="cota-legenda">Uma vez, no Pix ou no cartão. Depois da entrega, R$ 249,90 por mês.</p>
-
-    <div class="valor-grade">
-      <div>
-        <p>Os R$ 1.990 cobrem ligar a sacola, o pagamento, o frete e o estoque na loja que você já viu, a compra de teste com você e o treinamento do painel.</p>
-        <p>Os <b>R$ 249,90 por mês</b> começam depois da entrega e mantêm a loja de pé: o servidor que não pausa, o relatório do mês com os banners e o suporte quando você precisar. Sem eles a loja não fica no ar.</p>
-        <div class="garantia">
-          <p>Você só aprova a entrega depois de fazer <b>uma compra de teste</b> na sua loja e ver o pedido pago chegar no seu painel.</p>
-        </div>
-      </div>
-      <div class="pagar">
-        <p class="pagar-titulo">Pagar e começar</p>
-        <ul>
-          <li>Pix: o QR code aparece aqui na página, com confirmação na hora</li>
-          <li>Cartão: em até 12x, e as parcelas aparecem antes de você confirmar</li>
-        </ul>
-        <button class="btn-pay" type="button" data-checkout-item="avista_pix">Pagar R$ 1.990 no Pix</button>
-        <button class="btn-pay btn-pay--linha" type="button" data-checkout-item="avista_card">R$ 1.990 no cartão, em até 12x</button>
-        <p class="pagar-rodape">Processado pelo Mercado Pago, sem sair desta página.</p>
-      </div>
+<!-- AS ETAPAS -->
+<section class="bloco">
+  <div class="wrap duas">
+    <div>
+      <h2 class="h2">Sua loja no ar em até 15 dias úteis.</h2>
+      <p class="nota">Do pagamento ao primeiro pedido, você acompanha tudo pelo WhatsApp.</p>
     </div>
-  </section>
-
-  <!-- PRAZO E PASSOS -->
-  <section class="sec">
-    <h2>Como a gente segue</h2>
-    <p class="prazo">No ar em até 15 dias úteis</p>
-    <ol class="passos">
-      <li><span>Você paga aqui na página e me manda <b>o preço dos relógios</b>: eles ainda estão sem valor na amostra, e sem preço não entram na sacola.</span></li>
-      <li><span>Você abre ou me passa a <b>sua conta do Mercado Pago</b>, os dados da loja (nome, CNPJ ou CPF, endereço) e <b>como entrega em Peabiru</b>. Eu te mostro onde clicar.</span></li>
-      <li><span>Eu ligo a sacola, o pagamento, o frete e o estoque, e te treino no painel.</span></li>
-      <li><span>Você faz uma <b>compra de teste</b>, vê o pedido pago chegar e aprova. A loja vai para o ar.</span></li>
+    <ol class="etapas">
+      <li><span>01</span><div><h3>Você paga e manda o que falta</h3><p>O preço dos relógios, a conta do Mercado Pago da loja, os dados da loja (nome, CNPJ ou CPF, endereço) e como você entrega em Peabiru.</p></div></li>
+      <li><span>02</span><div><h3>O estúdio liga a loja</h3><p>Sacola, Pix, cartão, frete e estoque na loja que você já viu, e o treinamento do painel.</p></div></li>
+      <li><span>03</span><div><h3>Você testa uma compra</h3><p>Faz um pedido de verdade, vê ele chegar pago no painel e só então aprova.</p></div></li>
+      <li><span>04</span><div><h3>A loja abre para pedidos</h3><p>Com o link na bio e nos stories, a cliente compra direto. A mensalidade começa aqui.</p></div></li>
     </ol>
-  </section>
+  </div>
+</section>
 
-  <!-- NÃO INCLUSO -->
-  <section class="rodape-nota">
-    <h2>O que não está incluso</h2>
-    <ul>
-      <li>Domínio próprio: cerca de R$ 40 por ano no Registro.br, no nome da loja. Eu faço a configuração</li>
-      <li>A taxa do Mercado Pago em cada venda, que sai da sua conta</li>
-      <li>Nota fiscal e sistema de gestão</li>
-      <li>Fotos novas: entram as que você já tem</li>
-    </ul>
-  </section>
+<!-- O PREÇO -->
+<section class="sec" id="preco">
+  <div class="wrap">
+    <h2 class="h2">Quanto custa <em>a sua loja online?</em></h2>
+    <div class="precos">
+      <div class="preco preco--preto">
+        <h3>Montagem da loja online</h3>
+        <p class="preco-valor">R$ 1.990</p>
+        <p class="preco-texto">Pagamento único no Pix ou em até 12x no cartão, com juros.</p>
+        <ul class="checks">
+          <li>A loja que você viu, com os seus produtos</li>
+          <li>Sacola, Pix, cartão e estoque</li>
+          <li>Frete por CEP, entrega local ou retirada na loja</li>
+          <li>Compra de teste com você e treinamento do painel</li>
+        </ul>
+      </div>
+      <div class="preco preco--claro">
+        <h3>Mensalidade</h3>
+        <p class="preco-valor">R$ 249,90</p>
+        <p class="preco-texto">Por mês, só depois da entrega.</p>
+        <ul class="checks">
+          <li>Loja no ar para receber pedidos 24 horas por dia</li>
+          <li>Relatório de visitas e produtos mais vistos</li>
+          <li>Suporte do estúdio</li>
+        </ul>
+      </div>
+    </div>
+    <div class="pagar">
+      <button class="btn btn--rosa" type="button" data-checkout-item="avista_pix">Pagar R$ 1.990 no Pix <i aria-hidden="true">→</i></button>
+      <button class="btn btn--linha" type="button" data-checkout-item="avista_card">R$ 1.990 no cartão, em até 12x</button>
+      <p class="pagar-nota">Pelo Mercado Pago, sem sair desta página. No cartão, as parcelas aparecem antes de você confirmar.</p>
+    </div>
+  </div>
+</section>
 
-  <section class="fecho">
-    <h2>Vamos colocar a Mari Make para vender.</h2>
-    <a href="https://wa.me/5544991246187?text=Ol%C3%A1%20Rafael%2C%20tenho%20uma%20d%C3%BAvida%20sobre%20a%20proposta%20da%20Mari%20Make." target="_blank" rel="noopener">Ficou com dúvida? Me chama no WhatsApp</a>
-  </section>
+<!-- AS DÚVIDAS -->
+<section class="sec" style="padding-top:0">
+  <div class="wrap duas duvidas">
+    <div>
+      <h2 class="h2">Antes de contratar</h2>
+      <a class="chip-zap" href="https://wa.me/5544991246187?text=Ol%C3%A1%20Rafael%2C%20tenho%20uma%20d%C3%BAvida%20sobre%20a%20proposta%20da%20Mari%20Make." target="_blank" rel="noopener"><b aria-hidden="true"></b>Tirar dúvida pelo WhatsApp</a>
+    </div>
+    <div class="faq">
+      <details><summary>Quando começo a pagar a mensalidade?</summary><p>Só depois da entrega, quando você já testou uma compra e aprovou. Os R$ 249,90 por mês incluem a loja no ar, o relatório de visitas e o suporte do estúdio.</p></details>
+      <details><summary>Onde recebo o dinheiro das vendas?</summary><p>Na conta do Mercado Pago em nome da sua loja. Você precisa dessa conta para receber por Pix e cartão. As taxas de pagamento são cobradas pelo Mercado Pago.</p></details>
+      <details><summary>E os relógios?</summary><p>Eles ainda estão sem preço na amostra. Você me passa o valor de cada um e eles entram na sacola como os outros produtos.</p></details>
+      <details><summary>Posso continuar vendendo pelo WhatsApp?</summary><p>Sim. A cliente pode pagar na loja online ou chamar a loja pelo WhatsApp para conversar antes de comprar.</p></details>
+      <details><summary>Quem emite a nota fiscal e a etiqueta?</summary><p>A emissão fica com a sua loja. O pedido pago traz os dados da cliente para emitir a nota e a etiqueta.</p></details>
+      <details><summary>O que não está incluso?</summary><p>O domínio próprio (cerca de R$ 40 por ano no Registro.br, no nome da loja; eu faço a configuração), fotos novas e o sistema de nota fiscal.</p></details>
+    </div>
+  </div>
+</section>
 
-  <footer class="assinatura">
-    <span>Razeira Studio</span>
-    <span>(44) 99124-6187</span>
-    <span>@razeira.studio</span>
-  </footer>
+<!-- O CONVITE E O RODAPÉ -->
+<footer class="fim">
+  <div class="wrap">
+    <div class="duas">
+      <h2 class="h2">Vamos colocar a Mari Make para vender?</h2>
+      <div class="fim-lado">
+        <p>Pague por aqui e me mande o preço dos relógios. O resto a gente combina pelo WhatsApp.</p>
+        <a class="btn btn--rosa" href="#preco">Pagar e começar <i aria-hidden="true">→</i></a>
+      </div>
+    </div>
+    <div class="assina">
+      <img src="/assets/marca/razeira-studio-clara.svg" width="520" height="69" alt="razeira.studio" />
+      <ul>
+        <li>(44) 99124-6187</li>
+        <li>@razeira.studio</li>
+        <li>Razeira Studio, Maringá, PR</li>
+      </ul>
+    </div>
+  </div>
+</footer>
 
-</div>
+<script>
+{
+  /* A amostra é desenhada no tamanho real (1280 no computador, 390 no
+     celular) e encolhida para caber na janela. */
+  const tela = document.getElementById("tela");
+  const frame = tela.querySelector("iframe");
+  const medir = () => { tela.style.setProperty("--s", String(tela.clientWidth / frame.offsetWidth)); };
+  const ro = new ResizeObserver(medir);
+  ro.observe(tela);
+  medir();
+}
+</script>
 </body>
 </html>
