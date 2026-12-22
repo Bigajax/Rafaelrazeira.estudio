@@ -543,6 +543,17 @@ export const PROPOSTAS: Record<string, Proposta> = {
       avista_card: { label: "Loja online Mary Shoes, no cartão em até 12x", valor: 1990, metodo: "card", maxParcelas: 12 },
     },
   },
+  /* A La Luna Move (22/12/2026), lead do L22 (/loja-online): a Loja online
+     cheia, R$ 1.990 inteiros, como a da Mary Shoes. Os R$ 249,90/mês começam
+     depois da entrega e não têm botão na página. */
+  "la-luna-move": {
+    titulo: "Razeira Studio, Loja online La Luna Move",
+    whatsapp: "5544991246187",
+    itens: {
+      avista_pix: { label: "Loja online La Luna Move, pagamento único no Pix", valor: 1990, metodo: "pix" },
+      avista_card: { label: "Loja online La Luna Move, no cartão em até 12x", valor: 1990, metodo: "card", maxParcelas: 12 },
+    },
+  },
   /* A Black (04/11/2026), decisão do Rafael: a página /black
      (public/black/index.html), o link da transmissão comercial do WhatsApp
      para as amostras. R$ 799 inteiros na frente, no Pix ou no cartão em até

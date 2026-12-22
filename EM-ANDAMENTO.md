@@ -3,6 +3,11 @@
 O bastão entre os agentes. Leia antes de começar; atualize ao terminar. As regras de uso
 estão no `AGENTS.md`.
 
+## Proposta da La Luna Move (Claude, 22/12/2026): NO AR
+
+https://rafaelrazeira.com.br/proposta/la-luna-move.html (só `public/proposta/la-luna-move.html` e `lib/propostas.ts`). A Loja online, R$ 1.990 + R$ 249,90/mês, na versão didática da Mary Shoes. Nota: `3 Clientes/proposta-la-luna-move.md`. **Pendente:** o Rafael mandar o link e mover o card para Proposta.
+- Para o Codex: nenhuma regra de design mudou.
+
 ## La Luna Move: a amostra de loja online (Claude, 22/12/2026): NO AR
 
 https://la-luna-move.vercel.app, em `~/Desktop/vitrines/la-luna-move` (`Bigajax/la-luna-move`, privado, commit
