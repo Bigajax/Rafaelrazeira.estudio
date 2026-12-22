@@ -28,18 +28,17 @@
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 16px 40px;
-  padding: 26px 32px;
-  border-radius: 28px;
+  gap: 12px 32px;
+  padding: 18px 24px;
+  border-radius: 24px;
   background: var(--paper-alto);
 }
-.tela .cabTitulo { display: grid; gap: 6px; }
-.tela .cabTitulo h1 { font-size: clamp(34px, 3.4vw, 46px); line-height: 1.02; }
-.tela .cabTitulo p { color: var(--apoio); }
+.tela .cabTitulo h1 { font-size: 34px; line-height: 1.02; }
+.tela .cab .abas { margin-right: auto; background: var(--paper); }
 .ponto { color: var(--green); }
-.tela .numeros { display: flex; flex-wrap: wrap; gap: 14px 36px; }
-.tela .numeros div { display: flex; flex-direction: column-reverse; gap: 2px; }
-.tela .numeros dd { font-size: 28px; line-height: 1.1; letter-spacing: -.02em; }
+.tela .numeros { display: flex; flex-wrap: wrap; gap: 8px 28px; }
+.tela .numeros div { display: flex; flex-direction: row-reverse; align-items: baseline; gap: 7px; }
+.tela .numeros dd { font-size: 20px; line-height: 1.1; letter-spacing: -.02em; }
 .tela .numeros dt { font-size: 13px; color: var(--apoio); }
 
 /* ---------- as duas abas: para chamar e já chamei (14/12) ---------- */
@@ -80,21 +79,18 @@
 .tela .segmentos {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  gap: 12px;
-  padding: 18px 24px;
-  border: 1px solid var(--line);
-  border-radius: 22px;
-  background: var(--paper);
+  gap: 6px;
+  padding: 0 8px;
 }
 .tela .bloco { min-width: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; }
-.tela .bloco h2 { flex: 0 0 124px; font-size: 13px; font-weight: 600; letter-spacing: 0; color: var(--apoio); }
-.tela .chips { display: flex; flex-wrap: wrap; gap: 8px; flex: 1 1 320px; min-width: 0; }
+.tela .bloco h2 { flex: 0 0 116px; font-size: 13px; font-weight: 600; letter-spacing: 0; color: var(--apoio); }
+.tela .chips { display: flex; flex-wrap: wrap; gap: 4px; flex: 1 1 320px; min-width: 0; }
 .tela .chip {
   min-height: 44px;
-  padding: 0 16px;
-  border: 1.5px solid var(--fio-forte);
+  padding: 0 14px;
+  border: 1.5px solid transparent;
   border-radius: 999px;
-  background: var(--paper);
+  background: transparent;
   color: var(--ink);
   cursor: pointer;
   white-space: nowrap;
@@ -110,8 +106,6 @@
 @media (hover: hover) and (pointer: fine) {
   .tela .chip:not([aria-pressed="true"]):not(:disabled):hover { border-color: var(--ink); }
 }
-.tela .segmentosPe { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px; }
-.tela .segmentosPe p { font-size: 13px; color: var(--apoio); }
 
 /* ---------- o aviso do descarte, com o Desfazer ---------- */
 .tela .aviso {
@@ -150,7 +144,7 @@
   display: grid;
   gap: 2px;
   width: 100%;
-  padding: 12px 16px;
+  padding: 13px 16px;
   border: 0;
   border-radius: 16px;
   background: transparent;
@@ -158,58 +152,50 @@
   text-align: left;
   cursor: pointer;
 }
-.tela .linha[aria-current="true"] { background: var(--paper); box-shadow: inset 3px 0 0 var(--ink); }
+.tela .linha[aria-current="true"] { background: var(--paper); }
 @media (hover: hover) and (pointer: fine) {
   .tela .linha:not([aria-current="true"]):hover { background: var(--paper-2); }
 }
 .tela .linhaTopo { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
-.tela .linhaTopo b { min-width: 0; font-weight: 500; overflow-wrap: anywhere; }
+.tela .linhaTopo b { min-width: 0; font-size: 17px; font-weight: 500; letter-spacing: -.02em; overflow-wrap: anywhere; }
 .tela .linha[aria-current="true"] .linhaTopo b { font-weight: 600; }
 .tela .linhaTopo i { flex: none; font-style: normal; font-size: 12px; color: var(--apoio); }
-.tela .linhaTopo i[data-estudo="quente"] {
-  padding: 2px 10px;
-  border-radius: 999px;
-  background: color-mix(in srgb, var(--green) 16%, transparent);
-  color: var(--green-dark);
-  font-weight: 600;
-}
+/* o estudo é uma bolinha: cheia no quente, clara no morno, vazada em frio e sem estudo */
+.tela .linhaTopo i[data-estudo] { display: inline-flex; align-items: center; gap: 7px; }
+.tela .linhaTopo i[data-estudo]::before { content: ""; width: 8px; height: 8px; border-radius: 50%; box-shadow: inset 0 0 0 1.5px #9a9e9f; }
+.tela .linhaTopo i[data-estudo="quente"] { color: var(--green-dark); font-weight: 600; }
+.tela .linhaTopo i[data-estudo="quente"]::before { background: var(--green); box-shadow: none; }
+.tela .linhaTopo i[data-estudo="morno"]::before { background: #8fcfb0; box-shadow: none; }
 .tela .linha small { font-size: 13px; color: var(--apoio); }
 
 .tela .ficha {
   display: grid;
-  gap: 18px;
-  padding: 28px 32px;
+  gap: 22px;
+  padding: 30px 34px;
   border: 1px solid var(--line);
   border-radius: 22px;
   background: var(--paper);
   scroll-margin-top: 16px;
 }
 .tela .fichaCab { display: grid; gap: 6px; }
-.tela .fichaCab h2 { font-size: clamp(26px, 2.4vw, 34px); line-height: 1.1; overflow-wrap: anywhere; }
+.tela .fichaCab h2 { font-size: clamp(32px, 3vw, 44px); line-height: 1.1; overflow-wrap: anywhere; }
 .tela .fichaCab p { color: var(--apoio); }
-.tela .canais { display: flex; flex-wrap: wrap; gap: 12px; }
-.tela .canais div {
-  flex: 1 1 200px;
-  display: grid;
-  gap: 2px;
-  padding: 12px 16px;
-  border: 1.5px solid var(--fio-forte);
-  border-radius: 16px;
-}
-.tela .canais small { font-size: 12px; font-weight: 600; color: var(--apoio); }
-.tela .canais :is(b, a) { font-size: 17px; font-weight: 500; color: var(--ink); overflow-wrap: anywhere; }
-.tela .canais a { text-decoration: underline; text-underline-offset: 3px; }
+.tela .contato { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 32px; }
+.tela .contato div { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 8px; }
+.tela .contato small { font-size: 17px; color: var(--apoio); }
+.tela .contato :is(b, a) { font-size: 17px; font-weight: 500; color: var(--ink); overflow-wrap: anywhere; }
+.tela .contato a { display: inline-flex; align-items: center; min-height: 44px; text-decoration: underline; text-underline-offset: 3px; }
 
 /* os sinais da loja (22/12): uma lista curta, sem selo; o ponto verde é o detalhe */
 .tela .sinais { display: grid; gap: 8px; justify-items: start; }
-.tela .sinais small { font-size: 12px; font-weight: 600; color: var(--apoio); }
+.tela .sinais small { font-size: 13px; color: var(--apoio); }
 .tela .sinais ul { display: flex; flex-wrap: wrap; gap: 6px 22px; }
 .tela .sinais li { position: relative; padding-left: 14px; font-size: 15px; line-height: 1.4; }
 .tela .sinais li::before { content: ""; position: absolute; left: 0; top: .55em; width: 6px; height: 6px; border-radius: 50%; background: var(--green); }
 
 .tela .destaque { display: grid; gap: 14px; padding: 22px 26px; border-radius: 22px; background: var(--paper-alto); }
-.tela .destaque > small:first-child { font-size: 12px; font-weight: 600; color: var(--green-dark); }
-.tela .destaque p { color: var(--ink); font-size: clamp(19px, 1.7vw, 23px); line-height: 1.25; letter-spacing: -.02em; }
+.tela .destaque > small:first-child { font-size: 13px; font-weight: 500; color: var(--green-dark); }
+.tela .destaque p { color: var(--ink); font-size: clamp(21px, 1.9vw, 26px); line-height: 1.25; letter-spacing: -.02em; }
 .tela .acoes { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 18px; }
 .tela .enviar {
   min-height: 48px;
@@ -239,7 +225,8 @@
   cursor: pointer;
 }
 .tela .ajuda { font-size: 13px; color: var(--apoio); }
-.tela .descarte { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.tela .fichaPe { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0 28px; }
+.tela .descarte { display: flex; flex-wrap: wrap; align-items: center; gap: 0 18px; }
 .tela .descarte > span { font-size: 13px; color: var(--apoio); }
 
 .tela .vazio { padding: 18px 16px; color: var(--apoio); }
@@ -264,8 +251,8 @@
 .tela .semCanal a { flex: none; display: inline-flex; align-items: center; min-height: 44px; color: var(--ink); font-weight: 600; text-underline-offset: 3px; }
 
 @media (max-width: 860px) {
-  .tela .cab { padding: 22px 20px; border-radius: 22px; }
-  .tela .segmentos { padding: 16px; }
+  .tela .cab { padding: 20px; border-radius: 22px; }
+  .tela .cab .abas { margin-right: 0; }
   .tela .bloco h2 { flex-basis: 100%; }
   /* no celular os segmentos correm de lado: empilhados, tomavam uma tela e meia antes da fila */
   .tela .chips { flex: 1 1 100%; flex-wrap: nowrap; overflow-x: auto; padding-bottom: 4px; scrollbar-width: none; }

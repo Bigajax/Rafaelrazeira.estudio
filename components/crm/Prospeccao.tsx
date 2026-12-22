@@ -73,12 +73,16 @@ function SinaisDaLoja({ mapa }: { mapa: MapaDaLoja }) {
           <li key={s}>{s}</li>
         ))}
       </ul>
-      {mapa.anuncios > 0 && (
-        <a className={p.leve} href={mapa.biblioteca} target="_blank" rel="noreferrer">
-          Ver os anúncios
-        </a>
-      )}
     </div>
+  );
+}
+
+function VerAnuncios({ mapa }: { mapa?: MapaDaLoja | null }) {
+  if (!mapa || mapa.anuncios <= 0) return null;
+  return (
+    <a className={p.seguir} href={mapa.biblioteca} target="_blank" rel="noreferrer">
+      Ver os anúncios
+    </a>
   );
 }
 
@@ -181,7 +185,14 @@ export function Prospeccao({ leads, templates, hoje }: { leads: LeadPainel[]; te
           <h1>
             Prospecção<span className={p.ponto}>.</span>
           </h1>
-          <p>Quem o garimpo achou e ainda não ouviu de você.</p>
+        </div>
+        <div className={p.abas} role="tablist" aria-label="Prospecção">
+          <button type="button" role="tab" aria-selected={aba === "chamar"} onClick={() => setAba("chamar")}>
+            Para chamar <span>{vez.contataveis}</span>
+          </button>
+          <button type="button" role="tab" aria-selected={aba === "chamei"} onClick={() => setAba("chamei")}>
+            Já chamei <span>{chamados.length}</span>
+          </button>
         </div>
         <dl className={p.numeros}>
           <div>
@@ -201,19 +212,12 @@ export function Prospeccao({ leads, templates, hoje }: { leads: LeadPainel[]; te
         </dl>
       </header>
 
-      <div className={p.abas} role="tablist" aria-label="Prospecção">
-        <button type="button" role="tab" aria-selected={aba === "chamar"} onClick={() => setAba("chamar")}>
-          Para chamar <span>{vez.contataveis}</span>
-        </button>
-        <button type="button" role="tab" aria-selected={aba === "chamei"} onClick={() => setAba("chamei")}>
-          Já chamei <span>{chamados.length}</span>
-        </button>
-      </div>
-
       {aba === "chamar" && (
       <section className={p.segmentos} aria-label="Segmentos">
-        {(["sinais", "lojas", "outros"] as const).map((bloco) =>
-          doBloco(bloco).length ? (
+        {(["sinais", "lojas", "outros"] as const).map((bloco) => {
+          /* "Falta achar o contato" fecha a última fileira: não é segmento, é o que falta preencher */
+          const comFalta = bloco === "outros" && vez.semCanal.length > 0;
+          return doBloco(bloco).length || comFalta ? (
             <div className={p.bloco} key={bloco}>
               <h2>{bloco === "sinais" ? "Já investem" : bloco === "lojas" ? "Lojas" : "Outros negócios"}</h2>
               <div className={p.chips}>
@@ -222,18 +226,15 @@ export function Prospeccao({ leads, templates, hoje }: { leads: LeadPainel[]; te
                     {s.nome} <span>{s.quantos}</span>
                   </button>
                 ))}
+                {comFalta && (
+                  <button type="button" className={p.chip} aria-pressed={verSemCanal} onClick={() => setVerSemCanal((v) => !v)}>
+                    Falta achar o contato <span>{vez.semCanal.length}</span>
+                  </button>
+                )}
               </div>
             </div>
-          ) : null,
-        )}
-        <div className={p.segmentosPe}>
-          <p>O número é quem tem WhatsApp ou Instagram no cadastro.</p>
-          {vez.semCanal.length > 0 && (
-            <button type="button" className={p.chip} aria-pressed={verSemCanal} onClick={() => setVerSemCanal((v) => !v)}>
-              Falta achar o contato <span>{vez.semCanal.length}</span>
-            </button>
-          )}
-        </div>
+          ) : null;
+        })}
       </section>
       )}
 
@@ -295,7 +296,7 @@ export function Prospeccao({ leads, templates, hoje }: { leads: LeadPainel[]; te
                   <p>{[segmentoDe(atualChamado).nome, atualChamado.cidade, notaDoMaps(atualChamado.notas)].filter(Boolean).join(" · ")}</p>
                 </div>
 
-                <div className={p.canais}>
+                <div className={p.contato}>
                   <div>
                     <small>WhatsApp</small>
                     {temWhatsapp(atualChamado) ? (
@@ -335,9 +336,16 @@ export function Prospeccao({ leads, templates, hoje }: { leads: LeadPainel[]; te
                         Ver o Instagram
                       </a>
                     )}
+                    <VerAnuncios mapa={atualChamado.dossie?.mapa} />
                     <button type="button" className={p.seguir} disabled={salvando} onClick={() => marcarResposta(atualChamado)}>
                       Respondeu
                     </button>
+                  </div>
+                  <small className={p.ajuda}>Toque no número para abrir a conversa e ver se chegou resposta. Se chegou, marque &quot;Respondeu&quot; e o contato sobe para o Hoje.</small>
+                </div>
+
+                <div className={p.fichaPe}>
+                  <div className={p.acoes}>
                     <button type="button" className={p.leve} onClick={() => setRegistro(atualChamado)}>
                       Registrar contato
                     </button>
@@ -345,7 +353,6 @@ export function Prospeccao({ leads, templates, hoje }: { leads: LeadPainel[]; te
                       Ver ficha completa
                     </Link>
                   </div>
-                  <small className={p.ajuda}>Toque no número para abrir a conversa e ver se chegou resposta. Se chegou, marque &quot;Respondeu&quot; e o contato sobe para o Hoje.</small>
                 </div>
               </>
             ) : (
@@ -406,7 +413,7 @@ export function Prospeccao({ leads, templates, hoje }: { leads: LeadPainel[]; te
                   <p>{[segmentoDe(atual).nome, atual.cidade, notaDoMaps(atual.notas)].filter(Boolean).join(" · ")}</p>
                 </div>
 
-                <div className={p.canais}>
+                <div className={p.contato}>
                   <div>
                     <small>WhatsApp</small>
                     <b>{telefoneLegivel(atual.whatsapp) ?? "sem número"}</b>
@@ -437,12 +444,7 @@ export function Prospeccao({ leads, templates, hoje }: { leads: LeadPainel[]; te
                         Ver o Instagram
                       </a>
                     )}
-                    <button type="button" className={p.leve} onClick={() => setRegistro(atual)}>
-                      Registrar contato
-                    </button>
-                    <Link className={p.leve} href={`/crm/lead/${atual.id}`}>
-                      Ver ficha completa
-                    </Link>
+                    <VerAnuncios mapa={atual.dossie?.mapa} />
                   </div>
                   <small className={p.ajuda}>
                     {temWhatsapp(atual)
@@ -451,13 +453,23 @@ export function Prospeccao({ leads, templates, hoje }: { leads: LeadPainel[]; te
                   </small>
                 </div>
 
-                <div className={p.descarte}>
-                  <span>Não serve?</span>
-                  {DESCARTES.filter((d) => d.motivo !== "numero_errado" || temWhatsapp(atual)).map((d) => (
-                    <button type="button" key={d.motivo} className={p.chip} disabled={salvando} onClick={() => descartar(atual, d)}>
-                      {d.rotulo}
+                <div className={p.fichaPe}>
+                  <div className={p.descarte}>
+                    <span>Não serve?</span>
+                    {DESCARTES.filter((d) => d.motivo !== "numero_errado" || temWhatsapp(atual)).map((d) => (
+                      <button type="button" key={d.motivo} className={p.leve} disabled={salvando} onClick={() => descartar(atual, d)}>
+                        {d.rotulo}
+                      </button>
+                    ))}
+                  </div>
+                  <div className={p.acoes}>
+                    <button type="button" className={p.leve} onClick={() => setRegistro(atual)}>
+                      Registrar contato
                     </button>
-                  ))}
+                    <Link className={p.leve} href={`/crm/lead/${atual.id}`}>
+                      Ver ficha completa
+                    </Link>
+                  </div>
                 </div>
               </>
             ) : (

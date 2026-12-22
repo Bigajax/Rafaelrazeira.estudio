@@ -3,6 +3,12 @@
 O bastão entre os agentes. Leia antes de começar; atualize ao terminar. As regras de uso
 estão no `AGENTS.md`.
 
+## Prospecção: o ajuste fino do desenho (Claude, 22/12/2026): NO AR
+
+O Rafael viu três opções num artefato e escolheu a 1, "ajuste fino". Só `components/crm/Prospeccao.tsx` e `prospeccao.module.css`; nenhuma regra do funil mudou.
+- Título, abas e números numa faixa só; segmentos sem caixa e sem fio; contato numa linha; "Ver os anúncios" ao lado de "Ver o Instagram"; descarte e links no rodapé da ficha; o estudo com bolinha.
+- Visto em 1440, 1024, 390 e 360, nas duas abas, e o tema escuro em 1440. tsc 0, build 0, teste-prospeccao 12 de 12.
+
 ## Prospecção sem o teto de 10 por dia (Claude, 22/12/2026): NO AR
 
 A pedido do Rafael. `lib/crm/prospeccao.ts`, `lib/crm/atendimento.ts`, `components/crm/Prospeccao.tsx` e `scripts/teste-prospeccao.cjs` (12 de 12).
