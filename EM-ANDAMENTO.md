@@ -3,6 +3,175 @@
 O bastão entre os agentes. Leia antes de começar; atualize ao terminar. As regras de uso
 estão no `AGENTS.md`.
 
+## La Luna Move: a amostra de loja online (Claude, 22/12/2026): NO AR
+
+https://la-luna-move.vercel.app, em `~/Desktop/vitrines/la-luna-move` (`Bigajax/la-luna-move`, privado, commit
+`ef6844d`). Estrutura da NAKED Copenhagen, a pedido do Rafael, com os três banners dele. 38 peças, sacola de
+demonstração só nas 3 com preço, sem painel. tsc, lint e build com exit 0; compra percorrida no ar em 390.
+- **Pendente com a loja:** os preços de julho, a numeração do 9060 bege, o comprimento da camiseta roxa e o
+  WhatsApp dos pedidos. Detalhe em `3 Clientes/vitrine-la-luna-move.md`.
+- Para o Codex: nenhuma regra de design mudou.
+
+## Estilo Surf: a amostra de loja online (Claude, 22/12/2026): NO AR
+
+`~/Desktop/vitrines/estilo-surf`, no desenho da oficina.com (pedido do Rafael). 55 peças, sacola e Finalizar de
+demonstração, sem painel. tsc, lint e build com exit 0; a compra percorrida em 390 e 1440.
+- No GitHub: `Bigajax/estilo-surf`, privado.
+- https://estilo-surf.vercel.app, com a ficha e o card do CRM em dia.
+- **Pendente:** o Rafael mandar a prévia; a contagem de visitas não foi ligada.
+- Banners do Rafael no lugar (22/12).
+- Para o Codex: nenhuma regra de design mudou.
+
+## Prospecção: quem anuncia (Claude, 22/12/2026): NO AR
+
+- **No banco:** 45 lojas do CRM ganharam `dossie.mapa` e 34 novas entraram na Lista. Nenhuma etapa
+  mudou, nenhuma mensagem saiu. Desfazer: `tmp/garimpo-anunciantes-2026-12-22/antes.json`.
+- **No ar, commit `9119a18` (com o botão "Ver o Instagram"):** o botão "Anunciam agora" e os sinais na ficha (`lib/crm/prospeccao.ts`,
+  `dados.ts`, `tipos.ts`, `components/crm/Prospeccao.tsx` e o CSS), o `mapa` preservado em
+  `api/crm/pesquisa`, `pesquisar-lote` e `gravar-dossies`, e o `scripts/ler-biblioteca-anuncios.cjs`.
+- **Não conferido:** a tela logada em produção.
+- **Pendente:** o Rafael descartar Style Vip Premium e Aerial (têm site).
+- Para o Codex: nenhuma regra de design mudou.
+
+## Prospecção: botão do Instagram e aberturas novas (Claude, 22/12/2026)
+
+- **Botão "Ver o Instagram"** ao lado do rosa, nas duas abas de `/crm/prospeccao`: NO AR (`9119a18`)
+  (`components/crm/Prospeccao.tsx` e `prospeccao.module.css`). Visto em 1736, 1366 e 390 px.
+- **Quatro aberturas reescritas: RECUSADAS pelo Rafael e desfeitas no mesmo dia** (ele prefere a estrutura da antiga, com fala de gente; escolhendo a nova). `scripts/aberturas-humanas-2026-12-22.mjs`
+  tem `--voltar`; o texto de antes em `supabase/templates-antes-2026-12-22.json`.
+- **Pendente:** medir as respostas em ~20 envios; os retornos seguem os antigos.
+- Para o Codex: nenhuma regra de design mudou. A abertura fria agora pergunta em vez de explicar.
+
+## O medidor conta uma visita por página (Claude, 21/12/2026): NO AR
+
+Commit `940d96c` (`components/vitrine/tracking.ts` e `components/estudio/EstudioNoite.tsx`). A trava era
+por carregamento: na navegação sem recarregar, a segunda página não contava. Agora cada página tem a
+sua visita, leitura e saída, e a home entrou com `page = "home"` (só visita e clique, sem Lead).
+- **Testado em produção com os envios barrados:** loja, home e vitrine contam uma vez cada.
+- **Não testado:** o pixel do navegador (não envia em navegador automatizado); conferir no
+  Gerenciador de Eventos.
+- **Ao ler os números:** a partir de 21/12 as visitas sobem um pouco só por esta mudança.
+
+## A home nova (Claude, 21/12/2026): NO AR
+
+https://rafaelrazeira.com.br/estudio, commit `51a66c2` (só `app/(pt)/estudio`, `components/estudio`,
+`next.config.ts` e a remoção de `public/estudio/index.html`). O Rafael confirmou a manchete "Lojas
+online para quem vende pelo Instagram.". tsc e build com exit 0. Isto encerra os avisos mais abaixo
+que dizem "só na máquina, sem commit" para a home.
+- **Pendente:** os títulos de Termos e Privacidade ainda têm a marca antiga; o
+  `IG_GRAPH_TOKEN` vence em 28/12, 9h13.
+- Para o Codex: nenhuma regra de design ou de copy mudou.
+
+## Proposta da Mary Shoes (Claude, 21/12/2026): NO AR
+
+https://rafaelrazeira.com.br/proposta/maryshoesbag.html, commit `d8ba4aa` (só `public/proposta/maryshoesbag.html` e `lib/propostas.ts`). A Loja online, R$ 1.990 + R$ 249,90/mês, em versão didática (três partes, commit `c7d2f39`). Nota: `3 Clientes/proposta-maryshoesbag.md`. Pendente: o Rafael mandar o link e mover o card para Proposta.
+
+## Amostra da Mary Shoes (Claude, 21/12/2026): NO AR
+
+Lead do L22. Loja online com sacola demo, sem painel, desenho Padrão, levada a ficar "igual à
+Arezzo" a pedido do Rafael, com os três banners editoriais dele. No ar em
+https://maryshoesbag.vercel.app (repositório `Bigajax/maryshoesbag`; nada neste repositório mudou).
+A ficha da oficina está `pronta` e o card está em `previa`. Só nesta loja, e por pedido dele: o
+"Ver todas" virou link e o "Ver a peça" saiu (a foto leva à peça). Detalhe em
+`3 Clientes/vitrine-maryshoesbag.md`. **Pendente:** a contagem do Performance e qual WhatsApp
+recebe os pedidos.
+
+## O L22 religado, só ele (Claude, 21/12/2026): NO AR na Meta
+
+Decisão do Rafael: rodar só o L22 (/loja-online). A campanha `[ESTUDIO] vitrine-digital ·
+previa-gratis` (120250858154230201, conta Eco) estava **pausada**; liguei pela Windsor depois de
+conferir que o L22 era o único conjunto ACTIVE dentro dela. O L23 segue pausado. Dentro do L22,
+**só o R02 ligado**; R01 e R03 pausados no mesmo dia, a pedido do Rafael. Nenhum código
+mudou. Régua: parar com R$ 500 na vida do L22 sem ninguém aceitar os valores (~R$ 220 de folga).
+Detalhe em `1 Processos/matriz-anuncios-vitrine.md`.
+
+## Proposta da AGS Outlet Shoes (Claude, 21/12/2026): NO AR
+
+A vitrine de R$ 999 por R$ 499 (a oferta às amostras de 17/12), em até 6x no cartão ou Pix, em
+https://rafaelrazeira.com.br/proposta/ags-outlet-shoes.html, commit `256e35a` (só
+`lib/propostas.ts` e o HTML). Desenho da /loja-online, como a da Mari Make, com o bloco do desconto
+da JK. Detalhe em `3 Clientes/proposta-ags-outlet-shoes.md`. **Não testado:** pagamento de verdade.
+
+## Proposta da Mari Make (Claude, 21/12/2026): NO AR
+
+A Loja online para a Mari Make em https://rafaelrazeira.com.br/proposta/mari-make.html, commit
+`764e222` (só `lib/propostas.ts` e `public/proposta/mari-make.html`; o resto da árvore ficou como
+estava). R$ 1.990 inteiros no Pix ou em até 12x + R$ 249,90/mês depois da entrega, no desenho
+"Da amostra à loja" que o Rafael escolheu entre dois. Primeira proposta com a marca razeira.studio.
+Ainda em 21/12 ele pediu o conceito da /loja-online: refeita no commit `2844548` (hero preto com a
+grade, Schibsted, os cartões de preço, "Antes de contratar"). Detalhe em `3 Clientes/proposta-mari-make.md`.
+- **Não testado:** um Pix ou um cartão de verdade pelo botão (a API devolve os dois itens certos).
+- Para o Codex: copy nova só nesta proposta; nenhuma regra mudou. O `template.html` segue com a
+  marca antiga.
+
+## Amostra da Mari Make (Claude, 20/12/2026): NO AR
+
+**Virou à moda da Sol de Janeiro no mesmo dia** (o Rafael recusou o Índice e mandou a
+soldejaneiro.com, três banners e um vídeo do verão). Estão no ar o cabeçalho e a home próprios em
+`components/mm/` e a League Gothic. O amarelo-sol nos botões de pedir sempre leva letra escura. O
+resto abaixo vale como estava; a cara antiga (Bellota, índice enorme) saiu. Depois, ainda em
+20/12, a abertura virou SÓ os três banners do Rafael, inteiros e sem frase (o vídeo saiu).
+
+A vitrine da @marimake_store (maquiagem e acessórios, Peabiru PR) no desenho Índice, sem checkout
+e sem painel: https://mari-make-gules.vercel.app (repo privado `Bigajax/mari-make`, pasta
+`~/Desktop/vitrines/mari-make`). 203 produtos: 192 do catálogo dela no Meu Comércio com o preço de
+lá e 11 relógios do Instagram, sem preço. A ficha `prod_lojas` foi gravada como `pronta` com a
+`previa_url`. **Não tem card no CRM.** **Neste repo nada mudou.** Tudo está na nota
+`3 Clientes/vitrine-mari-make.md`.
+- **Falta:** a faixa de marcas (nenhuma logo oficial foi baixada); a contagem do Performance
+  (`PERF_*`); a arte definitiva dos banners (`banners/prompts.md`); o arquivo original da logo.
+- **A conferência um para um deu 10, nenhuma de texto da loja:** 6 por trocar "peça" por "produto"
+  na estrutura, 3 de categorias depois da quarta e 1 da faixa de marcas vazia.
+- Para o Codex: nenhuma regra de design ou de copy mudou. O molde ainda fala "peça" em loja
+  que não vende roupa, e isso está anotado na nota da loja como trabalho para o molde.
+
+## Folha do lote 24, a loja online com o celular na mão (Claude, 20/12/2026): SÓ ROTEIRO
+
+O Rafael disse que quer pôr um vídeo da loja online na Meta e que grava em 21/12. Saiu
+`docs/lotes/lote-24-para-gravar.md`: três começos e sete falas para a /loja-online, no formato do
+lote 21 (ele na câmera com um celular na mão). O preço é dito em voz alta (R$ 1.990), com uma
+versão comprida da fala 6 que diz também os R$ 249,90 por mês, porque o L22 trouxe 9 lojas e
+nenhuma aceitou os valores. **Só na máquina, sem commit. Nada gravado, montado nem subido; nada
+mudado na Meta.** A pasta `Desktop/Estúdio/campanhas/L24 loja online/brutos/` foi criada, vazia.
+- **Lido de novo na Meta (só leitura):** L23 com R$ 37,45 e 0 formulário; gasto na vida
+  R$ 5.118,68, sobram R$ 289,28 até o limite (se ele segue em R$ 5.407,96).
+- **Falta:** o Rafael aprovar as falas e gravar; decidir se o L24 roda junto com o L23 ou no
+  lugar dele; o ok do Luciano (a tela é a compra simulada na Iconic, a do L22).
+- Para o Codex: copy nova só nessa folha (os começos B e C e as falas 2 a 7); o começo A é o
+  gancho já aprovado em `escrever-copy`. Nenhuma regra mudou.
+
+## Leitura dos anúncios (Claude, 20/12/2026): SÓ LEITURA
+
+O Rafael perguntou se volta ao L22 (/loja-online) ou deixa o L23 (Essencial) rodar. Lido na Meta
+(`ler-meta --desde 2026-12-14`, sem gravar) e no banco por SELECT. **Nada mudado na Meta, no CRM
+nem no código.**
+- **L23, do começo (19/12 à tarde) até 20/12:** R$ 36,14, 941 impressões, 7 cliques, 5 LPV, 0
+  Contact. 80% no original (`l23-h27-o`, R$ 29,03); A, B e C com R$ 7,07 juntos. Só Reels
+  (R$ 29,36) e Stories (R$ 6,78) do Instagram, como escrito no conjunto. Um formulário (20/12,
+  7h54, `rafasshoes`) com `suspeito:arroba`: sem Contact e, sem WhatsApp, sem outro caminho.
+- **L22 na vida (pausado em 19/12):** R$ 253,36, 11 formulários, 9 lojas novas (R$ ~28 cada),
+  nenhuma com `qualificado_em`. A régua dele era parar com R$ 500.
+- **Saldo:** R$ 290,50 até o `spend_cap` (se o limite segue em R$ 5.407,96), uns 6 dias a R$ 50.
+- **Recomendação dada:** deixar o L23 rodar até a régua (R$ 300 sem venda, perto de 25/12); o L22
+  se julga pelas conversas já abertas, sem verba nova. **Espera o Rafael decidir.**
+
+## A ideia da atendente do Direct (Claude, 20/12/2026): SÓ CONVERSA, nenhum código
+
+O Rafael perguntou qual produto de IA complementa o que ele tem. A resposta foi uma atendente que
+responde preço e tamanho no direct e no comentário do Instagram, com o catálogo da loja, e chama a
+dona para fechar. **Nada decidido, nada construído, nada no ar.** A explicação em telas está em
+https://claude.ai/artifact/MebtWxAsUE6jbSd8mFJCW8 (o arquivo: `outputs/atendente-do-direct/index.html`,
+sem commit). Lido no banco no dia, só leitura: 14 lojas ativas no Performance, 11 com movimento,
+mediana de 103 pessoas em 30 dias, 295 de 1.813 chamaram no WhatsApp; 0 pagamentos de Performance,
+0 Turbinar ativo, 0 chamados no Suporte.
+
+**RECUSADA pelo Rafael no mesmo dia:** "não vejo isso como um produto vendável". Os motivos que ele
+marcou: lojista não paga mensalidade, e é complicado demais para o que rende. O filtro dele para
+produto novo: **mostrar pronto e cobrar uma vez** (regra nova no cofre,
+`2 Regras da casa/produto-vendavel-mostra-pronto-cobra-uma-vez.md`). A ideia seguinte, só em
+conversa: vender à parte o editorial da loja (fotos de campanha e vídeo curto do mais vendido, por
+IA, como na amostra da Santa Karmem). **Pendente:** ele dizer se testa em 10 conversas.
+
 ## A /vitrine-essencial, R$ 499 (Claude, 19/12/2026): NO AR
 
 **No ar desde 19/12** (commits `69c628c`, `fd13dda`, `e9aa3c2`, Vercel Ready, conferido por curl):
@@ -2663,3 +2832,18 @@ desligados. Anúncios em revisão (IN_PROCESS) às 14/12. **Não ligar sem saldo
   `components/crm/Ficha.tsx`, `lib/crm/dados.ts`, `lib/crm/tipos.ts`. tsc e build exit 0.
   Envio real não testado (token só na Vercel). Recusas testadas: garimpo e telefone inválido.
 - **No ar** desde 14/12 às 16h13: commit `f5b34b8`, deploy Ready na Vercel. Botão não visto logado.
+
+### 22/12/2026 | Segunda opinião sobre a prospecção
+
+O portfólio registra clientes pagantes no segmento. No registro de 20/12, o anúncio L22
+trouxe 9 lojas sem aceite de valores registrado. Não há contagem equivalente aqui para a
+prospecção direta. Sugestão para testar, sem mudança aprovada no fluxo ou no preço: entender
+se o lojista quer concluir a venda no WhatsApp ou receber o pagamento na loja online e
+confirmar os custos com ele antes de produzir outra prévia personalizada.
+
+### 22/12/2026 | Como encontrar lojistas para a loja online
+
+Na pesquisa de 14/12, destaquei Trento Store (catálogo no OneDrive), Aviti e Armazém
+Grifes & Outlet (dois vendedores no link da bio). Conferi os links públicos. Antes de
+abordar, consultar o histórico no CRM. Volume de pedidos, dificuldade no atendimento
+e orçamento seguem sem confirmação. Nenhuma mensagem enviada.

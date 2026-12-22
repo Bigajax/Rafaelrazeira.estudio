@@ -9,7 +9,8 @@ As regras de trabalho do estúdio estão no `CLAUDE.md` de usuário e no cofre
 | Caminho | O que é |
 |---|---|
 | `app/(pt)/` e `app/(en)/` | o site em dois idiomas; a URL decide (`middleware.ts`) |
-| `public/estudio/` | a home é **HTML/CSS/JS estático**, não Next; `/` redireciona para lá |
+| `app/(pt)/estudio/` | a home, página do Next desde 10/12/2026; `/` redireciona para lá |
+| `public/estudio/` | o **HTML/CSS/JS estático** que sobrou da home antiga: serve à `/landing-page`, à `/black` e à `/en/landing-page` |
 | `public/proposta/` | uma proposta por cliente, com checkout real do Mercado Pago |
 | `public/entrega/` | as cartilhas de entrega, por link |
 | `app/(pt)/crm/` | o CRM: funil, produção (a oficina), caixa |
@@ -27,8 +28,9 @@ As regras de trabalho do estúdio estão no `CLAUDE.md` de usuário e no cofre
 - **Páginas por link** (`/proposta`, `/entrega`) levam `noindex` e estão no disallow do
   `app/robots.ts`. Isso impede o Google, **não** torna a página privada: as de entrega
   carregam a senha inicial do painel do cliente.
-- **`/estudio` e `/landing-page` são irmãs** e dividem CSS e módulos. Mexer numa mexe na
-  outra.
+- **`/landing-page`, `/black` e `/en/landing-page` são irmãs** e dividem o CSS e os módulos de
+  `public/estudio`. Mexer numa mexe nas outras. Nunca recolocar um `index.html` em
+  `public/estudio`: ele disputaria o endereço da home com a página do Next.
 - Os scripts da oficina precisam de `.env.local` e rodam com
   `unset ANTHROPIC_API_KEY` na frente, senão a chave da sessão vaza por cima.
 

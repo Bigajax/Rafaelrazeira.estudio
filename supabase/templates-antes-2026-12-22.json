@@ -1,0 +1,22 @@
+[
+  {
+    "id": "4df381c1-00a1-412d-a4e5-ad6d4b66167c",
+    "titulo": "Loja online: o que eu faço, com saída",
+    "conteudo": "{Saudacao}, tudo bem? Aqui é o Rafael, de Maringá. Eu faço loja online pra loja como a sua: a cliente escolhe a peça, paga no Pix ou no cartão, e o pedido cai no seu painel.\n\nTe mostro como ficaria com as suas peças? Se não for a hora, tranquilo."
+  },
+  {
+    "id": "a56bbcfa-7918-4cb1-9d95-deb9f2f2e10d",
+    "titulo": "Primeiro toque, só a pergunta",
+    "conteudo": "{Saudacao}, tudo bem? Aqui é o Rafael, de Maringá, faço site pra loja. Vi a {empresa} e fiquei com uma dúvida: vocês vendem só pelo direct ou já têm site?"
+  },
+  {
+    "id": "ad1a8861-502e-41d2-b68a-b17c602deb6c",
+    "titulo": "Loja de celular: direto na prévia",
+    "conteudo": "{Saudacao}, tudo bem? Aqui é o Rafael, faço vitrine digital pra loja. Achei a {empresa} no Google.\n\nMonto de graça uma prévia do site de vocês: os aparelhos com foto e preço, e o pedido caindo no WhatsApp da loja.\n\nPosso montar?"
+  },
+  {
+    "id": "ad421eda-a6de-4739-a0f4-06f562c863e4",
+    "titulo": "Atacado: o que eu faço, com saída",
+    "conteudo": "{Saudacao}, tudo bem? Aqui é o Rafael, de Maringá. Eu faço loja online pra atacado: o lojista vê os produtos com foto e preço, monta o pedido, e ele chega pronto no seu WhatsApp.\n\nTe mostro como ficaria com os seus produtos? Se não for a hora, tranquilo."
+  }
+]

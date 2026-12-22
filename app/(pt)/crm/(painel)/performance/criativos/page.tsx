@@ -65,11 +65,15 @@ function Nome({ g }: { g: ReturnType<typeof agruparCriativos>[number] }) {
           {g.nome}
         </Link>
       </b>
-      <span>
-        {g.campanhas[0] ?? "sem campanha"}
-        {g.anuncios > 1 ? ` · ${g.anuncios} anúncios` : ""}
-        {g.ligados ? " · no ar" : ""}
-      </span>
+      {/* a campanha inteira ("[ESTUDIO] vitrine-digital · previa-gratis · br ·
+          2026-08-27") repetia em toda linha: vai no title, e a linha mostra só
+          o que muda de um criativo para outro (26/11/2026) */}
+      {g.ligados || g.anuncios > 1 ? (
+        <span title={g.campanhas.join(", ") || undefined}>
+          {g.ligados ? <em className={c.noAr}>no ar</em> : null}
+          {g.anuncios > 1 ? `${g.anuncios} anúncios` : ""}
+        </span>
+      ) : null}
     </th>
   );
 }
@@ -145,9 +149,12 @@ export default async function PaginaCriativos({ searchParams }: { searchParams: 
   const meses = mesAMes(anuncios, todosDias, leads, recebimentos, extras);
   const semana = semanaContraAnterior(todosDias, leads, anuncios, hoje, extras);
   // os lotes do período: os do L08 em diante (com loja) e os formatos de antes
-  const lotes = [...new Set(criativos.filter((g) => g.gasto > 0).map((g) => componentesDo(g.nome)?.lote ?? (componentesDo(g.nome) ? "" : null)))].filter(
+  const lotesTodos = [...new Set(criativos.filter((g) => g.gasto > 0).map((g) => componentesDo(g.nome)?.lote ?? (componentesDo(g.nome) ? "" : null)))].filter(
     (x): x is string => x !== null,
   );
+  /* só os lotes que têm o que comparar (2 formatos ou 2 lojas): sem isso, o
+     título "Os lotes" aparecia sozinho, sem nada embaixo (26/11/2026) */
+  const lotes = lotesTodos.filter((lote) => (["formato", "loja"] as const).some((campo) => porComponente(criativos, campo, lote || null).length >= 2));
 
   const t = criativos.reduce(
     (x, g) => ({
@@ -252,47 +259,68 @@ export default async function PaginaCriativos({ searchParams }: { searchParams: 
 
       {comGasto.length ? (
         <>
-          {/* 1. a escada: onde o dinheiro para (26/11/2026). A largura de cada
-              degrau é a parte dos leads que chegou até ele; o maior tombo leva
-              o rótulo. É o que o custo do formulário escondia em outubro. */}
+          {/* 1. a escada: onde o dinheiro para (26/11/2026, redesenhada à
+              tarde). Quatro colunas que descem: a altura é a parte dos leads
+              que chegou ao degrau, o número fica em cima, o tombo entre um
+              degrau e outro fica escrito no topo da coluna, e o maior tombo é
+              o único em rosa. Ao lado, o dinheiro do período. */}
           {t.leads ? (
             <section className={c.escada} aria-labelledby="criativos-escada">
-              <h2 id="criativos-escada">Onde o dinheiro para</h2>
-              <ol className={c.degraus}>
-                {degraus.degraus.map((d) => (
-                  <li key={d.chave} data-queda={degraus.maiorQueda === d.chave ? "" : undefined}>
-                    <span className={c.degrauNome}>{d.nome}</span>
-                    <b className={c.degrauNum}>{n(d.n)}</b>
-                    <small className={c.degrauCusto}>{d.custo != null ? `${reais(d.custo, 0)} cada` : "nenhum ainda"}</small>
-                    <span className={c.degrauTrilho} aria-hidden="true">
-                      <i style={{ width: `${Math.max(d.n ? 1.5 : 0, d.fracao * 100)}%` }} />
-                    </span>
-                    {d.queda != null ? (
-                      <small className={c.degrauQueda}>
-                        {degraus.maiorQueda === d.chave ? "A maior queda: " : ""}
-                        {pct(d.queda)} não {d.queda === 1 ? "chegou" : "chegaram"} aqui
-                      </small>
-                    ) : (
-                      <small className={c.degrauQueda}>a base</small>
-                    )}
-                  </li>
-                ))}
-              </ol>
+              <div className={c.escadaCorpo}>
+                <h2 id="criativos-escada">Onde o dinheiro para</h2>
+                <ol className={c.degraus}>
+                  {degraus.degraus.map((d, i) => {
+                    const maior = degraus.maiorQueda === d.chave;
+                    return (
+                      <li key={d.chave} data-queda={maior ? "" : undefined} data-vazio={d.n ? undefined : ""}>
+                        {/* o número senta em cima do próprio degrau: a coluna
+                            tem altura fixa e a barra cresce de baixo */}
+                        <span className={c.degrauColuna} style={{ "--f": d.n ? Math.max(0.02, d.fracao) : 0 } as React.CSSProperties}>
+                          <span className={c.degrauTopo}>
+                            <b className={c.degrauNum}>{n(d.n)}</b>
+                            {i > 0 && d.queda != null ? (
+                              <span className={c.degrauTombo}>{d.queda <= 0 ? "ninguém parou" : `−${pct(d.queda)}`}</span>
+                            ) : null}
+                          </span>
+                          <i aria-hidden="true" />
+                        </span>
+                        <span className={c.degrauNome}>{d.nome}</span>
+                        <small className={c.degrauCusto}>{d.custo != null ? `${reais(d.custo, 0)} cada` : "nenhum ainda"}</small>
+                      </li>
+                    );
+                  })}
+                </ol>
+                {degraus.maiorQueda ? (
+                  <p className={c.escadaLeitura}>
+                    {(() => {
+                      const i = degraus.degraus.findIndex((d) => d.chave === degraus.maiorQueda);
+                      const de = degraus.degraus[i - 1];
+                      const para = degraus.degraus[i];
+                      return (
+                        <>
+                          A maior queda é de <b>{de.nome.toLowerCase()}</b> para <b>{para.nome.toLowerCase()}</b>: de {n(de.n)}, {n(para.n)}{" "}
+                          {para.n === 1 ? "seguiu" : "seguiram"}.
+                        </>
+                      );
+                    })()}
+                  </p>
+                ) : null}
+              </div>
 
-              <div className={c.dinheiro}>
+              <dl className={c.dinheiro}>
                 <div>
-                  <span>Saiu em anúncio</span>
-                  <b>{reais(t.gasto, 0)}</b>
+                  <dt>Saiu em anúncio</dt>
+                  <dd>{reais(t.gasto, 0)}</dd>
                 </div>
                 <div>
-                  <span>Contratado</span>
-                  <b>{reais(t.contratado, 0)}</b>
-                  <small>{t.gasto ? `${reais(t.contratado / t.gasto)} para cada R$ 1` : ""}</small>
+                  <dt>Contratado</dt>
+                  <dd>{reais(t.contratado, 0)}</dd>
+                  {t.contratado ? <small>{reais(t.contratado / t.gasto)} para cada R$ 1</small> : null}
                 </div>
                 <div>
-                  <span>Já entrou</span>
-                  <b className={c.recebido}>{reais(t.receita, 0)}</b>
-                  <small>{t.gasto ? `${reais(t.receita / t.gasto)} para cada R$ 1` : ""}</small>
+                  <dt>Já entrou</dt>
+                  <dd className={c.recebido}>{reais(t.receita, 0)}</dd>
+                  {t.receita ? <small>{reais(t.receita / t.gasto)} para cada R$ 1</small> : null}
                 </div>
                 {t.contratado > 0 ? (
                   <div className={c.caixa}>
@@ -302,11 +330,13 @@ export default async function PaginaCriativos({ searchParams }: { searchParams: 
                     <small>
                       {t.receita >= t.contratado
                         ? "Tudo o que foi contratado já entrou."
-                        : `Faltam ${reais(t.contratado - t.receita, 0)} para entrar: o saldo da entrega e as parcelas.`}
+                        : `Faltam ${reais(t.contratado - t.receita, 0)}: o saldo da entrega e as parcelas.`}
                     </small>
                   </div>
-                ) : null}
-              </div>
+                ) : (
+                  <p className={c.caixaVazio}>Nenhum lead deste período contratou ainda. A venda costuma vir semanas depois do lead.</p>
+                )}
+              </dl>
             </section>
           ) : null}
 
@@ -448,7 +478,7 @@ export default async function PaginaCriativos({ searchParams }: { searchParams: 
                   {julgaveis.map((g) => (
                     <tr key={g.chave}>
                       <Nome g={g} />
-                      <td>{reais(g.gasto)}</td>
+                      <td>{reais(g.gasto, 0)}</td>
                       <td>{n(g.impressoes)}</td>
                       <td className={c.comBarra}>
                         {g.hook != null ? <i style={{ width: `${Math.round((g.hook / maiorHook) * 100)}%` }} aria-hidden="true" /> : null}

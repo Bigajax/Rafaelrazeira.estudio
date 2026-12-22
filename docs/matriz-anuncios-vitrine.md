@@ -111,13 +111,41 @@ caro do experimento.
 - Conjunto por nicho.
 - Duplicar conjunto.
 
-**Conjunto novo só em dois cenários futuros:**
+**Conjunto novo só em três cenários:**
 
 1. Remarketing de visitante da LP.
 2. Produto ou oferta nova.
+3. A pré-escala do vencedor do lote (seção 3.1, desde 30/11/2026).
 
 Qualquer outra vontade de mexer em campanha ou conjunto é resolvida
 trocando anúncio.
+
+### 3.1 Pré-escala 1-3-1 (decidida em 30/11/2026, primeiro teste)
+
+De onde veio: o vídeo do Arthur Lui sobre low ticket (cofre,
+`6 Diário/leitura-video-low-ticket-latam-2026-11-30.md`). O problema
+que ela resolve: um anúncio pode vencer o lote por uma semana de sorte.
+
+- **Quem sobe:** o vencedor do lote pelo critério de 24/11, o lead que
+  chega à amostra em 7 dias e à proposta em 14. CPL barato sozinho não
+  basta (o `l11-01b` venceu por CPL e fechou zero).
+- **Como:** uma campanha **ao lado**, com 1 anúncio (o vencedor) em
+  3 conjuntos iguais, público aberto, CBO. A campanha principal e o
+  conjunto único **continuam intocados**: a pré-escala não substitui o
+  lote, roda junto.
+- **Verba de partida:** o que o vencedor gastava por dia no lote, +20%.
+- **Conferir no 1º dia** que o gasto não foi para a Audience Network
+  (cilada do conjunto novo, 21/10; a exclusão está na conta, mas olhar).
+- **Passa para escala** se os 3 conjuntos trazem lead que avança, não
+  só um. Um conjunto bom e dois ruins é sorte, não criativo.
+- **Escala:** +20% por dia, **só à meia-noite**, nunca no meio do dia.
+  Para de subir quando os leads que avançam param de crescer, mesmo
+  com CPL ainda bom.
+- **Pausa:** só depois de 2 a 3 dias ruins seguidos, nunca por um dia.
+
+Os números de partida (os 20%, os 3 conjuntos) são os do vídeo, num
+produto de R$ 90 em espanhol. Ler depois do primeiro teste e ajustar
+aqui com o caso real.
 
 ---
 
@@ -209,4 +237,6 @@ tipo "o corpo demo é o melhor" é válida.
 4. Vagas abertas: combinações novas da matriz, nomeadas H-C-CTA.
 5. Nunca tocar: campanha, conjunto, LP, os 3 corpos e os 3 CTAs
    escritos.
+5b. O vencedor do lote (pelo lead que avança) vai para a pré-escala
+   1-3-1 ao lado (seção 3.1); a principal segue como está.
 6. LP nova só se o ângulo de joia vencer por 3 a 4 lotes seguidos.

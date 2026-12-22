@@ -149,50 +149,66 @@
 .periodos a { border: 0; border-radius: 980px; background: transparent; min-height: 36px }
 .periodos a[aria-current="page"] { background: var(--painel-acento, #076b42); color: #fff }
 
-/* ---------- a escada do dinheiro (26/11/2026) ----------
-   A peça que manda na tela: quatro degraus de leads a cliente, o número
-   grande na fonte de título, a barra com a parte dos leads que chegou ali e
-   o maior tombo com o rótulo em rosa escuro (só o rótulo: a barra continua
-   tinta). Embaixo, o dinheiro: o que saiu, o que foi contratado e o que já
-   entrou, com o fio do caixa (verde o que entrou, âmbar o que falta). */
-.escada { margin-top: 24px; border: 1px solid var(--line); border-radius: 12px; background: var(--paper-alto); padding: 22px 24px 20px }
-.escada > h2 { font: 650 18px/1.3 var(--body); letter-spacing: -.015em; margin: 0 0 18px }
-.degraus { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)) }
-.degraus > li { display: grid; align-content: start; gap: 4px; padding: 0 20px; border-left: 1px solid var(--line); min-width: 0 }
-.degraus > li:first-child { padding-left: 0; border-left: 0 }
-.degrauNome { font: 500 13px/1.4 var(--body); color: var(--ink-soft) }
-.degrauNum { font: 400 clamp(36px, 3.8vw, 52px)/1 var(--display); letter-spacing: -.035em; font-variant-numeric: tabular-nums; color: var(--ink) }
+/* ---------- a escada do dinheiro (26/11/2026, redesenhada à tarde) ----------
+   A peça que manda na tela, e a única com voz alta. Uma escada de verdade:
+   quatro colunas de tinta que descem, a altura é a parte dos leads que chegou
+   ao degrau. O número grande na fonte de título fica em cima da coluna; o
+   tombo ("−67%") fica no topo, e só o maior é rosa. Ao lado, o dinheiro numa
+   coluna estreita. Superfície branca e sólida, porque o fundo do painel é
+   tingido e os translúcidos de antes pegavam cores diferentes. */
+.escada { margin-top: 24px; display: grid; grid-template-columns: minmax(0, 1fr) minmax(220px, 300px); border: 1px solid var(--line); border-radius: 14px; background: #fff; overflow: hidden }
+.escadaCorpo { padding: 24px 28px 22px; min-width: 0 }
+.escadaCorpo > h2 { font: 650 18px/1.3 var(--body); letter-spacing: -.015em; margin: 0 0 6px }
+.degraus { list-style: none; padding: 0; margin: 18px 0 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0 6px }
+.degraus > li { display: grid; min-width: 0 }
+/* a coluna tem altura fixa; o topo (número e tombo) fica sempre logo acima
+   da barra, que ocupa a fração da altura que sobra depois do topo */
+.degrauColuna { --topo: 64px; height: 240px; display: flex; flex-direction: column; justify-content: flex-end; border-bottom: 2px solid var(--ink) }
+.degrauTopo { display: flex; align-items: baseline; flex-wrap: wrap; gap: 2px 8px; padding-bottom: 8px; min-height: 0 }
+.degrauNum { font: 400 clamp(32px, 3.6vw, 56px)/1 var(--display); letter-spacing: -.04em; font-variant-numeric: tabular-nums; color: var(--ink) }
+.degraus > li[data-vazio] .degrauNum { color: var(--ink-fraco) }
+.degrauTombo { font: 600 13px/1.2 var(--body); color: var(--ink-fraco); font-variant-numeric: tabular-nums; white-space: nowrap }
+.degraus > li[data-queda] .degrauTombo { color: var(--rosa-dark) }
+.degrauColuna > i { display: block; flex: none; height: calc(var(--f) * (100% - var(--topo))); background: var(--ink); border-radius: 5px 5px 0 0 }
+.degrauNome { margin-top: 10px; font: 600 14px/1.3 var(--body); color: var(--ink) }
 .degrauCusto { font: 400 12.5px/1.45 var(--body); color: var(--ink-fraco); font-variant-numeric: tabular-nums }
-.degrauTrilho { display: block; height: 8px; margin-top: 10px; border-radius: 4px; background: rgba(20, 24, 26, .07); overflow: hidden }
-.degrauTrilho i { display: block; height: 100%; border-radius: inherit; background: var(--ink) }
-.degrauQueda { font: 400 12px/1.45 var(--body); color: var(--ink-fraco) }
-.degraus > li[data-queda] .degrauQueda { color: var(--rosa-dark); font-weight: 600 }
+.escadaLeitura { margin: 18px 0 0; max-width: 62ch; font: 400 14.5px/1.5 var(--body); color: var(--ink-soft) }
+.escadaLeitura b { color: var(--ink); font-weight: 600 }
 
-.dinheiro { margin-top: 22px; padding-top: 18px; border-top: 1px solid var(--line); display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px 20px }
+.dinheiro { margin: 0; padding: 24px 24px 22px; display: grid; align-content: start; gap: 18px; background: var(--painel-acento-suave, #e6eee3); border-left: 1px solid var(--line) }
 .dinheiro > div { display: grid; align-content: start; gap: 2px; min-width: 0 }
-.dinheiro span { font: 500 13px/1.4 var(--body); color: var(--ink-soft) }
-.dinheiro b { font: 650 24px/1.2 var(--body); letter-spacing: -.02em; font-variant-numeric: tabular-nums }
+.dinheiro dt { font: 500 13px/1.4 var(--body); color: var(--ink-soft) }
+.dinheiro dd { margin: 0; font: 650 26px/1.15 var(--body); letter-spacing: -.02em; font-variant-numeric: tabular-nums; color: var(--ink) }
 .dinheiro small { font: 400 12.5px/1.45 var(--body); color: var(--ink-fraco); font-variant-numeric: tabular-nums }
 .dinheiro .recebido { color: var(--painel-acento, #076b42) }
-.dinheiro .caixa { grid-column: 1 / -1; gap: 6px }
-.caixaTrilho { display: block; height: 6px; border-radius: 3px; background: #f0e2c2; overflow: hidden }
+.dinheiro .caixa { gap: 6px; padding-top: 14px; border-top: 1px solid var(--painel-borda-ativa, #c8d9cb) }
+.caixaTrilho { display: block; height: 6px; border-radius: 3px; background: #ecdcb6; overflow: hidden }
 .caixaTrilho i { display: block; height: 100%; background: var(--painel-acento, #076b42) }
+.caixaVazio { margin: 0; padding-top: 14px; border-top: 1px solid var(--painel-borda-ativa, #c8d9cb); font: 400 13px/1.5 var(--body); color: var(--ink-soft) }
 .comCaixa .caixaTrilho { width: 72px; margin: 6px 0 0 auto }
 .tabela td[data-parou] small { color: #8a5d00 }
+.noAr { font: 600 11px/1 var(--body); font-style: normal; color: var(--painel-acento, #076b42); background: var(--painel-acento-suave, #e6eee3); border-radius: 999px; padding: 3px 7px; margin-right: 6px }
+
+/* as tabelas e a semana em superfície sólida (26/11/2026): o fundo tingido
+   do painel deixava a coluna fixa de uma cor e as outras de outra */
+.rolagem { background: #fff }
+.tabela tbody th { background: #fff }
+.tabela thead th { background: #fafaf9 }
+.semana { background: #fff }
+.semanaTitulo { font: 500 13px/1.5 var(--body); letter-spacing: 0 }
 
 @media (max-width: 900px) {
-  .degraus { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 20px }
-  .degraus > li:nth-child(3) { padding-left: 0; border-left: 0 }
+  .escada { grid-template-columns: minmax(0, 1fr) }
+  .dinheiro { border-left: 0; border-top: 1px solid var(--line); grid-template-columns: repeat(3, minmax(0, 1fr)) }
+  .dinheiro .caixa, .caixaVazio { grid-column: 1 / -1 }
 }
 @media (max-width: 600px) {
-  .escada { padding: 18px 16px }
-  .degraus { grid-template-columns: minmax(0, 1fr); row-gap: 0 }
-  .degraus > li { grid-template-columns: minmax(0, 1fr) auto; column-gap: 12px; padding: 12px 0; border-left: 0; border-top: 1px solid var(--line) }
-  .degraus > li:first-child { padding-top: 0; border-top: 0 }
-  .degrauNome { grid-column: 1; grid-row: 1 }
-  .degrauNum { grid-column: 2; grid-row: 1 / span 2; font-size: 34px; text-align: right; align-self: center }
-  .degrauCusto { grid-column: 1; grid-row: 2 }
-  .degrauTrilho, .degrauQueda { grid-column: 1 / -1 }
-  .degrauTrilho { margin-top: 6px }
-  .dinheiro { grid-template-columns: minmax(0, 1fr) }
+  .escadaCorpo { padding: 18px 16px }
+  .degraus { gap: 0 8px }
+  .degrauColuna { --topo: 52px; height: 170px }
+  .degrauNum { font-size: 28px }
+  .degrauTombo { font-size: 11.5px }
+  .degrauNome { font-size: 12.5px }
+  .degrauCusto { font-size: 11.5px }
+  .dinheiro { padding: 18px 16px; grid-template-columns: minmax(0, 1fr) }
 }

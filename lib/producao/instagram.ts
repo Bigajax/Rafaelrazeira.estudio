@@ -102,23 +102,33 @@ export async function colher(arroba: string): Promise<{ perfil: Perfil; midias: 
     );
   }
 
-  const campos = escapar(
-    `business_discovery.username(${encodeURIComponent(arroba)}){` +
-      "username,name,biography,website,followers_count,media_count,profile_picture_url," +
-      `media.limit(${TETO_POSTS}){` +
-      "id,caption,media_type,media_url,thumbnail_url,permalink,timestamp,like_count,comments_count," +
-      "children{id,media_url,media_type}" +
-      "}}",
-  );
+  /* "Please reduce the amount of data" (código 1) é a Meta recusando o
+     TAMANHO da resposta, não o perfil: carrossel de 20 fotos pesa por vinte
+     (Hype Conceito, 27/11/2026, 50 posts recusados e 25 aceitos). Então a
+     consulta desce o teto até caber, em vez de morrer sem colher nada. */
+  let j: RespostaCrua = {};
+  for (const limite of [TETO_POSTS, 25, 12]) {
+    const campos = escapar(
+      `business_discovery.username(${encodeURIComponent(arroba)}){` +
+        "username,name,biography,website,followers_count,media_count,profile_picture_url," +
+        `media.limit(${limite}){` +
+        "id,caption,media_type,media_url,thumbnail_url,permalink,timestamp,like_count,comments_count," +
+        "children{id,media_url,media_type}" +
+        "}}",
+    );
 
-  const r = await fetch(
-    `https://graph.facebook.com/${VERSAO}/${id}?fields=${campos}&access_token=${token}`,
-    /* Trinta segundos: a resposta traz cinquenta posts com metadados, é
-       bem maior que a consulta de bio do CRM, que se contenta com oito. */
-    { signal: AbortSignal.timeout(30000) },
-  );
+    const r = await fetch(
+      `https://graph.facebook.com/${VERSAO}/${id}?fields=${campos}&access_token=${token}`,
+      /* Trinta segundos: a resposta traz cinquenta posts com metadados, é
+         bem maior que a consulta de bio do CRM, que se contenta com oito. */
+      { signal: AbortSignal.timeout(30000) },
+    );
 
-  const j = (await r.json()) as RespostaCrua;
+    j = (await r.json()) as RespostaCrua;
+    const grandeDemais = j.error && /reduce the amount of data/i.test(j.error.message || "");
+    if (!grandeDemais) break;
+    console.warn(`A Meta recusou ${limite} posts por tamanho; tentando com menos.`);
+  }
 
   if (j.error) {
     /* 110 é a resposta da Meta tanto para "não existe" quanto para "é conta
