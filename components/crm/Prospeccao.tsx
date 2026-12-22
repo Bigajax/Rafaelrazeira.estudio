@@ -91,6 +91,8 @@ export function Prospeccao({ leads, templates, hoje }: { leads: LeadPainel[]; te
   const [escolhido, setEscolhido] = useState<string | null>(null);
   const [selecionado, setSelecionado] = useState<string | null>(null);
   const [verSemCanal, setVerSemCanal] = useState(false);
+  const [listaAberta, setListaAberta] = useState(false);
+  const botaoDaLista = useRef<HTMLButtonElement>(null);
   const [mensagem, setMensagem] = useState<LeadPainel | null>(null);
   const [registro, setRegistro] = useState<LeadPainel | null>(null);
   const [aba, setAba] = useState<"chamar" | "chamei">("chamar");
@@ -116,6 +118,44 @@ export function Prospeccao({ leads, templates, hoje }: { leads: LeadPainel[]; te
   const atual = vez.fila.find((l) => l.id === selecionado) ?? vez.fila[0] ?? null;
   const doBloco = (bloco: Segmento["bloco"]) => vez.segmentos.filter((s) => s.bloco === bloco);
   const segmentoAtual = vez.segmentos.find((s) => s.id === vez.segmento) ?? null;
+  /* A linha dos segmentos (22/12): quem anuncia, as cinco lojas com mais contatos e, se for outro, o escolhido.
+     O resto mora em "Ver todos os segmentos": com os 19 à vista, eram cinco fileiras antes da fila. */
+  const fixos = [...doBloco("sinais"), ...doBloco("lojas").slice(0, 5)];
+  const naLinha = segmentoAtual && !fixos.includes(segmentoAtual) ? [...fixos, segmentoAtual] : fixos;
+  const temMais = vez.segmentos.length > fixos.length || vez.semCanal.length > 0;
+  /* o botão tocado some junto com a lista; o foco volta para quem a abriu */
+  const fecharLista = () => {
+    if (!listaAberta) return;
+    setListaAberta(false);
+    botaoDaLista.current?.focus();
+  };
+  const botaoDoSegmento = (s: Segmento) => (
+    <button
+      type="button"
+      key={s.id}
+      className={p.chip}
+      aria-pressed={!verSemCanal && s.id === vez.segmento}
+      onClick={() => {
+        escolherSegmento(s.id);
+        fecharLista();
+      }}
+    >
+      {s.nome} <span>{s.quantos}</span>
+    </button>
+  );
+  const botaoDaFalta = (
+    <button
+      type="button"
+      className={p.chip}
+      aria-pressed={verSemCanal}
+      onClick={() => {
+        setVerSemCanal((v) => !v);
+        fecharLista();
+      }}
+    >
+      Falta achar o contato <span>{vez.semCanal.length}</span>
+    </button>
+  );
   const chamados = [...vez.noPrazo, ...vez.paraVoltar];
   const atualChamado = chamados.find((l) => l.id === chamado) ?? chamados[0] ?? null;
 
@@ -213,28 +253,29 @@ export function Prospeccao({ leads, templates, hoje }: { leads: LeadPainel[]; te
       </header>
 
       {aba === "chamar" && (
-      <section className={p.segmentos} aria-label="Segmentos">
-        {(["sinais", "lojas", "outros"] as const).map((bloco) => {
-          /* "Falta achar o contato" fecha a última fileira: não é segmento, é o que falta preencher */
-          const comFalta = bloco === "outros" && vez.semCanal.length > 0;
-          return doBloco(bloco).length || comFalta ? (
-            <div className={p.bloco} key={bloco}>
-              <h2>{bloco === "sinais" ? "Já investem" : bloco === "lojas" ? "Lojas" : "Outros negócios"}</h2>
-              <div className={p.chips}>
-                {doBloco(bloco).map((s) => (
-                  <button type="button" key={s.id} className={p.chip} aria-pressed={!verSemCanal && s.id === vez.segmento} onClick={() => escolherSegmento(s.id)}>
-                    {s.nome} <span>{s.quantos}</span>
-                  </button>
-                ))}
-                {comFalta && (
-                  <button type="button" className={p.chip} aria-pressed={verSemCanal} onClick={() => setVerSemCanal((v) => !v)}>
-                    Falta achar o contato <span>{vez.semCanal.length}</span>
-                  </button>
-                )}
-              </div>
-            </div>
-          ) : null;
-        })}
+      <section className={p.segmentos} aria-label="Segmentos" onKeyDown={(e) => e.key === "Escape" && fecharLista()}>
+        <div className={p.umaLinha}>
+          {naLinha.map(botaoDoSegmento)}
+          {verSemCanal && botaoDaFalta}
+          {temMais && (
+            <button type="button" ref={botaoDaLista} className={`${p.leve} ${p.verTodos}`} aria-expanded={listaAberta} aria-controls="todos-os-segmentos" onClick={() => setListaAberta((v) => !v)}>
+              {listaAberta ? "Fechar a lista" : "Ver todos os segmentos"}
+            </button>
+          )}
+        </div>
+        {listaAberta && (
+          <div className={p.painel} id="todos-os-segmentos">
+            {(["lojas", "outros"] as const).map((bloco) =>
+              doBloco(bloco).length ? (
+                <div key={bloco}>
+                  <h2>{bloco === "lojas" ? "Lojas" : "Outros negócios"}</h2>
+                  <div className={p.grade}>{doBloco(bloco).map(botaoDoSegmento)}</div>
+                </div>
+              ) : null,
+            )}
+            {vez.semCanal.length > 0 && <div className={p.painelPe}>{botaoDaFalta}</div>}
+          </div>
+        )}
       </section>
       )}
 

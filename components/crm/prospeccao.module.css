@@ -76,15 +76,22 @@
 .tela .aviso a { display: inline-flex; align-items: center; min-height: 44px; color: var(--ink); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
 
 /* ---------- os segmentos ---------- */
-.tela .segmentos {
+/* uma linha só; a lista completa abre embaixo, em colunas (22/12/2026) */
+.tela .segmentos { display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; }
+.tela .umaLinha { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; }
+.tela .verTodos { margin-left: 14px; }
+.tela .painel {
   display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  gap: 6px;
-  padding: 0 8px;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr);
+  gap: 20px 32px;
+  padding: 20px 10px 14px;
+  border-radius: 22px;
+  background: var(--paper-alto);
 }
-.tela .bloco { min-width: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; }
-.tela .bloco h2 { flex: 0 0 116px; font-size: 13px; font-weight: 600; letter-spacing: 0; color: var(--apoio); }
-.tela .chips { display: flex; flex-wrap: wrap; gap: 4px; flex: 1 1 320px; min-width: 0; }
+.tela .painel h2 { padding: 0 15px 6px; font-size: 13px; font-weight: 600; letter-spacing: 0; color: var(--apoio); }
+.tela .grade { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(215px, 100%), 1fr)); gap: 2px; }
+.tela .grade .chip { display: flex; align-items: center; justify-content: space-between; gap: 10px; text-align: left; white-space: normal; line-height: 1.15; }
+.tela .painelPe { grid-column: 1 / -1; padding-top: 8px; border-top: 1px solid var(--line); }
 .tela .chip {
   min-height: 44px;
   padding: 0 14px;
@@ -253,11 +260,11 @@
 @media (max-width: 860px) {
   .tela .cab { padding: 20px; border-radius: 22px; }
   .tela .cab .abas { margin-right: 0; }
-  .tela .bloco h2 { flex-basis: 100%; }
-  /* no celular os segmentos correm de lado: empilhados, tomavam uma tela e meia antes da fila */
-  .tela .chips { flex: 1 1 100%; flex-wrap: nowrap; overflow-x: auto; padding-bottom: 4px; scrollbar-width: none; }
-  .tela .chips::-webkit-scrollbar { display: none; }
-  .tela .chip { flex: none; }
+  /* no celular a linha mostra os três primeiros e o escolhido */
+  .tela .umaLinha .chip:nth-of-type(n + 4):not([aria-pressed="true"]) { display: none; }
+  .tela .painel { grid-template-columns: minmax(0, 1fr); padding: 16px 4px 8px; }
+  .tela .grade { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .tela .grade .chip { padding: 0 10px; font-size: 15px; }
   .tela .colunas { grid-template-columns: minmax(0, 1fr); }
   .tela .fila ul { max-height: 46vh; }
   .tela .filaRolagem { max-height: 46vh; }

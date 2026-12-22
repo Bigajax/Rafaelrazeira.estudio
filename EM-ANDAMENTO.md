@@ -3,6 +3,10 @@
 O bastão entre os agentes. Leia antes de começar; atualize ao terminar. As regras de uso
 estão no `AGENTS.md`.
 
+## Prospecção: os segmentos numa linha só (Claude, 22/12/2026): NO AR
+
+Com os 19 segmentos reais, o ajuste fino virava cinco fileiras. O Rafael escolheu, entre dois desenhos, a linha única: quem anuncia, as cinco lojas com mais contatos e o escolhido; o resto em "Ver todos os segmentos". Só `components/crm/Prospeccao.tsx` e `prospeccao.module.css`. Visto em 1440, 1024, 390 e 360, e o tema escuro.
+
 ## Prospecção: o ajuste fino do desenho (Claude, 22/12/2026): NO AR
 
 O Rafael viu três opções num artefato e escolheu a 1, "ajuste fino". Só `components/crm/Prospeccao.tsx` e `prospeccao.module.css`; nenhuma regra do funil mudou.
