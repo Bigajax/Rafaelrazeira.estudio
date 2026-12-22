@@ -3,6 +3,19 @@
 O bastão entre os agentes. Leia antes de começar; atualize ao terminar. As regras de uso
 estão no `AGENTS.md`.
 
+## Proposta da Tigre Store (Claude, 22/12/2026): NO AR
+
+https://rafaelrazeira.com.br/proposta/tigre-store.html (`public/proposta/tigre-store.html` e `lib/propostas.ts`). A Loja online, R$ 1.990 + R$ 249,90/mês, no molde da La Luna Move. Nota: `3 Clientes/proposta-tigre-store.md`. **Pendente:** o Rafael mandar o link e mover o card.
+- Para o Codex: nenhuma regra de design mudou.
+
+## Tigre Store: a amostra de loja online (Claude, 22/12/2026): NO AR em tigre-store.vercel.app
+
+`~/Desktop/vitrines/tigre-store`, segunda versão: a home na estrutura da Pro:Direct Soccer, a pedido do Rafael, com a cara da Tigre e os três banners que ele mandou no topo. 88 peças, nenhuma
+com preço; a sacola está pronta e liga nas 3 chuteiras quando a loja mandar preço e numeração. Sem painel. tsc, lint e
+build com exit 0; compra percorrida em 390 e 1366 numa compilação de teste com preço fictício, já retirado.
+- **Pendente:** o Rafael mandar a mensagem; ficha e card do CRM com o link.
+- Detalhe em `3 Clientes/vitrine-tigre-store.md`. Para o Codex: nenhuma regra de design mudou.
+
 ## Proposta da La Luna Move (Claude, 22/12/2026): NO AR
 
 https://rafaelrazeira.com.br/proposta/la-luna-move.html (só `public/proposta/la-luna-move.html` e `lib/propostas.ts`). A Loja online, R$ 1.990 + R$ 249,90/mês, na versão didática da Mary Shoes. Nota: `3 Clientes/proposta-la-luna-move.md`. **Pendente:** o Rafael mandar o link e mover o card para Proposta.
