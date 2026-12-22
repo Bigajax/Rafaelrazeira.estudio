@@ -57,7 +57,7 @@ export async function POST(pedido: Request) {
   }
 
   const marcar = async (dossie: Dossie) => {
-    await supabase.from("crm_leads").update({ dossie }).eq("id", lead.id);
+    await supabase.from("crm_leads").update({ dossie: { ...(lead.dossie?.mapa ? { mapa: lead.dossie.mapa } : {}), ...dossie } }).eq("id", lead.id);
     revalidatePath("/crm", "layout");
   };
 

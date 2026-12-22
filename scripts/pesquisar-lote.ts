@@ -115,7 +115,7 @@ async function filaDePesquisa(): Promise<Lead[]> {
 async function pesquisarUm(lead: Lead, templates: Template[]): Promise<number> {
   await supabase
     .from("crm_leads")
-    .update({ dossie: { status: "pesquisando", gerado_em: new Date().toISOString() } })
+    .update({ dossie: { ...(lead.dossie?.mapa ? { mapa: lead.dossie.mapa } : {}), status: "pesquisando", gerado_em: new Date().toISOString() } })
     .eq("id", lead.id);
 
   try {
@@ -160,7 +160,7 @@ async function pesquisarUm(lead: Lead, templates: Template[]): Promise<number> {
       ...resultado,
       cadastro_aplicado: Object.keys(patch),
     };
-    await supabase.from("crm_leads").update({ dossie }).eq("id", lead.id);
+    await supabase.from("crm_leads").update({ dossie: { ...(lead.dossie?.mapa ? { mapa: lead.dossie.mapa } : {}), ...dossie } }).eq("id", lead.id);
 
     const custo = resultado.custo_usd ?? 0;
     console.log(
@@ -172,7 +172,7 @@ async function pesquisarUm(lead: Lead, templates: Template[]): Promise<number> {
     const frase = e instanceof Error ? e.message : "A pesquisa falhou.";
     await supabase
       .from("crm_leads")
-      .update({ dossie: { status: "erro", erro: frase, gerado_em: new Date().toISOString() } })
+      .update({ dossie: { ...(lead.dossie?.mapa ? { mapa: lead.dossie.mapa } : {}), status: "erro", erro: frase, gerado_em: new Date().toISOString() } })
       .eq("id", lead.id);
     console.log(`  ERRO ${lead.nome} · ${frase.slice(0, 90)}`);
     return 0;

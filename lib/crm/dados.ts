@@ -59,6 +59,7 @@ import {
   type Metodo,
   type Parcela,
   type ParcelaPainel,
+  type MapaDaLoja,
   type Recebimento,
   type Template,
 } from "./tipos";
@@ -126,16 +127,17 @@ export async function leadsDaProspeccao(banco?: Awaited<ReturnType<typeof client
   /* `banco` só existe para a conferência: a função de verdade com outra
      conexão, nunca a consulta copiada (lição da agenda, 30/11). */
   const supabase = banco ?? (await clienteServidor());
-  const linhas = await lerTodos<CardDoBanco & { dossie_gancho: string | null }>(
+  const linhas = await lerTodos<CardDoBanco & { dossie_gancho: string | null; dossie_mapa: MapaDaLoja | null }>(
     supabase,
     "crm_leads_painel",
-    `${CAMPOS_DO_CARD},dossie_gancho:dossie->>gancho`,
+    `${CAMPOS_DO_CARD},dossie_gancho:dossie->>gancho,dossie_mapa:dossie->mapa`,
     undefined,
     { origem: "prospeccao", estagio: [...NO_PIPELINE] },
   );
-  return linhas.map(({ dossie_gancho, ...card }) => {
+  return linhas.map(({ dossie_gancho, dossie_mapa, ...card }) => {
     const lead = comPesquisaCurta(card);
-    return lead.dossie && dossie_gancho ? { ...lead, dossie: { ...lead.dossie, gancho: dossie_gancho } } : lead;
+    if (!lead.dossie) return lead;
+    return { ...lead, dossie: { ...lead.dossie, ...(dossie_gancho ? { gancho: dossie_gancho } : {}), ...(dossie_mapa ? { mapa: dossie_mapa } : {}) } };
   });
 }
 

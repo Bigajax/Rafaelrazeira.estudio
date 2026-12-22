@@ -31,6 +31,14 @@
    dia de voltar. Respondeu, sobe para "Responder agora" no Hoje.
    No mesmo pedido, o grupo "Prospecção do dia" saiu do Hoje: eram as mesmas
    lojas em duas telas.
+
+   ---------- "Anunciam agora" (22/12/2026) ----------
+   O Rafael pediu para mapear as lojas que já vendem e já investem,
+   "principalmente quem investe em anúncio". É o primeiro botão e atravessa
+   os segmentos: a loja continua contada no segmento dela. A ordem ali é a
+   dos sinais, quem tem mais primeiro; no empate, quem tem mais anúncios. O mapa vem de fora (Biblioteca de
+   Anúncios) e fica velho: a ficha diz o dia da leitura.
+
    Nunca: contar no segmento quem não dá para contatar; juntar segmento
    aqui sem mudar a lista SEGMENTOS (nicho novo aparece sozinho, em Outros
    negócios, com o próprio nome).
@@ -40,7 +48,7 @@ import { nichoDe, PROSPECCAO_POR_DIA } from "./atendimento";
 import { arrobaDe, diaEmSP, diasDesde, numeroWhatsapp } from "./regras";
 import { ehNoPipeline, type LeadPainel } from "./tipos";
 
-export type BlocoDoSegmento = "lojas" | "outros";
+export type BlocoDoSegmento = "sinais" | "lojas" | "outros";
 export type Segmento = { id: string; nome: string; bloco: BlocoDoSegmento; quantos: number };
 
 /* O `id` é o nicho principal; `nichos` são todas as grafias que caem nele,
@@ -70,6 +78,10 @@ const POR_NICHO = new Map(SEGMENTOS.flatMap((s) => s.nichos.map((n) => [n, s] as
    contatos e o único do garimpo que chegou à prévia (medição de 14/12). */
 export const SEGMENTO_PADRAO = "streetwear";
 export const SEM_SEGMENTO = "sem segmento";
+/* Não é um nicho: é quem tinha anúncio no ar na última leitura. */
+export const ANUNCIANTES = "anunciam agora";
+export const anuncia = (l: Pick<LeadPainel, "dossie">) => (l.dossie?.mapa?.anuncios ?? 0) > 0;
+const forca = (l: LeadPainel) => l.dossie?.mapa?.sinais.length ?? 0;
 
 const comMaiuscula = (t: string) => t.charAt(0).toLocaleUpperCase("pt-BR") + t.slice(1);
 
@@ -140,15 +152,16 @@ export function prospeccaoDaVez(leads: LeadPainel[], hoje: string, segmentoEscol
     if (atual) atual.quantos += 1;
     else contagem.set(s.id, { ...s, quantos: 1 });
   }
+  const anunciantes = contataveis.filter(anuncia);
   const segmentos = [...contagem.values()].sort((a, b) => b.quantos - a.quantos || a.nome.localeCompare(b.nome, "pt-BR"));
+  if (anunciantes.length) segmentos.unshift({ id: ANUNCIANTES, nome: "Anunciam agora", bloco: "sinais", quantos: anunciantes.length });
   const existe = (id: string | null) => Boolean(id) && segmentos.some((s) => s.id === id);
-  const segmento = existe(segmentoEscolhido) ? segmentoEscolhido! : existe(SEGMENTO_PADRAO) ? SEGMENTO_PADRAO : (segmentos[0]?.id ?? null);
+  const segmento = existe(segmentoEscolhido) ? segmentoEscolhido! : anunciantes.length ? ANUNCIANTES : existe(SEGMENTO_PADRAO) ? SEGMENTO_PADRAO : (segmentos[0]?.id ?? null);
 
   /* O quente primeiro; no empate, quem tem WhatsApp (é por onde a mensagem
      sai com o texto pronto) e depois o garimpo mais recente. */
-  const fila = contataveis
-    .filter((l) => segmentoDe(l).id === segmento)
-    .sort((a, b) => lugarDoVeredito(a) - lugarDoVeredito(b) || Number(temWhatsapp(b)) - Number(temWhatsapp(a)) || b.created_at.localeCompare(a.created_at) || a.id.localeCompare(b.id));
+  const fila = (segmento === ANUNCIANTES ? anunciantes : contataveis.filter((l) => segmentoDe(l).id === segmento))
+    .sort((a, b) => (segmento === ANUNCIANTES ? forca(b) - forca(a) || b.dossie!.mapa!.anuncios - a.dossie!.mapa!.anuncios : 0) || lugarDoVeredito(a) - lugarDoVeredito(b) || Number(temWhatsapp(b)) - Number(temWhatsapp(a)) || b.created_at.localeCompare(a.created_at) || a.id.localeCompare(b.id));
 
   /* A mesma conta do Hoje: primeira saída registrada hoje num garimpo. */
   const feitosHoje = todos.filter((l) => l.origem === "prospeccao" && l.toques - l.toques_entrada === 1 && Boolean(l.ultimo_toque_em) && diaEmSP(l.ultimo_toque_em!) === hoje).length;

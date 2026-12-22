@@ -416,7 +416,24 @@ export type ParcelaPainel = Parcela & {
    novo é o estado que o botão "Refazer" resolve.
    ============================================================ */
 
+/* O MAPA DA LOJA (22/12/2026): os sinais de que ela já vende e já investe, lidos
+   da Biblioteca de Anúncios da Meta e da bio (scripts/ler-biblioteca-anuncios.cjs).
+   Mora no dossiê, e quem regrava o dossiê precisa levar o mapa junto. */
+export type MapaDaLoja = {
+  conferido_em: string;
+  /* anúncios ativos no dia da leitura. Zero é "não achei", nunca "não anuncia" */
+  anuncios: number;
+  /* quantos deles abrem uma conversa */
+  para_conversa: number;
+  /* o começo do anúncio mais antigo ainda no ar */
+  desde: string | null;
+  biblioteca: string;
+  /* frases curtas, prontas para a tela */
+  sinais: string[];
+};
+
 export type Dossie = {
+  mapa?: MapaDaLoja;
   status: "pesquisando" | "ok" | "erro";
   /* só quando status = "erro": a frase para mostrar na ficha */
   erro?: string;

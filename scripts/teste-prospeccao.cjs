@@ -118,6 +118,19 @@ testar("Já chamei: quem recebeu a primeira mensagem e ficou em silêncio, com a
   assert.equal(quandoChamei(semData, hoje), "ontem");
   assert.equal(quandoChamei(vencido, hoje), "há 33 dias");
 });
+testar("Quem anuncia abre a tela, do que tem mais sinais ao que tem menos, e segue contado no segmento dele", () => {
+  const mapa = (anuncios, sinais) => ({ status: "ok", mapa: { conferido_em: hoje, anuncios, para_conversa: 0, desde: null, biblioteca: "", sinais } });
+  const fraco = lead({ dossie: mapa(9, ["a"]) }), forte = lead({ nicho: "moda masculina", dossie: mapa(1, ["a", "b", "c"]) });
+  const naoAchei = lead({ dossie: mapa(0, ["a"]) }), semCanal = lead({ whatsapp: null, instagram: null, dossie: mapa(3, ["a"]) }), comum = lead();
+  const r = prospeccaoDaVez([fraco, forte, naoAchei, semCanal, comum], hoje);
+  assert.equal(r.segmento, "anunciam agora");
+  assert.deepEqual(r.fila.map((l) => l.id), [forte.id, fraco.id]);
+  assert.equal(r.segmentos[0].quantos, 2);
+  assert.equal(r.segmentos.find((s) => s.id === "streetwear").quantos, 3);
+  assert.equal(r.contataveis, 4);
+  assert.equal(prospeccaoDaVez([fraco, comum], hoje, "streetwear").segmento, "streetwear");
+  assert.equal(prospeccaoDaVez([comum], hoje).segmento, "streetwear");
+});
 const { degrauDoSilencio } = carregar("lib/crm/regras.ts");
 testar("Atacado e distribuidora recebem a abertura de atacado; loja de celular e as outras seguem como antes", () => {
   const frio = { toques: 0, toques_entrada: 0, saidas_seguidas: 0, origem: "prospeccao", notas: null, tipo_projeto: "vitrine" };

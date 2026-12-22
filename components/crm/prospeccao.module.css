@@ -62,6 +62,8 @@
 .tela .filaRolagem ul { max-height: none; overflow: visible; }
 /* o botão de seguir: tinta com fio, a segunda voz depois do rosa */
 .tela .seguir {
+  display: inline-flex;
+  align-items: center;
   min-height: 48px;
   padding: 0 22px;
   border: 1.5px solid var(--ink);
@@ -197,6 +199,13 @@
 .tela .canais small { font-size: 12px; font-weight: 600; color: var(--apoio); }
 .tela .canais :is(b, a) { font-size: 17px; font-weight: 500; color: var(--ink); overflow-wrap: anywhere; }
 .tela .canais a { text-decoration: underline; text-underline-offset: 3px; }
+
+/* os sinais da loja (22/12): uma lista curta, sem selo; o ponto verde é o detalhe */
+.tela .sinais { display: grid; gap: 8px; justify-items: start; }
+.tela .sinais small { font-size: 12px; font-weight: 600; color: var(--apoio); }
+.tela .sinais ul { display: flex; flex-wrap: wrap; gap: 6px 22px; }
+.tela .sinais li { position: relative; padding-left: 14px; font-size: 15px; line-height: 1.4; }
+.tela .sinais li::before { content: ""; position: absolute; left: 0; top: .55em; width: 6px; height: 6px; border-radius: 50%; background: var(--green); }
 
 .tela .destaque { display: grid; gap: 14px; padding: 22px 26px; border-radius: 22px; background: var(--paper-alto); }
 .tela .destaque > small:first-child { font-size: 12px; font-weight: 600; color: var(--green-dark); }

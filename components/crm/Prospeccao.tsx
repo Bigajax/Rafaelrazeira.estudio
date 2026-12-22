@@ -16,6 +16,9 @@
    - O rosa é um só: "Enviar primeira mensagem". Ele abre o mesmo modal do
      Hoje, e ao enviar o próximo do segmento abre em seguida (o lote de
      10/11). Fechar sem enviar para a sequência.
+   - "Ver o Instagram" fica ao lado do rosa, nas duas abas (22/12/2026): o
+     Rafael sempre abre o perfil antes de escrever, e o @ sublinhado lá em
+     cima não lia como botão.
    - O teto do dia é o do Hoje (10): batido o teto, o botão desliga.
    - "Não é loja", "Já tem site" e "Número errado" tiram o contato da vez
      num clique, com Desfazer (app/(pt)/crm/acoes-prospeccao.ts).
@@ -29,6 +32,11 @@
    silêncio. Ao enviar a primeira mensagem, o aviso diz para onde o contato
    foi.
 
+   ---------- "Anunciam agora" e os sinais (22/12/2026) ----------
+   O primeiro botão junta quem tem anúncio no ar, de qualquer segmento, e a
+   ficha lista os sinais de loja que já vende, com o link para ver os
+   anúncios dela na Biblioteca da Meta.
+
    Nunca: registrar a saída por outro caminho que não o ModalMensagem ou o
    ModalToque (são eles que marcam o toque e a data juntos, regra de 01/10).
    ============================================================ */
@@ -39,9 +47,9 @@ import { useEffect, useMemo, useRef, useState, useTransition } from "react";
 import { registrarToque } from "@/app/(pt)/crm/acoes";
 import { descartarDaProspeccao, desfazerDescarte, type AntesDoDescarte, type MotivoDoDescarte } from "@/app/(pt)/crm/acoes-prospeccao";
 import { RESUMO_RESPONDEU } from "@/lib/crm/atendimento";
-import { canaisDe, estudoDe, horaDeVoltar, notaDoMaps, prospeccaoDaVez, quandoChamei, segmentoDe, telefoneLegivel, temInstagram, temWhatsapp, type Segmento } from "@/lib/crm/prospeccao";
+import { ANUNCIANTES, canaisDe, estudoDe, horaDeVoltar, notaDoMaps, prospeccaoDaVez, quandoChamei, segmentoDe, telefoneLegivel, temInstagram, temWhatsapp, type Segmento } from "@/lib/crm/prospeccao";
 import { arrobaDe, linkInstagram, linkWhatsapp } from "@/lib/crm/regras";
-import type { LeadPainel, Template } from "@/lib/crm/tipos";
+import type { LeadPainel, MapaDaLoja, Template } from "@/lib/crm/tipos";
 import { ModalMensagem } from "./ModalMensagem";
 import { ModalToque } from "./ModalToque";
 import p from "./prospeccao.module.css";
@@ -54,6 +62,24 @@ const DESCARTES: { motivo: MotivoDoDescarte; rotulo: string; feito: string }[] =
   { motivo: "ja_tem_site", rotulo: "Já tem site", feito: "saiu da prospecção: já tem site" },
   { motivo: "numero_errado", rotulo: "Número errado", feito: "ficou sem o WhatsApp no cadastro" },
 ];
+
+function SinaisDaLoja({ mapa }: { mapa: MapaDaLoja }) {
+  return (
+    <div className={p.sinais}>
+      <small>O que já dá para ver, lido em {diaMes(mapa.conferido_em)}</small>
+      <ul>
+        {mapa.sinais.map((s) => (
+          <li key={s}>{s}</li>
+        ))}
+      </ul>
+      {mapa.anuncios > 0 && (
+        <a className={p.leve} href={mapa.biblioteca} target="_blank" rel="noreferrer">
+          Ver os anúncios
+        </a>
+      )}
+    </div>
+  );
+}
 
 export function Prospeccao({ leads, templates, hoje }: { leads: LeadPainel[]; templates: Template[]; hoje: string }) {
   const router = useRouter();
@@ -186,10 +212,10 @@ export function Prospeccao({ leads, templates, hoje }: { leads: LeadPainel[]; te
 
       {aba === "chamar" && (
       <section className={p.segmentos} aria-label="Segmentos">
-        {(["lojas", "outros"] as const).map((bloco) =>
+        {(["sinais", "lojas", "outros"] as const).map((bloco) =>
           doBloco(bloco).length ? (
             <div className={p.bloco} key={bloco}>
-              <h2>{bloco === "lojas" ? "Lojas" : "Outros negócios"}</h2>
+              <h2>{bloco === "sinais" ? "Já investem" : bloco === "lojas" ? "Lojas" : "Outros negócios"}</h2>
               <div className={p.chips}>
                 {doBloco(bloco).map((s) => (
                   <button type="button" key={s.id} className={p.chip} aria-pressed={!verSemCanal && s.id === vez.segmento} onClick={() => escolherSegmento(s.id)}>
@@ -292,6 +318,8 @@ export function Prospeccao({ leads, templates, hoje }: { leads: LeadPainel[]; te
                   </div>
                 </div>
 
+                {atualChamado.dossie?.mapa && <SinaisDaLoja mapa={atualChamado.dossie.mapa} />}
+
                 <div className={p.destaque}>
                   <small>{horaDeVoltar(atualChamado, hoje) ? "Hora de voltar" : `Aguardando: a volta está marcada para ${diaMes(atualChamado.proxima_acao_em)}`}</small>
                   <p>
@@ -302,6 +330,11 @@ export function Prospeccao({ leads, templates, hoje }: { leads: LeadPainel[]; te
                     <button type="button" className={horaDeVoltar(atualChamado, hoje) ? p.enviar : p.seguir} onClick={() => setMensagem(atualChamado)}>
                       Enviar retorno
                     </button>
+                    {temInstagram(atualChamado) && (
+                      <a className={p.seguir} href={linkInstagram(atualChamado.instagram) ?? "#"} target="_blank" rel="noreferrer">
+                        Ver o Instagram
+                      </a>
+                    )}
                     <button type="button" className={p.seguir} disabled={salvando} onClick={() => marcarResposta(atualChamado)}>
                       Respondeu
                     </button>
@@ -340,7 +373,7 @@ export function Prospeccao({ leads, templates, hoje }: { leads: LeadPainel[]; te
         <div className={p.colunas}>
           <nav className={p.fila} aria-label="Contatos do segmento">
             <div className={p.filaCab}>
-              <span>{segmentoAtual ? `${segmentoAtual.nome}, os quentes primeiro` : "Nenhum segmento"}</span>
+              <span>{segmentoAtual ? segmentoAtual.id === ANUNCIANTES ? "Anunciam agora, mais sinais primeiro" : `${segmentoAtual.nome}, os quentes primeiro` : "Nenhum segmento"}</span>
               <span>{vez.fila.length}</span>
             </div>
             {vez.fila.length === 0 ? (
@@ -356,7 +389,7 @@ export function Prospeccao({ leads, templates, hoje }: { leads: LeadPainel[]; te
                           <b>{l.nome}</b>
                           <i data-estudo={estudo}>{estudo}</i>
                         </span>
-                        <small>{[l.cidade, canaisDe(l)].filter(Boolean).join(" · ")}</small>
+                        <small>{[segmentoAtual?.id === ANUNCIANTES ? segmentoDe(l).nome : "", l.cidade, canaisDe(l)].filter(Boolean).join(" · ")}</small>
                       </button>
                     </li>
                   );
@@ -370,7 +403,7 @@ export function Prospeccao({ leads, templates, hoje }: { leads: LeadPainel[]; te
               <>
                 <div className={p.fichaCab}>
                   <h2>{atual.nome}</h2>
-                  <p>{[segmentoAtual?.nome, atual.cidade, notaDoMaps(atual.notas)].filter(Boolean).join(" · ")}</p>
+                  <p>{[segmentoDe(atual).nome, atual.cidade, notaDoMaps(atual.notas)].filter(Boolean).join(" · ")}</p>
                 </div>
 
                 <div className={p.canais}>
@@ -390,6 +423,8 @@ export function Prospeccao({ leads, templates, hoje }: { leads: LeadPainel[]; te
                   </div>
                 </div>
 
+                {atual.dossie?.mapa && <SinaisDaLoja mapa={atual.dossie.mapa} />}
+
                 <div className={p.destaque}>
                   <small>{atual.dossie?.gancho ? "O gancho do dossiê" : "Sem dossiê ainda"}</small>
                   <p>{atual.dossie?.gancho ?? "A mensagem sai dos seus templates. Olhe o Instagram antes de enviar."}</p>
@@ -397,6 +432,11 @@ export function Prospeccao({ leads, templates, hoje }: { leads: LeadPainel[]; te
                     <button type="button" className={p.enviar} disabled={tetoBatido} onClick={() => setMensagem(atual)}>
                       Enviar primeira mensagem
                     </button>
+                    {temInstagram(atual) && (
+                      <a className={p.seguir} href={linkInstagram(atual.instagram) ?? "#"} target="_blank" rel="noreferrer">
+                        Ver o Instagram
+                      </a>
+                    )}
                     <button type="button" className={p.leve} onClick={() => setRegistro(atual)}>
                       Registrar contato
                     </button>

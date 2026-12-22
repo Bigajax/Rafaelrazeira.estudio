@@ -126,7 +126,7 @@ async function principal() {
       cadastro,
       cadastro_aplicado: Object.keys(patch),
     };
-    const grava = await supabase.from("crm_leads").update({ dossie }).eq("id", lead.id);
+    const grava = await supabase.from("crm_leads").update({ dossie: { ...(lead.dossie?.mapa ? { mapa: lead.dossie.mapa } : {}), ...dossie } }).eq("id", lead.id);
     if (grava.error) {
       console.log(`  ERRO ${lead.nome} · ${grava.error.message}`);
       continue;
