@@ -19,7 +19,8 @@
    - "Ver o Instagram" fica ao lado do rosa, nas duas abas (22/12/2026): o
      Rafael sempre abre o perfil antes de escrever, e o @ sublinhado lá em
      cima não lia como botão.
-   - O teto do dia é o do Hoje (10): batido o teto, o botão desliga.
+   - Sem teto por dia desde 22/12/2026, a pedido do Rafael: o de 10 desligava
+     o botão. O cabeçalho só conta quantas saíram hoje.
    - "Não é loja", "Já tem site" e "Número errado" tiram o contato da vez
      num clique, com Desfazer (app/(pt)/crm/acoes-prospeccao.ts).
 
@@ -111,7 +112,6 @@ export function Prospeccao({ leads, templates, hoje }: { leads: LeadPainel[]; te
   const atual = vez.fila.find((l) => l.id === selecionado) ?? vez.fila[0] ?? null;
   const doBloco = (bloco: Segmento["bloco"]) => vez.segmentos.filter((s) => s.bloco === bloco);
   const segmentoAtual = vez.segmentos.find((s) => s.id === vez.segmento) ?? null;
-  const tetoBatido = vez.restam === 0;
   const chamados = [...vez.noPrazo, ...vez.paraVoltar];
   const atualChamado = chamados.find((l) => l.id === chamado) ?? chamados[0] ?? null;
 
@@ -187,7 +187,7 @@ export function Prospeccao({ leads, templates, hoje }: { leads: LeadPainel[]; te
           <div>
             <dt>enviadas hoje</dt>
             <dd>
-              {vez.feitosHoje} de {vez.limite}
+              {vez.feitosHoje}
             </dd>
           </div>
           <div>
@@ -429,7 +429,7 @@ export function Prospeccao({ leads, templates, hoje }: { leads: LeadPainel[]; te
                   <small>{atual.dossie?.gancho ? "O gancho do dossiê" : "Sem dossiê ainda"}</small>
                   <p>{atual.dossie?.gancho ?? "A mensagem sai dos seus templates. Olhe o Instagram antes de enviar."}</p>
                   <div className={p.acoes}>
-                    <button type="button" className={p.enviar} disabled={tetoBatido} onClick={() => setMensagem(atual)}>
+                    <button type="button" className={p.enviar} onClick={() => setMensagem(atual)}>
                       Enviar primeira mensagem
                     </button>
                     {temInstagram(atual) && (
@@ -445,11 +445,9 @@ export function Prospeccao({ leads, templates, hoje }: { leads: LeadPainel[]; te
                     </Link>
                   </div>
                   <small className={p.ajuda}>
-                    {tetoBatido
-                      ? `As ${vez.limite} de hoje já saíram. Amanhã tem mais.`
-                      : temWhatsapp(atual)
-                        ? "Ao enviar, o próximo deste segmento abre em seguida."
-                        : "Sem WhatsApp: a mensagem sai pelo direct do Instagram."}
+                    {temWhatsapp(atual)
+                      ? "Ao enviar, o próximo deste segmento abre em seguida."
+                      : "Sem WhatsApp: a mensagem sai pelo direct do Instagram."}
                   </small>
                 </div>
 
@@ -483,8 +481,7 @@ export function Prospeccao({ leads, templates, hoje }: { leads: LeadPainel[]; te
             if (aba === "chamar") {
               const proximo = proximoDe(mensagem.id);
               setSelecionado(proximo?.id ?? null);
-              /* o que acabou de sair ainda não conta em `restam`: precisa sobrar mais um */
-              seguinte.current = proximo && vez.restam > 1 ? proximo : null;
+              seguinte.current = proximo;
               setErro(null);
               setDesfazer({ texto: `${mensagem.nome} foi para a aba Já chamei.` });
             }

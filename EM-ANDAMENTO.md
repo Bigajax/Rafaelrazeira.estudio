@@ -3,6 +3,10 @@
 O bastão entre os agentes. Leia antes de começar; atualize ao terminar. As regras de uso
 estão no `AGENTS.md`.
 
+## Prospecção sem o teto de 10 por dia (Claude, 22/12/2026): NO AR
+
+A pedido do Rafael. `lib/crm/prospeccao.ts`, `lib/crm/atendimento.ts`, `components/crm/Prospeccao.tsx` e `scripts/teste-prospeccao.cjs` (12 de 12).
+
 ## Proposta da Tigre Store (Claude, 22/12/2026): NO AR
 
 https://rafaelrazeira.com.br/proposta/tigre-store.html (`public/proposta/tigre-store.html` e `lib/propostas.ts`). A Loja online, R$ 1.990 + R$ 249,90/mês, no molde da La Luna Move. Nota: `3 Clientes/proposta-tigre-store.md`. **Pendente:** o Rafael mandar o link e mover o card.

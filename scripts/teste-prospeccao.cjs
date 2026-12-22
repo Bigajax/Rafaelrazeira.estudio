@@ -78,16 +78,16 @@ testar("Quem já recebeu mensagem, está adiado, na geladeira ou veio de anúnci
   assert.equal(r.contataveis, 0);
   assert.equal(r.fila.length, 0);
 });
-testar("O teto do dia conta a primeira saída de hoje, e só ela", () => {
+testar("O contador do dia conta a primeira saída de hoje, e só ela", () => {
   const enviadosHoje = Array.from({ length: 3 }, () => lead({ toques: 1, estagio: "contatado", saidas_seguidas: 1, ultimo_toque_em: "2026-12-14T15:00:00Z" }));
   const deOntem = lead({ toques: 1, estagio: "contatado", saidas_seguidas: 1, ultimo_toque_em: "2026-12-13T15:00:00Z" });
   const segundaMensagem = lead({ toques: 2, estagio: "follow_up", saidas_seguidas: 2, ultimo_toque_em: "2026-12-14T15:00:00Z" });
   const r = prospeccaoDaVez([...enviadosHoje, deOntem, segundaMensagem, lead()], hoje);
   assert.equal(r.feitosHoje, 3);
-  assert.equal(r.limite, 10);
-  assert.equal(r.restam, 7);
   const cheio = prospeccaoDaVez(Array.from({ length: 12 }, () => lead({ toques: 1, estagio: "contatado", ultimo_toque_em: "2026-12-14T15:00:00Z" })), hoje);
-  assert.equal(cheio.restam, 0);
+  /* sem teto desde 22/12/2026: passou de 10, conta certo e nada trava */
+  assert.ok(cheio.feitosHoje > 10);
+  assert.equal("restam" in cheio, false);
 });
 testar("A linha do canal, o telefone e a nota do Maps saem legíveis", () => {
   assert.equal(canaisDe({ whatsapp: "42998608088", instagram: "@audaz" }), "WhatsApp e Instagram");

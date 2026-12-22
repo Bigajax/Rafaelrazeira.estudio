@@ -182,15 +182,14 @@ export function filasAtendimento(leads: LeadPainel[], hoje: string) {
 
    A PROSPECÇÃO DO DIA. Havia 236 leads de garimpo que nunca receberam
    mensagem (89 de roupas femininas), só alcançáveis pelo Funil. Entram
-   como QUINTO grupo, no fim, com as três travas que faltavam à aba antiga
-   (351 nomes): só quem nunca ouviu de mim, um segmento por vez e
-   PROSPECCAO_POR_DIA por dia, contando os que já saíram hoje. A regra de
+   como QUINTO grupo, no fim, com as travas que faltavam à aba antiga
+   (351 nomes): só quem nunca ouviu de mim, um segmento por vez e, até
+   22/12/2026, 10 por dia (o Rafael mandou tirar o teto). A regra de
    saída é o próprio toque: mandou, saiu. Se a pessoa responder, sobe para
    "Responder agora".
    ============================================================ */
 export const DIAS_NOVO = 14;
 export const DIAS_ENTRE_COBRANCAS = 3;
-export const PROSPECCAO_POR_DIA = 10;
 export const DIAS_PARA_VOLTAR = 3;
 export const DIAS_PARA_ENCERRAR = 10;
 

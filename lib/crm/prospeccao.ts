@@ -18,8 +18,8 @@
      vai para "falta achar o contato" e não ocupa lugar na fila;
    - os segmentos repetidos são juntados e separados em dois blocos, lojas
      (o que a vitrine vende) e outros negócios;
-   - dentro do segmento, o quente primeiro; o teto do dia é o mesmo do Hoje
-     (PROSPECCAO_POR_DIA, 11/11): número pessoal não aguenta leva grande.
+   - dentro do segmento, o quente primeiro. O teto de 10 por dia (11/11) saiu
+     em 22/12/2026, a pedido do Rafael: quem decide o ritmo é ele.
 
    ---------- a aba "Já chamei" (14/12/2026, à tarde) ----------
    No primeiro dia de uso o Rafael mandou sete mensagens e disse: "mandei
@@ -44,7 +44,7 @@
    negócios, com o próprio nome).
    ============================================================ */
 
-import { nichoDe, PROSPECCAO_POR_DIA } from "./atendimento";
+import { nichoDe } from "./atendimento";
 import { arrobaDe, diaEmSP, diasDesde, numeroWhatsapp } from "./regras";
 import { ehNoPipeline, type LeadPainel } from "./tipos";
 
@@ -182,7 +182,5 @@ export function prospeccaoDaVez(leads: LeadPainel[], hoje: string, segmentoEscol
     semCanal,
     contataveis: contataveis.length,
     feitosHoje,
-    limite: PROSPECCAO_POR_DIA,
-    restam: Math.max(0, PROSPECCAO_POR_DIA - feitosHoje),
   };
 }
