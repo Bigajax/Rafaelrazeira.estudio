@@ -910,8 +910,8 @@
 .central .acaoLeve { min-height: 44px; font-size: 15px; }
 .central .passo > p, .central .passo > p > b { font-size: 15px; }
 .central .passo .linkBotao { min-height: 44px; font-size: 15px; }
-.central .pedidos { gap: 6px; font-size: 14px; }
-.central .pedidos .pilula { min-height: 44px; padding: 0 10px; font-size: 14px; font-weight: 400; }
+.central .pedidos { gap: 5px; font-size: 14px; }
+.central .pedidos .pilula { min-height: 44px; padding: 0 8px; font-size: 14px; font-weight: 400; }
 .central.central.central.central .tituloSecao h3 { font-size: 20px; font-weight: 500; }
 .central .historico li > div, .central .historico li span { font-size: 13px; }
 .central .historico li p, .central .historico > p { font-size: 16px; line-height: 1.45; }

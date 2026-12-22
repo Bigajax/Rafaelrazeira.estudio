@@ -44,7 +44,7 @@
 
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { useEffect, useMemo, useRef, useState, useTransition } from "react";
+import { useEffect, useLayoutEffect, useMemo, useRef, useState, useTransition } from "react";
 import { registrarToque } from "@/app/(pt)/crm/acoes";
 import { descartarDaProspeccao, desfazerDescarte, type AntesDoDescarte, type MotivoDoDescarte } from "@/app/(pt)/crm/acoes-prospeccao";
 import { RESUMO_RESPONDEU } from "@/lib/crm/atendimento";
@@ -123,6 +123,29 @@ export function Prospeccao({ leads, templates, hoje }: { leads: LeadPainel[]; te
   const fixos = [...doBloco("sinais"), ...doBloco("lojas").slice(0, 5)];
   const naLinha = segmentoAtual && !fixos.includes(segmentoAtual) ? [...fixos, segmentoAtual] : fixos;
   const temMais = vez.segmentos.length > fixos.length || vez.semCanal.length > 0;
+  /* UMA LINHA DE VERDADE (22/12): na janela do Rafael (1347, menos a barra de rolagem) o "Ver todos os
+     segmentos" caía para a segunda. A linha se mede e esconde do fim para o começo o que não cabe, nunca
+     o escolhido. No celular ela pode quebrar: lá quem corta é o CSS. */
+  const linhaRef = useRef<HTMLDivElement>(null);
+  useLayoutEffect(() => {
+    const linha = linhaRef.current;
+    if (!linha) return;
+    const ajustar = () => {
+      const chips = [...linha.querySelectorAll<HTMLButtonElement>("[data-segmento]")];
+      chips.forEach((b) => (b.hidden = false));
+      if (window.matchMedia("(max-width: 860px)").matches) return;
+      for (const b of chips.reverse()) {
+        if (linha.scrollHeight <= linha.clientHeight + 1) return;
+        if (b.getAttribute("aria-pressed") !== "true") b.hidden = true;
+      }
+    };
+    ajustar();
+    const vigia = new ResizeObserver(ajustar);
+    vigia.observe(linha);
+    /* a letra da casa chega depois e muda a largura dos nomes */
+    void document.fonts?.ready.then(ajustar);
+    return () => vigia.disconnect();
+  });
   /* o botão tocado some junto com a lista; o foco volta para quem a abriu */
   const fecharLista = () => {
     if (!listaAberta) return;
@@ -134,6 +157,7 @@ export function Prospeccao({ leads, templates, hoje }: { leads: LeadPainel[]; te
       type="button"
       key={s.id}
       className={p.chip}
+      data-segmento={s.id}
       aria-pressed={!verSemCanal && s.id === vez.segmento}
       onClick={() => {
         escolherSegmento(s.id);
@@ -254,7 +278,7 @@ export function Prospeccao({ leads, templates, hoje }: { leads: LeadPainel[]; te
 
       {aba === "chamar" && (
       <section className={p.segmentos} aria-label="Segmentos" onKeyDown={(e) => e.key === "Escape" && fecharLista()}>
-        <div className={p.umaLinha}>
+        <div ref={linhaRef} className={p.umaLinha}>
           {naLinha.map(botaoDoSegmento)}
           {verSemCanal && botaoDaFalta}
           {temMais && (

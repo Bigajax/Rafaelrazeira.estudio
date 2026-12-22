@@ -79,7 +79,10 @@
 /* uma linha só; a lista completa abre embaixo, em colunas (22/12/2026) */
 .tela .segmentos { display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; }
 .tela .umaLinha { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; }
+.tela .chip[hidden] { display: none; }
 .tela .verTodos { margin-left: 14px; }
+/* a altura de uma linha, com folga para o contorno do foco; quem não cabe é escondido pelo Prospeccao.tsx */
+@media (min-width: 861px) { .tela .umaLinha { height: 52px; padding: 4px; margin: -4px; overflow: hidden; } }
 .tela .painel {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr);
