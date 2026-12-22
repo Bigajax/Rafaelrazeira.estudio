@@ -14,8 +14,7 @@
   background: #fff;
   padding-block: 22px;
 }
-.central .cabecalho, .central .acoes, .central .contexto, .central .tituloSecao,
-.central .filaCabecalho, .central .contatoTopo, .central .contatoRodape {
+.central .acoes, .central .contexto, .central .tituloSecao, .central .filaCabecalho, .central .contatoTopo, .central .contatoRodape {
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -24,22 +23,10 @@
 .central .acoes { justify-content: flex-start; flex-wrap: wrap; gap: 8px; }
 /* O cabeçalho numa linha (10/11): o título, o placar e as ações. Eram ~500px
    de cabeçalho, abas, contexto e filtros antes do primeiro contato. */
-.central .cabecalho { flex-wrap: wrap; }
-.central .cabecalho > div:first-child { display: flex; align-items: baseline; flex: 1 1 280px; flex-wrap: wrap; gap: 4px 14px; min-width: 0; }
-.central .cabecalho .acoes { flex-wrap: nowrap; }
-.central .cabecalho .botao { white-space: nowrap; }
-@media (max-width: 1100px) { .central .cabecalho .acoes { flex-wrap: wrap; } }
-.central .cabecalho h1 { color: var(--texto); font: 500 28px/1.15 var(--font-titulo), var(--body, Arial, sans-serif); letter-spacing: -.03em; margin: 0; }
-.central .cabecalho p b { color: var(--texto); }
-.central .cabecalho .busca { flex: 0 1 240px; }
-.central .cabecalho .busca input[type="search"] { min-height: 40px; padding-block: 8px; border-radius: 980px; background: #f2f2f0; border-color: transparent; }
-.central .cabecalho .busca input[type="search"]:focus { background: #fff; border-color: var(--texto); }
 /* O rosa é o botão que vende, um por tela (docs/design-estudio.md). */
 .central .botao.vende { background: #e31b62; border-color: #e31b62; color: #fff; }
 .central .botao.vende:hover { background: #b81250; border-color: #b81250; color: #fff; }
 .central .campanha { font-size: 11px; }
-.central .cabecalho h1 > span { color: var(--green, #0c9159); }
-.central .cabecalho p { font-size: 12px; line-height: 1.5; color: var(--suave); margin: 0; }
 .central .botao {
   display: inline-flex; align-items: center; justify-content: center; gap: 6px;
   min-height: 40px; padding: 9px 13px; border: 1px solid var(--borda); border-radius: 980px;
@@ -50,8 +37,7 @@
 .central .botao:hover { border-color: var(--texto); }
 .central .primario:hover { background: #000; color: white; }
 .central .botao:disabled { opacity: .6; cursor: wait; }
-.central .busca { min-width: 0; }
-.central .busca input[type="search"], .central .formPasso input {
+.central .formPasso input {
   width: 100%; min-width: 0; min-height: 42px; padding: 10px 12px;
   border: 1px solid var(--borda); border-radius: 12px; background: white;
   color: var(--texto); font: 400 13px/1.4 var(--body, Arial, sans-serif); box-shadow: none;
@@ -139,11 +125,7 @@
 @media (max-width: 860px) {
   :global(main):has(.central) { padding-bottom: calc(104px + env(safe-area-inset-bottom)); }
   .central { gap: 14px; }
-  .central .cabecalho { align-items: flex-start; }
-  .central .cabecalho h1 { font-size: 26px; }
-  .central .cabecalho .acoes { width: 100%; }
-  .central .cabecalho .busca { flex: 1 1 100%; }
-  .central .busca input[type="search"], .central .formPasso input { font-size: 16px; }
+  .central .formPasso input { font-size: 16px; }
   .central .mesa { grid-template-columns: minmax(0, 1fr); }
   .central .rolagem { max-height: 380px; }
   .central .detalhe { padding: 16px; }
@@ -232,13 +214,6 @@
    ============================================================ */
 .central { --acento: #076b42; }
 :global(main):has(.central) { background: var(--paper, #f7f7f6); }
-.central .cabecalho { align-items: flex-end; }
-.central .cabecalho > div:first-child { flex-direction: column; align-items: flex-start; gap: 6px; }
-.central .cabecalho h1 { font-size: 34px; line-height: 1.1; }
-.central .cabecalho p { font-size: 13px; }
-.central .cabecalho .busca { flex: 0 1 280px; }
-.central .cabecalho .busca input[type="search"] { background: #fff; border-color: var(--borda); }
-.central .cabecalho .busca input[type="search"]:focus { border-color: var(--acento); }
 .central .primario:hover { background: #05603b; border-color: #05603b; }
 .central .espera { color: var(--texto); }
 .central .vez { background: #eef6f1; }
@@ -246,24 +221,14 @@
 .central .contato[aria-pressed="true"] { background: #e3f1ea; border-color: #b7d8c6; }
 .central .pilula[aria-pressed="true"] { background: var(--acento); border-color: var(--acento); }
 .central .cadastro details p + p { color: var(--suave); font-size: 11px; white-space: normal; }
-@media (max-width: 860px) {
-  .central .cabecalho h1 { font-size: 28px; }
-  .central .cabecalho .busca { flex: 1 1 100%; }
-}
 
 /* O placar em quatro peças, a ficha da altura da fila e o "+ Novo contato"
    como a ação do topo (24/11/2026). O --alto é um só para a fila e para a
    ficha: mudou o cabeçalho, muda aqui e as duas acompanham. */
 .central { --alto: max(420px, calc(100dvh - 262px)); }
-.central .placar { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin: 0; }
-.central .placar > div { display: flex; align-items: baseline; gap: 10px; min-width: 0; padding: 12px 16px; border: 1px solid var(--borda); border-radius: 14px; background: #fff; }
-.central .placar dd { margin: 0; font: 500 24px/1.1 var(--font-titulo), var(--body, Arial, sans-serif); letter-spacing: -.02em; color: var(--texto); font-variant-numeric: tabular-nums; }
-.central .placar dt { order: 2; min-width: 0; font-size: 12px; line-height: 1.4; color: var(--suave); }
 .central .rolagem { max-height: var(--alto); }
 @media (min-width: 861px) { .central .detalhe { min-height: calc(var(--alto) + 46px); } }
 @media (max-width: 860px) {
-  .central .placar { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
-  .central .placar > div { padding: 10px 12px; }
   .central .rolagem { max-height: 380px; }
 }
 
@@ -319,7 +284,6 @@
 }
 
 /* as três superfícies grandes e o placar */
-.central .placar > div,
 .central .fila,
 .central .detalhe {
   background: var(--vidro);
@@ -330,8 +294,6 @@
 }
 .central .detalhe { background: var(--vidro-forte); border-radius: 24px; padding: 28px; }
 .central .fila { border-radius: 22px; }
-.central .placar > div { border-radius: 18px; padding: 14px 18px; }
-.central .placar dd { font-size: 28px; }
 
 /* a fila: as linhas são transparentes sobre o vidro; quem está escolhido
    vira peça branca */
@@ -390,21 +352,12 @@
 .central .pilula:not([aria-pressed="true"]):not(:disabled):hover { background: #fff; border-color: rgba(12, 145, 89, .4); }
 .central .primario { box-shadow: 0 10px 20px -12px rgba(5, 96, 59, .8), inset 0 1px 0 rgba(255, 255, 255, .25); }
 .central .botao.vende { box-shadow: 0 12px 22px -12px rgba(227, 27, 98, .75), inset 0 1px 0 rgba(255, 255, 255, .28); }
-.central .cabecalho .busca input[type="search"] {
-  background: rgba(255, 255, 255, .6); border-color: var(--vidro-borda);
-  -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px);
-  box-shadow: var(--vidro-brilho);
-}
-.central .cabecalho .busca input[type="search"]:focus { background: rgba(255, 255, 255, .9); }
 .central .formPasso input { background: rgba(255, 255, 255, .82); }
-.central .cabecalho h1 { font-size: 40px; letter-spacing: -.035em; }
 
 @media (max-width: 860px) {
   .central .detalhe { padding: 18px; border-radius: 20px; }
   .central .vez { padding: 18px; border-radius: 20px; }
   .central .vez h3 { font-size: 21px; }
-  .central .cabecalho h1 { font-size: 30px; }
-  .central .placar dd { font-size: 24px; }
   /* no celular o fundo fixo engasga a rolagem em alguns aparelhos */
   :global(main):has(.central) { background-attachment: scroll; }
 }
@@ -447,13 +400,6 @@
 }
 .central .botao:not(.vende) .teclaNoBotao { border-color: rgba(20, 60, 42, .18); background: rgba(255, 255, 255, .7); color: #3a4a43; }
 /* a dica do atalho dentro do campo de busca */
-.central .cabecalho .busca { position: relative; }
-.central .cabecalho .busca input[type="search"] { padding-right: 74px; }
-.central .teclaBusca {
-  position: absolute; right: 8px; top: 50%; transform: translateY(-50%);
-  display: inline-flex; gap: 3px; padding: 2px; border: 0; border-radius: 8px; background: transparent; cursor: pointer;
-}
-.central .teclaBusca:hover kbd { background: #fff; border-color: rgba(12, 145, 89, .45); }
 /* a linha escolhida pelo teclado não some atrás do nome do grupo preso no alto */
 .central .contato { scroll-margin-block: 46px 8px; }
 
@@ -479,8 +425,7 @@
 @keyframes fichaEntra { from { opacity: 0; } to { opacity: 1; } }
 
 @media (max-width: 860px), (hover: none) {
-  .central .atalhos, .central .teclaNoBotao, .central .teclaBusca { display: none; }
-  .central .cabecalho .busca input[type="search"] { padding-right: 12px; }
+  .central .atalhos, .central .teclaNoBotao { display: none; }
 }
 @media (prefers-reduced-motion: reduce) {
   .central .esqueleto i { animation: none; background: rgba(255, 255, 255, .6); }
@@ -492,43 +437,18 @@
    O par de components/crm/PlacarVivo.tsx.
    ============================================================ */
 /* os números são dado: vão na mono da casa, com algarismo de largura fixa */
-.central .placar dd,
 .central .grupo h2 b,
 .central .fora b {
   font-family: var(--mono, ui-monospace, Consolas, monospace);
   font-variant-numeric: tabular-nums;
   letter-spacing: -.04em;
 }
-.central .placar dd { font-weight: 500; font-size: 26px; }
 .central .grupo h2 b, .central .fora b { letter-spacing: 0; }
 
 /* cada peça do placar é o chão do seu desenho: o gráfico fica atrás, colado
    embaixo, e o número e o rótulo passam na frente */
-.central .placar > div { position: relative; overflow: hidden; isolation: isolate; }
-.central .placar dd, .central .placar dt { position: relative; z-index: 1; }
-.central .faisca {
-  position: absolute; z-index: 0; right: 0; bottom: 0; width: 34%; height: 72%;
-  pointer-events: none;
-}
-.central .faiscaArea { fill: rgba(12, 145, 89, .13); stroke: none; }
-.central .faiscaLinha {
-  fill: none; stroke: #0c9159; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round;
-  stroke-dasharray: 1; stroke-dashoffset: 0;
-  animation: faiscaDesenha .7s cubic-bezier(.2, .7, .2, 1) .15s backwards;
-}
-@keyframes faiscaDesenha { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
 /* a fila repartida pelos grupos: os dois que cobram em rosa, o resto em verde
    cada vez mais claro, na ordem da tela */
-.central .composicao {
-  position: absolute; z-index: 1; left: 18px; right: 18px; bottom: 7px;
-  display: flex; gap: 2px; height: 3px;
-}
-.central .composicao i { min-width: 3px; border-radius: 2px; background: rgba(12, 145, 89, .55); }
-.central .composicao i[data-grupo="novos"] { background: #e31b62; }
-.central .composicao i[data-grupo="responder"] { background: #f0739f; }
-.central .composicao i[data-grupo="preco"] { background: #0c9159; }
-.central .composicao i[data-grupo="amostra"] { background: rgba(12, 145, 89, .6); }
-.central .composicao i[data-grupo="prospeccao"] { background: rgba(12, 145, 89, .3); }
 
 /* a luz do vidro precisa de um chão para o anel; a fila fica como está
    (sticky no computador), que já serve de chão */
@@ -540,12 +460,6 @@
   .central { --alto: max(380px, calc(100dvh - 346px)); }
   .central .detalhe { min-height: calc(var(--alto) + 84px); }
 }
-@media (max-width: 860px) {
-  .central .placar dd { font-size: 22px; }
-  .central .faisca { width: 40%; }
-  .central .composicao { left: 12px; right: 12px; bottom: 5px; }
-}
-@media (prefers-reduced-motion: reduce) { .central .faiscaLinha { animation: none; } }
 
 /* ---------- o Hoje no tema escuro ----------
    Os tokens do vidro viram e, como muita cor do Hoje está escrita à mão (o
@@ -563,8 +477,6 @@
   --vidro-brilho: inset 0 1px 0 rgba(255, 255, 255, .1);
   --borda: var(--vidro-fio);
 }
-:global(html[data-crm-tema="escuro"]) .central .cabecalho h1,
-:global(html[data-crm-tema="escuro"]) .central .placar dd,
 :global(html[data-crm-tema="escuro"]) .central .identificacao h2,
 :global(html[data-crm-tema="escuro"]) .central .vez h3,
 :global(html[data-crm-tema="escuro"]) .central .tituloSecao h3,
@@ -618,14 +530,10 @@
 :global(html[data-crm-tema="escuro"]) .central .pilula:not([aria-pressed="true"]):not(:disabled):hover { background: rgba(255, 255, 255, .16); border-color: rgba(47, 189, 125, .6); }
 :global(html[data-crm-tema="escuro"]) .central .primario,
 :global(html[data-crm-tema="escuro"]) .central .pilula[aria-pressed="true"] { background: #1d9c64; border-color: #1d9c64; color: #fff; }
-:global(html[data-crm-tema="escuro"]) .central .cabecalho .busca input[type="search"] { background: rgba(255, 255, 255, .08); color: var(--texto); }
-:global(html[data-crm-tema="escuro"]) .central .cabecalho .busca input[type="search"]:focus { background: rgba(255, 255, 255, .13); }
 :global(html[data-crm-tema="escuro"]) .central kbd { border-color: rgba(255, 255, 255, .2); background: rgba(255, 255, 255, .1); color: #dbe6e0; }
 :global(html[data-crm-tema="escuro"]) .central .esqueleto i {
   background: linear-gradient(100deg, rgba(255, 255, 255, .06) 20%, rgba(255, 255, 255, .18) 42%, rgba(255, 255, 255, .06) 64%) 0 0 / 240% 100%;
 }
-:global(html[data-crm-tema="escuro"]) .central .faiscaLinha { stroke: #46d695; }
-:global(html[data-crm-tema="escuro"]) .central .faiscaArea { fill: rgba(70, 214, 149, .14); }
 :global(html[data-crm-tema="escuro"]) .central .prazo[data-atrasado="true"],
 :global(html[data-crm-tema="escuro"]) .central .passo em[data-atrasado="true"],
 :global(html[data-crm-tema="escuro"]) .central .erroArquivo,
@@ -671,8 +579,6 @@
 :global(html[data-crm-tema="escuro"]) .central .vez .passo > p > b { color: #9db0a7; }
 
 /* o título do Hoje no tamanho dos outros (24/11/2026): estava em 40px fixo */
-.central .cabecalho h1 { font-size: clamp(28px, 3vw, 38px); }
-@media (max-width: 860px) { .central .cabecalho h1 { font-size: 28px; } }
 
 /* ── A ETAPA NO "JÁ FALEI POR FORA" (25/11/2026) ──
    As etapas do caminho como botões de escolha, na mesma pílula das marcas
@@ -692,31 +598,7 @@
    colorida sem legenda. Agora cada peça tem o nome em cima, o número, e ao
    lado dele uma linha dizendo o que ele conta; na fila, essa linha é a legenda
    da barra, com a cor de cada grupo. */
-.central .placar > div {
-  display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: baseline;
-  column-gap: 12px; row-gap: 0; padding: 10px 16px 14px;
-}
-.central .placar dt { grid-column: 1 / -1; order: 0; font-size: 12px; font-weight: 600; line-height: 1.4; color: var(--texto); }
-.central .placar dd { grid-column: 1; }
-.central .placar small,
-.central .legenda { grid-column: 2; position: relative; z-index: 1; margin: 0; padding: 0; font-size: 11px; line-height: 1.45; color: var(--suave); }
-.central .legenda { display: flex; flex-wrap: wrap; column-gap: 10px; row-gap: 0; list-style: none; }
-.central .legenda li { display: inline-flex; align-items: baseline; gap: 4px; white-space: nowrap; }
-.central .legenda li::before { content: ""; align-self: center; width: 7px; height: 7px; border-radius: 2px; background: rgba(12, 145, 89, .55); }
-.central .legenda li[data-grupo="novos"]::before { background: #e31b62; }
-.central .legenda li[data-grupo="responder"]::before { background: #f0739f; }
-.central .legenda li[data-grupo="preco"]::before { background: #0c9159; }
-.central .legenda li[data-grupo="amostra"]::before { background: rgba(12, 145, 89, .6); }
-.central .legenda li[data-grupo="prospeccao"]::before { background: rgba(12, 145, 89, .3); }
-.central .legenda b { font-weight: 600; color: var(--texto); font-variant-numeric: tabular-nums; }
 /* os dois de resultado têm o desenho dos 14 dias à direita: a frase não passa por cima */
-.central .placar > div:has(.faisca) small { padding-right: 36%; }
-@media (max-width: 860px) {
-  /* no celular são duas peças por linha: a explicação desce para baixo do número */
-  .central .placar small, .central .legenda { grid-column: 1 / -1; }
-  /* o desenho dos 14 dias continua à direita: a frase quebra antes dele */
-  .central .placar > div:has(.faisca) small { padding-right: 42%; }
-}
 
 /* a ficha completa no rodapé, na mesma linha dos dados de origem */
 .central .cadastroLinha { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 6px 16px; }
@@ -726,8 +608,6 @@
    A cobrança saiu de "Responder agora" para um grupo próprio, no fim. Na
    barra e na legenda do placar ela é âmbar: nem o rosa de quem espera
    resposta, nem o verde da venda em andamento. */
-.central .composicao i[data-grupo="receber"],
-.central .legenda li[data-grupo="receber"]::before { background: #c98a1b; }
 
 /* o nome do grupo preso no alto é OPACO (25/11/2026): com 78% de branco e
    desfoque, o contato de baixo aparecia por trás do nome ("TOP TÊNIS" atrás
@@ -740,11 +620,6 @@
    mais escuro que o do preço. Os "encerrar" saem da barra (não são
    atendimento) e viram uma linha só, em voz baixa, no fim do grupo: na
    legenda, o quadradinho é só contorno. */
-.central .composicao i[data-grupo="black"],
-.central .legenda li[data-grupo="black"]::before { background: #075c38; }
-.central .legenda li[data-grupo="encerrar"] { color: var(--suave); }
-.central .legenda li[data-grupo="encerrar"] b { color: var(--suave); }
-.central .legenda li[data-grupo="encerrar"]::before { background: transparent; box-shadow: inset 0 0 0 1px currentColor; }
 .central .paraEncerrar { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; width: 100%; padding: 12px 14px 14px; border: 0; border-top: 1px dashed var(--line, #dcdcd8); background: transparent; color: var(--suave); font: 500 13px/1.4 var(--body, Arial, sans-serif); text-align: left; cursor: pointer; }
 .central .paraEncerrar b { font-family: var(--mono, monospace); font-weight: 600; color: var(--texto); font-variant-numeric: tabular-nums; }
 .central .paraEncerrar u { text-underline-offset: 3px; color: var(--texto); }
@@ -790,54 +665,9 @@
 :global(html:not([data-crm-tema="escuro"])) main:has(.central) { background: #fff; }
 
 /* ---------- a dobra preta: o título, a busca, as ações e o placar ---------- */
-:global(html:not([data-crm-tema="escuro"])) .central .dobra {
-  display: grid; gap: 26px;
-  padding: 30px 32px 32px; border-radius: 36px;
-  background: var(--noite); color: var(--noite-texto);
-}
-:global(html:not([data-crm-tema="escuro"])) .central .dobra .cabecalho h1 {
-  color: var(--noite-texto); font-weight: 400; letter-spacing: -.045em;
-  font-size: clamp(36px, 3.6vw, 52px); line-height: 1;
-}
-:global(html:not([data-crm-tema="escuro"])) .central .dobra .cabecalho h1 > span { color: var(--verde-noite); }
-:global(html:not([data-crm-tema="escuro"])) .central .dobra .busca input[type="search"] {
-  background: var(--noite-cartao); border-color: var(--noite-fio); color: var(--noite-texto);
-  box-shadow: none; -webkit-backdrop-filter: none; backdrop-filter: none;
-}
-:global(html:not([data-crm-tema="escuro"])) .central .dobra .busca input[type="search"]::placeholder { color: var(--noite-suave); }
-:global(html:not([data-crm-tema="escuro"])) .central .dobra .busca input[type="search"]:focus { background: var(--noite-cartao); border-color: var(--noite-texto); }
-:global(html:not([data-crm-tema="escuro"])) .central .dobra kbd { background: transparent; border-color: #3a3a40; color: var(--noite-suave); }
 /* na dobra preta, "seguir" é a pílula branca e "olhar" é a pílula de fio */
-:global(html:not([data-crm-tema="escuro"])) .central .dobra .botao:not(.primario):not(.vende) {
-  background: transparent; border-color: #3a3a40; color: var(--noite-texto); box-shadow: none;
-}
-:global(html:not([data-crm-tema="escuro"])) .central .dobra .botao:not(.primario):not(.vende):hover { background: var(--noite-cartao); border-color: var(--noite-texto); }
-:global(html:not([data-crm-tema="escuro"])) .central .dobra .primario { background: var(--noite-texto); border-color: var(--noite-texto); color: var(--noite); box-shadow: none; }
-:global(html:not([data-crm-tema="escuro"])) .central .dobra .primario:hover { background: #fff; border-color: #fff; color: var(--noite); }
 
 /* o placar: quatro cartões #141416 com fio, número grande em peso 400 */
-:global(html:not([data-crm-tema="escuro"])) .central .dobra .placar { gap: 10px; }
-:global(html:not([data-crm-tema="escuro"])) .central .dobra .placar > div {
-  background: var(--noite-cartao); border: 1px solid var(--noite-fio); border-radius: 22px;
-  box-shadow: none; padding: 14px 18px 18px;
-}
-:global(html:not([data-crm-tema="escuro"])) .central .dobra .placar dt { color: var(--noite-suave); font-weight: 500; font-size: 12.5px; }
-:global(html:not([data-crm-tema="escuro"])) .central .dobra .placar dd {
-  color: var(--noite-texto); font-weight: 400; font-size: 40px; line-height: 1.05; letter-spacing: -.045em; margin-top: 6px;
-}
-:global(html:not([data-crm-tema="escuro"])) .central .dobra .placar small,
-:global(html:not([data-crm-tema="escuro"])) .central .dobra .legenda { color: var(--noite-suave); }
-:global(html:not([data-crm-tema="escuro"])) .central .dobra .legenda b { color: var(--noite-texto); }
-:global(html:not([data-crm-tema="escuro"])) .central .dobra .faiscaLinha { stroke: var(--verde-noite); }
-:global(html:not([data-crm-tema="escuro"])) .central .dobra .faiscaArea { fill: rgba(47, 201, 131, .12); }
-:global(html:not([data-crm-tema="escuro"])) .central .dobra .composicao i[data-grupo="preco"],
-:global(html:not([data-crm-tema="escuro"])) .central .dobra .legenda li[data-grupo="preco"]::before { background: var(--verde-noite); }
-:global(html:not([data-crm-tema="escuro"])) .central .dobra .composicao i[data-grupo="amostra"],
-:global(html:not([data-crm-tema="escuro"])) .central .dobra .legenda li[data-grupo="amostra"]::before { background: rgba(47, 201, 131, .6); }
-:global(html:not([data-crm-tema="escuro"])) .central .dobra .composicao i[data-grupo="prospeccao"],
-:global(html:not([data-crm-tema="escuro"])) .central .dobra .legenda li[data-grupo="prospeccao"]::before { background: rgba(47, 201, 131, .32); }
-:global(html:not([data-crm-tema="escuro"])) .central .dobra .composicao i[data-grupo="black"],
-:global(html:not([data-crm-tema="escuro"])) .central .dobra .legenda li[data-grupo="black"]::before { background: #1a8a5a; }
 
 /* ---------- o branco: a fila e a ficha, cartão cinza sem sombra ---------- */
 :global(html:not([data-crm-tema="escuro"])) .central .fila,
@@ -937,7 +767,6 @@
 :global(html:not([data-crm-tema="escuro"])) .central .semSelecao > span { background: var(--cartao); color: var(--verde-dia); }
 :global(html:not([data-crm-tema="escuro"])) .central .semSelecao h3 { font-weight: 400; letter-spacing: -.035em; font-size: 26px; }
 :global(html:not([data-crm-tema="escuro"])) .central :is(button, a, select, input, summary):focus-visible { outline-color: var(--texto); }
-:global(html:not([data-crm-tema="escuro"])) .central .dobra :is(button, a, input):focus-visible,
 :global(html:not([data-crm-tema="escuro"])) .central .vez :is(button, a, input, textarea):focus-visible { outline-color: var(--verde-noite); }
 
 /* a dobra é mais alta que o cabeçalho antigo: a fila e a ficha encolhem o
@@ -946,10 +775,6 @@
   :global(html:not([data-crm-tema="escuro"])) .central { --alto: max(380px, calc(100dvh - 400px)); }
 }
 @media (max-width: 860px) {
-  :global(html:not([data-crm-tema="escuro"])) .central .dobra { padding: 22px 18px 20px; border-radius: 24px; gap: 18px; }
-  :global(html:not([data-crm-tema="escuro"])) .central .dobra .cabecalho h1 { font-size: 34px; }
-  :global(html:not([data-crm-tema="escuro"])) .central .dobra .placar > div { border-radius: 18px; padding: 12px 14px 16px; }
-  :global(html:not([data-crm-tema="escuro"])) .central .dobra .placar dd { font-size: 30px; }
   :global(html:not([data-crm-tema="escuro"])) .central .detalhe { padding: 18px; border-radius: 22px; }
   :global(html:not([data-crm-tema="escuro"])) .central .fila { border-radius: 22px; }
   :global(html:not([data-crm-tema="escuro"])) .central .vez { padding: 20px; border-radius: 22px; }
@@ -965,27 +790,6 @@
    dois resultados de 30 dias não somem: ficam atrás do "Ver placar
    completo". No computador nada muda.
    ============================================================ */
-.central .verPlacar { display: none; }
-@media (max-width: 860px) {
-  .central .soComputador { display: none; }
-  .central .cabecalho .acoes { flex-wrap: nowrap; }
-  .central .cabecalho .busca { flex: 1 1 0; }
-  .central .placar:not([data-aberto]) > div:nth-child(n + 3),
-  .central .placar:not([data-aberto]) .legenda,
-  .central .placar:not([data-aberto]) small { display: none; }
-  .central .verPlacar {
-    display: inline-flex; align-items: center; justify-self: start; min-height: 44px; padding: 0;
-    border: 0; background: none; color: var(--texto); cursor: pointer;
-    font: 500 13px/1.4 var(--body, Arial, sans-serif);
-    text-decoration: underline; text-underline-offset: 4px;
-  }
-  :global(html:not([data-crm-tema="escuro"])) .central .dobra { padding: 18px 16px 8px; gap: 12px; }
-  :global(html:not([data-crm-tema="escuro"])) .central .dobra .cabecalho h1 { font-size: 32px; line-height: 1.06; }
-  :global(html:not([data-crm-tema="escuro"])) .central .dobra .placar > div { padding: 10px 12px 12px; }
-  :global(html:not([data-crm-tema="escuro"])) .central .dobra .placar dt { font-size: 12px; }
-  :global(html:not([data-crm-tema="escuro"])) .central .dobra .placar dd { font-size: 28px; margin-top: 2px; }
-  :global(html:not([data-crm-tema="escuro"])) .central .dobra .verPlacar { color: #f5f5f3; text-decoration-color: rgba(245, 245, 243, .4); }
-}
 
 /* a ficha com a altura da fila presa no alto (11/12/2026): o --alto agora
    muda com a rolagem (ver o efeito no CentralAtendimento), e a ficha não
@@ -1011,10 +815,8 @@
   --borda: #232327;
 }
 :global(html[data-crm-tema="escuro"]) main:has(.central) { background: #0b0b0c; }
-:global(html[data-crm-tema="escuro"]) .central .cabecalho h1,
 :global(html[data-crm-tema="escuro"]) .central .identificacao h2,
-:global(html[data-crm-tema="escuro"]) .central .vez h3,
-:global(html[data-crm-tema="escuro"]) .central .placar dd { font-weight: 400; letter-spacing: -0.04em; }
+:global(html[data-crm-tema="escuro"]) .central .vez h3 { font-weight: 400; letter-spacing: -0.04em; }
 :global(html[data-crm-tema="escuro"]) .central .grupo h2 { background: #141416; color: #a9adaf; }
 :global(html[data-crm-tema="escuro"]) .central .grupo:is([data-grupo="responder"], [data-grupo="novos"]) h2 { color: #f5f5f3; }
 :global(html[data-crm-tema="escuro"]) .central .grupo h2 b { background: #232327; color: #f5f5f3; }
@@ -1037,10 +839,97 @@
 :global(html[data-crm-tema="escuro"]) .central .primario:hover { background: #4a4a52; border-color: #4a4a52; }
 :global(html[data-crm-tema="escuro"]) .central .pilula[aria-pressed="true"] { background: #f5f5f3; border-color: #f5f5f3; color: #0b0b0c; }
 :global(html[data-crm-tema="escuro"]) .central .botao.vende { box-shadow: none; }
-:global(html[data-crm-tema="escuro"]) .central .cabecalho .busca input[type="search"] { background: #141416; border-color: #2e2e33; -webkit-backdrop-filter: none; backdrop-filter: none; box-shadow: none; }
 :global(html[data-crm-tema="escuro"]) .central kbd { border-color: #3a3a40; background: transparent; color: #a9adaf; }
-:global(html[data-crm-tema="escuro"]) .central .faiscaLinha { stroke: #2fc983; }
-:global(html[data-crm-tema="escuro"]) .central .faiscaArea { fill: rgba(47, 201, 131, .12); }
 :global(html[data-crm-tema="escuro"]) .central .esqueleto i { background: linear-gradient(100deg, #141416 20%, #232327 42%, #141416 64%) 0 0 / 240% 100%; }
 :global(html[data-crm-tema="escuro"]) .central .acaoLeve { color: #f5f5f3; text-decoration-color: rgba(245, 245, 243, .35); }
 :global(html[data-crm-tema="escuro"]) .central .vez .passo { border-top-color: #2e2e33; }
+
+/* ============================================================
+   O HOJE COM A FAIXA DO ALTO (22/12/2026)
+   O Rafael aprovou o desenho ao lado da tela antiga. Saíram a dobra preta com
+   os quatro cartões e a barra de estado de baixo; entrou a faixa clara da
+   Prospecção (.cab no prospeccao.module.css): mudou o desenho de uma, muda o
+   da outra. Os quatro .central seguidos vencem as camadas antigas daqui de
+   cima sem !important. O rosa do texto é o #b81250, a cor de "atrasado" no
+   CRM; o #e31b62 continua só no botão que vende.
+   ============================================================ */
+:global(html[data-crm-tema="escuro"]) .central { --cartao: #141416; --quente: #ff9dbf; }
+:global(html:not([data-crm-tema="escuro"])) .central { --quente: #b81250; gap: 16px; }
+:global(html[data-crm-tema="escuro"]) .central { gap: 16px; }
+
+.central .topo { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 28px; padding: 18px 24px; border-radius: 24px; background: var(--cartao); }
+.central .topo h1 { margin: 0 auto 0 0; font-size: 34px; line-height: 1.02; color: var(--texto); }
+.central .topo h1 > span { color: var(--green, #0c9159); }
+.central .topo .botao { min-height: 48px; padding: 0 22px; font-size: 16px; font-weight: 600; }
+.central .nums { display: flex; flex-wrap: wrap; gap: 6px 26px; margin: 0; }
+.central .nums div { display: flex; flex-direction: row-reverse; align-items: baseline; gap: 7px; }
+.central .nums dd { margin: 0; font-size: 20px; line-height: 1.1; letter-spacing: -.02em; color: var(--texto); font-variant-numeric: tabular-nums; }
+.central .nums dt { font-size: 13px; color: var(--suave); }
+
+.central .linhaDosGrupos { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px 20px; min-width: 0; }
+.central .grupos { display: flex; flex-wrap: wrap; gap: 4px; min-width: 0; }
+.central .chip { min-height: 44px; padding: 0 15px; border: 1.5px solid transparent; border-radius: 999px; background: transparent; color: var(--texto); font: 400 16px/1.2 var(--body, Arial, sans-serif); white-space: nowrap; cursor: pointer; }
+.central .chip span { margin-left: 4px; color: var(--suave); font-variant-numeric: tabular-nums; }
+.central .chip[aria-pressed="true"] { background: var(--texto); color: var(--paper, #fff); font-weight: 600; }
+.central .chip[aria-pressed="true"] span { color: inherit; opacity: .8; }
+@media (hover: hover) and (pointer: fine) { .central .chip:not([aria-pressed="true"]):hover { border-color: var(--texto); } }
+.central .dia { display: flex; flex-wrap: wrap; gap: 2px 18px; margin: 0; font-size: 14px; color: var(--suave); }
+.central .dia b { font-weight: 600; color: var(--texto); }
+.central .dia[data-alerta="true"] > span:first-child { font-weight: 600; color: var(--quente); }
+
+/* a fila: a busca no alto e duas linhas por contato */
+.central .busca { position: relative; margin: 8px 8px 0; }
+.central .busca input[type="search"] { width: 100%; min-width: 0; min-height: 44px; padding: 0 74px 0 16px; border: 1.5px solid transparent; border-radius: 16px; background: var(--paper, #fff); color: var(--texto); font: 400 16px/1.4 var(--body, Arial, sans-serif); box-shadow: none; }
+.central .busca input[type="search"]::placeholder { color: var(--suave); opacity: 1; }
+.central .teclaBusca { position: absolute; right: 4px; top: 0; display: grid; place-items: center; height: 44px; padding: 0 8px; border: 0; background: none; cursor: pointer; }
+.central.central.central.central .busca kbd { border: 0; background: none; color: var(--suave); font-size: 12px; font-weight: 500; }
+.central.central.central.central .fila { border-radius: 22px; }
+.central.central.central.central .grupo h2 { padding: 12px 22px 6px; border-bottom: 0; background: var(--cartao); color: var(--suave); font-size: 13px; font-weight: 400; letter-spacing: 0; }
+.central.central.central.central .grupo h2 b { min-width: 0; padding: 0; background: none; color: inherit; font-size: 13px; font-weight: 400; }
+.central.central.central.central .fila ul { padding: 0 8px 6px; }
+.central.central.central.central .contato { gap: 1px; padding: 11px 14px; border-radius: 16px; }
+.central.central.central.central .contato > b { font-size: 17px; font-weight: 500; line-height: 1.35; letter-spacing: -.02em; }
+.central.central.central.central .contato[aria-pressed="true"] { border-color: transparent; box-shadow: none; }
+.central.central.central.central .contato[aria-pressed="true"] > b { font-weight: 600; }
+.central .contato :is(.espera, .motivo, .contatoEmpresa) { font-size: 13px; line-height: 1.45; }
+.central.central.central.central .contato .espera { color: var(--quente); font-weight: 600; }
+.central.central.central.central .fora { min-height: 44px; padding: 0 22px; color: var(--texto); font-size: 14px; font-weight: 400; text-decoration: none; }
+.central .fora b { font-weight: 600; }
+.central.central.central.central .paraEncerrar { min-height: 44px; padding: 12px 22px; border-top: 0; font-size: 14px; }
+
+/* a ficha: o nome e a etapa na mesma linha, as respostas numa fileira só */
+.central.central.central.central .detalhe { padding: 26px 30px; border-radius: 22px; }
+.central .identificacao > div { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 16px; }
+.central.central.central.central .identificacao h2 { margin: 0; }
+.central .identificacao p { font-size: 16px; gap: 2px 14px; }
+.central.central.central.central .identificacao .etapa { padding: 0; background: none; color: var(--suave); font-size: 16px; font-weight: 400; }
+.central.central.central.central .vez { border-radius: 22px; padding: 24px 26px; }
+.central.central.central.central .vez > p { font-size: 16px; line-height: 1.45; }
+.central .vez > small { font-size: 13px; }
+.central .vez .botao { min-height: 48px; padding: 0 22px; font-size: 16px; font-weight: 600; }
+.central .acaoLeve { min-height: 44px; font-size: 15px; }
+.central .passo > p, .central .passo > p > b { font-size: 15px; }
+.central .passo .linkBotao { min-height: 44px; font-size: 15px; }
+.central .pedidos { gap: 6px; font-size: 14px; }
+.central .pedidos .pilula { min-height: 44px; padding: 0 10px; font-size: 14px; font-weight: 400; }
+.central.central.central.central .tituloSecao h3 { font-size: 20px; font-weight: 500; }
+.central .historico li > div, .central .historico li span { font-size: 13px; }
+.central .historico li p, .central .historico > p { font-size: 16px; line-height: 1.45; }
+.central .cadastro p, .central .cadastroLinha .link, .central .cadastro summary { font-size: 14px; }
+.central .cadastroLinha .link { display: inline-flex; align-items: center; min-height: 44px; }
+:global(html:not([data-crm-tema="escuro"])) .central.central.central .historico li[data-direcao="saida"] { background: #d8f3e4; border-color: transparent; }
+
+/* a janela baixa do Rafael (667px): a legenda das teclas sai para caber mais um contato */
+@media (max-height: 760px) { .central .atalhos { display: none; } }
+@media (max-width: 860px) {
+  .central .topo { padding: 18px 20px; }
+  .central .nums { order: 3; flex-basis: 100%; gap: 6px 22px; }
+  .central .grupos { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; margin-inline: -16px; padding-inline: 16px; }
+  .central .chip { flex: none; }
+  .central .linhaDosGrupos { display: grid; grid-template-columns: minmax(0, 1fr); }
+  .central .dia { display: none; }
+  .central .busca input[type="search"] { padding-right: 16px; }
+  .central.central.central.central .detalhe { padding: 20px 18px; }
+  .central.central.central.central .vez { padding: 20px 18px; }
+}
+@media (max-width: 860px), (hover: none) { .central .teclaBusca { display: none; } }

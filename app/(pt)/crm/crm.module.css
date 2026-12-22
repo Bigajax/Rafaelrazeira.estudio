@@ -9411,21 +9411,6 @@
   margin-left: auto;
   gap: 12px;
 }
-.app .botaoTema {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  min-height: 26px;
-  padding: 0 11px;
-  border: 1px solid rgba(20, 60, 42, .16);
-  border-radius: 999px;
-  background: rgba(255, 255, 255, .8);
-  color: #24302b;
-  font: 600 11.5px/1 var(--body);
-  cursor: pointer;
-}
-.app .botaoTema:hover { border-color: rgba(12, 145, 89, .5); }
-.app .botaoTema:focus-visible { outline: 2px solid var(--green); outline-offset: 2px; }
 @media (max-width: 1100px) {
   .app .barraEstado small { display: none; }
 }
@@ -9520,11 +9505,6 @@
   font-weight: 700;
 }
 :global(html[data-crm-tema="escuro"]) .app .barraEstado small { color: #92a59c; }
-:global(html[data-crm-tema="escuro"]) .app .botaoTema {
-  border-color: rgba(255, 255, 255, .18);
-  background: rgba(255, 255, 255, .1);
-  color: #eef5f1;
-}
 :global(html[data-crm-tema="escuro"]) .app [data-luz]::after {
   background: radial-gradient(240px circle at var(--lx, -400px) var(--ly, -400px), rgba(170, 255, 215, .9), rgba(47, 189, 125, .45) 38%, transparent 70%);
 }
@@ -9660,8 +9640,6 @@
   .app .barraEstado b { color: #f5f5f3; font-family: var(--font-noite), var(--body); font-weight: 500; }
   .app .barraEstado small { color: #a9adaf; font-family: var(--font-noite), var(--body); }
   .app .barraEstado [data-vivo="sim"] i { background: #2fc983; }
-  .app .botaoTema { background: transparent; border-color: #3a3a40; color: #f5f5f3; font-family: var(--font-noite), var(--body); }
-  .app .botaoTema:hover { border-color: #f5f5f3; }
 }
 @media (min-width: 861px) and (hover: hover) and (pointer: fine) {
   .app .trilho .trilhoLink:hover,
@@ -9842,7 +9820,6 @@
 }
 :global(html[data-crm-tema="escuro"]) .app .barraEstado b { color: #f5f5f3; }
 :global(html[data-crm-tema="escuro"]) .app .barraEstado small { color: #a9adaf; }
-:global(html[data-crm-tema="escuro"]) .app .botaoTema { border-color: #3a3a40; background: transparent; color: #f5f5f3; }
 :global(html[data-crm-tema="escuro"]) .app [data-luz]::after {
   background: radial-gradient(240px circle at var(--lx, -400px) var(--ly, -400px), rgba(255, 255, 255, .55), rgba(255, 255, 255, .18) 38%, transparent 70%);
 }
@@ -9857,3 +9834,12 @@
 :global(html[data-crm-tema="escuro"]) .app .paletaItem svg { color: #f5f5f3; }
 :global(html[data-crm-tema="escuro"]) .app .paleta .paletaItem[aria-selected="true"] { background: #232327; box-shadow: inset 3px 0 #f5f5f3; }
 :global(html[data-crm-tema="escuro"]) .app .paleta kbd { border-color: #3a3a40; background: transparent; color: #a9adaf; }
+
+/* O HOJE SEM A BARRA DE BAIXO (22/12/2026): lá os mesmos números vão numa linha
+   no alto (components/crm/DiaDoEstudio.tsx), porque a barra tapava as
+   respostas da ficha. As outras telas seguem com ela até ganharem o topo novo.
+   O botão do tema mora no pé do menu, em todas. */
+.app .mesa:has([data-atendimento]) .barraEstado { display: none; }
+@media (min-width: 861px) {
+  .app .main:has([data-atendimento]) { padding-bottom: 24px; }
+}

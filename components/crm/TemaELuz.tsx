@@ -39,8 +39,8 @@ export function BotaoTema() {
     }
   };
   return (
-    <button type="button" className={s.botaoTema} onClick={trocar} aria-pressed={escuro} title={escuro ? "Voltar para o tema claro" : "Passar para o tema escuro"}>
-      <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+    <button type="button" className={s.trilhoSair} onClick={trocar} aria-label="Tema escuro" aria-pressed={escuro} title={escuro ? "Voltar para o tema claro" : "Passar para o tema escuro"}>
+      <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
         {escuro ? (
           <>
             <circle cx="12" cy="12" r="4" />
@@ -50,7 +50,7 @@ export function BotaoTema() {
           <path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z" />
         )}
       </svg>
-      {escuro ? "Claro" : "Escuro"}
+      <span>{escuro ? "Tema claro" : "Tema escuro"}</span>
     </button>
   );
 }

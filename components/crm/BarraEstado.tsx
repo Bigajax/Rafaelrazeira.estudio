@@ -22,17 +22,17 @@
    a tela abre sem a barra e ela entra depois.
    ============================================================ */
 
+import { cache } from "react";
 import { clienteServidor } from "@/lib/crm/supabase";
 import { hojeSP } from "@/lib/crm/regras";
-import { BotaoTema } from "./TemaELuz";
 import s from "@/app/(pt)/crm/crm.module.css";
 
 type Meta = { gasto: number; impressoes: number; fonte: "ao vivo" | string } | null;
 
-const reais = (v: number) => v.toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
+export const reais = (v: number) => v.toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
 const horaSP = (iso: string) => new Date(iso).toLocaleTimeString("pt-BR", { timeZone: "America/Sao_Paulo", hour: "2-digit", minute: "2-digit" });
 
-function haQuanto(iso: string): string {
+export function haQuanto(iso: string): string {
   const min = Math.max(0, Math.round((Date.now() - new Date(iso).getTime()) / 60000));
   if (min < 1) return "agora";
   if (min < 60) return `há ${min} min`;
@@ -58,7 +58,10 @@ async function metaAoVivo(): Promise<Meta> {
   }
 }
 
-export async function BarraEstado() {
+/* A leitura mora fora do desenho desde 22/12/2026: o Hoje mostra os mesmos
+   números numa linha no alto (DiaDoEstudio) e esconde a barra. O cache() do
+   React faz a barra e a linha dividirem UMA leitura por pedido. */
+export const lerODia = cache(async () => {
   const supabase = await clienteServidor();
   const hoje = hojeSP();
   const desde = `${hoje}T00:00:00-03:00`;
@@ -86,6 +89,11 @@ export async function BarraEstado() {
      depois das 10h (de manhã cedo o zero é normal), a pílula fica rosa, a
      cor de "atrasado" no CRM. Mesmo lugar, para não tapar o quadro. */
   const parada = Boolean(meta && meta.gasto === 0 && Number(horaSP(new Date().toISOString()).slice(0, 2)) >= 10);
+  return { meta, leadsHoje, ultimoLead, parada };
+});
+
+export async function BarraEstado() {
+  const { meta, leadsHoje, ultimoLead, parada } = await lerODia();
 
   return (
     <footer className={s.barraEstado} data-alerta={parada || undefined} aria-label="Como está o dia do estúdio">
@@ -111,7 +119,6 @@ export async function BarraEstado() {
       ) : null}
       <span className={s.barraEstadoFim}>
         <small>{meta ? (meta.fonte === "ao vivo" ? `Meta ao vivo, ${horaSP(new Date().toISOString())}` : `Meta ${meta.fonte}`) : `visto às ${horaSP(new Date().toISOString())}`}</small>
-        <BotaoTema />
       </span>
     </footer>
   );

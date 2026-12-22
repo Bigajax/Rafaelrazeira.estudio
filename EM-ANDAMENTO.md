@@ -3,6 +3,15 @@
 O bastão entre os agentes. Leia antes de começar; atualize ao terminar. As regras de uso
 estão no `AGENTS.md`.
 
+## Hoje: a faixa no alto e o fim da barra de baixo (Claude, 22/12/2026): NO AR
+
+O Rafael aprovou o desenho ao lado da tela antiga. Nenhuma regra da fila mudou.
+- A dobra preta e os quatro cartões viraram a faixa clara da Prospecção; os grupos viraram botões; a busca foi para o alto da fila; contato em duas linhas; a barra de baixo sai só no Hoje e os números dela vão para o alto (`DiaDoEstudio.tsx`).
+- O botão do tema foi da barra de baixo para o pé do menu, em todas as telas. `PlacarVivo.tsx` apagado (ficou sem uso).
+- Arquivos: `CentralAtendimento.tsx`, `atendimento.module.css`, `BarraEstado.tsx`, `DiaDoEstudio.tsx`, `Trilho.tsx`, `TemaELuz.tsx`, `crm.module.css` e o `page.tsx` do Hoje.
+- Visto com contatos inventados em 1440, 1347x667, 1024, 390 e 360, e o tema escuro. tsc 0, build 0, atendimento 25 de 26 e teste-crm com 11 falhas, as mesmas da versão no ar.
+- **Pendente:** ver logado; os segmentos da Prospecção que quebram em duas linhas em 1347; levar a faixa às outras telas.
+
 ## Prospecção: os segmentos numa linha só (Claude, 22/12/2026): NO AR
 
 Com os 19 segmentos reais, o ajuste fino virava cinco fileiras. O Rafael escolheu, entre dois desenhos, a linha única: quem anuncia, as cinco lojas com mais contatos e o escolhido; o resto em "Ver todos os segmentos". Só `components/crm/Prospeccao.tsx` e `prospeccao.module.css`. Visto em 1440, 1024, 390 e 360, e o tema escuro.

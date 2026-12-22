@@ -22,7 +22,7 @@
    ============================================================ */
 
 import Link from "next/link";
-import { useEffect, useMemo, useRef, useState, useTransition } from "react";
+import { useEffect, useMemo, useRef, useState, useTransition, type ReactNode } from "react";
 import { useRouter } from "next/navigation";
 import { definirPasso, registrarToque } from "@/app/(pt)/crm/acoes";
 import { arquivarParados, desfazerArquivo, lerHistoricoAtendimento, type ComoEstava } from "@/app/(pt)/crm/acoes-atendimento";
@@ -60,12 +60,11 @@ import type { painelHoje } from "@/lib/crm/dados";
 import { arrobaDe, dataCurta, destinoDoToque, diaEmSP, diasDesde, diasEntre, dinheiro, ehLojaOnline, linkWhatsapp, momentoDoContato, NOME_CAMPO, somarDias } from "@/lib/crm/regras";
 import { ehAtivo, ESTAGIOS_DO_QUADRO, NOME_CANAL, NOME_ESTAGIO, NOME_ORIGEM, NOME_TIPO, type Direcao, type Estagio, type LeadPainel, type Template } from "@/lib/crm/tipos";
 import { ModalNovoLead } from "./ModalNovoLead";
-import { Composicao, Contagem, Faisca } from "./PlacarVivo";
 import { ModalMensagem } from "./ModalMensagem";
 import { ModalToque } from "./ModalToque";
 import c from "./atendimento.module.css";
 
-type Props = { painel: Awaited<ReturnType<typeof painelHoje>>; templates: Template[] };
+type Props = { painel: Awaited<ReturnType<typeof painelHoje>>; templates: Template[]; dia: ReactNode };
 /* Uma linha da lista. `grupo` nulo é quem veio da busca ou do "Fora da fila". */
 type Linha = { lead: LeadPainel; grupo: GrupoDaFila | null; encerrar: boolean; esfriou?: ItemDaFila["esfriou"] };
 
@@ -85,13 +84,16 @@ const hora = (s: string) => {
 const dias = (n: number) => `${n} ${n === 1 ? "dia" : "dias"}`;
 
 /* O que a linha diz, numa frase: por que esta pessoa está na fila agora. */
+/* "4 dias de espera" vira "Escreveu há 4 dias" (22/12/2026) */
+const escreveuHa = (espera: string) => (espera.endsWith(" de espera") ? `Escreveu há ${espera.replace(" de espera", "")}` : espera === "Agora" ? "Escreveu agora" : "Escreveu por último");
+
 function motivoDe({ lead: l, grupo, encerrar, esfriou }: Linha, hoje: string, agora: number | null): { texto: string; alto: boolean } {
   if (grupo === "responder") {
     if (l.quer_no_ar) return { texto: "Quer colocar no ar", alto: true };
     /* quem esfriou fala baixo (26/11): o vermelho é de quem ainda está quente */
     if (esfriou === "recusou") return { texto: "Disse que não tem interesse", alto: false };
     if (esfriou === "tempo") return { texto: `Esfriou: escreveu há ${dias(diasDesde(momentoDoContato(l), hoje))}`, alto: false };
-    if (precisaResponder(l)) return { texto: agora ? `Escreveu, ${tempoDeEspera(momentoDoContato(l), agora)}` : "Escreveu por último", alto: true };
+    if (precisaResponder(l)) return { texto: agora ? escreveuHa(tempoDeEspera(momentoDoContato(l), agora)) : "Escreveu por último", alto: true };
     return { texto: marcaDe(l)?.nome ?? "Sua vez", alto: true };
   }
   if (grupo === "novos") return { texto: agora ? tempoDeEspera(momentoDoContato(l), agora) : `Desde ${hora(momentoDoContato(l))}`, alto: true };
@@ -153,14 +155,14 @@ function sugestaoDe({ lead: l, grupo, encerrar }: Linha, hoje: string) {
   return undefined;
 }
 
-export function CentralAtendimento({ painel, templates }: Props) {
+export function CentralAtendimento({ painel, templates, dia }: Props) {
   const router = useRouter();
   const [busca, setBusca] = useState("");
   const [verFora, setVerFora] = useState(false);
   const [selecionado, setSelecionado] = useState<string | null>(null);
   const [novo, setNovo] = useState(false);
-  /* o placar inteiro no celular (11/12/2026): fechado mostra só os dois números do dia */
-  const [placarAberto, setPlacarAberto] = useState(false);
+  /* o grupo escolhido nos botões do alto (22/12/2026); nulo é a fila inteira */
+  const [grupoPedido, setGrupo] = useState<GrupoDaFila | null>(null);
   const [registro, setRegistro] = useState<{ lead: LeadPainel; direcao: Direcao } | null>(null);
   /* O "Mandar mensagem" abre aqui mesmo (01/11): o Rafael abria a ficha só
      para chegar nele. Junto vai o próximo da fila, para onde a tela anda
@@ -187,8 +189,8 @@ export function CentralAtendimento({ painel, templates }: Props) {
      Codex). Era uma conta fixa (100dvh menos 400px): com a dobra na tela a
      fila passava por trás da barra de baixo, e depois de rolar, com a fila
      presa no alto, sobravam 400px vazios. Agora: a janela, menos o topo
-     visível da fila (nunca acima dos 14px em que ela gruda), menos 84px do
-     pé da fila ("Fora da fila" e as teclas) e 60px da barra de baixo e da
+     visível da fila (nunca acima dos 14px em que ela gruda), menos o
+     que não rola dentro dela (a busca, o pé e as teclas, medidos) e 20px de
      folga. Só no computador; no celular a fila rola na página. */
   useEffect(() => {
     const fila = filaRef.current;
@@ -200,7 +202,8 @@ export function CentralAtendimento({ painel, templates }: Props) {
       quadro = 0;
       if (!larga.matches) { central.style.removeProperty("--alto"); return; }
       const topo = Math.max(14, fila.getBoundingClientRect().top);
-      central.style.setProperty("--alto", Math.max(320, Math.round(window.innerHeight - topo - 84 - 60)) + "px");
+      const fixo = fila.offsetHeight - (fila.querySelector<HTMLElement>("[data-rolagem]")?.offsetHeight ?? 0);
+      central.style.setProperty("--alto", Math.max(320, Math.round(window.innerHeight - topo - fixo - 20)) + "px");
     };
     const pedir = () => { if (!quadro) quadro = requestAnimationFrame(medir); };
     medir();
@@ -220,6 +223,10 @@ export function CentralAtendimento({ painel, templates }: Props) {
   /* O grupo "Prospecção do dia" e o seletor de segmento saíram daqui em
      14/12/2026: o garimpo tem a tela dele (/crm/prospeccao). */
   const fila = useMemo(() => filaDaVez(painel.contatos, hoje), [painel.contatos, hoje]);
+  /* só os grupos que têm alguém, para atender ou para encerrar */
+  const gruposVivos = GRUPOS_DA_FILA.map((g) => ({ id: g.id, n: fila.itens.filter((i) => i.grupo === g.id).length, encerrar: fila.paraEncerrar.some((i) => i.grupo === g.id) })).filter((g) => g.n || g.encerrar);
+  /* o grupo que esvaziou devolve a fila inteira: tela vazia pareceria dia zerado */
+  const grupo = gruposVivos.some((g) => g.id === grupoPedido) ? grupoPedido : null;
   const termo = busca.trim();
   /* A busca procura em TODOS, não só na fila: é por ela que se chega em
      quem ficou de fora. */
@@ -238,10 +245,18 @@ export function CentralAtendimento({ painel, templates }: Props) {
         .map((l) => ({ lead: l, grupo: naFila.get(l.id)?.grupo ?? null, encerrar: naFila.get(l.id)?.encerrar ?? false, esfriou: naFila.get(l.id)?.esfriou }));
     }
     if (verFora) return fila.fora.map((l) => ({ lead: l, grupo: null, encerrar: false }));
-    return fila.itens;
-  }, [termo, verFora, fila, painel.contatos]);
+    return grupo ? fila.itens.filter((i) => i.grupo === grupo) : fila.itens;
+  }, [termo, verFora, grupo, fila, painel.contatos]);
   const atual = linhas.find((i) => i.lead.id === selecionado) ?? linhas[0] ?? null;
   const agrupada = !termo && !verFora;
+  function verGrupo(id: GrupoDaFila | null) {
+    setGrupo(id);
+    setBusca("");
+    setVerFora(false);
+    setRevisando(null);
+    setSelecionado(null);
+    filaRef.current?.querySelector("[data-rolagem]")?.scrollTo({ top: 0 });
+  }
 
   /* A RECARGA EDUCADA (30/11/2026). Era `router.refresh()` a cada 60 s e a
      cada volta à aba, no meio da digitação ou com o modal aberto: cada uma
@@ -367,93 +382,65 @@ export function CentralAtendimento({ painel, templates }: Props) {
       <li key={l.id}>
         <button type="button" className={c.contato} data-contato={l.id} aria-pressed={atual?.lead.id === l.id} onClick={() => escolher(l.id)}>
           <b>{l.nome}</b>
-          <span className={c.contatoEmpresa}>{contexto}</span>
+          {/* na fila, nome e motivo bastam (22/12); na busca e no "Fora da fila" a
+              loja e o segmento voltam, porque é por eles que se procura */}
+          {!agrupada && <span className={c.contatoEmpresa}>{contexto}</span>}
           <span className={m.alto ? c.espera : c.motivo}>{m.texto}</span>
         </button>
       </li>
     );
   };
 
-  const NOME_CURTO: Record<string, string> = { novos: "novos", responder: "a responder", black: "Black", preco: "preço", amostra: "amostra", receber: "a receber" };
-  const composicao = GRUPOS_DA_FILA.map((g) => ({ id: g.id, nome: g.nome, curto: NOME_CURTO[g.id] ?? g.nome, n: fila.itens.filter((i) => i.grupo === g.id).length }));
+  const NOME_CURTO: Record<GrupoDaFila, string> = { novos: "Novos", responder: "A responder", black: "Black", preco: "Preço", amostra: "Amostra", receber: "A receber" };
 
   return (
     <div className={c.central} data-atendimento>
-      {/* A dobra preta (11/12/2026): o título e o placar num bloco só, como o
-          hero da /vitrine-digital. Ver "O HOJE NO DESENHO DA VITRINE-DIGITAL"
-          no fim do atendimento.module.css. */}
-      <section className={c.dobra} aria-label="O dia">
-      <header className={c.cabecalho}>
-        <div>
-          <h1>
-            Hoje<span>.</span>
-          </h1>
-        </div>
-        <div className={c.acoes}>
-          <label className={c.busca}>
-            <span className={c.srOnly}>Buscar em todos os contatos</span>
-            <input type="search" placeholder="Buscar contato" value={busca} onChange={(e) => { setBusca(e.target.value); setSelecionado(null); }} />
-            {/* a dica do atalho (24/11): abre a paleta, que busca em todas as telas */}
-            <button type="button" className={c.teclaBusca} onClick={() => window.dispatchEvent(new Event("crm:paleta"))} aria-label="Abrir a busca do painel inteiro (Ctrl K)" aria-keyshortcuts="Control+K">
-              <kbd>Ctrl</kbd><kbd>K</kbd>
-            </button>
-          </label>
-          {/* O "Funil" saiu daqui em 24/11: já é uma rota do menu, a dois dedos. */}
-          <Link className={`${c.botao} ${c.soComputador}`} href="/crm/visao">Visão geral</Link>
-          <button className={`${c.botao} ${c.primario}`} type="button" onClick={() => setNovo(true)}>+ Novo contato</button>
-        </div>
+      {/* A FAIXA DO ALTO (22/12/2026), a mesma da Prospecção. Era uma dobra preta
+          com o título, a busca e quatro cartões de número: 40% da janela do
+          Rafael antes do primeiro contato. Os números viraram uma linha, a
+          busca desceu para o alto da fila e "Para atender hoje" virou o
+          "Todos" dos grupos. O Rafael aprovou o desenho ao lado do antigo. */}
+      <header className={c.topo}>
+        <h1>
+          Hoje<span>.</span>
+        </h1>
+        <dl className={c.nums}>
+          <div title="Com preço ou amostra enviados, ainda no prazo">
+            <dt>aguardando o contato</dt>
+            <dd>{fila.aguardando}</dd>
+          </div>
+          {painel.resultado && (
+            <>
+              <div title="Nos últimos 30 dias">
+                <dt>{painel.resultado.precos === 1 ? "recebeu" : "receberam"} o preço</dt>
+                <dd>{painel.resultado.precos}</dd>
+              </div>
+              <div>
+                <dt>{painel.resultado.fechados === 1 ? "fechou" : "fecharam"} em 30 dias</dt>
+                <dd>{painel.resultado.fechados}</dd>
+              </div>
+            </>
+          )}
+        </dl>
+        <button className={`${c.botao} ${c.primario}`} type="button" onClick={() => setNovo(true)}>Novo contato</button>
       </header>
 
-      {/* O placar em quatro peças (24/11), como os números do painel da
-          PublicaLoja. É uma faixa baixa de propósito: em 10/11 o cabeçalho
-          foi encolhido porque só cabia um contato antes de rolar. */}
-      {/* O placar vivo (24/11, noite): os números contam ao abrir, a fila
-          mostra de que grupos ela é feita, e os dois de resultado ganham o
-          desenho dos últimos 14 dias (components/crm/PlacarVivo). */}
-      <dl className={c.placar} data-aberto={placarAberto || undefined}>
-        {/* O placar que se explica (25/11): o Rafael, olhando "146 na fila de
-            hoje" com uma barra colorida sem legenda: "essa parte está difícil
-            de entender". Cada peça agora tem o nome em cima, o número, e uma
-            linha dizendo o que ele conta; a barra da fila ganhou a legenda. */}
-        <div data-luz>
-          <dt>Para atender hoje</dt>
-          <dd><Contagem valor={fila.itens.length} /></dd>
-          <Composicao partes={composicao} />
-          <ul className={c.legenda}>
-            {composicao.filter((p) => p.n).map((p) => (
-              <li key={p.id} data-grupo={p.id}><b>{p.n}</b> {p.curto}</li>
-            ))}
-            {/* fora do número grande (26/11): encerrar não é atender */}
-            {fila.paraEncerrar.length > 0 && <li data-grupo="encerrar"><b>{fila.paraEncerrar.length}</b> a encerrar</li>}
-          </ul>
+      {/* Os grupos em botões: um recorte da MESMA fila, na mesma ordem, nunca uma
+          aba com critério próprio. Não fica guardado: a tela sempre abre em Todos,
+          para ninguém esquecer um filtro ligado e achar que o dia acabou. */}
+      <div className={c.linhaDosGrupos}>
+        <div className={c.grupos} role="group" aria-label="Ver só um grupo da fila">
+          <button type="button" className={c.chip} aria-pressed={agrupada && !grupo} onClick={() => verGrupo(null)}>
+            Todos <span>{fila.itens.length}</span>
+          </button>
+          {gruposVivos.map((g) => (
+            <button key={g.id} type="button" className={c.chip} aria-pressed={agrupada && grupo === g.id} onClick={() => verGrupo(g.id)}>
+              {NOME_CURTO[g.id]} <span>{g.n}</span>
+            </button>
+          ))}
         </div>
-        <div data-luz>
-          <dt>Aguardando o contato</dt>
-          <dd><Contagem valor={fila.aguardando} /></dd>
-          <small>Com preço ou amostra enviados, ainda no prazo.</small>
-        </div>
-        {painel.resultado && (
-          <>
-            <div data-luz>
-              <dt>Receberam o preço</dt>
-              <dd><Contagem valor={painel.resultado.precos} /></dd>
-              <small>Nos últimos 30 dias.</small>
-              <Faisca serie={painel.resultado.serie.precos} rotulo="Viram o preço" />
-            </div>
-            <div data-luz>
-              <dt>Fechamentos</dt>
-              <dd><Contagem valor={painel.resultado.fechados} /></dd>
-              <small>Nos últimos 30 dias.</small>
-              <Faisca serie={painel.resultado.serie.fechados} rotulo="Fecharam" />
-            </div>
-          </>
-        )}
-      </dl>
-      {/* só no celular: a legenda dos grupos e os dois resultados ficam atrás deste botão */}
-      <button type="button" className={c.verPlacar} aria-expanded={placarAberto} onClick={() => setPlacarAberto((v) => !v)}>
-        {placarAberto ? "Fechar o placar" : "Ver placar completo"}
-      </button>
-      </section>
+        {dia}
+      </div>
 
       {arquivados ? (
         <div className={c.arquivo} role="status">
@@ -494,17 +481,24 @@ export function CentralAtendimento({ painel, templates }: Props) {
 
       <div className={c.mesa}>
         <section ref={filaRef} className={c.fila} aria-label="A fila de hoje" data-luz>
+          <div className={c.busca}>
+            <input type="search" aria-label="Buscar em todos os contatos" placeholder="Buscar contato" value={busca} onChange={(e) => { setBusca(e.target.value); setSelecionado(null); }} />
+            {/* a dica do atalho (24/11): abre a paleta, que busca em todas as telas */}
+            <button type="button" className={c.teclaBusca} onClick={() => window.dispatchEvent(new Event("crm:paleta"))} aria-label="Abrir a busca do painel inteiro (Ctrl K)" aria-keyshortcuts="Control+K">
+              <kbd>Ctrl K</kbd>
+            </button>
+          </div>
           {!agrupada && (
             <div className={c.filaCabecalho}>
               <b>{termo ? `${linhas.length} ${linhas.length === 1 ? "encontrado" : "encontrados"}` : `${linhas.length} fora da fila`}</b>
               <button type="button" className={c.linkBotao} onClick={() => { setBusca(""); setVerFora(false); setRevisando(null); setSelecionado(null); }}>← Voltar para a fila</button>
             </div>
           )}
-          <div className={c.rolagem}>
+          <div className={c.rolagem} data-rolagem>
             {agrupada ? (
               GRUPOS_DA_FILA.map((g) => {
                 const doGrupo = linhas.filter((i) => i.grupo === g.id);
-                const aEncerrar = fila.paraEncerrar.filter((i) => i.grupo === g.id).map((i) => i.lead);
+                const aEncerrar = fila.paraEncerrar.filter((i) => i.grupo === g.id && (!grupo || grupo === g.id)).map((i) => i.lead);
                 return doGrupo.length || aEncerrar.length ? (
                   <div key={g.id} className={c.grupo} data-grupo={g.id}>
                     <h2>

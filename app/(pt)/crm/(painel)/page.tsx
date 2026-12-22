@@ -1,7 +1,9 @@
 import type { Metadata } from "next";
 import { CentralAtendimento } from "@/components/crm/CentralAtendimento";
+import { DiaDoEstudio } from "@/components/crm/DiaDoEstudio";
 import { listarTemplates, painelHoje } from "@/lib/crm/dados";
 import { redirect } from "next/navigation";
+import { Suspense } from "react";
 
 export const metadata: Metadata = { title: "Hoje" };
 
@@ -19,5 +21,12 @@ export default async function PaginaHoje({ searchParams }: { searchParams: Promi
   /* a visão mudou de endereço em 30/11/2026: /crm/visao */
   if (modo === "visao") redirect("/crm/visao");
   const [painel, templates] = await Promise.all([painelHoje(), listarTemplates()]);
-  return <CentralAtendimento painel={painel} templates={templates} />;
+  return (
+    <CentralAtendimento
+      painel={painel}
+      templates={templates}
+      /* no Suspense, como a barra: a Meta lenta não segura a fila */
+      dia={<Suspense key="dia" fallback={null}><DiaDoEstudio /></Suspense>}
+    />
+  );
 }

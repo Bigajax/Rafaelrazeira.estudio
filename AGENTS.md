@@ -82,7 +82,7 @@ o HTML estático de `public/estudio` só serve hoje à `/landing-page`, à `/bla
 O CRM acompanhou em 11/12/2026 (só na máquina até o push): barra lateral e barra de estado pretas
 com o "r." de ponto rosa, chão branco, cartão `#f3f3f1`, acento em tinta, Schibsted em tudo e sem
 algarismo tabular (na Schibsted ele abre a pontuação). O verde que sobrou nas telas é dado (meta,
-ganho, etapa, cor de área), não botão. Só o Hoje tem as dobras pretas. A casca verde e o vidro de
+ganho, etapa, cor de área), não botão. O Hoje perdeu a dobra preta do alto em 22/12/2026 (faixa clara, como a Prospecção) e só o cartão da vez segue preto; a barra de estado não aparece nele. A casca verde e o vidro de
 24/11 ficaram para trás; o tema escuro segue o desenho antigo.
 
 A `/vitrine-essencial` nasceu em 19/12/2026 (só na máquina até o commit): é a `/vitrine-digital`

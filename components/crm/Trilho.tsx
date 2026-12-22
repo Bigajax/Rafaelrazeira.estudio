@@ -9,6 +9,7 @@ import { useEffect, useRef, useState } from "react";
 import { IconePainel } from "./IconePainel";
 import { AREAS, TODAS_AS_ROTAS, areaDoCaminho, rotaAtiva, type Area } from "@/lib/crm/areas";
 import { Paleta } from "./Paleta";
+import { BotaoTema } from "./TemaELuz";
 import type { Contagens } from "@/lib/crm/dados";
 import s from "@/app/(pt)/crm/crm.module.css";
 
@@ -164,7 +165,9 @@ export function Trilho({ sair, contagens }: { sair: () => void; contagens: Conta
               limite de altura da janela do Rafael (ver "o menu inteiro em
               janela baixa" no CSS). O atalho é Ctrl+K, e a dica mora no campo
               de busca do Hoje. */}
+          {/* o tema claro/escuro veio da barra de baixo em 22/12/2026 */}
           <form action={sair} className={s.trilhoPe}>
+            <BotaoTema />
             <button type="submit" className={s.trilhoSair}>
               <IconePainel nome="sair" />
               <span>Sair do estúdio</span>
