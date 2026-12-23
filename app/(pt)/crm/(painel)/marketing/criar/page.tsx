@@ -53,7 +53,7 @@ export default async function PaginaCriar({ searchParams }: { searchParams: Prom
     (Object.keys(CATEGORIAS) as Categoria[]).map((c) => [c, lista.filter((p) => p.categoria === c).length]),
   ) as Record<Categoria, number>;
 
-  const dia = /^d{4}-d{2}-d{2}$/.test(data ?? "") ? data! : "";
+  const dia = /^\d{4}-\d{2}-\d{2}$/.test(data ?? "") ? data! : "";
 
   const paula = (
     <section className={m.portaPaula} aria-labelledby="porta-paula">

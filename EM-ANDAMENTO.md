@@ -5,9 +5,9 @@ estão no `AGENTS.md`.
 
 ## Prince of Sneakers no Performance (Claude, 23/12/2026): NO AR
 
-A loja não aparecia em `/crm/performance` porque nunca tinha sido criada. Criada, ligada ao card, com as `PERF_*` na Vercel, liberada até 22/01/2027 e republicada; evento de teste conferido e apagado. No código do estúdio, só as duas linhas abaixo.
+A loja não aparecia em `/crm/performance` porque nunca tinha sido criada. Criada, ligada ao card, com as `PERF_*` na Vercel, liberada até 22/01/2027 e republicada; evento de teste conferido e apagado. No código do estúdio, só as três linhas abaixo.
 - **Corrigido junto:** o lançamento do gasto do Turbinar recusava todo mês (`acoes-performance.ts:241`, faltava a barra em `\d{4}`) e, passando dali, gravaria R$ 0 (`ListaLojas.tsx:356`, faltava a barra em `\.`).
-- **Pendente:** a mesma barra falta em `marketing/criar/page.tsx:56`, e a data que vem no endereço é ignorada.
+- **Corrigido também:** a mesma barra faltava em `marketing/criar/page.tsx:56`, e o + de um dia do calendário criava o post sem data.
 - Para o Codex: nenhuma regra de design mudou.
 
 ## Hoje e Prospecção: uma linha na janela do Rafael (Claude, 22/12/2026): NO AR
