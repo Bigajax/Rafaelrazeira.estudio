@@ -3,6 +3,12 @@
 O bastão entre os agentes. Leia antes de começar; atualize ao terminar. As regras de uso
 estão no `AGENTS.md`.
 
+## Amostra da Evokin (Claude, 23/12/2026): NO AR
+
+https://evokin.vercel.app, em `~/Desktop/vitrines/evokin`. Loja online com sacola, Padrão, sem painel. Ficha ligada e card em `previa`. Detalhes na nota `vitrine-evokin` do cofre.
+- **Neste repositório:** só `scripts/importar-nuvemshop.mjs`, que não lia o `Product` separado da Nuvemshop nova e descartava a loja inteira.
+- Para o Codex: nenhuma regra de design do estúdio mudou.
+
 ## Prince of Sneakers no Performance (Claude, 23/12/2026): NO AR
 
 A loja não aparecia em `/crm/performance` porque nunca tinha sido criada. Criada, ligada ao card, com as `PERF_*` na Vercel, liberada até 22/01/2027 e republicada; evento de teste conferido e apagado. No código do estúdio, só as três linhas abaixo.

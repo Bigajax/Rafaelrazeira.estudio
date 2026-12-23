@@ -122,10 +122,13 @@ function lerPeca(html, url) {
       }
     })
     .filter(Boolean);
-  const pagina = lds.find((j) => j["@type"] === "WebPage" && j.mainEntity);
-  const produto = pagina?.mainEntity;
+  /* a Nuvemshop publica o produto dentro do WebPage (mainEntity) ou, nas lojas
+     novas, num bloco "Product" separado (Evokin, 23/12/2026: 211 peças caíam
+     aqui como "sem estoque ou sem dados"): aceita os dois */
+  const pagina = lds.find((j) => j["@type"] === "WebPage" && (j.mainEntity || j.breadcrumb));
+  const produto = pagina?.mainEntity ?? lds.find((j) => j["@type"] === "Product");
   if (!produto) return null;
-  const trilha = pagina.breadcrumb?.itemListElement ?? [];
+  const trilha = pagina?.breadcrumb?.itemListElement ?? [];
   const categoria = trilha.find((t) => t.position === 2)?.name ?? "Outros";
 
   const bruto = html.match(/data-variants="([^"]*)"/);
