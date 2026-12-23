@@ -353,7 +353,7 @@ function GastoTurbinar({ loja }: { loja: LojaPerformance }) {
           e.preventDefault();
           setErro(null);
           setSalvo(null);
-          const numero = Number(valor.replace(/./g, "").replace(",", "."));
+          const numero = Number(valor.replace(/\./g, "").replace(",", "."));
           comecar(async () => {
             const r = await salvarGastoTurbinar(loja.id, mes, numero);
             if (!r.ok) return setErro(r.erro);

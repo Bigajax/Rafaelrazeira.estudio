@@ -238,7 +238,7 @@ export async function apagarRelatorio(id: string): Promise<Resultado> {
  */
 export async function salvarGastoTurbinar(lojaId: string, mes: string, valor: number): Promise<Resultado> {
   await exigirSessao();
-  if (!/^d{4}-(0[1-9]|1[0-2])$/.test(mes)) return { ok: false, erro: "Qual mês? Use o formato 2026-11." };
+  if (!/^\d{4}-(0[1-9]|1[0-2])$/.test(mes)) return { ok: false, erro: "Qual mês? Use o formato 2026-11." };
   const v = Math.round(Number(valor) * 100) / 100;
   if (!Number.isFinite(v) || v < 0 || v >= 100000) return { ok: false, erro: "O valor gasto na Meta, em reais (ex.: 900)." };
   const supabase = await clienteServidor();
