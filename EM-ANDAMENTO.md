@@ -5,7 +5,7 @@ estão no `AGENTS.md`.
 
 ## Amostra da Evokin (Claude, 23/12/2026): NO AR
 
-https://evokin.vercel.app, em `~/Desktop/vitrines/evokin`. Loja online com sacola, sem painel. **Segunda versão no mesmo dia**, na estrutura da Sneakersnstuff, com os filmes e as artes do Rafael (commit `68af455` da vitrine). Ficha ligada e card em `previa`. Detalhes na nota `vitrine-evokin` do cofre.
+https://evokin.vercel.app, em `~/Desktop/vitrines/evokin`. Loja online com sacola, sem painel. **Segunda versão no mesmo dia**, na estrutura da Sneakersnstuff, com os filmes e as artes do Rafael (commit `42321c9` da vitrine). Ficha ligada e card em `previa`. Detalhes na nota `vitrine-evokin` do cofre.
 - **Neste repositório:** só `scripts/importar-nuvemshop.mjs`, que não lia o `Product` separado da Nuvemshop nova e descartava a loja inteira.
 - Para o Codex: nenhuma regra de design do estúdio mudou.
 
