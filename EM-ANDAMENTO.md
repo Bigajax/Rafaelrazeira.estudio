@@ -3,6 +3,24 @@
 O bastão entre os agentes. Leia antes de começar; atualize ao terminar. As regras de uso
 estão no `AGENTS.md`.
 
+## O topo novo da /vitrine-digital e o saldo em 12x (Claude, 28/12/2026): NO AR
+
+Manchete "Chega de mandar preço um por um. Manda o link da sua loja.", escolhida pelo Rafael entre quatro, com a linha de baixo e a do preço novas, e a Prince of Sneakers na moldura (pt e en). Na seção de preço, o saldo de R$ 800 passou de "até 4x" para "no Pix ou em até 12x no cartão, com os juros do cartão". Visto do build em 390 e 1440; tsc 0, build 0.
+- **Pendente:** proposta e entrega NOVAS levam o `saldo_card` com `maxParcelas: 12` em `lib/propostas.ts`; as já enviadas ficam em 4x. O vídeo novo (Prince) ainda não subiu na Meta, e a conta segue no limite de gastos.
+- Para o Codex: mudou a copy, o desenho não. Parcela nunca com valor escrito nem "sem juros".
+
+## Leitura de anúncios (Claude, 28/12/2026): só leitura, nenhum código mudou
+
+A conta da Meta bateu no limite de gastos em 26/12 e o L22 está parado. Números em `6 Diário/leitura-anuncios-2026-12-28.md` do cofre.
+- **Pendente:** o modelo "o @ não abriu" do CRM fala em "vitrine grátis" para quem pediu a loja online.
+- Para o Codex: nenhuma regra de design mudou.
+
+## Amostra da DRK Shoes (Claude, 24/12/2026): NO AR em drk-shoes.vercel.app
+
+`~/Desktop/vitrines/drk-shoes`, na estrutura da Arezzo, sem checkout e sem painel. Seis pares sem marca: o resto do catálogo tem sinal de réplica e ficou fora. Ficha `pronta` e card em Prévia. Neste repositório nada mudou além deste arquivo.
+- **Pendente:** o Rafael enviar a mensagem da amostra. Nota: `3 Clientes/vitrine-drk-shoes.md`.
+- Para o Codex: nenhuma regra de design mudou.
+
 ## Amostra da Evokin (Claude, 23/12/2026): NO AR
 
 https://evokin.vercel.app, em `~/Desktop/vitrines/evokin`. Loja online com sacola, sem painel. **Segunda versão no mesmo dia**, na estrutura da Sneakersnstuff, com os filmes e as artes do Rafael (commit `42321c9` da vitrine). Ficha ligada e card em `previa`. Detalhes na nota `vitrine-evokin` do cofre.

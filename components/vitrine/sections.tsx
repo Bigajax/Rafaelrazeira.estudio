@@ -1256,10 +1256,12 @@ export function Hero() {
                 No celular a captura do topo (500x1900, só WebP): a longa
                 ficava cinza no iPhone (5 Armadilhas/captura-longa-some-no-iphone).
                 As capturas saem de star-point-wheat.vercel.app. */}
-            <source media="(max-width: 720px)" type="image/webp" srcSet="/assets/demo/sneakerspot-topo.webp" />
-            <source type="image/webp" sizes="min(1040px, 72vw)" srcSet="/assets/case-sneakerspot-desk-1100.webp 1100w, /assets/case-sneakerspot-desk.webp 1440w" />
+            {/* a PRINCE OF SNEAKERS desde 28/12/2026 (o Rafael): é a loja do anúncio
+                novo (L25). Antes foram a Star Point e, desde 09/12, a SneakerSpot. */}
+            <source media="(max-width: 720px)" type="image/webp" srcSet="/assets/demo/prince-topo.webp" />
+            <source type="image/webp" sizes="min(1040px, 72vw)" srcSet="/assets/case-prince-desk-1100.webp 1100w, /assets/case-prince-desk.webp 1440w" />
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img className={s.molduraShot} src="/assets/case-sneakerspot-desk.webp" width={1440} height={4600} alt="" loading="lazy" decoding="async" fetchPriority="low" />
+            <img className={s.molduraShot} src="/assets/case-prince-desk.webp" width={1440} height={4600} alt="" loading="lazy" decoding="async" fetchPriority="low" />
           </picture>
         </div>
       </div>

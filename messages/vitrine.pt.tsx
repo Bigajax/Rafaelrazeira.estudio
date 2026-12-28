@@ -44,7 +44,7 @@ export const pt = {
        digital" fica na descrição, para a busca. O travessão do molde do
        título saiu de app/(pt)/layout.tsx (regra da casa). */
     title: "Sua loja online pronta antes de você pagar",
-    description: `Manda o @ da sua loja e veja o site dela pronto em até 24h, sem custo. Vitrine digital com foto, preço e tamanho, pedido pronto no WhatsApp. ${R(v.total)}, sem mensalidade.`,
+    description: `Manda o @ da sua loja e veja a loja online dela pronta em até 24h, antes de pagar. Vitrine digital com foto, preço e tamanho, pedido pronto no WhatsApp. ${R(v.total)}, sem mensalidade.`,
   },
   marca: { nome: "RAZEIRA", sufixo: "STUDIO" },
   header: {
@@ -85,34 +85,39 @@ export const pt = {
        O "antes de pagar" continua dito na linha miúda, como garantia.
        ATENÇÃO: o anúncio h27u ainda diz "Você vê pronta antes de pagar".
        Esta manchete sobe junto com os criativos novos, não antes. */
-    h1: <>Seu Instagram já vende.<br /><em>Falta a loja online.</em></>,
-    /* a linha do anúncio h27u, na ordem dele (24/11) */
-    micro: <><b>A prévia é por minha conta.</b> Gostou? {R(v.entrada)} para começar, {R(v.total)} no total, sem mensalidade.</>,
+    /* ---------- 28/12/2026: a dor do um por um ----------
+       Escolha do Rafael entre quatro, depois da leitura dos anúncios e de
+       uma pesquisa das plataformas: "loja online" é a palavra de todas elas e
+       pode prometer pagamento; esta fala do dia do lojista, e a loja online é
+       dita na linha de baixo. */
+    h1: <>Chega de mandar preço um por um.<br /><em>Manda o link <span style={{ whiteSpace: "nowrap" }}>da sua loja.</span></em></>,
+    /* 28/12/2026: o preço antes da prévia, que na frente atraía quem só queria
+       a amostra. Até aqui era a linha do h27u (24/11), com a prévia primeiro. */
+    micro: <><b>{R(v.entrada)} para começar e {R(v.saldo)} só depois de você aprovar. Sem mensalidade.</b> Antes de pagar, você vê a prévia com as suas peças.</>,
     /* 24/11/2026: a frase passou a PEDIR o @ (o Rafael: "tem que ter algo
        indicando para colocar o @"). Com o campo logo abaixo, "Mando a
        prévia" não dizia o que a pessoa faz; o anúncio h27u diz "Manda o @
        da sua", e a página repete. */
     /* sem "manda o @ aqui embaixo" desde 09/12: o campo saiu do hero, que
        ficou com um botão só (o formulário abre depois do toque) */
-    lead: <>O cliente vê a peça, o tamanho e o preço, e <b>pede sem precisar te perguntar.</b> Em até 24h eu te mando a prévia da sua, com as suas peças.</>,
+    lead: <>O estúdio monta a sua loja online com as suas peças. O cliente vê a foto, o tamanho e o preço, e <b>o pedido chega pronto no seu WhatsApp.</b></>,
     faixa: "Pronta em 7 dias úteis · Sem mensalidade · Você mesmo atualiza ·",
-    phoneAria: "A loja online da SneakerSpot rolando dentro de uma janela de navegador: categorias, peças com preço e pedido pelo WhatsApp",
+    phoneAria: "A loja online da Prince of Sneakers rolando dentro de uma janela de navegador: categorias, peças com preço e pedido pelo WhatsApp",
     /* 28/10: as logos são só quem PAGOU, e o canhoto conta todas as vitrines
        com link (as amostras incluídas). Com "no ar" nos dois, 8 e 108 pareciam
        se contradizer; agora um diz cliente e o outro diz desenhadas */
     lojas: "Lojas que já são clientes do estúdio",
-    rolar: "Rolar até a loja da Star Point",
+    rolar: "Rolar até a loja da Prince of Sneakers",
     cta: "Quero ver a minha loja",
     cta2: "Ver lojas no ar",
     modalAria: "Pedir a prévia da sua loja",
     modalFechar: "Fechar",
-    liveTag: "No ar: SneakerSpot · Ver lojas que já usam ↓",
+    liveTag: "No ar: Prince of Sneakers · Ver lojas que já usam ↓",
     pedido: {
       k: "Pedido no seu WhatsApp",
-      /* 09/12: a SneakerSpot na moldura, a pedido do Rafael. O par e o número
-         são os da mensagem real que a vitrine dela escreve (o quadro do L11).
-         Sem "retiro na loja": a SneakerSpot entrega em mãos, não tem balcão. */
-      texto: <>Oi, SneakerSpot! Quero o <b>adidas Hyperboost preto</b>, número <b>41</b>.</>,
+      /* 28/12: a Prince of Sneakers na moldura, a loja do anúncio novo (L25).
+         O par e o número são os da mensagem que a loja dela escreve. */
+      texto: <>Oi, Prince of Sneakers! Quero o <b>Lebron 22 “I Promise”</b>, número <b>44</b>.</>,
       hora: "agora",
     },
   },
@@ -342,7 +347,7 @@ export const pt = {
     avistaCheck: v.avista ? `Prefiro pagar à vista no Pix por ${R(v.avista)} (10% de desconto)` : null,
     micro: "Ao enviar, recebo seu pedido e te chamo no WhatsApp. Não peço dados de cartão nesta etapa.",
     /* o que vai para a coluna `plano` do banco e para a mensagem */
-    plano: { parcelado: `Entrada de ${R(v.entrada)} + ${R(v.saldo)} em até 4x`, avista: v.avista ? `À vista no Pix ${R(v.avista)}` : "" },
+    plano: { parcelado: `Entrada de ${R(v.entrada)} + ${R(v.saldo)} em até 12x no cartão`, avista: v.avista ? `À vista no Pix ${R(v.avista)}` : "" },
   },
 
   processo: {
@@ -458,8 +463,8 @@ export const pt = {
       h2: <>Da prévia <em>à loja no ar.</em></>,
       h2a: "Da prévia", h2b: "à loja no ar.",
       itens: [
-        { n: "01", t: "Prévia em até 24h, sem custo", p: "Você manda o @ da loja. Eu desenho a sua vitrine com as suas peças e te mostro pronta.", chip: "Oi! A vitrine da @sualoja ficou pronta. Dá uma olhada:" },
-        { n: "02", t: `Gostou? ${R(v.entrada)} para começar`, p: "Aí você manda o material da loja e eu monto o catálogo inteiro. O saldo só depois de aprovar.", chip: `${R(v.entrada)} agora · ${R(v.saldo)} na entrega` },
+        { n: "01", t: "Prévia em até 24h, sem custo", p: "Você manda o @ da loja. O estúdio monta a sua loja online com as suas peças e te mostra pronta.", chip: "Oi! A vitrine da @sualoja ficou pronta. Dá uma olhada:" },
+        { n: "02", t: `Gostou? ${R(v.entrada)} para começar`, p: "Aí você manda o material da loja e o estúdio monta o catálogo inteiro. O saldo só depois de aprovar.", chip: `${R(v.entrada)} agora · ${R(v.saldo)} na entrega` },
         { n: "03", t: "No ar em até 7 dias úteis, com o painel seu", p: "Troca preço, foto e estoque sozinho, pelo celular. Sem mensalidade.", chip: "" },
       ],
       /* o bento (28/10): quatro cartões com tela de verdade, abaixo da linha
@@ -472,7 +477,7 @@ export const pt = {
       cartoes: { agora: "agora", entrada: R(v.entrada), parte: v.entrada / v.total, saldo: `${R(v.saldo)} na entrega`, saldoResto: ", só depois de você aprovar.", zero: `${R(0)} por mês.`, zeroResto: " Domínio próprio opcional, anual e pago direto no registrador.", zeroCurto: " Sem mensalidade.", previaAlt: "A prévia de uma loja aberta no celular" },
       bento: {
         painel: { t: "O painel é seu", p: ["Troca preço e foto na hora", "Marca esgotado ou pronta entrega", "Cadastra peça nova e ela entra na vitrine no mesmo minuto"], alt: "O painel da loja cadastrando uma peça: a foto, o nome, a categoria, o preço e os tamanhos, e a peça aparecendo na lista", legenda: "O painel cadastrando uma peça, de verdade. É o mesmo em todas as lojas." },
-        previa: { t: "A prévia chega no seu WhatsApp", p: "Em até 24h, sem custo.", msg: "Oi! A vitrine da @sualoja ficou pronta, montei com as fotos que você mandou:", link: "sualoja.vercel.app" },
+        previa: { t: "A prévia chega no seu WhatsApp", p: "Em até 24h, sem custo.", msg: "Oi! A vitrine da @sualoja ficou pronta, montei com as fotos do seu Instagram:", link: "sualoja.vercel.app" },
         pedido: { t: "O pedido chega montado", p: "Com a peça e o tamanho. Você só confirma." },
         mensal: { t: "Sem mensalidade", valor: R(0), sufixo: "por mês", p: "Domínio próprio opcional, anual e pago direto no registrador.", meses: ["jan", "fev", "mar", "abr", "mai", "jun", "jul", "ago", "set", "out", "nov", "dez"] },
       },
@@ -484,7 +489,7 @@ export const pt = {
       h2: <>O site da sua loja por <em>{R(v.total)}.</em></>,
       h2a: "O site da sua loja por", h2b: `${R(v.total)}.`,
       lead: "Pouco para começar, o resto na entrega. O saldo só depois de você aprovar.",
-      linhas: [[R(v.entrada), "para começar"], [R(v.saldo), "na entrega, depois de aprovar: Pix ou cartão em até 4x"]] as [string, string][],
+      linhas: [[R(v.entrada), "para começar"], [R(v.saldo), "na entrega, depois de aprovar: no Pix ou em até 12x no cartão, com os juros do cartão"]] as [string, string][],
       /* o R$899 à vista saiu do cartão em 28/10 (decisão do Rafael): é o
          degrau 1 de desconto da negociação (cofre, 1 Processos/fechar-e-receber),
          e publicado ele vira o preço de todo mundo; e não tinha botão para pagar */
@@ -498,8 +503,8 @@ export const pt = {
          decisão de 24/11, e ele foi avisado da troca. Os valores vêm de
          lib/oferta.ts. As duas frases de apoio são novas. */
       duas: { h2a: "A loja online da sua marca por", h2b: `${R(v.total)}.`, lead: "Em duas partes, sem mensalidade. A prévia é sem custo.",
-        comecar: { rotulo: "Para começar", valor: R(v.entrada), texto: "Só se você gostar da prévia. Aí o estúdio monta o catálogo inteiro." },
-        entrega: { rotulo: "Na entrega", valor: R(v.saldo), texto: "Só depois de você aprovar a loja pronta. Pix ou cartão em até 4x." } },
+        comecar: { rotulo: "Para começar", valor: R(v.entrada), texto: `Só se você gostar da prévia. Desistiu em até 7 dias, os ${R(v.entrada)} voltam.` },
+        entrega: { rotulo: "Na entrega", valor: R(v.saldo), texto: "Só depois de você aprovar a loja pronta. No Pix ou em até 12x no cartão, com os juros do cartão." } },
       grupos: [["A loja", [0, 1, 2, 4]], ["O painel", [5, 3]], ["A entrega", [6, 7, 8]]] as [string, number[]][],
       cta: "Quero ver a minha loja",
       /* a compra direta no cartão (28/10, pedido do Rafael): quem não quer
@@ -537,8 +542,8 @@ export const pt = {
       ] as { q: string[]; quem: string; loja?: string; cliente: boolean; k?: string; foto?: string; destaque?: string; destaqueFim?: string; site?: string; dominio?: string; tela?: string }[],
     },
     fim: {
-      h2: <>Sua loja pode ser <em>a próxima.</em></>,
-      h2a: "Sua loja pode ser", h2b: "a próxima.",
+      h2: <>Você manda o @. <em>O estúdio manda o link.</em></>,
+      h2a: "Você manda o @.", h2b: "O estúdio manda o link.",
       lead: "Deixa o @ que eu desenho a prévia da sua vitrine em até 24h, sem custo.",
       cta: "Quero ver a minha loja",
       cta2: "Ver o preço",
