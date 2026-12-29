@@ -93,7 +93,7 @@ export const pt = {
     h1: <>Chega de mandar preço um por um.<br /><em>Manda o link <span style={{ whiteSpace: "nowrap" }}>da sua loja.</span></em></>,
     /* 28/12/2026: o preço antes da prévia, que na frente atraía quem só queria
        a amostra. Até aqui era a linha do h27u (24/11), com a prévia primeiro. */
-    micro: <><b>{R(v.entrada)} para começar e {R(v.saldo)} só depois de você aprovar. Sem mensalidade.</b> Antes de pagar, você vê a prévia com as suas peças.</>,
+    micro: <><b>{R(v.total)} no total: {R(v.entrada)} para começar e {R(v.saldo)} só depois de você aprovar.</b> Sem mensalidade. Antes de pagar, você vê a prévia com as suas peças.</>,
     /* 24/11/2026: a frase passou a PEDIR o @ (o Rafael: "tem que ter algo
        indicando para colocar o @"). Com o campo logo abaixo, "Mando a
        prévia" não dizia o que a pessoa faz; o anúncio h27u diz "Manda o @

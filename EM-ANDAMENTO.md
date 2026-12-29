@@ -3,6 +3,19 @@
 O bastão entre os agentes. Leia antes de começar; atualize ao terminar. As regras de uso
 estão no `AGENTS.md`.
 
+## O R$ 999 no topo da /vitrine-digital (Claude, 29/12/2026): NO AR
+
+A linha embaixo do botão passou a abrir com "R$999 no total: R$199 para começar e R$800 só depois de você aprovar.", para bater com o anúncio Prince-Oferta, que abre no R$ 999. Só `messages/vitrine.pt.tsx` (o inglês já dizia o total). Visto do build em 390 e 1440; tsc 0, build 0.
+- Aprovado pelo Rafael em 29/12.
+- Para o Codex: mudou uma linha de copy, o desenho não.
+
+## Os criativos da Prince para a Meta (Claude, 28/12/2026): SÓ NA MÁQUINA
+
+Dos nove vídeos de `~/Downloads/Criativos`, dois ficaram prontos em `Para subir/`: Prince-Problema-v12 e Prince-Oferta-v12, cada um em 9:16 e 4:5: conversa do WhatsApp com o link, telas reais da loja, o painel real (gravado numa cópia local) e a grade do hero no fundo. A fonte está em `Para subir/fonte dos videos`. São iguais do segundo 4 em diante, para comparar só a abertura. Nada subiu na Meta. Neste repositório só este arquivo mudou, sem commit.
+- **Pendente:** o ok do Lucas para usar a Prince em anúncio, as três propostas antes de recarregar a conta, e o destino é a /vitrine-digital (R$ 999), não a /loja-online.
+- Os Razeira-Demo, Editorial e Loja-3D esperam: a faixa verde corta o título, e a Iconic e a Evokin não têm ok registrado.
+- Para o Codex: nenhuma regra de design mudou.
+
 ## O topo novo da /vitrine-digital e o saldo em 12x (Claude, 28/12/2026): NO AR
 
 Manchete "Chega de mandar preço um por um. Manda o link da sua loja.", escolhida pelo Rafael entre quatro, com a linha de baixo e a do preço novas, e a Prince of Sneakers na moldura (pt e en). Na seção de preço, o saldo de R$ 800 passou de "até 4x" para "no Pix ou em até 12x no cartão, com os juros do cartão". Visto do build em 390 e 1440; tsc 0, build 0.
