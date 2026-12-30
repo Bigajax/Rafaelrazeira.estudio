@@ -20,7 +20,7 @@
    o evento que a campanha otimiza: mudar uma chave aqui é mudar nos três.
    ============================================================ */
 
-import { useEffect, useRef, type FormEvent, type ReactNode } from "react";
+import { useEffect, useRef, useState, type FormEvent, type ReactNode } from "react";
 import { OFERTA } from "@/lib/oferta";
 import { mascararWhatsapp } from "@/components/telefone";
 import { CampoIsca } from "@/components/form-guarda";
@@ -53,6 +53,14 @@ const FIM = {
   frio: "Contato guardado. Quando o valor couber, é só voltar aqui e pedir a sua prévia.",
 };
 
+/* ---------- os três pontinhos (30/12/2026, pedido do Rafael) ----------
+   Entre a resposta e a fala seguinte, e enquanto o pedido grava de verdade.
+   Curto de propósito: cada passo a mais de espera é gente saindo. O campo do
+   @ e do WhatsApp NÃO espera por eles: no iPhone o teclado só abre (e só
+   continua aberto) se o foco vier junto com o toque. */
+const DIGITANDO_MS = 650;
+const Pontinhos = (foco: { "data-foco-inicial"?: boolean; tabIndex?: number }) => <p className={`${s.fala} ${s.pontinhos}`} role="img" aria-label="Digitando" {...foco}><i /><i /><i /></p>;
+
 const rotulo = (r: RespostasQuiz, i: number) => PERGUNTAS[i].opcoes.find(([k]) => k === r[PERGUNTAS[i].chave])?.[1] ?? "";
 
 type Props = {
@@ -83,6 +91,18 @@ export function Conversa({ passo, respostas, arroba, whatsapp, mudarArroba, muda
   const log = useRef<HTMLDivElement>(null);
   const montou = useRef(false);
   const cabe = respostas.investimento === "cabe";
+  /* até que passo a fala do estúdio já apareceu; voltar para corrigir não espera.
+     Começa em -1: a primeira pergunta também chega depois dos pontinhos, e o
+     relógio dela só anda com a janela aberta (a conversa monta com ela fechada). */
+  const [falou, setFalou] = useState(-1);
+  const [aberta, setAberta] = useState(false);
+  const digitando = !fim && passo > falou;
+  useEffect(() => {
+    if (!aberta) return;
+    if (passo <= falou) { if (passo < falou) setFalou(passo); return; }
+    const t = setTimeout(() => setFalou(passo), matchMedia("(prefers-reduced-motion: reduce)").matches ? 0 : DIGITANDO_MS);
+    return () => clearTimeout(t);
+  }, [passo, falou, aberta]);
 
   /* a fala nova fica à vista e recebe o foco. Na montagem não: a janela ainda
      está fechada, e quem abre é que põe o foco (ModalDoFormulario). */
@@ -95,15 +115,17 @@ export function Conversa({ passo, respostas, arroba, whatsapp, mudarArroba, muda
     else caixa.scrollTop = caixa.scrollHeight;
     if (!montou.current) { montou.current = true; return; }
     const campo = fim ? null : raiz.current?.querySelector<HTMLInputElement>("input[data-campo]");
+    /* a fala que chega depois dos pontinhos não mexe em quem já está digitando */
+    if (campo && campo === document.activeElement) return;
     focarSemContar(campo ?? fala);
     if (campo?.value) campo.setSelectionRange(campo.value.length, campo.value.length);
-  }, [passo, fim]);
+  }, [passo, fim, digitando, enviando]);
   /* a lista encolhe quando o teclado abre ou quando o erro cresce o pé, e a
      pergunta da vez sumia atrás do campo (visto em 390, 375 e 360, 30/12/2026) */
   useEffect(() => {
     const caixa = log.current;
     if (!caixa || fim) return;
-    const ro = new ResizeObserver(() => { caixa.scrollTop = caixa.scrollHeight; });
+    const ro = new ResizeObserver(() => { if (caixa.offsetHeight) setAberta(true); caixa.scrollTop = caixa.scrollHeight; });
     ro.observe(caixa);
     return () => ro.disconnect();
   }, [fim]);
@@ -120,19 +142,24 @@ export function Conversa({ passo, respostas, arroba, whatsapp, mudarArroba, muda
       <p><b>Razeira Studio</b><span>Lojas online</span></p>
     </div>
     <div className={s.conversaLog} ref={log} role="log" aria-label="Conversa com o Razeira Studio">
-      <p className={s.fala} {...vez(0)}>Onde a sua loja vende hoje?</p>
+      {/* os pontinhos da abertura levam o foco: sem isso ele cairia no campo-isca */}
+      {digitando && passo === 0 ? <Pontinhos {...vez(0)} /> : <p className={s.fala} {...vez(0)}>Onde a sua loja vende hoje?</p>}
       {passo > 0 && <>
         {minha(0, rotulo(respostas, 0))}
-        <p className={`${s.fala} ${s.falaPreco}`} {...vez(1)}>{preco ?? <><strong>{R(v.total)}</strong>A sua loja online. {R(v.entrada)} para começar e {R(v.saldo)} só depois de você aprovar. Sem mensalidade.</>}</p>
-        <p className={s.fala}>Cabe agora?</p>
+        {digitando && passo === 1 ? <Pontinhos /> : <><p className={`${s.fala} ${s.falaPreco}`} {...vez(1)}>{preco ?? <><strong>{R(v.total)}</strong>A sua loja online. {R(v.entrada)} para começar e {R(v.saldo)} só depois de você aprovar. Sem mensalidade.</>}</p>
+        <p className={s.fala}>Cabe agora?</p></>}
       </>}
       {passo > 1 && <>
         {minha(1, rotulo(respostas, 1))}
-        <p className={s.fala} {...vez(PASSO_ARROBA)}>{cabe ? "Qual é o @ da loja? A prévia sai com as peças do seu Instagram." : "Sem problema. Qual é o @ da loja?"}</p>
+        {digitando && passo === PASSO_ARROBA ? <Pontinhos /> : <p className={s.fala} {...vez(PASSO_ARROBA)}>{cabe ? "Qual é o @ da loja? A prévia sai com as peças do seu Instagram." : "Sem problema. Qual é o @ da loja?"}</p>}
       </>}
       {passo > PASSO_ARROBA && <>
         {minha(PASSO_ARROBA, `@${arroba}`)}
-        <p className={s.fala} {...vez(PASSO_WHATSAPP)}>{cabe ? "E o WhatsApp? A prévia chega por ele em até 24h." : "E o WhatsApp, para o estúdio te chamar?"}</p>
+        {digitando && passo === PASSO_WHATSAPP ? <Pontinhos /> : <p className={s.fala} {...vez(PASSO_WHATSAPP)}>{cabe ? "E o WhatsApp? A prévia chega por ele em até 24h." : "E o WhatsApp, para o estúdio te chamar?"}</p>}
+      </>}
+      {enviando && !fim && <>
+        <p className={`${s.fala} ${s.falaMinha}`}>{whatsapp}</p>
+        <Pontinhos />
       </>}
       {fim && <>
         {minha(PASSO_WHATSAPP, whatsapp)}
@@ -142,7 +169,7 @@ export function Conversa({ passo, respostas, arroba, whatsapp, mudarArroba, muda
     </div>
     {!fim && <div className={s.conversaPe}>
       {pendente ?? (passo < PERGUNTAS.length
-        ? <div className={s.conversaOpcoes}>
+        ? <div className={`${s.conversaOpcoes}${digitando ? ` ${s.conversaEspera}` : ""}`}>
             {PERGUNTAS[passo].opcoes.map(([k, texto]) => <button key={k} type="button" onClick={() => escolher(PERGUNTAS[passo].chave, k)}>{texto}</button>)}
           </div>
         : <>

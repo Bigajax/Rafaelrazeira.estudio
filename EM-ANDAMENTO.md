@@ -10,6 +10,7 @@ O Rafael escolheu a versão A entre duas (artefato 258688e8). A janela é uma co
 - **O evento da campanha:** o `QuizConcluido` dependia do faturamento em `lead-flow.ts`; agora depende do canal e do preço. O Contact passa a sair para todo "Cabe": não comparar com antes.
 - Arquivos: `quiz-entrada.tsx`, `sections.tsx`, `lead-flow.ts`, `vitrine.module.css`, `messages/vitrine.pt.tsx` e `.en.tsx`, `pages/api/lead.js`.
 - Percorrido do build em 390, 375, 360 e 1440 (com lead, Meta e Mixpanel interceptados) e a rota com o banco simulado; com a tela encolhida pelo teclado, a pergunta e o campo ficam à vista. **Não testado:** iPhone de verdade, dentro do Instagram.
+- **Os três pontinhos** (pedido do Rafael, 30/12): 650ms antes de cada fala, desde a abertura, e enquanto o pedido grava. O campo do @ e o do WhatsApp não esperam por eles, senão o teclado do iPhone pode não abrir.
 - Para o Codex: a janela mudou de desenho, ver "O design hoje".
 
 ## Leitura do L24, os criativos da Prince (Claude, 30/12/2026): só leitura, nenhum código mudou
