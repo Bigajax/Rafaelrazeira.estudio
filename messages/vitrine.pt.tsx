@@ -521,7 +521,7 @@ export const pt = {
       /* o nome da seção em texto puro, para o aria-label (o h2 saiu da tela em 28/10) */
       titulo: "O que dizem no WhatsApp",
       lead: "Mensagens reais, copiadas da conversa: de clientes e de lojistas que viram a prévia.",
-      cliente: "Cliente", clienteDoEstudio: "cliente do estúdio", previa: "Viu a prévia", pontosAria: "Escolher o depoimento",
+      traduzido: null as string | null, cliente: "Cliente", clienteDoEstudio: "cliente do estúdio", previa: "Viu a prévia", pontosAria: "Escolher o depoimento",
       /* só o Luciano, da Iconic (28/10, pedido do Rafael), com a foto dele;
          as outras seis frases ficaram guardadas na conversa de 28/10 */
       itens: [

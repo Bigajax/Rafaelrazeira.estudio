@@ -377,7 +377,8 @@ export function Etapas() {
           </span>
           <span className={s.digitando}><i /><i /><i /></span>
           <div className={s.bentoBalao}>
-            <IconeWhatsApp size={18} />
+            {/* em inglês a prévia chega por e-mail (30/12/2026) */}
+            {t.lang === "en" ? <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><rect x="3" y="5" width="18" height="14" rx="2.5" /><path d="M4 7.5l8 6 8-6" /></svg> : <IconeWhatsApp size={18} />}
             <span>{bt.previa.msg}<br /><u>{bt.previa.link}</u></span>
           </div>
         </div>
@@ -491,8 +492,8 @@ export function QuemFazCurto() {
       </div>
       <div>
         {/* sem o "QUEM FAZ" em cima (28/10): o título já diz quem faz */}
-        <H2Letras a={t.quem.h2a} b={t.quem.h2b} />
-        <p className={s.mbLead}>{preencher(t.mb.quem.texto, { c: String(CENTENA) })}</p>
+        <H2Letras a={t.mb.quem.estudio.h2a} b={preencher(t.mb.quem.estudio.h2b, { c: String(CENTENA) })} />
+        <p className={s.mbLead}>{t.mb.quem.estudio.texto}</p>
         {/* a assinatura: o monograma da logo (o arquivo, nada redesenhado)
             com o mesmo encaixe das duas metades do topo da página, tocando
             quando a seção entra na tela; antes disso fica invisível */}
@@ -709,7 +710,7 @@ export function Depoimentos() {
             <img src={`/assets/lojas/${it.k}-icone.webp`} width={16} height={16} alt="" loading="lazy" decoding="async" />
           </span>}
         </span>
-        <span className={s.depoNome}><span>{it.quem}</span><span className={s.depoPapel}>{papel}</span></span>
+        <span className={s.depoNome}><span>{it.quem}</span><span className={s.depoPapel}>{papel}</span>{m.traduzido && <span className={s.depoPapel}>{m.traduzido}</span>}</span>
       </figcaption>
       </div>
       {it.tela && it.site && <a className={s.depoTela} href={it.site} target="_blank" rel="noopener" data-cta={`depo_${it.k ?? "loja"}`} data-cta-dest="loja">

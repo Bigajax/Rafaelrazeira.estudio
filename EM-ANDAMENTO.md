@@ -3,6 +3,15 @@
 O bastão entre os agentes. Leia antes de começar; atualize ao terminar. As regras de uso
 estão no `AGENTS.md`.
 
+## A copy da /en/vitrine-digital corrigida (Claude, 30/12/2026): NO AR
+
+- O preço dizia "metade e metade" e cobra US$39 + US$160: agora "In two parts".
+- A prévia chega por e-mail em toda a página (era WhatsApp num cartão).
+- O depoimento do Luciano foi traduzido ao pé da letra, com "Translated from Portuguese" embaixo.
+- O "it's me" virou a voz de estúdio que o pt já usa, e "The site" virou "The store".
+- Arquivos: `messages/vitrine.en.tsx`, `messages/vitrine.pt.tsx` (só a chave `traduzido`), `components/vitrine/mobbin.tsx`. O texto do pt não mudou.
+- **Sugestão guardada para depois da leitura de 01/01:** a linha de baixo do hero em português abrir com a prévia em até 24h.
+
 ## O quiz da /vitrine-digital virou conversa (Claude, 30/12/2026): NO AR
 
 O Rafael escolheu a versão A entre duas (artefato 258688e8). A janela é uma conversa: onde vende, se os R$ 999 cabem, o @ e o WhatsApp. Saíram o faturamento e a pergunta de réplica: de 12 que abriram o quiz, 2 deixaram contato e nenhum passou no corte de R$ 5 mil.
