@@ -3,6 +3,21 @@
 O bastão entre os agentes. Leia antes de começar; atualize ao terminar. As regras de uso
 estão no `AGENTS.md`.
 
+## O quiz da /vitrine-digital virou conversa (Claude, 30/12/2026): NO AR
+
+O Rafael escolheu a versão A entre duas (artefato 258688e8). A janela é uma conversa: onde vende, se os R$ 999 cabem, o @ e o WhatsApp. Saíram o faturamento e a pergunta de réplica: de 12 que abriram o quiz, 2 deixaram contato e nenhum passou no corte de R$ 5 mil.
+- **Regra nova na rota:** qualificado é quem responde "Cabe". "Daqui a 30 dias" volta em 30 dias, "Agora não" em 60.
+- **O evento da campanha:** o `QuizConcluido` dependia do faturamento em `lead-flow.ts`; agora depende do canal e do preço. O Contact passa a sair para todo "Cabe": não comparar com antes.
+- Arquivos: `quiz-entrada.tsx`, `sections.tsx`, `lead-flow.ts`, `vitrine.module.css`, `messages/vitrine.pt.tsx` e `.en.tsx`, `pages/api/lead.js`.
+- Percorrido do build em 390, 375, 360 e 1440 (com lead, Meta e Mixpanel interceptados) e a rota com o banco simulado; com a tela encolhida pelo teclado, a pergunta e o campo ficam à vista. **Não testado:** iPhone de verdade, dentro do Instagram.
+- Para o Codex: a janela mudou de desenho, ver "O design hoje".
+
+## Leitura do L24, os criativos da Prince (Claude, 30/12/2026): só leitura, nenhum código mudou
+
+18 horas no ar, R$ 27,10, um quiz terminado e desqualificado. Cedo para veredito. Números em `6 Diário/leitura-anuncios-2026-12-30.md` do cofre.
+- **Pendente:** o Rafael conferir no Gerenciador de Eventos se o `QuizConcluido` de 29/12, 20h32, chegou à Meta; ela não mostra nenhum no L24. A leitura de 01/01 continua de pé.
+- Para o Codex: nenhuma regra de design mudou.
+
 ## O R$ 999 no topo da /vitrine-digital (Claude, 29/12/2026): NO AR
 
 A linha embaixo do botão passou a abrir com "R$999 no total: R$199 para começar e R$800 só depois de você aprovar.", para bater com o anúncio Prince-Oferta, que abre no R$ 999. Só `messages/vitrine.pt.tsx` (o inglês já dizia o total). Visto do build em 390 e 1440; tsc 0, build 0.
@@ -12,7 +27,9 @@ A linha embaixo do botão passou a abrir com "R$999 no total: R$199 para começa
 ## Os criativos da Prince para a Meta (Claude, 28/12/2026): SÓ NA MÁQUINA
 
 Dos nove vídeos de `~/Downloads/Criativos`, dois ficaram prontos em `Para subir/`: Prince-Problema-v12 e Prince-Oferta-v12, cada um em 9:16 e 4:5: conversa do WhatsApp com o link, telas reais da loja, o painel real (gravado numa cópia local) e a grade do hero no fundo. A fonte está em `Para subir/fonte dos videos`. São iguais do segundo 4 em diante, para comparar só a abertura. Nada subiu na Meta. Neste repositório só este arquivo mudou, sem commit.
-- **Pendente:** o ok do Lucas para usar a Prince em anúncio, as três propostas antes de recarregar a conta, e o destino é a /vitrine-digital (R$ 999), não a /loja-online.
+- **Na Meta desde 29/12, LIGADO:** conjunto L24 (120252897613080201), R$ 30/dia, com os dois 9:16, destino /vitrine-digital. O L22 foi pausado. Detalhe em `1 Processos/matriz-anuncios-vitrine.md`.
+- O ok do Lucas foi dado ao Rafael em 29/12. A recarga deu R$ 263,55 de verba. Régua: parar sem ninguém aceitar o valor.
+- **Pendente:** primeira leitura em 01/01, com o breakdown por posicionamento.
 - Os Razeira-Demo, Editorial e Loja-3D esperam: a faixa verde corta o título, e a Iconic e a Evokin não têm ok registrado.
 - Para o Codex: nenhuma regra de design mudou.
 

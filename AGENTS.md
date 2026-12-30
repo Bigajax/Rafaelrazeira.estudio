@@ -67,6 +67,10 @@ por seção, e cada escolha foi do Rafael entre três opções.
   do selo e a grade que acende perto do ponteiro. Toda animação respeita
   `prefers-reduced-motion`.
 
+A janela do formulário da `/vitrine-digital` em português é uma **conversa** desde 30/12/2026 (no
+ar): falas do estúdio em `#28282d` à esquerda, respostas em `#f5f5f3` à direita, tudo
+em Schibsted, sem barra de passos. O rosa fica só no "Mandar". No celular ela sobe de baixo.
+
 A `/loja-online` acompanhou em 10/12/2026 (só na máquina até o push): o hero preto, as lojas
 com legenda, o depoimento só com a frase e, do "para quem é" ao rodapé, o mesmo sistema (bloco
 preto das etapas, preço em dois cartões, convite final preto, perguntas em duas colunas, rodapé

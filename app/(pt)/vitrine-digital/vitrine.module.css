@@ -5327,49 +5327,61 @@ html:has(.site) { scroll-behavior: smooth }
 @media (min-width: 901px) { .site.tipoTitulo.tipoTitulo.estruturaCentro .mb.passosNoite > h2 { margin-left: var(--recuo) } }
 
 /* ============================================================
-   O QUIZ DA ENTRADA (13/12/2026)
-   Os quatro passos antes do @ e do WhatsApp, no modal do formulário
-   (components/vitrine/quiz-entrada.tsx). Uma pergunta por tela, a resposta
-   em pílula de linha inteira (a do preço de 09/12 era de duas colunas e não
-   cabe "Loja física e Instagram"). As cores claras são o padrão; o bloco
-   .modalForm abaixo veste o preto do hero, como a pergunta do preço.
+   A CONVERSA DA ENTRADA (30/12/2026)
+   A janela da /vitrine-digital como conversa (components/vitrine/
+   quiz-entrada.tsx), escolhida pelo Rafael entre duas versões. Tomou o lugar
+   dos cinco passos de 13/12. No celular ela sobe de baixo, perto do dedo; no
+   computador fica no centro. Só a lista de falas rola: o topo e o campo da
+   vez ficam sempre à vista.
    ============================================================ */
-.quizPasso { display: grid; gap: 16px; text-align: left; animation: quizEntra .22s ease both }
-@keyframes quizEntra { from { opacity: 0; transform: translateX(10px) } to { opacity: 1; transform: none } }
-@media (prefers-reduced-motion: reduce) { .quizPasso { animation: none } }
-.quizBarra { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 4px; margin-bottom: 4px }
-.quizBarra i { display: block; height: 4px; border-radius: 4px; background: #e4e4e1 }
-.quizBarra i.quizCheio { background: #2fc983 }
-.quizPergunta.quizPergunta { margin: 4px 0 0; font: 400 clamp(22px, 5.4vw, 26px)/1.15 var(--display, var(--body)); letter-spacing: -.03em; color: var(--ink); text-wrap: pretty }
-.quizPergunta.quizPergunta b { font-weight: 600 }
-.quizPergunta.quizPergunta span { display: block; margin-top: 8px }
-.quizOpcoes { display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px }
-.quizOpcao.quizOpcao {
-  display: flex; align-items: center; justify-content: space-between; gap: 10px;
-  min-height: 52px; padding: 12px 18px; border: 0; border-radius: 16px; background: #fff; box-shadow: inset 0 0 0 1.5px #d6d6d2;
-  font: 500 16px/1.3 var(--body); letter-spacing: 0; text-transform: none; text-align: left; color: var(--ink); cursor: pointer;
-  transition: background .15s ease, color .15s ease, box-shadow .15s ease;
+.site.estruturaCentro.estruturaCentro .hero.heroNoite .modalConversa { overflow: hidden; background: #17171a; font-family: var(--font-titulo), var(--body) }
+.site.estruturaCentro.estruturaCentro .hero.heroNoite .modalConversa .modalFechar { top: 13px; width: 44px; height: 44px; background: transparent }
+@media (max-width: 600px) {
+  .modalConversa.modalConversa { width: 100%; max-width: 100%; margin: auto 0 0; border-radius: 28px 28px 0 0 }
+  .modalConversa.modalConversa[open] { animation: conversaSobe .28s cubic-bezier(.2, .8, .3, 1) both }
 }
-@media (hover: hover) and (pointer: fine) { .quizOpcao.quizOpcao:hover { box-shadow: inset 0 0 0 1.5px var(--ink) } }
-.quizOpcao.quizOpcao[aria-checked="true"] { background: var(--ink); color: #fff; box-shadow: none }
-.quizOpcao.quizOpcao:focus-visible { outline: 2px solid var(--rosa); outline-offset: 2px }
-.quizVoltar.quizVoltar {
-  justify-self: start; min-height: 44px; margin-top: 4px; padding: 0 18px; border: 0; border-radius: 999px;
-  background: transparent; box-shadow: inset 0 0 0 1px #d6d6d2; font: 500 15px var(--body); letter-spacing: 0; text-transform: none; color: var(--ink-soft, #5b6063); cursor: pointer;
+@keyframes conversaSobe { from { transform: translateY(60px); opacity: 0 } to { transform: none; opacity: 1 } }
+.conversa { display: flex; flex-direction: column; max-height: min(700px, calc(100dvh - 40px)); margin: 0; text-align: left; color: #f5f5f3 }
+.conversaTopo { flex: none; display: flex; align-items: center; gap: 12px; padding: 15px 68px 13px 20px; border-bottom: 1px solid #2e2e33 }
+.conversaTopo img { flex: none; width: 28px; height: 34px }
+.modalConversa .conversaTopo p { margin: 0; font: 400 16px/1.25 var(--font-titulo), var(--body); color: #f5f5f3 }
+.conversaTopo b { display: block; font-weight: 500 }
+.conversaTopo span { display: block; font-size: 13.5px; line-height: 1.3; color: #a9adaf }
+.conversaLog { flex: 0 1 auto; min-height: 0; overflow-y: auto; overscroll-behavior: contain; display: flex; flex-direction: column; gap: 8px; padding: 18px 16px 10px }
+.modalConversa .fala.fala {
+  flex: none; align-self: flex-start; max-width: 86%; margin: 0; padding: 11px 15px; border: 0; border-radius: 20px 20px 20px 6px;
+  background: #28282d; color: #f5f5f3; font: 400 16.5px/1.4 var(--font-titulo), var(--body); letter-spacing: 0; text-transform: none; text-align: left; overflow-wrap: anywhere;
+  animation: falaEntra .26s cubic-bezier(.2, .8, .3, 1) both;
 }
-.quizVoltar.quizVoltar:focus-visible { outline: 2px solid var(--rosa); outline-offset: 2px }
-/* no formulário do contato, o Voltar fica logo depois da linha de baixo */
-.tag > .quizVoltar.quizVoltar { margin: 12px 0 0 }
-.site.estruturaCentro.estruturaCentro .hero.heroNoite .modalForm .quizBarra i { background: var(--nf-fio) }
-.site.estruturaCentro.estruturaCentro .hero.heroNoite .modalForm .quizBarra i.quizCheio { background: #2fc983 }
-.site.estruturaCentro.estruturaCentro .hero.heroNoite .modalForm .quizOpcao { background: transparent; box-shadow: inset 0 0 0 1.5px var(--nf-fio) }
-.site.estruturaCentro.estruturaCentro .hero.heroNoite .modalForm .quizOpcao[aria-checked="true"] { background: var(--ink); color: #0b0b0c; box-shadow: none }
-@media (hover: hover) and (pointer: fine) { .site.estruturaCentro.estruturaCentro .hero.heroNoite .modalForm .quizOpcao:not([aria-checked="true"]):hover { background: var(--nf-caixa); box-shadow: inset 0 0 0 1.5px #5b6063 } }
-.site.estruturaCentro.estruturaCentro .hero.heroNoite .modalForm .quizVoltar { box-shadow: inset 0 0 0 1px var(--nf-fio); color: var(--nf-texto) }
-/* a barra não passa por baixo do X do modal, e o passo respira embaixo (prints de 13/12) */
-.modalForm .quizBarra { margin-right: 56px }
-.modalForm .quizPasso { padding-bottom: 20px }
-.quizPasso:focus { outline: none }
+.modalConversa .fala.fala:focus { outline: none }
+@keyframes falaEntra { from { opacity: 0; transform: translateY(10px) } to { opacity: 1; transform: none } }
+.modalConversa .fala.falaMinha { align-self: flex-end; min-height: 44px; margin-block: 4px; border-radius: 20px 20px 6px 20px; background: #f5f5f3; color: #0b0b0c }
+.modalConversa button.fala.falaMinha { cursor: pointer }
+.modalConversa .fala.falaPreco { padding: 15px 17px 16px; font-size: 15.5px; color: #c9cdcf }
+.falaPreco strong { display: block; margin-bottom: 8px; font-weight: 400; font-size: 46px; line-height: 1; letter-spacing: -.045em; color: #f5f5f3 }
+.conversaPe { flex: none; padding: 8px 16px max(20px, env(safe-area-inset-bottom)) }
+.conversaOpcoes { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 8px }
+.modalConversa .conversaOpcoes button {
+  min-height: 48px; padding: 0 18px; border: 0; border-radius: 24px; background: transparent; box-shadow: inset 0 0 0 1.5px #6a6e72; color: #f5f5f3;
+  font: 500 16px/1.2 var(--font-titulo), var(--body); letter-spacing: 0; text-transform: none; cursor: pointer;
+}
+@media (hover: hover) and (pointer: fine) { .modalConversa .conversaOpcoes button:hover { background: #28282d; box-shadow: inset 0 0 0 1.5px #f5f5f3 } }
+.conversaCampo { display: flex; align-items: center; gap: 6px; height: 58px; padding: 5px 5px 5px 18px; border-radius: 29px; background: #28282d }
+.conversaCampo:focus-within { box-shadow: 0 0 0 2px #f5f5f3 }
+.conversaCampo i { font: 400 17px var(--font-titulo), var(--body); color: #a9adaf }
+.modalConversa .conversaCampo input[data-campo] { flex: 1; min-width: 0; width: 100%; height: 48px; margin: 0; padding: 0; border: 0; background: transparent; box-shadow: none; outline: none; color: #f5f5f3; font: 400 17px var(--font-titulo), var(--body); letter-spacing: 0 }
+.modalConversa .conversaCampo input::placeholder { color: #a0a4a7; opacity: 1 }
+.modalConversa .conversaCampo button { flex: none; height: 48px; padding: 0 18px; border: 0; border-radius: 24px; background: var(--rosa); color: #fff; font: 600 16px var(--font-titulo), var(--body); letter-spacing: 0; text-transform: none; cursor: pointer }
+.modalConversa .conversaCampo button:disabled { opacity: .6; cursor: default }
+.modalConversa :is(.conversaOpcoes button, .conversaCampo button, button.fala.falaMinha):focus-visible { outline: 2px solid #fff; outline-offset: 2px }
+/* o ErroArroba traz a cor do papel claro escrita à mão no elemento */
+.modalConversa .conversaErro small { display: block; margin: 9px 2px 0; font: 400 14.5px/1.4 var(--font-titulo), var(--body); letter-spacing: 0; color: #ffa79e !important }
+.modalConversa .conversaNota { margin: 10px 2px 0; font: 400 14px/1.4 var(--font-titulo), var(--body); color: #a9adaf }
+.conversaFim { display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; padding-bottom: 10px }
+/* a loja achada é mais uma fala, e as perguntas da prévia vêm logo depois */
+.site.estruturaCentro.estruturaCentro .hero.heroNoite .modalConversa .conversaFim .lojaAchada { justify-self: start; max-width: 86%; margin: 0; padding: 11px 15px; border-radius: 20px 20px 20px 6px; background: #28282d; font: 400 16.5px/1.4 var(--font-titulo), var(--body); letter-spacing: 0; text-align: left; color: #f5f5f3 }
+.modalConversa .conversaFim > section { margin-top: 6px }
+@media (prefers-reduced-motion: reduce) { .modalConversa .fala.fala, .modalConversa.modalConversa[open] { animation: none } }
 
 /* ---------- só o @ (19/12/2026, a /vitrine-essencial) ----------
    O pedido enviado pelo campo do hero vira, no lugar do campo, um cartão

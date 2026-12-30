@@ -160,9 +160,11 @@ export async function enviarLeadVitrine(d: {
        qualificado ou não: é o evento frequente o bastante para a campanha
        aprender (o Contact do qualificado é raro demais, ver
        6 Diário/leitura-anuncios-2026-12-13.md). Quem julga o criativo é o
-       qualificado no CRM, nunca o custo deste evento. */
-    if (!resposta.repetido && d.extra?.faturamento) {
-      trackQuizConcluido({ faturamento: d.extra.faturamento, investimento: d.extra.investimento, canal_venda: d.extra.canal_venda, pecas: d.extra.pecas, qualificado: !resposta.frio });
+       qualificado no CRM, nunca o custo deste evento.
+       Desde 30/12/2026 a condição é o canal e o preço: o faturamento saiu do
+       quiz, e com a condição antiga o evento da campanha pararia em silêncio. */
+    if (!resposta.repetido && d.extra?.canal_venda && d.extra?.investimento) {
+      trackQuizConcluido({ investimento: d.extra.investimento, canal_venda: d.extra.canal_venda, qualificado: !resposta.frio });
     }
     if (resposta.frio) {
       mpTrack(resposta.morno ? "LeadMorno" : "LeadFrio", { cta_position: d.ctaPosition });

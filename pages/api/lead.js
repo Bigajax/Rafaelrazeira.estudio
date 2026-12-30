@@ -254,15 +254,16 @@ function daquiADias(n) {
    chaves são o contrato com a tela. A decisão de quem recebe prévia mora
    AQUI e não só na tela, porque é ela que segura o Contact da campanha
    (5 Armadilhas/trava-so-na-tela-nao-e-trava). Decidido pelo Rafael em
-   13/12: qualificado fatura R$ 5 mil ou mais por mês E responde "Cabe";
-   réplica recebe a prévia se passar nisso. O caso: o "Cabe" da Prime Outlet
-   (perfil pessoal, 51 seguidores) em 12/12. */
+   13/12: qualificado fatura R$ 5 mil ou mais por mês E responde "Cabe".
+   30/12/2026: o corte de faturamento SAIU, junto com a pergunta (8 de 8
+   ficaram abaixo dele e 2 lojas físicas largaram nela). Qualificado é quem
+   responde "Cabe"; o Rafael olha o perfil antes de desenhar. Os rótulos de
+   faturamento e peças ficam para a página que estava aberta no deploy. */
 const QUIZ_ROTULOS = {
   canal_venda: { fisica: "Loja física", fisica_instagram: "Loja física e Instagram", instagram_whatsapp: "Só Instagram e WhatsApp", marketplace: "Marketplace" },
   faturamento: { ainda_nao: "ainda não fatura", ate5: "até R$ 5 mil por mês", "5a10": "de R$ 5 a 10 mil por mês", "10a25": "de R$ 10 a 25 mil por mês", "25mais": "mais de R$ 25 mil por mês" },
   pecas: { originais: "originais ou marca própria", replicas: "réplicas", as_duas: "originais e réplicas" },
 };
-const FATURAMENTO_QUALIFICA = new Set(["5a10", "10a25", "25mais"]);
 /* o @ com menos que isso chega marcado para o Rafael olhar antes de desenhar */
 const POUCOS_SEGUIDORES = 500;
 function resumoDoQuiz(b) {
@@ -275,7 +276,7 @@ function resumoDoQuiz(b) {
   return partes.length ? `Quiz: ${partes.join(" · ")}` : "";
 }
 
-async function sincronizarCRM(linha, utm, { emIngles = false, faixa = "", naoConferido = false, frio = false, morno = false, motivoFrio = "", seguidores = null } = {}) {
+async function sincronizarCRM(linha, utm, { emIngles = false, faixa = "", naoConferido = false, frio = false, morno = false, seguidores = null } = {}) {
   const url = process.env.SUPABASE_URL;
   /* A faixa canônica decide (é ela que o formulário manda desde 11/09, nos
      dois idiomas); a regex no texto fica só para o envio que ainda vier
@@ -437,8 +438,8 @@ async function sincronizarCRM(linha, utm, { emIngles = false, faixa = "", naoCon
       /* o morno do quiz (13/12/2026) volta em 30 dias, que é o que ele mesmo disse */
       ...(frio
         ? morno
-          ? { proximo_passo: "Voltar: fatura R$ 5 mil ou mais e disse que o valor cabe daqui a 30 dias", proxima_acao_em: daquiADias(30) }
-          : { proximo_passo: `Reativar: ${motivoFrio || "disse no formulário que o valor não cabe agora"}`, proxima_acao_em: daquiADias(60) }
+          ? { proximo_passo: "Voltar: disse que o valor cabe daqui a 30 dias", proxima_acao_em: daquiADias(30) }
+          : { proximo_passo: "Reativar: disse no formulário que o valor não cabe agora", proxima_acao_em: daquiADias(60) }
         : {}),
       /* Sem próximo passo de propósito: quem chega pelo site cai no grupo
          "sem próximo passo" do painel Hoje, que é exatamente onde ele
@@ -460,9 +461,7 @@ async function sincronizarCRM(linha, utm, { emIngles = false, faixa = "", naoCon
         frio
           ? morno
             ? "DISSE NO QUIZ QUE O VALOR CABE DAQUI A 30 DIAS: sem amostra agora. Voltar na data."
-            : motivoFrio
-              ? `FORA DO PERFIL NO QUIZ (${motivoFrio}): sem amostra. Voltar na data.`
-              : "DISSE NO FORMULÁRIO QUE O VALOR NÃO CABE AGORA: sem amostra. Voltar na data."
+            : "DISSE NO FORMULÁRIO QUE O VALOR NÃO CABE AGORA: sem amostra. Voltar na data."
           : "",
         !frio && seguidores != null && seguidores < POUCOS_SEGUIDORES
           ? `POUCOS SEGUIDORES NO INSTAGRAM (${seguidores}): olhar o perfil antes de desenhar a prévia.`
@@ -845,23 +844,18 @@ export default async function handler(req, res) {
      disparar Lead nem Contact. A decisão mora aqui e não só na tela: o
      Contact é o que a campanha otimiza. Só a página pt exata; o envio sem a
      resposta (página em cache no deploy) segue como lead normal. */
-  /* O quiz (13/12/2026) troca a regra quando as respostas vieram: frio é
-     todo mundo que não fatura R$ 5 mil ou não disse "Cabe". Sem o quiz (a
-     página em cache durante o deploy), vale a regra de 09/12. */
-  const fatQuiz = String(b.faturamento || "");
+  /* A conversa (30/12/2026): frio é quem respondeu e não disse "Cabe"; o
+     "Daqui a 30 dias" é o morno, que volta na data. Sem resposta nenhuma (a
+     /vitrine-essencial, que só pede o @), segue como lead normal. */
   /* a /vitrine-essencial (19/12/2026) tem o mesmo quiz, com a pergunta do preço nos R$ 499 dela */
   const temQuiz = pagina === "vitrine-digital" || pagina === "vitrine-digital-essencial";
-  const comQuiz = temQuiz && Object.hasOwn(QUIZ_ROTULOS.faturamento, fatQuiz);
-  const fatura = FATURAMENTO_QUALIFICA.has(fatQuiz);
-  const frio = temQuiz && !suspeito
-    && (comQuiz ? !(fatura && linha.investimento === "cabe") : linha.investimento === "nao_cabe");
-  const morno = frio && comQuiz && fatura && linha.investimento === "em_30_dias";
-  const motivoFrio = !frio || morno || !comQuiz ? "" : !fatura ? `fatura ${QUIZ_ROTULOS.faturamento[fatQuiz]}` : "disse que o valor não cabe agora";
+  const morno = temQuiz && !suspeito && linha.investimento === "em_30_dias";
+  const frio = morno || (temQuiz && !suspeito && linha.investimento === "nao_cabe");
   const seguidores = typeof lojaAchada?.seguidores === "number" ? lojaAchada.seguidores : null;
   const [aviso, crm, push] = frio && !repetido
     ? [
         { enviado: false, motivo: "frio" },
-        await sincronizarCRM(linha, utm, { emIngles, frio: true, morno, motivoFrio }),
+        await sincronizarCRM(linha, utm, { emIngles, frio: true, morno }),
         { enviado: false, motivo: "frio" },
       ]
     : soCard

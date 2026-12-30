@@ -12,7 +12,7 @@ import { diagnosticoDoArroba, enviarLeadVitrine, registrarSuspeito, type Diagnos
 import type { LojaEncontrada } from "@/components/lead";
 import { linkEmail, linkWhatsApp } from "@/lib/contato";
 import { focarSemContar, initTracking, marcarToqueNoFormulario, mpTrack } from "@/components/vitrine/tracking";
-import { PERGUNTAS, PassoQuiz, BarraQuiz, situacaoDoQuiz, type RespostasQuiz } from "@/components/vitrine/quiz-entrada";
+import { Conversa, PASSO_ARROBA, PASSO_WHATSAPP, situacaoDoQuiz, type RespostasQuiz } from "@/components/vitrine/quiz-entrada";
 import { projetos } from "@/data/portfolio";
 import { SeletorIdioma } from "@/components/idioma/SeletorIdioma";
 import { useLang, useT } from "@/components/i18n";
@@ -569,14 +569,19 @@ function HeroForm() {
      Obrigatória no pt. "nao_cabe" grava o lead, mas ele vai para a
      Geladeira e não vira Contact (ver lead-flow.ts e pages/api/lead.js). */
   /* ---------- o quiz da entrada (13/12/2026) ----------
-     No pt, a pergunta do preço de 09/12 virou o último dos quatro passos do
-     quiz (components/vitrine/quiz-entrada.tsx), e o @ e o WhatsApp ficaram
-     para o fim. `passo` vai de 0 a PERGUNTAS.length; o último é o contato. */
+     No pt a janela é uma conversa desde 30/12/2026 (quiz-entrada.tsx): onde
+     vende, se o preço cabe, o @ e o WhatsApp. `passo` vai de 0 a
+     PASSO_WHATSAPP. O @ e o número moram aqui para sobreviver à troca de passo. */
   const comQuiz = lang === "pt";
   const [passo, setPasso] = useState(0);
   const [respostas, setRespostas] = useState<RespostasQuiz>({});
   const situacao = situacaoDoQuiz(respostas);
-  const noContato = !comQuiz || passo >= PERGUNTAS.length;
+  const [arroba, setArroba] = useState("");
+  const [whatsapp, setWhatsapp] = useState("");
+  const [arrobaVazio, setArrobaVazio] = useState(false);
+  /* o segundo toque de um toque duplo cairia na opção da pergunta seguinte,
+     que nasce no mesmo lugar da tela */
+  const ultimaEscolha = useRef(0);
   /* o @ escrito no campo do hero chega antes de o campo existir (ele só
      aparece no último passo): guardado aqui e escrito quando o campo nasce */
   const [arrobaDoHero, setArrobaDoHero] = useState("");
@@ -586,11 +591,24 @@ function HeroForm() {
     return () => window.removeEventListener("vitrine:abrir-form", guardar);
   }, []);
   function escolher(chave: keyof RespostasQuiz, valor: string) {
+    if (Date.now() - ultimaEscolha.current < 400) return;
+    ultimaEscolha.current = Date.now();
     marcarToqueNoFormulario();
     mpTrack("RespondeuQuiz", { pergunta: chave, resposta: valor, passo: passo + 1 });
     setRespostas(r => ({ ...r, [chave]: valor }));
-    /* a resposta marcada aparece antes de a pergunta trocar */
-    setTimeout(() => setPasso(p => Math.min(p + 1, PERGUNTAS.length)), 220);
+    setPasso(passo + 1);
+  }
+  /* o Mandar da conversa: no @ só avança, no WhatsApp grava */
+  function mandar(e: FormEvent<HTMLFormElement>) {
+    if (passo === PASSO_WHATSAPP) { void submit(e); return; }
+    e.preventDefault();
+    if (passo !== PASSO_ARROBA) return;
+    if (!arroba) { setArrobaVazio(true); return; }
+    const diag = diagnosticoDoArroba(arroba);
+    if (diag) { setInstaDiag(diag); return; }
+    /* o passo, sem o @ em si: diz onde a pessoa larga a conversa */
+    mpTrack("RespondeuQuiz", { pergunta: "instagram", passo: PASSO_ARROBA + 1 });
+    setPasso(PASSO_WHATSAPP);
   }
   const [frio, setFrio] = useState<"" | "frio" | "morno">("");
   const envioSuspeito = useGuardaDeFormulario();
@@ -626,10 +644,8 @@ function HeroForm() {
     /* telefone ou e-mail no campo do @ nem vai à rota (ver ErroArroba) */
     const diag = diagnosticoDoArroba(String(f.get("instagram") || ""));
     if (diag) { setInstaDiag(diag); return; }
-    /* sem a resposta do preço o envio para aqui, antes de ir à rota */
-    /* sem as respostas do quiz o envio não sai (não há como chegar aqui
-       sem elas, mas a tecla Enter num campo antigo em cache poderia) */
-    if (comQuiz && Object.keys(respostas).length < PERGUNTAS.length) { setPasso(0); return; }
+    /* sem as duas respostas o envio não sai */
+    if (comQuiz && !(respostas.canal_venda && respostas.investimento)) { setPasso(0); return; }
     setEnviando(true);
     const { salvo, linkWa: link, arrobaInvalido, loja: lojaAchada, id: leadId, frio: leadFrio, morno: leadMorno } = await enviarLeadVitrine({
       ...(comQuiz ? { extra: Object.fromEntries(Object.entries(respostas).filter(([, v]) => !!v)) as Record<string, string> } : {}),
@@ -648,7 +664,7 @@ function HeroForm() {
     setEnviando(false);
     /* o @ não existe na Meta: o campo volta para a pessoa, sem WhatsApp e
        sem confirmação, porque não há prévia possível a partir dele */
-    if (arrobaInvalido) { setInstaInvalido(String(f.get("instagram") || "")); setRecusas(n => n + 1); return; }
+    if (arrobaInvalido) { setInstaInvalido(String(f.get("instagram") || "")); setRecusas(n => n + 1); if (comQuiz) setPasso(PASSO_ARROBA); return; }
     /* o lead frio cai numa confirmação própria: sem festa, sem as perguntas
        da prévia e sem o botão do WhatsApp, porque não há prévia a caminho */
     if (salvo && leadFrio) { setFrio(leadMorno ? "morno" : "frio"); setEnviado(true); return; }
@@ -674,9 +690,25 @@ function HeroForm() {
   /* com as perguntas embaixo, o "Pedido recebido" vira uma linha com o ✓
      pequeno ao lado (28/10): grande, ele empurrava a janela para fora da
      tela do celular */
-  if (enviado && frio) return <div id="hero-form" className={`${s.tag} ${s.tagConfirm}`} role="status">
-    <p className={s.formTitle}>{t.form.frioTitulo}<br /><span>{frio === "morno" ? "Daqui a 30 dias o estúdio te chama no WhatsApp para montar a sua prévia." : t.form.frioSub}</span></p>
-  </div>;
+  /* a conversa (pt) termina nela mesma: a última fala, a loja achada e as
+     perguntas da prévia entram embaixo das respostas */
+  if (comQuiz) return <Conversa passo={passo} respostas={respostas} arroba={arroba} whatsapp={whatsapp} preco={t.pagina.quizPreco}
+    mudarArroba={a => { setArroba(a); setArrobaVazio(false); setInstaInvalido(""); setInstaDiag(null); }}
+    mudarWhatsapp={w => { setWhatsapp(w); setTelInvalido(false); }}
+    escolher={escolher} irPara={setPasso} aoMandar={mandar} enviando={enviando}
+    erro={passo === PASSO_ARROBA
+      ? arrobaVazio ? <small role="alert">Falta o @ da loja. É por ele que o estúdio monta a prévia.</small>
+        : instaInvalido || instaDiag ? <ErroArroba arroba={instaInvalido} diag={instaDiag} recusas={recusas} /> : null
+      : telInvalido ? <small role="alert">Confere o número com DDD. Ex.: (44) 99999-0000.</small> : null}
+    pendente={linkWa && !enviado ? <Pendente href={linkWa} /> : undefined}
+    fim={!enviado ? undefined : frio || situacao}>
+    {!frio && situacao === "qualificado" && <div className={s.conversaFim}>
+      {festa && <Confete />}
+      <LojaAchada loja={loja} />
+      {leadDetalhes && <PerguntasDaPrevia id={leadDetalhes.id} whatsapp={leadDetalhes.whatsapp} onFim={() => setPerguntasFeitas(true)} />}
+      {linkWa && (!leadDetalhes || perguntasFeitas) && <ReabrirCta href={linkWa} rotulo={t.form.okCta} />}
+    </div>}
+  </Conversa>;
   if (enviado) return <div id="hero-form" className={`${s.tag} ${s.tagConfirm}${leadDetalhes ? ` ${s.tagConfirmCurta}` : ""}`} role="status">
     {/* o alfinete saiu em 28/10, a pedido do Rafael (a anatomia dele está no histórico do git) */}
     {/* o ✓ que se desenha (28/10): a confirmação no desenho da página, no
@@ -691,13 +723,7 @@ function HeroForm() {
         Com as perguntas na janela, ele espera elas acabarem (05/11). */}
     {(!leadDetalhes || perguntasFeitas) && <ReabrirCta href={linkWa} rotulo={t.form.okCta} />}
   </div>;
-  /* os passos do quiz moram dentro do mesmo #hero-form: o "Tocou no
-     formulário" e o rastreio da página continuam valendo */
-  if (!noContato) return <div id="hero-form" className={s.tag}>
-    <PassoQuiz passo={passo} respostas={respostas} escolher={escolher} voltar={() => setPasso(p => Math.max(0, p - 1))} tituloPreco={t.pagina.quizPreco} />
-  </div>;
   return <form id="hero-form" className={s.tag} onSubmit={submit}>
-    {comQuiz && <BarraQuiz passo={PERGUNTAS.length} total={PERGUNTAS.length + 1} />}
     {/* o alfinete saiu em 28/10, a pedido do Rafael (a anatomia dele está no histórico do git) */}
     {/* ---------- o carimbo ----------
         SEM mês e SEM contagem de vagas de propósito. "AGOSTO" apodrece
@@ -892,8 +918,7 @@ function HeroForm() {
         diz quem faz, em que ordem e quando.
         A manchete virou pergunta e perdeu o imperativo; o botão é onde
         ele volta, agora na voz de quem clica. */}
-    {/* "Agora não" não recebe prévia: o botão deixa de prometer a loja (Codex, 09/12/2026) */}
-    <button className={`${s.button} ${s.acao}`} disabled={enviando}>{enviando ? t.etiqueta.enviando : comQuiz && situacao !== "qualificado" ? t.etiqueta.guardar : t.etiqueta.enviar}</button>
+    <button className={`${s.button} ${s.acao}`} disabled={enviando}>{enviando ? t.etiqueta.enviando : t.etiqueta.enviar}</button>
     {linkWa
       ? <Pendente href={linkWa} />
       : <small className={s.tagMicro}>
@@ -919,14 +944,12 @@ function HeroForm() {
               O "resto só depois de você aprovar" saiu: virou a quarta
               condição de uma linha que já tinha três, e ela continua
               dita no passo 04 e no selo do processo. */}
-          {comQuiz && situacao === "morno" ? "Seu contato fica guardado. Daqui a 30 dias o estúdio te chama para montar a sua prévia."
-            : comQuiz && situacao === "frio" ? t.etiqueta.microFrio : t.etiqueta.micro}
+          {t.etiqueta.micro}
         </small>}
     {/* o canhoto: o picote separa o que você dá do que eu já provei, que são
         as duas metades da decisão. Fatos verificáveis, não adjetivos: os 9
         são o catálogo inteiro do /portfolio, e "PROJETOS" e não "LOJAS"
         porque dois dos nove não são loja. */}
-    {comQuiz && <button type="button" className={s.quizVoltar} onClick={() => setPasso(PERGUNTAS.length - 1)}>Voltar</button>}
     <p className={s.tagStub}><span><b>{NO_AR}</b> {t.etiqueta.stub.projetos}</span><span><b>{t.etiqueta.stub.prazo}</b> {t.etiqueta.stub.prazoRotulo}</span><span><b>{t.etiqueta.stub.mensal}</b> {t.etiqueta.stub.mensalRotulo}</span></p>
   </form>;
 }
@@ -1330,6 +1353,7 @@ function CenaFrente() {
    O #contratar (o formulário da oferta, mais abaixo) continua onde está. */
 function ModalDoFormulario() {
   const t = useVit();
+  const lang = useLang();
   const ref = useRef<HTMLDialogElement>(null);
   useEffect(() => {
     const abrir = (e: MouseEvent) => {
@@ -1357,7 +1381,8 @@ function ModalDoFormulario() {
     window.addEventListener("vitrine:abrir-form", abrirComArroba);
     return () => { document.removeEventListener("click", abrir, true); window.removeEventListener("vitrine:abrir-form", abrirComArroba); };
   }, []);
-  return <dialog ref={ref} className={s.modalForm} aria-label={t.hero.modalAria}
+  const conversa = lang === "pt" && !t.pagina.soArroba;
+  return <dialog ref={ref} className={`${s.modalForm}${conversa ? ` ${s.modalConversa}` : ""}`} aria-label={t.hero.modalAria}
     onClick={e => { if (e.target === e.currentTarget) e.currentTarget.close(); }}>
     <button type="button" className={s.modalFechar} aria-label={t.hero.modalFechar} onClick={() => ref.current?.close()}>
       <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden><path d="M6 6l12 12M18 6L6 18" /></svg>

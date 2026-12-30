@@ -106,7 +106,6 @@ export const en: VitrineMessages = {
     precoPergunta: <>The storefront costs <b>{R(v.total)}</b>, with <b>{R(v.entrada)}</b> to start.<span>Does that fit right now?</span></>,
     precoCabe: "It fits",
     precoNao: "Not now",
-    guardar: "Save my contact", microFrio: "Your contact is saved. When the price fits, come back here and ask for the preview.",
     precoErro: "Pick one of the two so I know how to answer you.",
     micro: <><b>The preview is on me.</b> Like it? <b>{R(v.total)}</b> in total: <b>{R(v.entrada)}</b> to start and the rest only after you approve. Don't like it? Just say so.</>,
     stub: { projetos: "STOREFRONTS DESIGNED", prazo: "7", prazoRotulo: "BUSINESS DAYS", mensal: `${o.simbolo}0`, mensalRotulo: "MONTHLY FEE" },

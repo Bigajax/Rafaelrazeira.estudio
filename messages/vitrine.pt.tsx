@@ -195,9 +195,6 @@ export const pt = {
     precoPergunta: <>A vitrine custa <b>{R(v.total)}</b>, com <b>{R(v.entrada)}</b> para começar.<span>Cabe no seu momento?</span></>,
     precoCabe: "Cabe",
     precoNao: "Agora não",
-    /* quem escolhe "Agora não" não vai receber prévia: o botão e a linha de baixo dizem isso
-       ANTES do envio (revisão do Codex, 09/12/2026) */
-    guardar: "Guardar meu contato", microFrio: "Seu contato fica guardado. Quando o valor couber, é só voltar aqui e pedir a prévia.",
     precoErro: "Faltou só essa. Responde sem medo: as duas respostas estão certas.",
     micro: <><b>A prévia é por minha conta.</b> Gostou? <b>{R(v.total)}</b> no total: <b>{R(v.entrada)}</b> para começar e o resto só depois de aprovar. Não gostou? Me diz sem dó.</>,
     /* o canhoto: {n} é o placar de projetos no ar */

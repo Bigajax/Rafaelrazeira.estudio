@@ -1,94 +1,164 @@
 "use client";
 
 /* ============================================================
-   O QUIZ DA ENTRADA (13/12/2026)
+   A CONVERSA DA ENTRADA (30/12/2026)
 
-   As perguntas que vêm ANTES do @ e do WhatsApp no modal da /vitrine-digital
-   (só no pt). O caso: o L19 gastou ~R$ 165 de 09 a 13/12 e trouxe dois
-   lojistas; a única resposta "Cabe" foi a Prime Outlet, perfil pessoal com
-   51 seguidores e três semanas de loja. "Cabe" sozinho não custa nada para
-   responder, e cada lead fraco que vira Contact ensina a Meta a trazer outro
-   igual (6 Diário/leitura-anuncios-2026-12-13.md).
+   A janela da /vitrine-digital (só no pt) em forma de conversa: onde vende,
+   se o preço cabe, o @ e o WhatsApp, uma coisa por vez, com as respostas
+   ficando na tela. Escolha do Rafael entre duas versões desenhadas.
 
-   A estrutura veio do Grupo Arcus (6 Diário/referencia-formulario-arcus-
-   2026-12-13.md): uma pergunta por tela, as fáceis primeiro, o contato por
-   último. Decidido pelo Rafael em 13/12: qualificado é quem fatura R$ 5 mil
-   ou mais por mês E responde "Cabe"; réplica recebe a prévia se passar
-   nisso. A decisão de verdade é da rota (pages/api/lead.js): aqui a tela só
-   sabe o bastante para não prometer prévia a quem não vai receber.
+   O caso: o quiz de 13/12 tinha quatro perguntas antes do contato. Até 30/12,
+   12 pessoas abriram, 2 deixaram o contato e nenhuma passou no corte de
+   R$ 5 mil. As duas que largaram na pergunta do faturamento tinham loja
+   física, que é o perfil de quem comprou (o h27u). Saíram o faturamento e a
+   pergunta de réplica; o faturamento agora se pergunta no WhatsApp.
 
-   Os valores das chaves (`canal_venda`, `faturamento`, `pecas`,
-   `investimento`) são o contrato com a rota. Mudar uma chave aqui sem mudar
-   lá faz o lead qualificado cair na geladeira.
+   Qualificado é quem responde "Cabe". A decisão de verdade é da rota
+   (pages/api/lead.js): aqui a tela só sabe o bastante para não prometer
+   prévia a quem não vai receber. As chaves `canal_venda` e `investimento`
+   são o contrato com a rota e com o "Terminou o quiz" (lead-flow.ts), que é
+   o evento que a campanha otimiza: mudar uma chave aqui é mudar nos três.
    ============================================================ */
 
-import type { ReactNode } from "react";
+import { useEffect, useRef, type FormEvent, type ReactNode } from "react";
 import { OFERTA } from "@/lib/oferta";
+import { mascararWhatsapp } from "@/components/telefone";
+import { CampoIsca } from "@/components/form-guarda";
+import { focarSemContar } from "@/components/vitrine/tracking";
 import s from "@/app/(pt)/vitrine-digital/vitrine.module.css";
 
 const v = OFERTA.pt.vitrine;
 const R = OFERTA.pt.preco;
 
-export type RespostasQuiz = { canal_venda?: string; faturamento?: string; pecas?: string; investimento?: string };
+export type RespostasQuiz = { canal_venda?: string; investimento?: string };
 type Chave = keyof RespostasQuiz;
 
-export const FATURAMENTO_QUALIFICA = new Set(["5a10", "10a25", "25mais"]);
-
-export const PERGUNTAS: { chave: Chave; titulo: ReactNode; opcoes: [string, string][] }[] = [
-  {
-    chave: "canal_venda",
-    titulo: "Onde a sua loja vende hoje?",
-    opcoes: [["fisica", "Loja física"], ["fisica_instagram", "Loja física e Instagram"], ["instagram_whatsapp", "Só Instagram e WhatsApp"], ["marketplace", "Marketplace"]],
-  },
-  {
-    chave: "faturamento",
-    titulo: "Quanto a loja fatura por mês, em média?",
-    opcoes: [["ainda_nao", "Ainda não faturo"], ["ate5", "Até R$5 mil"], ["5a10", "De R$5 a 10 mil"], ["10a25", "De R$10 a 25 mil"], ["25mais", "Mais de R$25 mil"]],
-  },
-  {
-    chave: "pecas",
-    titulo: "As peças são originais ou réplicas?",
-    opcoes: [["originais", "Originais ou marca própria"], ["replicas", "Réplicas"], ["as_duas", "Tenho das duas"]],
-  },
-  {
-    chave: "investimento",
-    titulo: <>A loja online é <b>{R(v.total)}</b>, com <b>{R(v.entrada)}</b> para começar. Sem mensalidade.<span>Cabe agora?</span></>,
-    opcoes: [["cabe", "Cabe"], ["em_30_dias", "Daqui a 30 dias"], ["nao_cabe", "Agora não"]],
-  },
+export const PERGUNTAS: { chave: Chave; opcoes: [string, string][] }[] = [
+  { chave: "canal_venda", opcoes: [["fisica", "Loja física"], ["fisica_instagram", "Loja física e Instagram"], ["instagram_whatsapp", "Só Instagram e WhatsApp"], ["marketplace", "Marketplace"]] },
+  { chave: "investimento", opcoes: [["cabe", "Cabe"], ["em_30_dias", "Daqui a 30 dias"], ["nao_cabe", "Agora não"]] },
 ];
+export const PASSO_ARROBA = PERGUNTAS.length;
+export const PASSO_WHATSAPP = PASSO_ARROBA + 1;
 
-/* o que a tela promete no último passo; a rota decide de novo */
+/* o que a tela promete; a rota decide de novo */
 export function situacaoDoQuiz(r: RespostasQuiz): "qualificado" | "morno" | "frio" {
-  const fatura = FATURAMENTO_QUALIFICA.has(r.faturamento || "");
-  if (fatura && r.investimento === "cabe") return "qualificado";
-  if (fatura && r.investimento === "em_30_dias") return "morno";
-  return "frio";
+  return r.investimento === "cabe" ? "qualificado" : r.investimento === "em_30_dias" ? "morno" : "frio";
 }
 
-/* a barra do quiz: um trecho por passo, o WhatsApp é o último */
-export function BarraQuiz({ passo, total }: { passo: number; total: number }) {
-  return <div className={s.quizBarra} role="progressbar" aria-valuemin={1} aria-valuemax={total} aria-valuenow={passo + 1} aria-label={`Passo ${passo + 1} de ${total}`}>
-    {Array.from({ length: total }, (_, i) => <i key={i} className={i <= passo ? s.quizCheio : ""} />)}
-  </div>;
-}
+export const limparArroba = (t: string) => t.replace(/^\s*(?:https?:\/\/)?(?:www\.)?instagram\.com\//i, "").replace(/[@\s]/g, "").replace(/[/?].*$/, "");
 
-export function PassoQuiz({ passo, respostas, escolher, voltar, tituloPreco }: { passo: number; respostas: RespostasQuiz; escolher: (chave: Chave, valor: string) => void; voltar: () => void; tituloPreco?: ReactNode }) {
-  const p = PERGUNTAS[passo];
-  /* a pergunta do preço da página (19/12/2026): a /vitrine-essencial pergunta
-     pelos R$499 dela; sem `tituloPreco`, vale a de cima, com a de R$999 */
-  const titulo = p.chave === "investimento" && tituloPreco ? tituloPreco : p.titulo;
-  /* `data-foco-inicial`: o modal põe o foco aqui ao abrir (sem campo no
-     passo, ele caía no X com o anel rosa, que parecia erro) */
-  return <div className={s.quizPasso} key={passo} tabIndex={-1} data-foco-inicial>
-    <BarraQuiz passo={passo} total={PERGUNTAS.length + 1} />
-    <p id={`quiz-${p.chave}`} className={s.quizPergunta}>{titulo}</p>
-    <div className={s.quizOpcoes} role="radiogroup" aria-labelledby={`quiz-${p.chave}`}>
-      {p.opcoes.map(([k, rotulo]) =>
-        <button key={k} type="button" role="radio" aria-checked={respostas[p.chave] === k} className={s.quizOpcao} onClick={() => escolher(p.chave, k)}>
-          {rotulo}
-          {respostas[p.chave] === k && <svg aria-hidden viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round"><path d="M5 12.5 10 17.5 19 7" /></svg>}
-        </button>)}
+const FIM = {
+  qualificado: "Pedido recebido. O estúdio olha a sua loja e te manda a prévia no WhatsApp em até 24h.",
+  morno: "Contato guardado. Daqui a 30 dias o estúdio te chama no WhatsApp para montar a sua prévia.",
+  frio: "Contato guardado. Quando o valor couber, é só voltar aqui e pedir a sua prévia.",
+};
+
+const rotulo = (r: RespostasQuiz, i: number) => PERGUNTAS[i].opcoes.find(([k]) => k === r[PERGUNTAS[i].chave])?.[1] ?? "";
+
+type Props = {
+  passo: number;
+  respostas: RespostasQuiz;
+  arroba: string;
+  whatsapp: string;
+  mudarArroba: (t: string) => void;
+  mudarWhatsapp: (t: string) => void;
+  escolher: (chave: Chave, valor: string) => void;
+  irPara: (passo: number) => void;
+  /* o envio do @ (só avança) e o do WhatsApp (grava) */
+  aoMandar: (e: FormEvent<HTMLFormElement>) => void;
+  enviando: boolean;
+  /* a mensagem de erro do campo da vez, já montada por quem chama */
+  erro?: ReactNode;
+  /* no lugar do campo, quando a gravação falhou e o WhatsApp abriu */
+  pendente?: ReactNode;
+  /* gravado: como terminou, e o que vem embaixo da última fala */
+  fim?: "qualificado" | "morno" | "frio";
+  children?: ReactNode;
+  /* a fala do preço de outra página (null = a de R$999) */
+  preco?: ReactNode;
+};
+
+export function Conversa({ passo, respostas, arroba, whatsapp, mudarArroba, mudarWhatsapp, escolher, irPara, aoMandar, enviando, erro, pendente, fim, children, preco }: Props) {
+  const raiz = useRef<HTMLFormElement>(null);
+  const log = useRef<HTMLDivElement>(null);
+  const montou = useRef(false);
+  const cabe = respostas.investimento === "cabe";
+
+  /* a fala nova fica à vista e recebe o foco. Na montagem não: a janela ainda
+     está fechada, e quem abre é que põe o foco (ModalDoFormulario). */
+  useEffect(() => {
+    const caixa = log.current;
+    if (!caixa) return;
+    const fala = caixa.querySelector<HTMLElement>("[data-foco-inicial]");
+    /* o fim traz as perguntas embaixo: a fala dele fica no alto, não some */
+    if (fim && fala) caixa.scrollTop = fala.offsetTop - caixa.offsetTop - 14;
+    else caixa.scrollTop = caixa.scrollHeight;
+    if (!montou.current) { montou.current = true; return; }
+    const campo = fim ? null : raiz.current?.querySelector<HTMLInputElement>("input[data-campo]");
+    focarSemContar(campo ?? fala);
+    if (campo?.value) campo.setSelectionRange(campo.value.length, campo.value.length);
+  }, [passo, fim]);
+  /* a lista encolhe quando o teclado abre ou quando o erro cresce o pé, e a
+     pergunta da vez sumia atrás do campo (visto em 390, 375 e 360, 30/12/2026) */
+  useEffect(() => {
+    const caixa = log.current;
+    if (!caixa || fim) return;
+    const ro = new ResizeObserver(() => { caixa.scrollTop = caixa.scrollHeight; });
+    ro.observe(caixa);
+    return () => ro.disconnect();
+  }, [fim]);
+
+  const vez = (p: number) => (passo === p && !fim ? { "data-foco-inicial": true, tabIndex: -1 } : {});
+  const minha = (p: number, texto: string) => fim
+    ? <p className={`${s.fala} ${s.falaMinha}`}>{texto}</p>
+    : <button type="button" className={`${s.fala} ${s.falaMinha}`} disabled={enviando} onClick={() => irPara(p)} aria-label={`${texto}. Tocar para corrigir`}>{texto}</button>;
+
+  return <form id="hero-form" ref={raiz} className={s.conversa} onSubmit={aoMandar} noValidate>
+    <div className={s.conversaTopo}>
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img src="/assets/marca/simbolo-claro.svg" alt="" width={28} height={34} />
+      <p><b>Razeira Studio</b><span>Lojas online</span></p>
     </div>
-    {passo > 0 && <button type="button" className={s.quizVoltar} onClick={voltar}>Voltar</button>}
-  </div>;
+    <div className={s.conversaLog} ref={log} role="log" aria-label="Conversa com o Razeira Studio">
+      <p className={s.fala} {...vez(0)}>Onde a sua loja vende hoje?</p>
+      {passo > 0 && <>
+        {minha(0, rotulo(respostas, 0))}
+        <p className={`${s.fala} ${s.falaPreco}`} {...vez(1)}>{preco ?? <><strong>{R(v.total)}</strong>A sua loja online. {R(v.entrada)} para começar e {R(v.saldo)} só depois de você aprovar. Sem mensalidade.</>}</p>
+        <p className={s.fala}>Cabe agora?</p>
+      </>}
+      {passo > 1 && <>
+        {minha(1, rotulo(respostas, 1))}
+        <p className={s.fala} {...vez(PASSO_ARROBA)}>{cabe ? "Qual é o @ da loja? A prévia sai com as peças do seu Instagram." : "Sem problema. Qual é o @ da loja?"}</p>
+      </>}
+      {passo > PASSO_ARROBA && <>
+        {minha(PASSO_ARROBA, `@${arroba}`)}
+        <p className={s.fala} {...vez(PASSO_WHATSAPP)}>{cabe ? "E o WhatsApp? A prévia chega por ele em até 24h." : "E o WhatsApp, para o estúdio te chamar?"}</p>
+      </>}
+      {fim && <>
+        {minha(PASSO_WHATSAPP, whatsapp)}
+        <p className={s.fala} role="status" data-foco-inicial tabIndex={-1}>{FIM[fim]}</p>
+        {children}
+      </>}
+    </div>
+    {!fim && <div className={s.conversaPe}>
+      {pendente ?? (passo < PERGUNTAS.length
+        ? <div className={s.conversaOpcoes}>
+            {PERGUNTAS[passo].opcoes.map(([k, texto]) => <button key={k} type="button" onClick={() => escolher(PERGUNTAS[passo].chave, k)}>{texto}</button>)}
+          </div>
+        : <>
+            <div className={s.conversaCampo}>
+              {passo === PASSO_ARROBA
+                ? <><i aria-hidden>@</i><input key="arroba" data-campo name="instagram" aria-label="@ da loja no Instagram" placeholder="sualoja" autoCapitalize="off" autoCorrect="off" autoComplete="off" spellCheck={false} enterKeyHint="next"
+                    value={arroba} onChange={e => mudarArroba(limparArroba(e.target.value))} /></>
+                : <><input type="hidden" name="instagram" value={arroba} readOnly />
+                    <input key="whatsapp" data-campo name="whatsapp" type="tel" autoComplete="tel" aria-label="WhatsApp com DDD" placeholder="(44) 99999-0000" maxLength={16} enterKeyHint="send"
+                    value={whatsapp} onChange={e => mudarWhatsapp(mascararWhatsapp(e.target.value))} /></>}
+              <button disabled={enviando}>{enviando ? "Mandando" : "Mandar"}</button>
+            </div>
+            {erro && <div className={s.conversaErro}>{erro}</div>}
+            {passo === PASSO_WHATSAPP && cabe && <p className={s.conversaNota}>A prévia é sem custo. Você só paga se gostar.</p>}
+          </>)}
+      <CampoIsca />
+    </div>}
+  </form>;
 }
